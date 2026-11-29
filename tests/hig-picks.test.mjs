@@ -395,7 +395,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
     });
     assert.deepEqual(r.chip, r.near, `${where}: the Full-Stack Developer chip differs from AI Engineer beside it`);
     assert.deepEqual(r.chip, [INK, 'rgb(255, 255, 255)']);
-    assert.equal(r.location, GREY, `${where}: the Location pin`);
+    assert.equal(r.location, r.phone, `${where}: the Location pin matches the Phone glyph (owner's call)`);
     assert.equal(r.phone, BLUE, `${where}: the Phone tile is a link and keeps its blue glyph`);
     assert.equal(r.active, INK);
     assert.equal(r.activeTint, 'rgba(18, 100, 206, 0.08)', `${where}: the Active tint was meant to stay`);
