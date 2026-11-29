@@ -1764,8 +1764,9 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: none;
 }
 .contact-strip .info-icon svg { width: 100%; height: 100%; }
-/* Location is not a link, so its glyph is grey; blue stays on the tappable tiles */
-.contact-strip div.info-item .info-icon { color: var(--color-text-secondary); }
+/* Location's pin is blue like Phone and Email (the owner's call, v2.78.0),
+   though only those two tiles are links */
+.contact-strip div.info-item .info-icon { color: var(--color-link); }
 .contact-strip .info-label {
   margin: 0 0 0.2353rem;
   font-size: 0.8235rem;
