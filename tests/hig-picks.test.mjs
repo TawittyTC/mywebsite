@@ -53,53 +53,31 @@ function contrast(rgb, bg = [255, 255, 255]) {
 }
 const rgbOf = (s) => (s.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
 
-test('motion > Reduce Motion: the hero graph is still, and cross-fades to a second still every 10s (reduce-motion-hero-still)', async () => {
+test('motion > Reduce Motion: the hero graph still drifts (the owner wants it alive); only the opening is left out; paddles glide', async () => {
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', { viewport: { width: 1440, height: 900 } }]]) {
     const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' }, 11);
     await page.waitForFunction(() => performance.now() > 2000);
     const a = await page.evaluate(canvasHash);
-    const inkA = await page.$eval('.hero-name', (el) => el.style.getPropertyValue('--ink-x') + el.style.getPropertyValue('--ink-c'));
-    await page.waitForTimeout(2500);
-    const b = await page.evaluate(canvasHash);
-    const inkB = await page.$eval('.hero-name', (el) => el.style.getPropertyValue('--ink-x') + el.style.getPropertyValue('--ink-c'));
-    assert.equal(a, b, `${where}: the graph moved between 2s and 4.5s under Reduce Motion`);
-    assert.equal(inkA, inkB, `${where}: the light in the name moved while the graph is still`);
-    // all six labels on the still frame (iPhone and Mac), each at full strength
-    const labels = await page.$$eval('.hero-net-label', (ls) => ls.map((l) => +l.style.opacity));
-    assert.deepEqual(labels, [1, 1, 1, 1, 1, 1], `${where}: the still frame's labels are ${labels.join(', ')}`);
-    if (where === 'iPhone') {
-      // about 10s after it was first drawn, one 600ms cross-fade into a second still
-      let fadeFrames = 0;
-      for (let i = 0; i < 70; i++) {
-        await page.waitForTimeout(150);
-        const s = await page.evaluate(() => ({ t: performance.now(), lo: [...document.querySelectorAll('.hero-net-label')].map((l) => +l.style.opacity) }));
-        if (s.lo.some((o) => o > 0 && o < 1)) fadeFrames++;
-        if (s.t > 12500) break;
-      }
-      const after = await page.evaluate(canvasHash);
-      await page.waitForTimeout(1500);
-      assert.equal(await page.evaluate(canvasHash), after, 'the second layout keeps moving after the cross-fade');
-      assert.notEqual(after, b, 'no cross-fade to a second still within 12.5s');
-      assert.ok(fadeFrames >= 1 && fadeFrames <= 6, `the labels were mid-fade in ${fadeFrames} samples 150ms apart (a 600ms fade)`);
-      // the still frame is drawn again on a return to the tab (iOS may purge the canvas)
-      await page.evaluate(() => {
-        const c = document.getElementById('hero-net');
-        c.getContext('2d').clearRect(0, 0, c.width, c.height);
-        document.dispatchEvent(new Event('visibilitychange'));
-      });
-      await page.waitForTimeout(100);
-      assert.equal(await page.evaluate(canvasHash), after, 'a return to the tab does not bring the same still back');
+    await page.waitForTimeout(400);
+    assert.notEqual(await page.evaluate(canvasHash), a, `${where}: the graph stood still under Reduce Motion`);
+    const labels = await page.$$eval('.hero-net-label', (ls) => ls.filter((l) => +l.style.opacity > 0.6).length);
+    assert.equal(labels, 6, `${where}: ${labels} of the six labels show`);
+    // a paddle slides the row over several frames, it does not jump
+    const next = await page.$('#portfolio [data-scroller-next]');
+    if (await next.isVisible()) {
+      await next.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(300);
+      await page.evaluate(() => { const sc = document.querySelector('#scroller'); window.__sl = []; const t0 = performance.now(); (function f() { window.__sl.push(Math.round(sc.scrollLeft)); if (performance.now() - t0 < 1100) requestAnimationFrame(f); })(); });
+      await next.click();
+      await page.waitForTimeout(1200);
+      const sl = await page.evaluate(() => window.__sl);
+      const end = sl[sl.length - 1];
+      const between = new Set(sl.filter((v) => v > 0 && v < end)).size;
+      assert.ok(end > 0 && between >= 5, `${where}: the row jumped (${between} positions in between)`);
     }
     assert.deepEqual(errors, []);
     await page.close();
   }
-  // without Reduce Motion the graph still drifts
-  const { page } = await open(PHONE);
-  await page.waitForTimeout(2600);
-  const a = await page.evaluate(canvasHash);
-  await page.waitForTimeout(400);
-  assert.notEqual(await page.evaluate(canvasHash), a, 'the graph stopped drifting for visitors without Reduce Motion');
-  await page.close();
 });
 
 test('motion > Reduce Motion: no letter-by-letter typing and no count-up; the roles change a whole word at a time (reduce-motion-typed-countup)', async () => {
