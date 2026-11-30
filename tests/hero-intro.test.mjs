@@ -200,8 +200,15 @@ test('a scroll, a tap, a click or a key skips the opening to the graph', async (
   }
 });
 
-test('no opening under Reduce Motion, on a phone on its side, or after a relayout', async () => {
-  for (const [where, opts] of [['Mac, Reduce Motion', { ...MAC, reducedMotion: 'reduce' }], ['iPhone, Reduce Motion', { ...PHONE, reducedMotion: 'reduce' }], ['iPhone on its side', SIDEWAYS]]) {
+test('no opening on a phone on its side or after a relayout; with Reduce Motion on it plays (not followed, v2.80.0)', async () => {
+  for (const [where, opts] of [['Mac, Reduce Motion', { ...MAC, reducedMotion: 'reduce', keepMotion: true }], ['iPhone, Reduce Motion', { ...PHONE, reducedMotion: 'reduce', keepMotion: true }]]) {
+    const { page, errors } = await open(opts);
+    await until(page, 2500);
+    assert.ok((await intro(page)).frames > 0, `${where}: the opening did not play`);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  for (const [where, opts] of [['iPhone on its side', SIDEWAYS]]) {
     const { page, errors } = await open(opts);
     await until(page, 2500);
     assert.equal((await intro(page)).frames, 0, `${where}: the opening played`);

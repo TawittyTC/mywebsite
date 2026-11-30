@@ -509,10 +509,12 @@ test('in a short window the copy grid does not cover the chevron link', async ()
   }
 });
 
-test('with reduced motion the chevron takes the visitor to Resume without a glide', async () => {
-  const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
+test('with Reduce Motion on, the chevron still glides to Resume (Reduce Motion is not followed, v2.80.0)', async () => {
+  const { page } = await ctx.openPage({ reducedMotion: 'reduce', keepMotion: true });
   await page.$eval('.hero-scroll-hint', (el) => el.click());
-  const at = await page.evaluate(() => ({ y: scrollY, resume: document.getElementById('resume').getBoundingClientRect().top + scrollY }));
-  assert.ok(Math.abs(at.y - (at.resume - 60)) <= 2, `expected an immediate move to ${at.resume - 60}, at ${at.y}`);
+  const first = await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(scrollY))));
+  const resume = await page.evaluate(() => document.getElementById('resume').getBoundingClientRect().top + scrollY);
+  assert.ok(first < resume - 60 - 2, `the page jumped straight to Resume (${first})`);
+  await page.waitForFunction((t) => Math.abs(scrollY - t) <= 2, resume - 60, { timeout: 5000 });
   await page.close();
 });

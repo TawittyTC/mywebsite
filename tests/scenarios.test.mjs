@@ -237,7 +237,7 @@ test('certificate lightbox shows the exact card clicked, replays, and unlocks sc
   await page.close();
 });
 
-test('3D business card sways on its own and stays static under reduced motion', async () => {
+test('3D business card sways on its own, also with Reduce Motion on (not followed, v2.80.0)', async () => {
   const { page } = await ctx.openPage();
   await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(700);
@@ -252,11 +252,12 @@ test('3D business card sways on its own and stays static under reduced motion', 
   assert.ok(links.some((h) => h.startsWith('tel:')), 'no tel link on the card');
   await page.close();
 
-  const { page: rp } = await ctx.openPage({ reducedMotion: 'reduce' });
+  const { page: rp } = await ctx.openPage({ reducedMotion: 'reduce', keepMotion: true });
   await rp.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
-  await rp.waitForTimeout(600);
-  assert.equal(await rp.$eval('#biz-card', (el) => el.style.transform), '',
-    'card must stand still under reduced motion');
+  await rp.waitForTimeout(700);
+  const ra = await rp.$eval('#biz-card', (el) => el.style.transform);
+  await rp.waitForTimeout(500);
+  assert.notEqual(await rp.$eval('#biz-card', (el) => el.style.transform), ra, 'the card stands still with Reduce Motion on');
   await rp.close();
 });
 

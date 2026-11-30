@@ -865,11 +865,7 @@ button {
   animation: caret-blink 1.1s steps(1) infinite;
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
-/* Reduce Motion: the role changes a whole word at a time (main.js), so
-   there is no typing caret */
-@media (prefers-reduced-motion: reduce) {
-  #hero .typed::after { display: none; }
-}
+
 
 /*--------------------------------------------------------------
 # Hero constellation — living multi-agent network (canvas)
@@ -1390,22 +1386,9 @@ select:focus-visible {
   }
 }
 
-/* ── Reduce Motion: Honor prefers-reduced-motion (Apple HIG Accessibility) ── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
+/* Reduce Motion is not followed: every animation plays as designed for
+   everyone (the owner's call, v2.80.0; main.js does the same). */
+
 
 /*--------------------------------------------------------------
 # Hero copy — role line & subline
@@ -1462,11 +1445,7 @@ select:focus-visible {
 }
 .js-reveal.is-visible { opacity: 1; transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  #hero .typed::after { animation: none; }
-  .hero-name-line { animation: none; opacity: 1; transform: none; }
-  .js-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-}
+
 
 /* Measure guard. Line length is what actually decides reading comfort
    (research puts body copy at 50–75 characters per line, 80 as the ceiling).
@@ -1575,10 +1554,7 @@ select:focus-visible {
 .btn-pill:hover { background: var(--color-link-hover); color: #fff; }
 .btn-pill:active { transform: scale(0.97); }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn-pill { transition: background 0.2s ease; }
-  .btn-pill:active { transform: none; }
-}
+
 
 /*--------------------------------------------------------------
 # Interaction: one answer for everything that can be pressed
@@ -1622,17 +1598,7 @@ button,
 /* a link that is also a row: the whole row answers, not just the text */
 a.info-item:hover .info-value { color: var(--color-link); }
 
-@media (prefers-reduced-motion: reduce) {
-  a, button, [role="button"], .cert-card, .info-item,
-  #experience .data-box[data-exp] {
-    transition: color 0.2s ease, background-color 0.2s ease;
-  }
-  .social-links a:active,
-  .social-links-footer a:active,
-  .footer-contact-link:active,
-  .biz-contacts a:active,
-  .info-item:active { transform: none; }
-}
+
 
 /*--------------------------------------------------------------
 # Heading sizes on the type scale
@@ -2334,7 +2300,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* the answer unfolds where the browser can animate to a natural height;
    the tuck moves onto the clipped box so it eases shut with it */
-@media (prefers-reduced-motion: no-preference) {
+
   @supports (interpolate-size: allow-keywords) {
     #services .faq-list { interpolate-size: allow-keywords; }
     #services .faq details > p { margin-top: 0; }
@@ -2347,7 +2313,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
     }
     #services .faq details[open]::details-content { height: auto; margin-top: var(--faq-pull); }
   }
-}
+
 
 /* iPad and small laptops: Apple's medium step */
 @media (max-width: 1068px) {
@@ -2387,9 +2353,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #services .faq summary::after { margin-top: 4px; }   /* (24px line - 16px) / 2 */
   #services .faq details > p { padding: 0 0 22px; font-size: calc(15rem / 17 / var(--tier)); line-height: 1.53334; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #services .faq summary::after { transition: none; }
-}
+
 @media (prefers-contrast: more) {
   #services .svc-chips li { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
   #services .faq details + details { border-top-color: rgba(0, 0, 0, .35); }
@@ -2467,10 +2431,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 .biz-card .biz-contacts a { color: #545458; }
 .biz-card .biz-contacts a:hover { color: var(--color-link); }
 
-@media (prefers-reduced-motion: reduce) {
-  .biz-scene::before,
-  .biz-scene::after { animation: none; }
-}
+
 /* frostier, not gone: the light still shows through as colour */
 @media (prefers-reduced-transparency: reduce) {
   .biz-card {
@@ -2832,9 +2793,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (forced-colors: active) {
   .exp-clients-folded .exp-client-section-header::after { forced-color-adjust: none; background-color: CanvasText; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .exp-clients-folded .exp-client-section-header::after { transition: none; }
-}
+
 
 /* Screenshot viewer: the project's name under the picture, and on a
    portrait phone a wide screenshot shown tall enough to read, panned
@@ -3024,9 +2983,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 #experience .data-box[data-exp]:hover .exp-card-btn { background: rgba(223, 223, 227, .9); transform: none; }
 #experience .data-box[data-exp]:hover .exp-card-btn svg { fill: rgba(0, 0, 0, .64); }
 .exp-card-btn.hint-loop { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  #experience .data-box[data-exp]:hover { transform: none; }
-}
+
 
 /* Certificates: each document on a white tile on the grey band, a
    soft shadow that hugs the paper, and the Projects-size round "+" */
@@ -3311,9 +3268,7 @@ p.profile-bio-small,
   background: var(--color-link) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.4l3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat;
 }
 .toast-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) {
-  .toast { transition: opacity .2s ease; transform: translate(-50%, 0); }
-}
+
 @media (prefers-reduced-transparency: reduce) {
   .toast { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
