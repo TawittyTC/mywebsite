@@ -18,16 +18,31 @@ export const styled = () => getComputedStyle(document.querySelector('footer')).a
  * The site no longer follows Reduce Motion (v2.80.0, the owner's call):
  * every animation plays for everyone. Tests that open a page with
  * reducedMotion: 'reduce' want a page that stands still to be measured,
- * so this script stills it the way the site's own reduce rules used to:
- * CSS animations and transitions over at once, scroll reveals shown, the
- * name in place, and the hero opening skipped (as any scroll skips it).
+ * so this script turns the site's old reduced behaviour back on for that
+ * page only: window.__still (read by main.js, set by no visitor) and the
+ * stylesheet rules the site used to apply under Reduce Motion.
  * A test about motion itself passes keepMotion: true to get the real page.
  */
-export const STILL = () => {
-  const css = '*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}'
-    + '.js-reveal,[data-aos]{opacity:1!important;transform:none!important;transition:none!important}'
-    + '.hero-name-line{animation:none!important;opacity:1!important;transform:none!important}'
-    + '#hero .typed::after{display:none!important}';
+export const STILL_CSS = `
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+[data-aos]{opacity:1!important;transform:none!important;transition:none!important}
+#hero .typed::after{display:none!important}
+.hero-name-line{animation:none;opacity:1;transform:none}
+.js-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.btn-pill{transition:background .2s ease}
+.btn-pill:active{transform:none}
+a,button,[role="button"],.cert-card,.info-item,#experience .data-box[data-exp]{transition:color .2s ease,background-color .2s ease}
+.social-links a:active,.social-links-footer a:active,.footer-contact-link:active,.biz-contacts a:active,.info-item:active{transform:none}
+#services .faq summary::after{transition:none}
+.biz-scene::before,.biz-scene::after{animation:none}
+.exp-clients-folded .exp-client-section-header::after{transition:none}
+#experience .data-box[data-exp]:hover{transform:none}
+.toast{transition:opacity .2s ease;transform:translate(-50%,0)}
+.exp-role-spark{display:none}
+.exp-lightbox,.exp-lightbox *{transition-property:none!important}
+`;
+export const STILL = (css) => {
+  window.__still = true;
   const add = () => {
     if (document.getElementById('__still')) return;
     const st = document.createElement('style');
@@ -37,9 +52,6 @@ export const STILL = () => {
   };
   if (document.documentElement) add();
   document.addEventListener('DOMContentLoaded', add);
-  let n = 0;
-  const skip = () => { window.dispatchEvent(new Event('scroll')); if (++n < 40) setTimeout(skip, 50); };
-  addEventListener('load', skip);
 };
 
 /** browser.newPage that stills pages asked for with reducedMotion: 'reduce' (see STILL). */
@@ -48,7 +60,7 @@ export function stillWhenReduced(browser) {
   browser.newPage = async (opts = {}) => {
     const { keepMotion, ...o } = opts;
     const page = await raw(o);
-    if (o.reducedMotion === 'reduce' && !keepMotion) await page.addInitScript(STILL);
+    if (o.reducedMotion === 'reduce' && !keepMotion) await page.addInitScript(STILL, STILL_CSS);
     return page;
   };
   return browser;
