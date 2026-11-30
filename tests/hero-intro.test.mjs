@@ -116,7 +116,9 @@ test('during the opening the name, role line and buttons are there and usable, a
           return { ink: (0, eval)('(' + f + ')')(), live: I.last === null || performance.now() - I.last < 300, now: performance.now() };
         }, inkOverCopy.toString());
         worst = Math.max(worst, s.ink); samples++;
-        if (!checked && s.now > 1300) {
+        // the buttons finish their 0.55s-delayed, 0.9s fade-in about 1.45s in;
+        // check just after that, while the opening is still playing
+        if (!checked && s.now > 1700) {
           checked = true;
           const copy = await page.evaluate(() => {
             const seen = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (+getComputedStyle(e).opacity < 0.99 || getComputedStyle(e).visibility === 'hidden') return false; return true; };
@@ -125,7 +127,7 @@ test('during the opening the name, role line and buttons are there and usable, a
             return { name: seen(q('.hero-name')), role: seen(q('.hero-role')), typed: q('.typed').textContent.length > 0,
               projects: seen(q('.btn-pill')) && hit(q('.btn-pill')), cv: seen(q('.more')) && hit(q('.more')), live: window.__intro.frames > 0 && performance.now() - window.__intro.last < 300 };
           });
-          assert.deepEqual(copy, { name: true, role: true, typed: true, projects: true, cv: true, live: true }, `${where} seed ${seed}: the copy 1.3 s in`);
+          assert.deepEqual(copy, { name: true, role: true, typed: true, projects: true, cv: true, live: true }, `${where} seed ${seed}: the copy 1.7 s in`);
         }
         if (!s.live || s.now > 12000) break;
         await page.waitForTimeout(110);
