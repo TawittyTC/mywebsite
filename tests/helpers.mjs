@@ -14,9 +14,49 @@ const EXECUTABLE = process.env.CHROMIUM_PATH || undefined;
  */
 export const styled = () => getComputedStyle(document.querySelector('footer')).animationName === 'none';
 
+/**
+ * The site no longer follows Reduce Motion (v2.80.0, the owner's call):
+ * every animation plays for everyone. Tests that open a page with
+ * reducedMotion: 'reduce' want a page that stands still to be measured,
+ * so this script stills it the way the site's own reduce rules used to:
+ * CSS animations and transitions over at once, scroll reveals shown, the
+ * name in place, and the hero opening skipped (as any scroll skips it).
+ * A test about motion itself passes keepMotion: true to get the real page.
+ */
+export const STILL = () => {
+  const css = '*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}'
+    + '.js-reveal,[data-aos]{opacity:1!important;transform:none!important;transition:none!important}'
+    + '.hero-name-line{animation:none!important;opacity:1!important;transform:none!important}'
+    + '#hero .typed::after{display:none!important}';
+  const add = () => {
+    if (document.getElementById('__still')) return;
+    const st = document.createElement('style');
+    st.id = '__still';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  };
+  if (document.documentElement) add();
+  document.addEventListener('DOMContentLoaded', add);
+  let n = 0;
+  const skip = () => { window.dispatchEvent(new Event('scroll')); if (++n < 40) setTimeout(skip, 50); };
+  addEventListener('load', skip);
+};
+
+/** browser.newPage that stills pages asked for with reducedMotion: 'reduce' (see STILL). */
+export function stillWhenReduced(browser) {
+  const raw = browser.newPage.bind(browser);
+  browser.newPage = async (opts = {}) => {
+    const { keepMotion, ...o } = opts;
+    const page = await raw(o);
+    if (o.reducedMotion === 'reduce' && !keepMotion) await page.addInitScript(STILL);
+    return page;
+  };
+  return browser;
+}
+
 export async function createContext() {
   const srv = await startServer(ROOT);
-  const browser = await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {});
+  const browser = stillWhenReduced(await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {}));
 
   /** Open the page, wait for style.css to apply, collect errors. */
   async function openPage(opts = {}) {

@@ -53,15 +53,21 @@ function contrast(rgb, bg = [255, 255, 255]) {
 }
 const rgbOf = (s) => (s.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
 
-test('motion > Reduce Motion: the hero graph still drifts (the owner wants it alive); only the opening is left out; paddles glide', async () => {
+test('motion > Reduce Motion is not followed: the opening plays, the graph drifts and the paddles glide as for everyone (owner, v2.80.0)', async () => {
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', { viewport: { width: 1440, height: 900 } }]]) {
-    const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' }, 11);
+    const { page, errors } = await open({ ...opts, reducedMotion: 'reduce', keepMotion: true }, 11);
     await page.waitForFunction(() => performance.now() > 2000);
+    // the opening is drawing: the hero's canvas changes frame to frame
     const a = await page.evaluate(canvasHash);
-    await page.waitForTimeout(400);
-    assert.notEqual(await page.evaluate(canvasHash), a, `${where}: the graph stood still under Reduce Motion`);
+    await page.waitForTimeout(300);
+    assert.notEqual(await page.evaluate(canvasHash), a, `${where}: the hero stood still under Reduce Motion`);
+    // once it is over, the six labels show and the graph keeps drifting
+    await page.waitForFunction(() => performance.now() > 9500, null, { timeout: 20000 });
     const labels = await page.$$eval('.hero-net-label', (ls) => ls.filter((l) => +l.style.opacity > 0.6).length);
-    assert.equal(labels, 6, `${where}: ${labels} of the six labels show`);
+    assert.equal(labels, 6, `${where}: ${labels} of the six labels show after the opening`);
+    const b = await page.evaluate(canvasHash);
+    await page.waitForTimeout(300);
+    assert.notEqual(await page.evaluate(canvasHash), b, `${where}: the graph stopped drifting after the opening`);
     // a paddle slides the row over several frames, it does not jump
     const next = await page.$('#portfolio [data-scroller-next]');
     if (await next.isVisible()) {
@@ -80,40 +86,23 @@ test('motion > Reduce Motion: the hero graph still drifts (the owner wants it al
   }
 });
 
-test('motion > Reduce Motion: no letter-by-letter typing and no count-up; the roles change a whole word at a time (reduce-motion-typed-countup)', async () => {
-  const { page } = await open({ ...PHONE, reducedMotion: 'reduce' });
+test('motion > Reduce Motion is not followed: the role line types letter by letter with its caret, and the numbers count up (owner, v2.80.0)', async () => {
+  const { page } = await open({ ...PHONE, reducedMotion: 'reduce', keepMotion: true });
   const items = await page.$eval('#hero .typed', (el) => el.dataset.typedItems.split(',').map((s) => s.trim()));
-  assert.equal(await page.$eval('#hero .typed', (el) => getComputedStyle(el, '::after').display), 'none', 'the typing caret still shows');
-  const seen = new Set(), partial = [];
-  for (let i = 0; i < 32; i++) {
-    const st = await page.$eval('#hero .typed', (el) => ({ word: el.textContent, lead: el.previousSibling.nodeValue.trim(), op: +getComputedStyle(el).opacity }));
-    if (!items.includes(st.word)) partial.push(st.word);
-    else {
-      seen.add(st.word);
-      assert.equal(st.lead, /^[aeiou]/i.test(st.word) ? "I'm an" : "I'm a", `the line reads "${st.lead} ${st.word}"`);
-    }
-    await page.waitForTimeout(250);
-  }
-  assert.deepEqual(partial, [], `part of a role was on screen: ${partial.join(' | ')}`);
-  assert.ok(seen.size >= 2, `the roles do not take turns: saw ${[...seen].join(' | ')}`);
-  // the Experience numbers are at their values from the first frame they show
+  assert.notEqual(await page.$eval('#hero .typed', (el) => getComputedStyle(el, '::after').display), 'none', 'the typing caret is hidden');
+  const words = new Set();
+  for (let i = 0; i < 30; i++) { words.add(await page.$eval('#hero .typed', (el) => el.textContent)); await page.waitForTimeout(150); }
+  assert.ok([...words].some((w) => !items.includes(w)), 'the role does not type under Reduce Motion');
+  // an Experience number starts below its value and counts up to it
   await page.evaluate(() => document.querySelector('#experience [data-count]').scrollIntoView({ block: 'center' }));
   const frames = await page.evaluate(() => new Promise((res) => {
-    const out = [], els = [...document.querySelectorAll('#experience [data-count]')].slice(0, 3);
-    const tick = () => {
-      out.push(els.map((e) => e.textContent.trim() === e.dataset.count));
-      if (out.length < 40) requestAnimationFrame(tick); else res(out);
-    };
+    const out = [], el = document.querySelector('#experience [data-count]');
+    const tick = () => { out.push(el.textContent.trim()); if (out.length < 70) requestAnimationFrame(tick); else res({ out, to: el.dataset.count }); };
     requestAnimationFrame(tick);
   }));
-  assert.ok(frames.every((f) => f.every(Boolean)), 'an Experience number counted up under Reduce Motion');
+  assert.ok(frames.out.some((t) => t !== frames.to), 'the number did not count up under Reduce Motion');
+  assert.equal(frames.out[frames.out.length - 1], frames.to, 'the number did not land on its value');
   await page.close();
-  // without Reduce Motion the line still types
-  const def = await open(PHONE);
-  const words = new Set();
-  for (let i = 0; i < 30; i++) { words.add(await def.page.$eval('#hero .typed', (el) => el.textContent)); await def.page.waitForTimeout(150); }
-  assert.ok([...words].some((w) => !items.includes(w)), 'the role stopped typing for visitors without Reduce Motion');
-  await def.page.close();
 });
 
 test('typography > minimum size: the graph labels are 11px everywhere and hold full contrast while shown (net-labels-11px)', async () => {
@@ -771,9 +760,9 @@ test('controls > hover: a pointed-at skill segment tints light grey, never blue 
   await page.close();
 });
 
-test('motion > the cards a skill filter shows fade in over 240ms; hidden ones go at once; none under Reduce Motion (skill-filter-fade-in)', async () => {
-  for (const [rm, fades] of [['no-preference', true], ['reduce', false]]) {
-    const { page } = await open({ ...MAC, reducedMotion: rm });
+test('motion > the cards a skill filter shows fade in over 240ms; hidden ones go at once; Reduce Motion changes nothing (skill-filter-fade-in)', async () => {
+  for (const [rm, fades] of [['no-preference', true], ['reduce', true]]) {
+    const { page } = await open({ ...MAC, reducedMotion: rm, keepMotion: true });
     await page.$eval('#skill', (el) => el.scrollIntoView());
     await page.waitForTimeout(600);
     await page.$eval('#skill .filter-btn[data-filter="ai"]', (b) => b.click());

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
-import { styled } from './helpers.mjs';
+import { styled, stillWhenReduced } from './helpers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EXECUTABLE = process.env.CHROMIUM_PATH || undefined;
@@ -18,7 +18,7 @@ let browser, srv;
 
 before(async () => {
   srv = await startServer(ROOT);
-  browser = await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {});
+  browser = stillWhenReduced(await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {}));
 });
 
 after(async () => {
@@ -242,22 +242,17 @@ test('scroll-scrub: entering elements animate with scroll, then settle clean', a
   await page.close();
 });
 
-test('prefers-reduced-motion: no parallax, no reveal-gating, titles visible', async () => {
+test('prefers-reduced-motion is not followed: the scroll reveals arm as for everyone, and titles come in (v2.80.0)', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(srv.url + '/index.html', { waitUntil: 'load' });
   await page.waitForFunction(styled, null, { timeout: 8000 });
-  await page.evaluate(() => window.scrollTo(0, 400));
   await page.waitForTimeout(400);
-  const heroTransform = await page.$eval('#hero .hero-copy', (el) => el.style.transform || '');
-  assert.equal(heroTransform, '', 'parallax should be disabled under reduced motion');
-  // The reveal system must never arm under reduced motion
-  assert.equal(await page.locator('.js-reveal').count(), 0, 'js-reveal applied under reduced motion');
-  const hiddenTitles = await page.evaluate(() =>
-    [...document.querySelectorAll('.section-title')]
-      .filter((el) => getComputedStyle(el).opacity !== '1').length
-  );
-  assert.equal(hiddenTitles, 0, 'section titles hidden under reduced motion');
+  assert.ok(await page.locator('.js-reveal').count() > 0, 'the scroll reveals did not arm with Reduce Motion on');
+  // a title the visitor scrolls to ends fully shown
+  await page.$eval('#experience .section-title', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(1200);
+  assert.equal(await page.$eval('#experience .section-title', (el) => getComputedStyle(el).opacity), '1', 'a title scrolled to stays hidden');
   await page.close();
 });
 
