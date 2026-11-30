@@ -1279,7 +1279,9 @@ function createCardScroller(scroller, options) {
     var from = scroller.scrollLeft;
     var dist = to - from;
     if (Math.abs(dist) < 1) { glide = null; return; }
-    if (reduceMotion) { glide = null; scroller.scrollLeft = to; return; }
+    // (this glide runs under Reduce Motion too: the owner wants the row to
+    // slide, not jump, when a paddle is pressed; it is a short, level move
+    // the visitor asked for)
     // a longer trip takes a little longer, as a thrown object would
     var dur = Math.min(900, 520 + Math.abs(dist) * 0.18);
     var t0 = performance.now();
@@ -1911,7 +1913,7 @@ document.addEventListener('DOMContentLoaded', function () {
  * Nodes drift and connect; six labeled nodes (CRM/POS/ASR/TTS/LLM/IVR);
  * the graph ignores the pointer (it is decoration, with nothing to click).
  * Desktop: cluster on the right of the copy. Mobile: below the copy.
- * Pauses off-screen; renders a single static frame under reduced motion.
+ * Pauses off-screen; under Reduce Motion it drifts without the opening.
  */
 (function () {
   var canvas = document.getElementById('hero-net');
@@ -1921,7 +1923,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var ctx = null;
   var labelsHost = document.getElementById('hero-net-labels');
   var hero = document.getElementById('hero');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reduce Motion: the owner wants the graph alive for everyone, so it
+  // drifts there too; only the opening (wave, line, gears) is left out and
+  // the graph fades in where it lives. `reduce` stays for the still-frame
+  // path, which is no longer taken.
+  var skipOpening = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reduce = false;
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   var W = 0, H = 0, DPR = 1;
@@ -2713,7 +2720,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var ampScale = Math.max(1, Math.min(W / 1100, 2));
     // the opening's clock; while it is live the six homes stand still
     var q = (time - introT0) * (compact ? 1.25 : 1);
-    var live = !reduce && !introOff && !!opening() && q < OP.end;
+    var live = !reduce && !skipOpening && !introOff && !!opening() && q < OP.end;
     if (!live && !introOff) endIntro(OP && OP.ok && q >= OP.end ? -9 : time);
     introLive = live;
     // after a skip the graph fades in where it lives; otherwise it is there

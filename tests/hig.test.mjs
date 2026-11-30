@@ -263,7 +263,7 @@ test('focus: a paddle that turns off at the end of its row hands focus to the ot
   for (let i = 0; i < 12; i++) {
     if (await page.$eval('#skill [data-scroller-next]', (b) => b.disabled)) break;
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(80);
+    await page.waitForTimeout(1000);   // the row glides (also under Reduce Motion), then the paddle updates
   }
   assert.equal(await page.$eval('#skill [data-scroller-next]', (b) => b.disabled), true);
   assert.equal(await page.evaluate(() => document.activeElement.matches('#skill [data-scroller-prev]')), true, 'focus was dropped');
