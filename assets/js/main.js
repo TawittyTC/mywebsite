@@ -3,6 +3,10 @@
  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
  * Author: BootstrapMade.com
  * License: https://bootstrapmade.com/license/
+ *
+ * Reduce Motion is not followed on this site: every animation plays as
+ * designed for everyone (the owner's call, v2.80.0). The old reduced paths
+ * are kept behind `false` so the change is easy to undo.
  */
 (function () {
   "use strict";
@@ -42,7 +46,7 @@
     let start = window.scrollY;
     let target = element.getBoundingClientRect().top + window.scrollY - 60;
     // a visitor who asked for less motion is taken there without the glide
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (false) {
       window.scrollTo(0, target);
       return;
     }
@@ -104,7 +108,7 @@
     // The roles still take turns, a whole word at a time: every 3s the word
     // fades out (250ms), the next one is put in and fades in (250ms).
     // (Web Animations, which the stylesheet's reduce rule leaves alone.)
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (false) {
       typedEl.textContent = items[0];
       if (items.length > 1 && typedEl.animate) {
         setInterval(() => {
@@ -385,7 +389,7 @@ var overlayHistory = (function () {
   document.body.appendChild(lightbox);
 
   let lastFocus = null;
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false;
   // same spring treatment as the experience sheet: the preview grows out of
   // the thumbnail it came from, and can be re-aimed mid-flight
   const motion = createSpring({
@@ -622,7 +626,7 @@ var overlayHistory = (function () {
   let lastFocus = null;
   // One spring owns the whole presentation: backdrop, sheet scale and fade
   // all read from it, so opening and closing are the same motion re-aimed.
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   var pullY = 0; // how far a finger has pulled the sheet down
   const motion = createSpring({
     response: 0.34,
@@ -955,7 +959,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var target = parseInt(el.dataset.count, 10);
     if (isNaN(target) || target <= 0) return;
     // Reduce Motion: the number is simply there, at its final value
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (false) {
       el.textContent = target;
       return;
     }
@@ -1244,7 +1248,7 @@ function createCardScroller(scroller, options) {
   // edge, on an eased glide we draw ourselves. Native smooth scrolling was
   // uneven across browsers (Safari jumps an overflow:hidden row outright)
   // and a fixed 400px step left the row resting mid-card.
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = false;
   var glide = null;
 
   function stops() {
@@ -1527,7 +1531,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var filter = btn.getAttribute('data-filter');
         // the cards the filter shows fade in, so the change can be followed;
         // opacity only, so it never fights the scroll reveal's transform
-        var fade = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var fade = true;
         items.forEach(function (item) {
           // data-tech may hold several space-separated categories
           var tags = (item.getAttribute('data-tech') || '').split(/\s+/);
@@ -1632,7 +1636,7 @@ document.addEventListener('DOMContentLoaded', function () {
  * All transform/opacity, rAF-throttled, gated on motion preference.
  */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
 
   // (hero copy scroll-parallax removed — the page scrolls rigidly, so
   // nothing in the hero ever moves relative to anything else on scroll)
@@ -1796,7 +1800,7 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var toTop = document.getElementById('back-to-top');
   if (!toTop) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
 
   // On a touch screen the button floats over what people tap (certificates,
   // FAQ rows), so there it shows only while they scroll back up
@@ -1913,7 +1917,7 @@ document.addEventListener('DOMContentLoaded', function () {
  * Nodes drift and connect; six labeled nodes (CRM/POS/ASR/TTS/LLM/IVR);
  * the graph ignores the pointer (it is decoration, with nothing to click).
  * Desktop: cluster on the right of the copy. Mobile: below the copy.
- * Pauses off-screen; under Reduce Motion it drifts without the opening.
+ * Pauses off-screen; plays in full under Reduce Motion too (the owner's call).
  */
 (function () {
   var canvas = document.getElementById('hero-net');
@@ -1923,11 +1927,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var ctx = null;
   var labelsHost = document.getElementById('hero-net-labels');
   var hero = document.getElementById('hero');
-  // Reduce Motion: the owner wants the graph alive for everyone, so it
-  // drifts there too; only the opening (wave, line, gears) is left out and
-  // the graph fades in where it lives. `reduce` stays for the still-frame
-  // path, which is no longer taken.
-  var skipOpening = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Reduce Motion: the owner wants the hero to play in full for everyone,
+  // the opening (wave, line, gears) and the drift alike (v2.80.0).
+  // `reduce` stays for the still-frame path, which is no longer taken.
+  var skipOpening = false;
   var reduce = false;
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
@@ -3103,7 +3106,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var card = document.getElementById('biz-card');
   var scene = document.getElementById('biz-scene');
   if (!card || !scene) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
   if (reduce) return; // the card is fully readable standing still
 
   var run = false, raf = null;
@@ -3314,7 +3317,7 @@ document.addEventListener('click', function (e) {
   if (close) close.click();
   overlayHistory.afterSettle(function () {
     var target = document.getElementById('contact');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false;
     if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 });
