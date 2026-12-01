@@ -3465,9 +3465,12 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content .experience-figures dt { align-items: center; }
   #main-content .experience-figure-number { font-size: calc(40rem / 17); }
 }
-/* on a phone the row is left out: the cards carry the same numbers (owner, v2.83.0) */
+/* on a phone: two by two, each figure centred (the owner's pick, v2.83.0) */
 @media (max-width: 734px) {
-  #main-content .experience-figures { display: none; }
+  #main-content .experience-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-bottom: 56px; }
+  #main-content .experience-figures svg { width: 32px; height: 32px; }
+  #main-content .experience-figure-number { font-size: calc(40rem / 17); }
+  #main-content .experience-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
 }
 
 
