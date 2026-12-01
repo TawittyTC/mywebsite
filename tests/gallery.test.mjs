@@ -1,0 +1,56 @@
+// The project highlights gallery (apple.com's media-card gallery): it plays on
+// its own, and only its pause button stops it. A finger that touches it on the
+// way to scrolling the page used to stop it on phones (v2.82.0).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { devices } from 'playwright';
+import { createContext } from './helpers.mjs';
+
+let ctx;
+before(async () => { ctx = await createContext(); });
+after(async () => { await ctx?.close(); });
+
+const state = (page) => page.evaluate(() => ({
+  playing: document.querySelector('.highlights-gallery').classList.contains('is-playing'),
+  slide: +document.querySelector('.dotnav-item.is-on').dataset.i,
+}));
+
+async function touchDrag(page, cdp, from, dx, dy) {
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+  for (let k = 1; k <= 10; k++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + dx * k / 10, y: from.y + dy * k / 10 }] });
+    await page.waitForTimeout(16);
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+test('the highlights keep playing when a finger scrolls the page across them; a swipe moves on, the pause button stops', async () => {
+  const context = await ctx.browser.newContext({ ...devices['iPhone 13'] });
+  const page = await context.newPage();
+  await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'networkidle' });
+  await page.$eval('.highlights-gallery', (e) => e.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(800);
+  const cdp = await context.newCDPSession(page);
+  const mid = () => page.$eval('.highlights-gallery-items', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+
+  // the page scrolls up 240px with the finger starting on the gallery
+  await touchDrag(page, cdp, await mid(), 0, -240);
+  await page.waitForTimeout(300);
+  assert.equal((await state(page)).playing, true, 'scrolling the page across the gallery stopped it');
+
+  // a swipe to the next card: it shows that card and keeps playing
+  const m = await mid();
+  await touchDrag(page, cdp, { x: m.x + 100, y: m.y }, -250, 0);
+  await page.waitForTimeout(1200);
+  const swiped = await state(page);
+  assert.deepEqual(swiped, { playing: true, slide: 1 }, `after a swipe: ${JSON.stringify(swiped)}`);
+  await page.waitForTimeout(4400);
+  assert.equal((await state(page)).slide, 2, 'it did not move on 4s after the swipe');
+
+  // the pause button stops it
+  await page.click('.play-pause-button');
+  const at = (await state(page)).slide;
+  await page.waitForTimeout(4500);
+  assert.deepEqual(await state(page), { playing: false, slide: at }, 'the pause button did not stop it');
+  await context.close();
+});

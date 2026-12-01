@@ -3321,13 +3321,14 @@ document.addEventListener('click', function (e) {
   }
   dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
   play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
-  // a finger on the gallery stops the clock; where it lands becomes the slide
-  track.addEventListener('pointerdown', function () { if (playing) { playing = false; paint(); arm(); } });
+  // Only the pause button stops it. A finger that touches the gallery on
+  // its way to scrolling the page must not (it used to, on phones); a swipe
+  // through the cards just moves the clock to the card it lands on.
   var settle = 0;
   track.addEventListener('scroll', function () {
     clearTimeout(settle);
     settle = setTimeout(function () {
-      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth));
+      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)));
       if (k !== i) { i = Math.max(0, Math.min(slides.length - 1, k)); paint(); arm(); }
     }, 120);
   }, { passive: true });
