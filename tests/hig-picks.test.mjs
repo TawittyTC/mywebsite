@@ -298,7 +298,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 test('color > contrast: grey text at 14px and below on the page reaches 7:1; larger grey stays #6E6E73 (small-text-7-to-1)', async () => {
   const small = {
     eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
-    stat: '.experience-stat-label', clients: '.experience-clients-line', tagline: 'footer .col-md-4 .fw-light',
+    stat: '.experience-stat-label', tagline: 'footer .col-md-4 .fw-light',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
@@ -340,12 +340,12 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
         const r = el.getBoundingClientRect();
         if (r.width < 2 || r.height < 2 || el.closest('.visuallyhidden')) continue;   // screen-reader text is not seen
         if (getComputedStyle(el).visibility !== 'visible' || getComputedStyle(el).color !== BLUE) continue;
-        out.add((el.closest('.typed, .experience-clients-more') || el).className || el.tagName);
+        out.add((el.closest('.typed') || el).className || el.tagName);
       }
       return [...out].sort();
     }, BLUE);
     // the second line of a section headline is blue too, as Apple sets one phrase in its colour (owner, v2.82.0)
-    assert.deepEqual(blue, ['experience-clients-more', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    assert.deepEqual(blue, ['section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
