@@ -3594,3 +3594,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content .dotnav,
   #main-content .play-pause-button { background: #E8E8ED; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+/* Each role's dates lead its lines in black, as the Education headlines do;
+   what the role was stays grey under them (the owner: the dates and the
+   text ran together) */
+#main-content #experience .experience-role-period { color: var(--color-text); }
