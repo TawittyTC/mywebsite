@@ -3603,3 +3603,43 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
    what the role was stays grey under them (the owner: the dates and the
    text ran together) */
 #main-content #experience .experience-role-period { color: var(--color-text); }
+
+/* ===== Rhythm (Apple scale) ===== */
+:root { --rh-section: 160px; --rh-header: 64px; --rh-sub: 32px; --rh-group: 96px; --rh-item: calc(28rem / 17); }
+@media (max-width: 1068px) { :root { --rh-section: 128px; --rh-header: 56px; --rh-sub: 28px; --rh-group: 80px; --rh-item: calc(24rem / 17); } }
+@media (max-width: 734px)  { :root { --rh-section: 96px;  --rh-header: 40px; --rh-sub: 24px; --rh-group: 64px; --rh-item: calc(21rem / 17); } }
+@media (max-height: 500px) { :root { --rh-section: 96px; --rh-header: 40px; --rh-sub: 24px; --rh-group: 64px; --rh-item: calc(21rem / 17); } }
+
+/* one padding for every section, so every gap between sections is the same */
+#main-content #resume, #main-content #experience, #main-content #skill, #main-content #portfolio,
+#main-content #certificates, #main-content #services, #main-content #contact { padding-top: var(--rh-section) !important; padding-bottom: var(--rh-section) !important; }
+#main-content .section-header { padding-bottom: var(--rh-header); }
+
+/* sub-headline -> its content; group -> next group */
+#main-content .section-subheader { margin-bottom: var(--rh-sub) !important; }
+#main-content * + .section-subheader, #main-content .section-resume .col-12 + .col-12 .section-subheader { margin-top: var(--rh-group) !important; }
+
+/* item headlines share one size */
+#main-content .card-headline, #main-content .section-resume h4.h2, #main-content .section-experience h3.h2,
+#main-content .service-card h3 { font-size: var(--rh-item); line-height: 1.14; font-weight: 600; }
+#main-content .section-experience h3.h2 { margin-bottom: 12px; }
+
+/* off-scale sizes -> Apple scale (12 / 14 / 17) */
+#main-content .experience-role-headline { font-size: calc(17rem / 17); line-height: 1.29; margin-bottom: 4px; }
+@media (min-width: 735px) {
+  #main-content .detail-copy, #main-content .experience-duration, #main-content .experience-stat-label,
+  #main-content .experience-clients-line { font-size: calc(14rem / 17); line-height: 1.43; } }
+#main-content .chip { font-size: calc(12rem / 17); }
+#main-content .experience-status-active { font-size: calc(12rem / 17); }
+#main-content .skills-filter-button { font-size: calc(14rem / 17); font-weight: 400; }
+#main-content .skills-filter-button.active { font-weight: 600; }
+
+/* two weights only: 400 and 600 */
+#main-content .js-count, #main-content .stat-suffix, #main-content .experience-stat-clients { font-weight: 600; }
+#main-content .button { font-weight: 400; }
+
+/* one grey system: #6E6E73 for large text, its 7:1 twin for 14px and below (both darken under Increase Contrast) */
+#main-content .contact-tile-eyebrow, #main-content .experience-duration, #main-content .experience-stat-label,
+#main-content .experience-clients-line { color: var(--color-text-secondary-small); }
+#main-content .closing-copy, #main-content .project-eyebrow { color: var(--color-text-secondary); }
+#main-content .stat-suffix { font-size: calc(14rem / 17); }

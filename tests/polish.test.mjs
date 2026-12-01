@@ -382,7 +382,7 @@ test('a focused control keeps its own shape, and one without a shape gets the 6p
 
 test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {
   assert.doesNotMatch(html, /class="section-subheader mt-5"/, 'mt-5 overrides the section\'s own heading margins');
-  for (const [width, expected] of [[1440, ['0px', '72px', '72px']], [390, ['0px', '56px', '56px']]]) {
+  for (const [width, expected] of [[1440, ['0px', '96px', '96px']], [390, ['0px', '64px', '64px']]]) {
     const { page } = await ctx.openPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const r = await page.evaluate(() => {
       const gap = (sec, first) => Math.round(document.querySelector(`${sec} ${first}`).getBoundingClientRect().top -

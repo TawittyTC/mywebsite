@@ -270,7 +270,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     await def.page.close();
     for (const k of ['role', 'clientAside']) assert.equal(d[k], GREY, `${where}: ${k} changed in the default look`);
     for (const k of ['typed', 'more', 'cv', 'footMail', 'footName']) assert.equal(d[k], BLUE, `${where}: ${k} changed in the default look`);
-    assert.equal(d.ctaSub, 'rgb(99, 99, 102)', `${where}: the contact subline changed in the default look`);
+    assert.equal(d.ctaSub, 'rgb(110, 110, 115)', `${where}: the contact subline left the one grey (#6E6E73, v2.85.0)`);
     const { page } = await open({ ...opts, contrast: 'more' });
     const c = await colours(page, sels);
     for (const k of ['role', 'duration', 'statLabel', 'ctaSub']) assert.equal(c[k], GREY_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
@@ -1208,12 +1208,12 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
 });
 
 test('layout > compact height: a phone held sideways gets the phone spacing; other screens keep theirs (landscape-compact-height-spacing)', async () => {
-  // Apple's steps (v2.82.0), per section: Resume, Experience, Skills, Certificates, Services, Contact
-  const PHONE_PADS = ['100px', '112px', '80px'];
+  // One padding for every section (v2.85.0 rhythm): Resume, Experience, Skills, Certificates, Services, Contact
+  const PHONE_PADS = ['96px'];
   for (const [where, opts, pad, title] of [
     ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '40px'],
     ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '40px'],
-    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['120px', '150px', '97px'], '56px'], ['Mac', MAC, ['144px', '188px', '127px'], '64px'],
+    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['128px'], '56px'], ['Mac', MAC, ['160px'], '64px'],
   ]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({
