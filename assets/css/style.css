@@ -3643,3 +3643,9 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .experience-clients-line { color: var(--color-text-secondary-small); }
 #main-content .closing-copy, #main-content .project-eyebrow { color: var(--color-text-secondary); }
 #main-content .stat-suffix { font-size: calc(14rem / 17); }
+
+/* Experience cards (v2.86.0): the words use the card's full width, so the right side is not left empty */
+#main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
+#main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
+#main-content #experience .tile[data-exp] .experience-role > .detail-copy,
+#main-content #experience .experience-clients-line { max-width: none; }
