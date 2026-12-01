@@ -1846,7 +1846,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   margin: 0;
   padding: 0;
   font-size: calc(17rem / 17 / var(--tier));
-  font-weight: 400 !important;
+  font-weight: 300 !important;
   line-height: 1.47059;
   letter-spacing: -0.022em;
   color: #1D1D1F;
@@ -3050,9 +3050,10 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #certificates .cert-expand-btn::before { width: 30px; height: 30px; -webkit-mask-size: 30px; mask-size: 30px; }
 }
 
-/* Reading text in Regular (never Light), at Apple's leading; the
-   sentences that tell the story in #1D1D1F, meta lines stay grey */
-.fw-light { font-weight: 400 !important; }
+/* Supporting text (bios, descriptions, card blurbs) in Light, so it reads
+   as quietly as the tag chips and the headings carry the weight (owner,
+   v2.81.0); at Apple's leading; sentences in #1D1D1F, meta lines grey */
+.fw-light { font-weight: 300 !important; }
 .profile-bio,
 p.profile-bio-small,
 #experience .data-box[data-exp] .fw-light,
