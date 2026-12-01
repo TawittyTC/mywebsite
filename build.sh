@@ -7,6 +7,7 @@ set -e
 cd "$(dirname "$0")"
 npx --yes csso-cli assets/css/style.css --no-restructure -o /tmp/style-custom.min.css
 cat assets/css/bootstrap-subset.min.css /tmp/style-custom.min.css > assets/css/style.min.css
+npx --yes csso-cli assets/css/blog.css --no-restructure -o assets/css/blog.min.css
 npx --yes terser assets/js/main.js --compress --mangle --comments false -o assets/js/main.min.js
 echo "built: assets/css/style.min.css ($(wc -c < assets/css/style.min.css) bytes), assets/js/main.min.js ($(wc -c < assets/js/main.min.js) bytes)"
 
