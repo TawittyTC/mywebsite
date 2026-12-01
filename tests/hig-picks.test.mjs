@@ -270,7 +270,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     await def.page.close();
     for (const k of ['role', 'clientAside']) assert.equal(d[k], GREY, `${where}: ${k} changed in the default look`);
     for (const k of ['typed', 'more', 'cv', 'footMail', 'footName']) assert.equal(d[k], BLUE, `${where}: ${k} changed in the default look`);
-    assert.equal(d.ctaSub, 'rgb(99, 99, 102)', `${where}: the contact subline changed in the default look`);
+    assert.equal(d.ctaSub, 'rgb(110, 110, 115)', `${where}: the contact subline left the one grey (#6E6E73, v2.85.0)`);
     const { page } = await open({ ...opts, contrast: 'more' });
     const c = await colours(page, sels);
     for (const k of ['role', 'duration', 'statLabel', 'ctaSub']) assert.equal(c[k], GREY_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);

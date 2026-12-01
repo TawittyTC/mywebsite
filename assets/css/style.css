@@ -3608,7 +3608,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 :root { --rh-section: 160px; --rh-header: 64px; --rh-sub: 32px; --rh-group: 96px; --rh-item: calc(28rem / 17); }
 @media (max-width: 1068px) { :root { --rh-section: 128px; --rh-header: 56px; --rh-sub: 28px; --rh-group: 80px; --rh-item: calc(24rem / 17); } }
 @media (max-width: 734px)  { :root { --rh-section: 96px;  --rh-header: 40px; --rh-sub: 24px; --rh-group: 64px; --rh-item: calc(21rem / 17); } }
-@media (max-height: 500px) { :root { --rh-section: 96px; } }
+@media (max-height: 500px) { :root { --rh-section: 96px; --rh-header: 40px; --rh-sub: 24px; --rh-group: 64px; --rh-item: calc(21rem / 17); } }
 
 /* one padding for every section, so every gap between sections is the same */
 #main-content #resume, #main-content #experience, #main-content #skill, #main-content #portfolio,
