@@ -1797,7 +1797,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // grown by 8px so the two read as separate, is probed at the four corners,
   // the centre and the middle of each side (30px apart, so nothing 30px or
   // larger slips between two probes); while one is under it, it steps aside.
-  var CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary';
+  var CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary, .dotnav-item, .play-pause-button';
   function overControl() {
     // offsetLeft/Top give the fixed box without its hidden-state nudge
     var l = toTop.offsetLeft - 8, t = toTop.offsetTop - 8;
@@ -3342,6 +3342,9 @@ document.addEventListener('click', function (e) {
   document.addEventListener('visibilitychange', arm);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; paint(); arm(); }, { threshold: 0.5 }).observe(g);
+    // the floating controls grow in as soon as any of the gallery is on screen
+    new IntersectionObserver(function (en) { g.classList.toggle('is-inview', en[en.length - 1].isIntersecting); }, { threshold: 0 }).observe(g);
   }
+  if (window.__still === true || !('IntersectionObserver' in window)) g.classList.add('is-inview');
   paint();
 })();

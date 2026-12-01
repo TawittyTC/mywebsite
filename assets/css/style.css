@@ -3566,3 +3566,29 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
 }
 #main-content .section-header h2:last-child { margin-bottom: 0; }
+
+/* The gallery's controls float, as apple.com's "all-access pass": while the
+   gallery is on screen they hold 24px above the bottom of the window, over
+   the cards on a frosted material, and settle under the cards at the end.
+   They grow in (0.9 to 1) as the gallery arrives. (Projects clips instead of
+   hiding its overflow, so it is not a scroll box and the controls can stick.) */
+#main-content #portfolio { overflow: clip; }
+#main-content .gallery-controls {
+  position: sticky;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .5s cubic-bezier(.45, 0, .55, 1), transform .5s cubic-bezier(.45, 0, .55, 1);
+}
+#main-content .highlights-gallery.is-inview .gallery-controls { opacity: 1; transform: none; }
+#main-content .dotnav,
+#main-content .play-pause-button {
+  background: rgba(232, 232, 237, .72);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  backdrop-filter: saturate(1.8) blur(20px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #main-content .dotnav,
+  #main-content .play-pause-button { background: #E8E8ED; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
