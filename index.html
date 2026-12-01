@@ -511,33 +511,9 @@
       }
     }
 
-    @media (min-width: 2000px) {
-      html {
-        font-size: 118.75%
-      }
+    
 
-      .container {
-        max-width: 1490px
-      }
-
-      section {
-        padding: 248px 0
-      }
-    }
-
-    @media (min-width: 3000px) and (min-height: 1700px) {
-      html {
-        font-size: 156.25%
-      }
-
-      .container {
-        max-width: 1910px
-      }
-
-      section {
-        padding: 319px 0
-      }
-    }
+    
 
     @media (orientation: landscape) and (max-height: 500px) {
       #hero {
@@ -1786,25 +1762,9 @@
 
     /* Resolution-tiered desktop scale — see the PPI table in style.css.
        Each tier multiplies the baseline design: FHD 1.06x, 2K 1.13x, 4K 1.45x. */
-    @media (min-width: 1500px) {
-      .exp-card-cta-label { font-size: 0.9412rem; }
-      .exp-card-highlights .hl { font-size: 0.8235rem; }
-      .exp-stat-label { font-size: 0.8235rem; }
-      .exp-duration { font-size: 0.8235rem; }
-      .exp-modal-company { font-size: 1.0588rem; }
-      .exp-modal-overview { font-size: 1.0588rem; }
-      .exp-modal-tech span { font-size: 0.8235rem; }
-      .exp-modal-period { font-size: 0.8824rem; }
-      .exp-client-section-header h3 { font-size: 1.0588rem; }
-      .exp-client-section ul { font-size: 1.0588rem; }
-      .exp-modal-section ul { font-size: 1.0588rem; }
-    }
-    @media (min-width: 2000px) {
-      .exp-lightbox-inner { max-width: 836px; --st: 41px; --sx: 45px; padding: var(--st) var(--sx); }
-    }
-    @media (min-width: 3000px) and (min-height: 1700px) {
-      .exp-lightbox-inner { max-width: 1073px; --st: 52px; --sx: 58px; padding: var(--st) var(--sx); }
-    }
+    
+    
+    
 
     /* Cert card clickable */
     .cert-card {
@@ -1823,6 +1783,31 @@
       }
     }
 
+    /* Apple's system (v2.82.0): three widths only, 1069px and up / 735-1068 /
+       734 and down, fixed sizes on one type scale (no size that follows the
+       window), content 87.5% of the window up to 1260px. Measured on
+       apple.com; the hero's sizes are here because the graph measures the
+       copy before style.css arrives. */
+    .container {
+      width: calc(87.5% + var(--bs-gutter-x, 1.5rem));
+      max-width: calc(1260px + var(--bs-gutter-x, 1.5rem))
+    }
+    @media (max-width: 768px) {
+      .container { width: calc(87.5% + 40px); max-width: none }
+    }
+    #hero h1.hero-name { font-size: 96px; letter-spacing: -0.015em; line-height: 1.04 }
+    #hero .hero-role { font-size: 28px; line-height: 1.43 }
+    @media (max-width: 1068px) {
+      #hero h1.hero-name { font-size: 64px; line-height: 1.06 }
+      #hero .hero-role { font-size: 24px }
+    }
+    @media (max-width: 734px) {
+      #hero h1.hero-name { font-size: 48px; line-height: 1.08 }
+      #hero .hero-role { font-size: 21px }
+    }
+    @media (max-width: 359px) {
+      #hero h1.hero-name { font-size: 40px }
+    }
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
