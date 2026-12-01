@@ -91,6 +91,7 @@ test('asset size budgets hold', () => {
   // 55KB after v2.73 (sheet title bar, swipe to dismiss, one modal at a time,
   // Back to top stepping aside, finite hint loops, dark constellation inks)
   // 63KB with the hero's opening (wave, transit line, gears of three sizes)
+  // 63KB after v2.83's longer class names
   budget('assets/js/main.min.js', 63);
   // 66KB minified (~13KB gzipped) after the v2.47 usability fixes and the
   // v2.48 surface system; 68KB after v2.71 (larger text, focus on whole
@@ -102,7 +103,8 @@ test('asset size budgets hold', () => {
   // Mode was shipped in v2.73 and removed again at the owner's request)
   // 84KB after v2.82 (Apple's system: one type scale on three widths, the
   // Experience figures, the Skills banner and the project highlights gallery)
-  budget('assets/css/style.min.css', 84);
+  // 86KB after v2.83 (class names spelled out the apple.com way: no exp-/svc-/biz-)
+  budget('assets/css/style.min.css', 86);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }

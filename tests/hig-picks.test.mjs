@@ -141,10 +141,10 @@ test('typography > minimum size: the graph labels are 11px everywhere and hold f
 
 test('color > contrast: the lightest blue in the name and in the Contact headline keeps 3:1 (gradient-text-contrast)', async () => {
   const { page } = await open({ viewport: { width: 1440, height: 900 } });
-  const stops = await page.$eval('.cta-headline', (el) => getComputedStyle(el).backgroundImage);
+  const stops = await page.$eval('.closing-headline', (el) => getComputedStyle(el).backgroundImage);
   const bg = rgbOf(await page.evaluate(() => {
     // the band the headline sits on
-    for (let el = document.querySelector('.cta-headline'); el; el = el.parentElement) {
+    for (let el = document.querySelector('.closing-headline'); el; el = el.parentElement) {
       const c = getComputedStyle(el).backgroundColor;
       if (c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
     }
@@ -156,7 +156,7 @@ test('color > contrast: the lightest blue in the name and in the Contact headlin
   // the light that runs through the name, sampled for 8s
   const low = [];
   for (let i = 0; i < 16; i++) {
-    const c = rgbOf(await page.$eval('.hero-name', (el) => el.style.getPropertyValue('--ink-c')));
+    const c = rgbOf(await page.$eval('.hero-headline', (el) => el.style.getPropertyValue('--ink-c')));
     if (c.length === 3 && contrast(c) < 3) low.push(`rgb(${c})`);
     await page.waitForTimeout(500);
   }
@@ -166,8 +166,8 @@ test('color > contrast: the lightest blue in the name and in the Contact headlin
   {
     const { page: more } = await open({ viewport: { width: 1440, height: 900 }, contrast: 'more' });
     const g = await more.evaluate(() => ({
-      cta: getComputedStyle(document.querySelector('.cta-headline')).backgroundImage,
-      name: getComputedStyle(document.querySelector('.hero-name-line')).backgroundImage,
+      cta: getComputedStyle(document.querySelector('.closing-headline')).backgroundImage,
+      name: getComputedStyle(document.querySelector('.hero-headline-line')).backgroundImage,
     }));
     assert.ok(g.cta.includes('rgb(47, 128, 232) 66%'), `Increase Contrast: the headline gradient is ${g.cta}`);
     assert.notEqual(g.name, 'none', 'Increase Contrast: the name lost its gradient');
@@ -214,9 +214,9 @@ test('launching > loading: no white loader; the hero shows at once and nothing f
       const early = await page.evaluate(() => ({
         loader: !!document.querySelector('.loader'),
         styled: getComputedStyle(document.querySelector('footer')).animationName === 'none',
-        name: +getComputedStyle(document.querySelector('.hero-name-line')).opacity,
-        nameTop: document.elementFromPoint(...(() => { const r = document.querySelector('.hero-name-line').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())?.closest('#hero') !== null,
-        pill: getComputedStyle(document.querySelector('#hero .btn-pill')).backgroundColor,
+        name: +getComputedStyle(document.querySelector('.hero-headline-line')).opacity,
+        nameTop: document.elementFromPoint(...(() => { const r = document.querySelector('.hero-headline-line').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())?.closest('#hero') !== null,
+        pill: getComputedStyle(document.querySelector('#hero .button')).backgroundColor,
         below: getComputedStyle(document.querySelector('#resume')).visibility,
       }));
       assert.equal(early.loader, false, `${tag}: the page still has a loader`);
@@ -242,9 +242,9 @@ const BLUE = 'rgb(18, 100, 206)', BLUE_MORE = 'rgb(10, 77, 163)', BLUE_HOVER = '
 const settle = (loc) => loc.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {}))));
 /** The grey "(KBAO)"-style aside after a client's name, in the Experience sheet (an inline colour). */
 async function clientAside(page) {
-  await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open .exp-client-section-header h3 span[style]');
-  return page.$eval('.exp-lightbox.open .exp-client-section-header h3 span[style]', (el) => getComputedStyle(el).color);
+  await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await page.waitForSelector('.experience-sheet.open .experience-client-section-header h3 span[style]');
+  return page.$eval('.experience-sheet.open .experience-client-section-header h3 span[style]', (el) => getComputedStyle(el).color);
 }
 const colours = (page, sels) => page.evaluate((sels) => Object.fromEntries(Object.entries(sels).map(([k, s]) => {
   const el = document.querySelector(s);
@@ -253,15 +253,15 @@ const colours = (page, sels) => page.evaluate((sels) => Object.fromEntries(Objec
 
 test('color > Increase Contrast: grey text and link blue get darker variants; the default look stays (increased-contrast-tokens)', async () => {
   const sels = {
-    role: '#hero .hero-role > [aria-hidden]',   // 20px grey
+    role: '#hero .hero-subhead > [aria-hidden]',   // 20px grey
     typed: '#hero .typed',                      // the typed role word, still blue (blue-for-interactive-only, closest)
     more: '#hero a.more',
-    cv: '#resume a.resume-exp-link[download]',  // an inline colour in the page
+    cv: '#resume a.profile-experience-link[download]',  // an inline colour in the page
     footMail: 'footer .footer-contact-link',    // another inline colour
     footName: '.footer-copy-link',
-    duration: '.exp-duration',                  // small grey (small-text-7-to-1) follows to the same dark grey
-    statLabel: '.exp-stat-label',
-    ctaSub: '.cta-sub',
+    duration: '.experience-duration',                  // small grey (small-text-7-to-1) follows to the same dark grey
+    statLabel: '.experience-stat-label',
+    ctaSub: '.closing-copy',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const def = await open(opts);
@@ -276,9 +276,9 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     for (const k of ['role', 'duration', 'statLabel', 'ctaSub']) assert.equal(c[k], GREY_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
     for (const k of ['typed', 'more', 'cv', 'footMail', 'footName']) assert.equal(c[k], BLUE_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
     // the pill follows the same tokens, resting and under the pointer
-    assert.equal(await page.$eval('#hero .btn-pill', (b) => getComputedStyle(b).backgroundColor), BLUE_MORE);
+    assert.equal(await page.$eval('#hero .button', (b) => getComputedStyle(b).backgroundColor), BLUE_MORE);
     if (where === 'Mac') {
-      const pill = page.locator('#hero .btn-pill');
+      const pill = page.locator('#hero .button');
       await pill.hover();
       await settle(pill);
       assert.equal(await pill.evaluate((b) => getComputedStyle(b).backgroundColor), 'rgb(8, 63, 134)', 'the hovered pill under Increase Contrast');
@@ -290,15 +290,15 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
   const page = await ctx.browser.newPage({ ...PHONE, serviceWorkers: 'block', contrast: 'more' });
   await page.route((u) => !u.href.startsWith(ctx.srv.url) || /style\.min\.css/.test(u.href), (r) => r.abort());
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'load' });
-  const first = await colours(page, { role: '#hero .hero-role > [aria-hidden]', eyebrow: '#hero .hero-eyebrow', more: '#hero a.more' });
+  const first = await colours(page, { role: '#hero .hero-subhead > [aria-hidden]', eyebrow: '#hero .hero-eyebrow', more: '#hero a.more' });
   assert.deepEqual(first, { role: GREY_MORE, eyebrow: GREY_MORE, more: BLUE_MORE }, 'the hero before style.css lands, under Increase Contrast');
   await page.close();
 });
 
 test('color > contrast: grey text at 14px and below on the page reaches 7:1; larger grey stays #6E6E73 (small-text-7-to-1)', async () => {
   const small = {
-    eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .info-label', duration: '.exp-duration',
-    stat: '.exp-stat-label', clients: '.exp-clients-line', tagline: 'footer .col-md-4 .fw-light',
+    eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
+    stat: '.experience-stat-label', clients: '.experience-clients-line', tagline: 'footer .col-md-4 .fw-light',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
@@ -319,11 +319,11 @@ test('color > contrast: grey text at 14px and below on the page reaches 7:1; lar
     // on phones the Education and Achievement lines keep the darker grey the owner approved, also at
     // their 15px size (phone-body-17), so they are never lighter than the 13px dates under them
     const line = (sel) => page.$$eval(sel, (els) => { const el = els[els.length - 1]; return { color: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize) }; });
-    const edu = await page.$eval('#resume p.profile-bio-small', (el) => ({ color: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize) }));
+    const edu = await page.$eval('#resume p.detail-copy', (el) => ({ color: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize) }));
     assert.equal(edu.color, where === 'iPhone' ? GREY_SMALL : GREY, `${where}: an Education line at ${edu.size}px is ${edu.color}`);
-    const ach = await line('#resume .data-box p.profile-bio-small');
+    const ach = await line('#resume .tile p.detail-copy');
     assert.equal(ach.color, where === 'iPhone' ? GREY_SMALL : GREY, `${where}: an Achievement line at ${ach.size}px is ${ach.color}`);
-    assert.equal(await page.$eval('#hero .hero-role > [aria-hidden]', (el) => getComputedStyle(el).color), GREY, `${where}: the 20px role line left #6E6E73`);
+    assert.equal(await page.$eval('#hero .hero-subhead > [aria-hidden]', (el) => getComputedStyle(el).color), GREY, `${where}: the 20px role line left #6E6E73`);
     await page.close();
   }
 });
@@ -336,28 +336,28 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = walk.nextNode());) {
         const el = n.parentElement;
-        if (!n.nodeValue.trim() || !el || el.closest('a, button, [role="button"], template, noscript, .exp-lightbox, .proj-sheet, [hidden]')) continue;
+        if (!n.nodeValue.trim() || !el || el.closest('a, button, [role="button"], template, noscript, .experience-sheet, .proj-sheet, [hidden]')) continue;
         const r = el.getBoundingClientRect();
         if (r.width < 2 || r.height < 2 || el.closest('.visuallyhidden')) continue;   // screen-reader text is not seen
         if (getComputedStyle(el).visibility !== 'visible' || getComputedStyle(el).color !== BLUE) continue;
-        out.add((el.closest('.typed, .exp-clients-more') || el).className || el.tagName);
+        out.add((el.closest('.typed, .experience-clients-more') || el).className || el.tagName);
       }
       return [...out].sort();
     }, BLUE);
     // the second line of a section headline is blue too, as Apple sets one phrase in its colour (owner, v2.82.0)
-    assert.deepEqual(blue, ['exp-clients-more', 'h2-line', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    assert.deepEqual(blue, ['experience-clients-more', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
-      const chip = [...document.querySelectorAll('#resume .exp-card-highlights .hl')].find((h) => /Full-Stack/.test(h.textContent));
+      const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
       const cs = (el) => getComputedStyle(el);
       return {
         chip: [cs(chip).color, cs(chip).backgroundColor], near: [cs(near).color, cs(near).backgroundColor],
-        location: cs(document.querySelector('#resume .contact-strip div.info-item .info-icon')).color,
-        phone: cs(document.querySelector('#resume .contact-strip a.info-item .info-icon')).color,
-        active: cs(document.querySelector('.exp-status-active')).color,
-        activeTint: cs(document.querySelector('.exp-status-active')).backgroundColor,
-        sup: cs(document.querySelector('.stat-sup')).color,
-        tag: cs(document.querySelector('#skill .skill-tag')).color,
+        location: cs(document.querySelector('#resume .contact-tiles div.contact-tile .contact-tile-icon')).color,
+        phone: cs(document.querySelector('#resume .contact-tiles a.contact-tile .contact-tile-icon')).color,
+        active: cs(document.querySelector('.experience-status-active')).color,
+        activeTint: cs(document.querySelector('.experience-status-active')).backgroundColor,
+        sup: cs(document.querySelector('.stat-suffix')).color,
+        tag: cs(document.querySelector('#skill .skill-eyebrow')).color,
         typed: cs(document.querySelector('#hero .typed')).color,
       };
     });
@@ -376,7 +376,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
 
 test('color > hover: a pointed-at link or button goes darker, not lighter (link-hover-darker)', async () => {
   const { page } = await open(MAC);
-  const pill = page.locator('#hero .btn-pill');
+  const pill = page.locator('#hero .button');
   await pill.hover();
   await settle(pill);
   assert.equal(await pill.evaluate((b) => getComputedStyle(b).backgroundColor), BLUE_HOVER);
@@ -389,13 +389,13 @@ test('color > hover: a pointed-at link or button goes darker, not lighter (link-
   const c = await faq.evaluate((a) => getComputedStyle(a).color);
   assert.equal(c, BLUE_HOVER);
   assert.ok(contrast(rgbOf(c), [245, 245, 247]) >= 4.5, `the hovered FAQ link is ${contrast(rgbOf(c), [245, 245, 247]).toFixed(2)}:1`);
-  const icon = page.locator('.social-links-footer a').first();
+  const icon = page.locator('.social-nav-footer a').first();
   await icon.scrollIntoViewIfNeeded();
   await icon.hover();
   await settle(icon);
   assert.equal(await icon.evaluate((a) => getComputedStyle(a).color), BLUE_HOVER, 'a hovered footer icon');
   // the Resume links, the footer e-mail and phone and "See all 58 projects" darken too (no inline colour holds them)
-  for (const sel of ['#resume a.resume-exp-link', 'footer .footer-contact-link', '[data-proj-all]']) {
+  for (const sel of ['#resume a.profile-experience-link', 'footer .footer-contact-link', '[data-proj-all]']) {
     const l = page.locator(sel).first();
     await l.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
@@ -416,9 +416,9 @@ test('accessibility > focus: every keyboard ring is the system ring, in each con
   const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
   await page.keyboard.press('Tab');   // keyboard modality
   for (const [sel, of, offset, radius] of [
-    ['#hero .btn-pill', null, '3px', '980px'], ['#hero a.more', null, '3px', '6px'],
-    ['#scroller .card-plus[tabindex="0"]', '.rf-cards-scroller-item', '3px', null],
-    ['#images-list button.cert-img[tabindex="0"]', '.cert-card', '3px', null],
+    ['#hero .button', null, '3px', '980px'], ['#hero a.more', null, '3px', '6px'],
+    ['#scroller .card-more-button[tabindex="0"]', '.rf-cards-scroller-item', '3px', null],
+    ['#certificate-grid button.cert-img[tabindex="0"]', '.cert-card', '3px', null],
     ['#services .faq summary', null, '0px', '14px'],
   ]) {
     await page.focus(sel);
@@ -441,11 +441,11 @@ test('accessibility > focus: every keyboard ring is the system ring, in each con
   // the client toggle in the Experience sheet (phones)
   const ph = await open({ ...PHONE, reducedMotion: 'reduce' });
   await ph.page.keyboard.press('Tab');
-  await ph.page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await ph.page.waitForSelector('.exp-lightbox.open');
-  await ph.page.focus('.exp-client-toggle');
+  await ph.page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await ph.page.waitForSelector('.experience-sheet.open');
+  await ph.page.focus('.experience-client-toggle');
   await ph.page.waitForTimeout(250);
-  const t = await ring(ph.page, '.exp-client-toggle');
+  const t = await ring(ph.page, '.experience-client-toggle');
   assert.equal(t.style, 'auto', 'the client toggle in the sheet');
   assert.equal(t.offset, '3px');
   await ph.page.close();
@@ -481,10 +481,10 @@ const sizes = (page, sel) => page.$$eval(sel, (els) => els.map((el) => {
 }));
 
 test('typography > legibility: on phones the reading paragraphs step up from 13px to the 15/20 Subhead size; dates stay 13px, the FAQ 15px (phone-body-17, closest)', async () => {
-  const reading = '#resume .profile-bio, #resume p.profile-bio-small, ' +
-    '#experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights), #experience .data-box[data-exp] .exp-role > p.profile-bio-small';
-  const dates = '#resume div.profile-bio-small:not(.exp-card-highlights), #experience .exp-role-period, ' +
-    '#experience .data-box[data-exp] .d-flex .profile-bio-small';
+  const reading = '#resume .profile-copy, #resume p.detail-copy, ' +
+    '#experience .tile[data-exp] > .detail-copy:not(.experience-card-chips), #experience .tile[data-exp] .experience-role > p.detail-copy';
+  const dates = '#resume div.detail-copy:not(.experience-card-chips), #experience .experience-role-period, ' +
+    '#experience .tile[data-exp] .d-flex .detail-copy';
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE]]) {
     const { page } = await open(opts);
     const r = await sizes(page, reading);
@@ -492,7 +492,7 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     assert.equal(r.length, 9, `${where}: ${r.length} reading paragraphs`);
     // Apple's scale (v2.82.0): the bio and the experience text read at 17/25 on
     // phones too; the Education and Achievement lines keep 15/20
-    const meta = await sizes(page, '#resume p.profile-bio-small');
+    const meta = await sizes(page, '#resume p.detail-copy');
     const metaTexts = new Set(meta.map((x) => x.t));
     for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
@@ -500,12 +500,12 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
     for (const x of await sizes(page, '#services .faq details > p')) assert.equal(x.size, 15, `${where}: an FAQ answer is ${x.size}px`);
     // the experience descriptions keep their three-line teaser
-    assert.deepEqual(await page.$$eval('#experience .data-box[data-exp] .exp-role > p.profile-bio-small',
+    assert.deepEqual(await page.$$eval('#experience .tile[data-exp] .experience-role > p.detail-copy',
       (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['3', '3']);
     // the sheet behind a card's "+" reads at the same size
-    await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-    await page.waitForSelector('.exp-lightbox.open .exp-modal-overview');   // (the client lists start folded)
-    for (const sel of ['.exp-lightbox.open .exp-modal-overview', '.exp-lightbox.open .exp-client-section ul']) {
+    await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+    await page.waitForSelector('.experience-sheet.open .experience-sheet-overview');   // (the client lists start folded)
+    for (const sel of ['.experience-sheet.open .experience-sheet-overview', '.experience-sheet.open .experience-client-section ul']) {
       const [x] = await sizes(page, sel);
       assert.deepEqual([x.size, x.lh], [15, 20], `${where}: ${sel} is ${x.size}/${x.lh}`);
     }
@@ -515,7 +515,7 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
   // the larger text does not split the citation's "July–December." at its en dash
   for (const width of [375, 390, 393]) {
     const { page } = await open({ viewport: { width, height: 800 } });
-    const lines = await page.$$eval('#resume p.profile-bio-small .nw', (els) => {
+    const lines = await page.$$eval('#resume p.detail-copy .nowrap', (els) => {
       const el = els.find((e) => e.textContent === 'July\u2013December.');
       if (!el) return 0;
       const r = document.createRange();
@@ -527,8 +527,8 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
   }
   // the Mac keeps its sizes
   const { page } = await open(MAC);
-  assert.deepEqual((await sizes(page, '#resume .profile-bio')).map((x) => x.size), [17]);
-  assert.deepEqual([...new Set((await sizes(page, '#experience .data-box[data-exp] .exp-role > p.profile-bio-small')).map((x) => x.size))], [17]);
+  assert.deepEqual((await sizes(page, '#resume .profile-copy')).map((x) => x.size), [17]);
+  assert.deepEqual([...new Set((await sizes(page, '#experience .tile[data-exp] .experience-role > p.detail-copy')).map((x) => x.size))], [17]);
   await page.close();
 });
 
@@ -536,19 +536,19 @@ test('typography > hierarchy: on phones the Resume subsection titles are 28/34 u
   // Apple's scale (v2.82.0): 28 on phones, 40 on a Mac, Semibold, under a 40 / 80 section headline
   for (const [where, opts, sub] of [['small phone', SMALL, [28, 31]], ['iPhone', PHONE, [28, 31]], ['Mac', MAC, [40, 44]]]) {
     const { page } = await open(opts);
-    const r = await sizes(page, '#resume .resume-title');
+    const r = await sizes(page, '#resume .section-subheader');
     assert.deepEqual(r.map((x) => x.t), ['Profile', 'Education', 'Achievement']);
     for (const x of r) assert.deepEqual([x.size, x.lh], sub, `${where}: ${x.t} is ${x.size}/${x.lh}`);
-    assert.equal(await page.$eval('#resume .resume-title', (el) => getComputedStyle(el).fontWeight), '600', `${where}: weight`);
-    if (where !== 'Mac') assert.equal((await sizes(page, '#resume .section-title h2'))[0].size, 40, `${where}: the Resume title moved`);
+    assert.equal(await page.$eval('#resume .section-subheader', (el) => getComputedStyle(el).fontWeight), '600', `${where}: weight`);
+    if (where !== 'Mac') assert.equal((await sizes(page, '#resume .section-header h2'))[0].size, 40, `${where}: the Resume title moved`);
     await page.close();
   }
 });
 
 test('typography > minimum size: below 360px the Experience stat labels keep 11px and stay inside their cells (stat-labels-11px-small-phones)', async () => {
   const { page } = await open(SMALL);
-  const r = await page.$$eval('.exp-stat-label', (els) => els.map((el) => {
-    const cell = el.closest('.exp-stat-item').getBoundingClientRect(), range = document.createRange();
+  const r = await page.$$eval('.experience-stat-label', (els) => els.map((el) => {
+    const cell = el.closest('.experience-stat').getBoundingClientRect(), range = document.createRange();
     range.selectNodeContents(el);
     const ink = range.getBoundingClientRect();
     return { t: el.textContent.trim(), size: parseFloat(getComputedStyle(el).fontSize), inside: ink.left >= cell.left - 0.5 && ink.right <= cell.right + 0.5 };
@@ -559,7 +559,7 @@ test('typography > minimum size: below 360px the Experience stat labels keep 11p
     assert.ok(x.inside, `"${x.t}" runs out of its cell`);
   }
   // every card's stats stay on one row
-  const rows = await page.$$eval('.exp-card-stats', (bars) => bars.map((b) => new Set([...b.querySelectorAll('.exp-stat-item')].map((i) => Math.round(i.getBoundingClientRect().top))).size));
+  const rows = await page.$$eval('.experience-card-stats', (bars) => bars.map((b) => new Set([...b.querySelectorAll('.experience-stat')].map((i) => Math.round(i.getBoundingClientRect().top))).size));
   assert.deepEqual(rows, [1, 1, 1]);
   await page.close();
 });
@@ -568,7 +568,7 @@ test('writing > capitalization: the four university project cards use sentence c
   const { page } = await open(PHONE);
   const titles = ['Real time pulse & temperature monitoring', 'Covid-19 spread analysis website', "Student's project management system", 'Classroom booking record system'];
   const r = await page.$$eval('#scroller > .rf-cards-scroller-item', (cards) => cards.map((c) => ({
-    t: c.querySelector('h3').textContent.trim(), plus: c.querySelector('.card-plus') && c.querySelector('.card-plus').getAttribute('aria-label'),
+    t: c.querySelector('h3').textContent.trim(), plus: c.querySelector('.card-more-button') && c.querySelector('.card-more-button').getAttribute('aria-label'),
   })));
   assert.equal(r.length, 58);
   for (const t of titles) {
@@ -582,8 +582,8 @@ test('writing > capitalization: the four university project cards use sentence c
   assert.deepEqual(shouting, []);
   // the See all list copies them
   await page.$eval('[data-proj-all]', (b) => b.click());
-  await page.waitForSelector('.exp-lightbox.open .proj-row');
-  const names = await page.$$eval('.exp-lightbox.open .proj-name', (els) => els.map((el) => el.textContent.trim()));
+  await page.waitForSelector('.experience-sheet.open .proj-row');
+  const names = await page.$$eval('.experience-sheet.open .proj-name', (els) => els.map((el) => el.textContent.trim()));
   for (const t of titles) assert.ok(names.includes(t), `"${t}" is not in the See all list`);
   await page.close();
 });
@@ -592,7 +592,7 @@ test('writing > titles: the section is "Projects", like Resume, Experience, Skil
   const { page } = await open(MAC);
   // Apple's headline (v2.82.0): the name, then its line in blue
   assert.equal(await page.$eval('#portfolio-title h2', (el) => el.firstChild.textContent.trim()), 'Projects.');
-  assert.equal(await page.$eval('#portfolio-title h2 .h2-line', (el) => el.textContent.trim()), 'Every project, highlights first.');
+  assert.equal(await page.$eval('#portfolio-title h2 .section-header-headline-highlight', (el) => el.textContent.trim()), 'Every project, highlights first.');
   assert.equal(await page.$eval('#portfolio', (el) => el.getAttribute('aria-labelledby')), 'portfolio-title');
   await page.close();
 });
@@ -600,7 +600,7 @@ test('writing > titles: the section is "Projects", like Resume, Experience, Skil
 test('writing > voice: the Contact headline speaks as the owner, "Build what\'s / next with me.", on two lines everywhere (contact-headline-we)', async () => {
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE], ['iPad', { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ['Mac', MAC]]) {
     const { page } = await open(opts);
-    const r = await page.$eval('.cta-headline', (h) => {
+    const r = await page.$eval('.closing-headline', (h) => {
       const range = document.createRange();
       range.selectNodeContents(h);
       const lines = new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size;
@@ -618,8 +618,8 @@ test('writing > voice: the Contact headline speaks as the owner, "Build what\'s 
 test('writing > plain words: the Certificates headline reads "Certificates I\'ve earned.", its blue line whole on every screen (certificates-subtitle-plain)', async () => {
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
-    const r = await page.$eval('#certificates .section-title h2', (h) => {
-      const line = h.querySelector('.h2-line');
+    const r = await page.$eval('#certificates .section-header h2', (h) => {
+      const line = h.querySelector('.section-header-headline-highlight');
       const range = document.createRange();
       range.selectNodeContents(line);
       return { t: h.textContent.replace(/\s+/g, ' ').trim(), lines: new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size };
@@ -633,7 +633,7 @@ test('content: the second scan of the Computer Repair Service certificate (No 10
   const { page } = await open(MAC);
   const requested = [];
   page.on('request', (q) => { if (/certificate\//.test(q.url())) requested.push(q.url()); });
-  const r = await page.$$eval('#images-list .cert-card', (cards) => cards.map((c) => ({
+  const r = await page.$$eval('#certificate-grid .cert-card', (cards) => cards.map((c) => ({
     label: c.querySelector('button.cert-img').getAttribute('aria-label'), src: c.querySelector('img').getAttribute('src'),
   })));
   assert.equal(r.length, 32);
@@ -645,14 +645,14 @@ test('content: the second scan of the Computer Repair Service certificate (No 10
   assert.match(r[23].label, /Introduction to JavaScript/);
   assert.equal(r[23].src, 'assets/img/certificate/thumb/img-25.avif');
   // every tile's file is there; nothing asks for the removed one
-  await page.$eval('#images-list', (el) => el.scrollIntoView());
-  await page.$$eval('#images-list img', async (imgs) => {
+  await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
+  await page.$$eval('#certificate-grid img', async (imgs) => {
     for (const im of imgs) { im.loading = 'eager'; try { await im.decode(); } catch (e) { /* counted below */ } }
   });
-  assert.deepEqual(await page.$$eval('#images-list img', (imgs) => imgs.filter((im) => !(im.naturalWidth > 0)).map((im) => im.getAttribute('src'))), []);
+  assert.deepEqual(await page.$$eval('#certificate-grid img', (imgs) => imgs.filter((im) => !(im.naturalWidth > 0)).map((im) => im.getAttribute('src'))), []);
   assert.deepEqual(requested.filter((u) => /img-24\.avif/.test(u)), []);
   // each tile's stored full size (CERT_SIZES) has the shape of its own file, so the viewer opens it at the right shape
-  const off = await page.$$eval('#images-list img', (imgs) => imgs.map((im) => {
+  const off = await page.$$eval('#certificate-grid img', (imgs) => imgs.map((im) => {
     const w = +im.getAttribute('data-full-w'), h = +im.getAttribute('data-full-h');
     return { src: im.getAttribute('src'), w, h, d: Math.abs(w / h - im.naturalWidth / im.naturalHeight) };
   }).filter((x) => !(x.d < 0.02)));
@@ -675,8 +675,8 @@ async function press(page, sel) {
 test('buttons > press state: a held "+" darkens and shrinks, its card gives way, links dim and rows tint (press-states)', async () => {
   {
     const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
-    await press(page, '#portfolio .rf-cards-scroller-item .card-plus');
-    const plus = await page.$eval('#portfolio .rf-cards-scroller-item .card-plus', (b) => ({
+    await press(page, '#portfolio .rf-cards-scroller-item .card-more-button');
+    const plus = await page.$eval('#portfolio .rf-cards-scroller-item .card-more-button', (b) => ({
       bg: getComputedStyle(b).backgroundColor, t: getComputedStyle(b).transform, card: getComputedStyle(b.closest('.rf-cards-scroller-item')).transform,
     }));
     assert.deepEqual(plus, { bg: 'rgba(194, 194, 199, 0.655)', t: 'matrix(0.94, 0, 0, 0.94, 0, 0)', card: 'matrix(0.98, 0, 0, 0.98, 0, 0)' }, 'the held "+" looks like a hovered one');
@@ -690,17 +690,17 @@ test('buttons > press state: a held "+" darkens and shrinks, its card gives way,
   }
   {
     const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
-    await press(page, '#portfolio button.more.proj-all');
-    assert.equal(await page.$eval('#portfolio button.more.proj-all', (b) => getComputedStyle(b).opacity), '0.6', 'a held "See all" link does not dim');
+    await press(page, '#portfolio button.more.project-all-button');
+    assert.equal(await page.$eval('#portfolio button.more.project-all-button', (b) => getComputedStyle(b).opacity), '0.6', 'a held "See all" link does not dim');
     await page.close();
   }
   // a held row of the "All projects" list tints its whole band of the grouped list
   const { page } = await open({ ...PHONE, reducedMotion: 'reduce' });
   await page.$eval('[data-proj-all]', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open .proj-row');
+  await page.waitForSelector('.experience-sheet.open .proj-row');
   await page.waitForTimeout(400);
-  await press(page, '.exp-lightbox.open .proj-row');
-  const row = await page.$eval('.exp-lightbox.open .proj-row', (r) => {
+  await press(page, '.experience-sheet.open .proj-row');
+  const row = await page.$eval('.experience-sheet.open .proj-row', (r) => {
     const a = r.getBoundingClientRect(), g = r.closest('.proj-rows').getBoundingClientRect();
     return { bg: getComputedStyle(r).backgroundColor, left: Math.round(a.left - g.left), right: Math.round(g.right - a.right), corner: getComputedStyle(r).borderTopLeftRadius };
   });
@@ -712,8 +712,8 @@ test('controls > segmented control: the four skill filters are one grey track; t
   {
     const { page } = await open(MAC);
     const s = await page.evaluate(() => {
-      const track = document.querySelector('#skill .project-filters');
-      const segs = [...track.querySelectorAll('.filter-btn')].map((b) => ({ w: Math.round(b.getBoundingClientRect().width * 10) / 10, bg: getComputedStyle(b).backgroundColor, c: getComputedStyle(b).color }));
+      const track = document.querySelector('#skill .skills-filter');
+      const segs = [...track.querySelectorAll('.skills-filter-button')].map((b) => ({ w: Math.round(b.getBoundingClientRect().width * 10) / 10, bg: getComputedStyle(b).backgroundColor, c: getComputedStyle(b).color }));
       const t = track.getBoundingClientRect();
       return { track: getComputedStyle(track).backgroundColor, centred: Math.abs((t.left + t.right) / 2 - innerWidth / 2) < 2, segs };
     });
@@ -723,17 +723,17 @@ test('controls > segmented control: the four skill filters are one grey track; t
     assert.deepEqual([s.segs[0].bg, s.segs[0].c], ['rgb(255, 255, 255)', INK], 'the chosen segment is not a white thumb with dark text');
     assert.deepEqual(s.segs.slice(1).map((x) => x.bg), Array(3).fill('rgba(0, 0, 0, 0)'));
     // choosing Web moves the thumb; nothing is blue
-    await page.$eval('#skill .filter-btn[data-filter="web"]', (b) => b.click());
+    await page.$eval('#skill .skills-filter-button[data-filter="web"]', (b) => b.click());
     await page.waitForTimeout(400);
-    const after = await page.$$eval('#skill .filter-btn', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, b.getAttribute('aria-pressed')]));
+    const after = await page.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, b.getAttribute('aria-pressed')]));
     assert.deepEqual(after[1], ['rgb(255, 255, 255)', 'true']);
     assert.equal(after[0][0], 'rgba(0, 0, 0, 0)');
     await page.close();
   }
   const { page } = await open(SMALL);
   const r = await page.evaluate(() => {
-    const wrap = document.querySelector('#skill .project-filters-wrap');
-    const segs = [...wrap.querySelectorAll('.filter-btn')].map((b) => { const x = b.getBoundingClientRect(); return { l: x.left, r: x.right, w: x.width, h: x.height, clip: b.scrollWidth > b.clientWidth }; });
+    const wrap = document.querySelector('#skill .skills-filter-wrapper');
+    const segs = [...wrap.querySelectorAll('.skills-filter-button')].map((b) => { const x = b.getBoundingClientRect(); return { l: x.left, r: x.right, w: x.width, h: x.height, clip: b.scrollWidth > b.clientWidth }; });
     return { wrap: wrap.scrollWidth - wrap.clientWidth, page: document.documentElement.scrollWidth - innerWidth, segs };
   });
   assert.equal(r.wrap, 0, 'the filter row scrolls sideways at 320px');
@@ -747,7 +747,7 @@ test('controls > segmented control: the four skill filters are one grey track; t
   // Windows High Contrast: the chosen segment is filled with the system Highlight, unlike the others
   {
     const { page: fc } = await open({ ...MAC, forcedColors: 'active' });
-    const bgs = await fc.$$eval('#skill .filter-btn', (bs) => bs.map((b) => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor]));
+    const bgs = await fc.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor]));
     const on = bgs.find((x) => x[0] === 'true')[1];
     assert.ok(bgs.filter((x) => x[0] !== 'true').every((x) => x[1] !== on), `forced colours: the chosen segment looks like the others (${on})`);
     assert.notEqual(on, 'rgb(255, 255, 255)', 'forced colours: the chosen segment kept the white thumb');
@@ -757,12 +757,12 @@ test('controls > segmented control: the four skill filters are one grey track; t
 
 test('controls > hover: a pointed-at skill segment tints light grey, never blue and never larger (filter-hover-tint, as the segmented control)', async () => {
   const { page } = await open(MAC);
-  const web = page.locator('#skill .filter-btn[data-filter="web"]');
+  const web = page.locator('#skill .skills-filter-button[data-filter="web"]');
   await web.scrollIntoViewIfNeeded();
   await web.hover();
   await page.waitForTimeout(500);
   await settle(web);
-  const s = await page.$$eval('#skill .filter-btn', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color, getComputedStyle(b).transform]));
+  const s = await page.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color, getComputedStyle(b).transform]));
   assert.deepEqual(s[1], ['rgba(0, 0, 0, 0.04)', INK, 'none'], `the hovered segment is ${s[1].join(' / ')}`);
   assert.equal(s[0][0], 'rgb(255, 255, 255)', 'the chosen segment changed while another was hovered');
   assert.equal(s.filter((x) => x[0] === BLUE).length, 0, 'a segment is blue');
@@ -774,7 +774,7 @@ test('motion > the cards a skill filter shows fade in over 240ms; hidden ones go
     const { page } = await open({ ...MAC, reducedMotion: rm, keepMotion: true });
     await page.$eval('#skill', (el) => el.scrollIntoView());
     await page.waitForTimeout(600);
-    await page.$eval('#skill .filter-btn[data-filter="ai"]', (b) => b.click());
+    await page.$eval('#skill .skills-filter-button[data-filter="ai"]', (b) => b.click());
     const s = await page.evaluate(() => [...document.querySelectorAll('#skill .rf-cards-scroller-item')].map((c) => ({
       shown: c.style.display !== 'none',
       fade: c.getAnimations().filter((a) => a.effect && a.effect.getKeyframes().some((k) => k.opacity !== undefined)).map((a) => a.effect.getTiming().duration),
@@ -803,9 +803,9 @@ test('controls > disclosure: the FAQ and the folded clients end in a blue chevro
     assert.deepEqual(open1, { w: '10px', h: '16px', t: 'matrix(0, 1, -1, 0, 0, 0)', mt, chev: true }, `${where}: an open question's chevron does not point down`);
     if (where === 'iPhone') {
       // the folded client rows in the Experience sheet
-      await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-      await page.waitForSelector('.exp-lightbox.open .exp-clients-folded .exp-client-section-header');
-      const hs = page.locator('.exp-lightbox.open .exp-clients-folded .exp-client-section-header');
+      await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+      await page.waitForSelector('.experience-sheet.open .experience-clients-folded .experience-client-section-header');
+      const hs = page.locator('.experience-sheet.open .experience-clients-folded .experience-client-section-header');
       await hs.nth(1).click();
       await page.waitForTimeout(500);
       const rows = await hs.evaluateAll((els) => els.slice(0, 2).map((h) => { const s = getComputedStyle(h, '::after'); return [s.width, s.height, s.transform, /viewBox='0 0 8 14'/.test(s.maskImage || s.webkitMaskImage)]; }));
@@ -820,11 +820,11 @@ test('icons > the round corner button shows what it does: a chevron where it ope
   const r = await page.evaluate(() => {
     const d = (el) => el.querySelector('path').getAttribute('d');
     const plus = (s) => /^m24 16\.5h-4\.5/.test(s);
-    const cards = [...document.querySelectorAll('#portfolio .card-plus')];
+    const cards = [...document.querySelectorAll('#portfolio .card-more-button')];
     const shots = cards.filter((b) => /^View screenshot/.test(b.getAttribute('aria-label')));
     const stories = cards.filter((b) => /^Read more/.test(b.getAttribute('aria-label')));
-    const exp = [...document.querySelectorAll('#experience .exp-card-btn')];
-    const cert = getComputedStyle(document.querySelector('#images-list .cert-expand-btn'), '::before');
+    const exp = [...document.querySelectorAll('#experience .experience-card-button')];
+    const cert = getComputedStyle(document.querySelector('#certificate-grid .cert-expand-btn'), '::before');
     return {
       plus: [...document.querySelectorAll('svg path')].filter((p) => plus(p.getAttribute('d') || '')).length,
       stories: stories.length, storyChevron: stories.filter((b) => /^M14\.14 12\.01L20\.54 18\.64/.test(d(b))).length,
@@ -854,9 +854,9 @@ test('icons > one line weight: the project drawings are drawn lighter and the se
       return parseFloat(getComputedStyle(p).strokeWidth) * svg.clientWidth / svg.viewBox.baseVal.width;
     };
     return {
-      svc: parseFloat(getComputedStyle(document.querySelector(".svc-icon svg [stroke-width='5']")).strokeWidth),
-      work: [4, 5, 6].map((n) => { const el = document.querySelector(`.work-icon svg [stroke-width='${n}']`); return el ? parseFloat(getComputedStyle(el).strokeWidth) : null; }),
-      svcPx: px(".svc-icon svg [stroke-width='5']"), workPx: px(".work-icon svg [stroke-width='5']"),
+      svc: parseFloat(getComputedStyle(document.querySelector(".service-icon svg [stroke-width='5']")).strokeWidth),
+      work: [4, 5, 6].map((n) => { const el = document.querySelector(`.project-card-icon svg [stroke-width='${n}']`); return el ? parseFloat(getComputedStyle(el).strokeWidth) : null; }),
+      svcPx: px(".service-icon svg [stroke-width='5']"), workPx: px(".project-card-icon svg [stroke-width='5']"),
     };
   });
   assert.equal(w.svc, 6.3);
@@ -872,7 +872,7 @@ test('icons > one line weight: the project drawings are drawn lighter and the se
         const svg = el.ownerSVGElement;
         return parseFloat(getComputedStyle(el).strokeWidth) * svg.clientWidth / svg.viewBox.baseVal.width;
       };
-      return { skill: px("#skill .skill-icon [stroke-width='5']"), work: px(".work-icon svg [stroke-width='5']") };
+      return { skill: px("#skill .skill-icon [stroke-width='5']"), work: px(".project-card-icon svg [stroke-width='5']") };
     });
     assert.ok(Math.abs(k.skill - k.work) / k.work < 0.1, `${where}: the skill lines (${k.skill.toFixed(2)}px) and project lines (${k.work.toFixed(2)}px) differ`);
     await p.close();
@@ -936,13 +936,13 @@ test('layout > the Skills cards are as tall as the Projects cards, words on top 
       const proj = document.querySelector('#portfolio .rf-cards-scroller-item').offsetHeight;
       const cards = [...document.querySelectorAll('#skill .rf-cards-scroller-item')].map((c) => {
         const q = (s) => c.querySelector(s).getBoundingClientRect(), cr = c.getBoundingClientRect();
-        const [tag, title, desc, tools, ic] = ['.skill-tag', '.title', '.skill-desc', '.skill-tools', '.skill-icon'].map(q);
+        const [tag, title, desc, tools, ic] = ['.skill-eyebrow', '.card-headline', '.skill-copy', '.skill-tool-list', '.skill-icon'].map(q);
         return {
-          name: c.querySelector('.title').textContent.trim(), h: c.offsetHeight, icon: [Math.round(ic.width), Math.round(ic.height)],
+          name: c.querySelector('.card-headline').textContent.trim(), h: c.offsetHeight, icon: [Math.round(ic.width), Math.round(ic.height)],
           order: tag.bottom <= title.top + 0.5 && title.bottom <= desc.top + 0.5 && desc.bottom <= tools.top + 0.5 && tools.bottom <= ic.top + 0.5,
           toolsUnder: Math.round(tools.top - desc.bottom), centred: Math.abs((ic.left + ic.right) / 2 - (cr.left + cr.right) / 2) < 1,
           inside: [tag, title, desc, tools, ic].every((b) => b.left >= cr.left - 0.5 && b.right <= cr.right + 0.5 && b.bottom <= cr.bottom + 0.5),
-          cut: [...c.querySelectorAll('.skill-tag, .title, .skill-desc, .skill-tools li')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length,
+          cut: [...c.querySelectorAll('.skill-eyebrow, .card-headline, .skill-copy, .skill-tool-list li')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length,
         };
       });
       return { proj, cards, sideways: document.documentElement.scrollWidth - innerWidth };
@@ -958,7 +958,7 @@ test('layout > the Skills cards are as tall as the Projects cards, words on top 
       assert.equal(c.cut, 0, `${w}px: ${c.name} has cut text`);
     }
     // a filter keeps the height (skill-filter-segmented, skill-filter-fade-in)
-    await page.$eval('#skill .filter-btn[data-filter="ai"]', (b) => b.click());
+    await page.$eval('#skill .skills-filter-button[data-filter="ai"]', (b) => b.click());
     await page.waitForTimeout(400);
     const hs = await page.$$eval('#skill .rf-cards-scroller-item', (cs) => cs.filter((c) => c.style.display !== 'none').map((c) => c.offsetHeight));
     assert.ok(hs.length >= 1 && hs.every((h) => h === r.proj), `${w}px: filtered cards are ${hs.join(', ')}px tall`);
@@ -970,8 +970,8 @@ const IPAD = { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2, isM
 
 /** Opens the current job's sheet from its card's "+" and waits for it to settle. */
 async function openProtollcall(page) {
-  await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open .exp-client-section');
+  await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await page.waitForSelector('.experience-sheet.open .experience-client-section');
   await page.waitForTimeout(450);
 }
 
@@ -980,14 +980,14 @@ test('modality > the sheet stays short: on iPad and Mac too each client folds to
     const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' });
     await openProtollcall(page);
     const r = await page.evaluate(() => {
-      const inner = document.querySelector('.exp-lightbox-inner');
-      const block = inner.querySelector('.exp-client-section').closest('.exp-modal-section');
-      const secs = [...inner.querySelectorAll('.exp-client-section')];
+      const inner = document.querySelector('.experience-sheet-content');
+      const block = inner.querySelector('.experience-client-section').closest('.experience-sheet-section');
+      const secs = [...inner.querySelectorAll('.experience-client-section')];
       return {
-        folded: block.classList.contains('exp-clients-folded'),
-        after: block.previousElementSibling && !!block.previousElementSibling.querySelector('.exp-modal-overview'),
+        folded: block.classList.contains('experience-clients-folded'),
+        after: block.previousElementSibling && !!block.previousElementSibling.querySelector('.experience-sheet-overview'),
         open: secs.filter((s) => getComputedStyle(s.querySelector('ul')).display !== 'none').length,
-        toggles: inner.querySelectorAll('.exp-client-toggle[aria-expanded="false"]').length, n: secs.length,
+        toggles: inner.querySelectorAll('.experience-client-toggle[aria-expanded="false"]').length, n: secs.length,
         heights: inner.scrollHeight / inner.clientHeight,
         sideways: inner.scrollWidth - inner.clientWidth,
       };
@@ -999,13 +999,13 @@ test('modality > the sheet stays short: on iPad and Mac too each client folds to
     assert.ok(r.heights <= most, `${where}: the sheet runs to ${r.heights.toFixed(1)} sheet heights`);
     assert.equal(r.sideways, 0, `${where}: the sheet scrolls sideways`);
     // a click on a row opens that client's story, and only that one
-    const head = page.locator('.exp-lightbox.open .exp-client-section-header').nth(1);
+    const head = page.locator('.experience-sheet.open .experience-client-section-header').nth(1);
     await head.click();
-    const opened = await page.$$eval('.exp-lightbox.open .exp-client-section', (ss) =>
+    const opened = await page.$$eval('.experience-sheet.open .experience-client-section', (ss) =>
       ss.filter((s) => getComputedStyle(s.querySelector('ul')).display !== 'none').map((s) => s.dataset.client));
     assert.deepEqual(opened, ['kasikorn'], `${where}: clicking the second row opened ${opened.join(', ')}`);
     // the row's padding opens it too, not only the header strip
-    const third = page.locator('.exp-lightbox.open .exp-client-section').nth(2);
+    const third = page.locator('.experience-sheet.open .experience-client-section').nth(2);
     await third.scrollIntoViewIfNeeded();
     const box = await third.boundingBox();
     await page.mouse.click(box.x + box.width - 12, box.y + box.height - 10);
@@ -1021,16 +1021,16 @@ test('controls > pop-up button: the 35 client chips are one grey "All Clients" c
     const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' });
     await openProtollcall(page);
     const r = await page.evaluate(() => {
-      const inner = document.querySelector('.exp-lightbox-inner');
-      const sel = inner.querySelector('select.exp-client-select');
+      const inner = document.querySelector('.experience-sheet-content');
+      const sel = inner.querySelector('select.experience-client-select');
       const cs = sel && getComputedStyle(sel), q = sel && sel.getBoundingClientRect();
       return {
-        chips: inner.querySelectorAll('.exp-filter-chip, .exp-client-filter button').length,
-        selects: inner.querySelectorAll('.exp-client-filter select').length,
+        chips: inner.querySelectorAll('.exp-filter-chip, .experience-client-filter button').length,
+        selects: inner.querySelectorAll('.experience-client-filter select').length,
         options: sel && sel.options.length, first: sel && sel.options[0].text, value: sel && sel.value,
         h: q && q.height, font: cs && cs.fontSize, bg: cs && cs.backgroundColor, radius: cs && parseFloat(cs.borderRadius) >= q.height / 2,
         label: sel && sel.getAttribute('aria-label'),
-        count: document.querySelector('[data-exp="protollcall"] .exp-stat-clients').textContent,
+        count: document.querySelector('[data-exp="protollcall"] .experience-stat-clients').textContent,
         sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
@@ -1044,21 +1044,21 @@ test('controls > pop-up button: the 35 client chips are one grey "All Clients" c
       // scrolled into the stories, the capsule sticks under the sheet's top bar
       // (v2.73.0, sheet-title-bar: it used to stick beside the close button),
       // 10px of air above and below it, the full width its own
-      await page.evaluate(() => { const inner = document.querySelector('.exp-lightbox-inner'); inner.scrollTop = inner.querySelector('.exp-client-section[data-client="vietjet"]').offsetTop - 120; });
+      await page.evaluate(() => { const inner = document.querySelector('.experience-sheet-content'); inner.scrollTop = inner.querySelector('.experience-client-section[data-client="vietjet"]').offsetTop - 120; });
       await page.waitForTimeout(150);
       const s = await page.evaluate(() => {
-        const inner = document.querySelector('.exp-lightbox-inner').getBoundingClientRect();
-        const a = document.querySelector('.exp-lightbox .exp-client-select').getBoundingClientRect();
-        const b = document.querySelector('.exp-lightbox .exp-lightbox-close').getBoundingClientRect();
-        const bar = document.querySelector('.exp-lightbox .exp-sheet-bar').getBoundingClientRect();
-        const row = document.querySelector('.exp-lightbox .exp-client-filter').getBoundingClientRect();
+        const inner = document.querySelector('.experience-sheet-content').getBoundingClientRect();
+        const a = document.querySelector('.experience-sheet .experience-client-select').getBoundingClientRect();
+        const b = document.querySelector('.experience-sheet .experience-sheet-close').getBoundingClientRect();
+        const bar = document.querySelector('.experience-sheet .experience-sheet-bar').getBoundingClientRect();
+        const row = document.querySelector('.experience-sheet .experience-client-filter').getBoundingClientRect();
         return { mid: [a.top + a.height / 2 - inner.top, b.top + b.height / 2 - inner.top], under: a.top - bar.bottom, below: row.bottom - a.bottom };
       });
       assert.deepEqual(s.mid, [84, 28], `${where}: the stuck capsule is not under the top bar, or the close button is not 8px from the sheet's edge`);
       assert.deepEqual([s.under, s.below], [10, 10], `${where}: the air around the stuck capsule`);
     }
-    await page.selectOption('.exp-lightbox.open .exp-client-select', 'vietjet');
-    const shown = await page.$$eval('.exp-lightbox.open .exp-client-section', (ss) => ss.filter((s) => s.style.display !== 'none').map((s) => s.dataset.client + (s.classList.contains('is-open') ? ' open' : '')));
+    await page.selectOption('.experience-sheet.open .experience-client-select', 'vietjet');
+    const shown = await page.$$eval('.experience-sheet.open .experience-client-section', (ss) => ss.filter((s) => s.style.display !== 'none').map((s) => s.dataset.client + (s.classList.contains('is-open') ? ' open' : '')));
     assert.deepEqual(shown, ['vietjet open'], `${where}: choosing Thai VietJet Air left ${shown.join(', ')}`);
     assert.deepEqual(errors, []);
     await page.close();
@@ -1066,8 +1066,8 @@ test('controls > pop-up button: the 35 client chips are one grey "All Clients" c
   // opened from a client's project card: that client is already chosen
   const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
   await page.$eval('#portfolio [data-open-exp][data-client="kasikorn"]', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open .exp-client-select');
-  assert.equal(await page.$eval('.exp-lightbox.open .exp-client-select', (s) => s.value), 'kasikorn');
+  await page.waitForSelector('.experience-sheet.open .experience-client-select');
+  assert.equal(await page.$eval('.experience-sheet.open .experience-client-select', (s) => s.value), 'kasikorn');
   await page.close();
 });
 
@@ -1079,7 +1079,7 @@ test('motion > no hint wave is left in the sheet once the chips are gone (chip-h
   assert.equal(css, false, 'a chip-hint animation is still defined');
   await openProtollcall(page);
   await page.waitForTimeout(1200);   // the old wave started 450ms after opening
-  const moved = await page.$$eval('.exp-lightbox.open .exp-client-filter *, .exp-lightbox.open .exp-client-filter', (els) =>
+  const moved = await page.$$eval('.experience-sheet.open .experience-client-filter *, .experience-sheet.open .experience-client-filter', (els) =>
     els.filter((el) => el.classList.contains('hint') || getComputedStyle(el).animationName !== 'none').length);
   assert.equal(moved, 0, 'something in the client picker animates after the sheet opens');
   await page.close();
@@ -1189,13 +1189,13 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
   for (const [where, opts] of [['Mac', MAC], ['iPhone', PHONE]]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => {
-      const icons = [...document.querySelectorAll('.social-links-footer a')].map((a) => a.getBoundingClientRect());
+      const icons = [...document.querySelectorAll('.social-nav-footer a')].map((a) => a.getBoundingClientRect());
       return {
         icons: icons.map((q) => [Math.round(q.width), Math.round(q.height)]),
         pitch: icons.slice(1).map((q, i) => Math.round(q.left - icons[i].left)),
         lines: [...document.querySelectorAll('.footer-contact-link')].map((a) => Math.round(a.getBoundingClientRect().height)),
         // the first glyph stays on the text's edge (2px in, as the icon draws it)
-        glyph: Math.round(document.querySelector('.social-links-footer svg').getBoundingClientRect().left -
+        glyph: Math.round(document.querySelector('.social-nav-footer svg').getBoundingClientRect().left -
           [...document.querySelectorAll('#footer .col-12 > div')].find((d) => d.textContent.trim() === 'Contact').getBoundingClientRect().left),
       };
     });
@@ -1218,7 +1218,7 @@ test('layout > compact height: a phone held sideways gets the phone spacing; oth
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({
       pads: [...new Set(['#resume', '#experience', '#skill', '#certificates', '#services', '#contact'].map((s) => getComputedStyle(document.querySelector(s)).paddingTop))],
-      title: getComputedStyle(document.querySelector('#resume .section-title')).paddingBottom,
+      title: getComputedStyle(document.querySelector('#resume .section-header')).paddingBottom,
       hero: getComputedStyle(document.getElementById('hero')).paddingTop,
       sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }));
@@ -1283,8 +1283,8 @@ test('app icons > one simple mark, the same everywhere: the tab, Home Screen and
 
 test('materials > the business card is frosted glass: 55% white over the blue light, the white rims kept, no glare under the pointer (glass-card-standard-material, closest)', async () => {
   const { page } = await open(MAC);
-  await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
-  const look = () => page.$eval('#biz-card', (el) => {
+  await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
+  const look = () => page.$eval('#business-card', (el) => {
     const s = getComputedStyle(el), b = getComputedStyle(el, '::before');
     return { bg: s.backgroundColor, filter: s.backdropFilter, shadow: s.boxShadow, before: b.content, glare: b.backgroundImage };
   });
@@ -1293,7 +1293,7 @@ test('materials > the business card is frosted glass: 55% white over the blue li
   assert.match(rest.filter, /blur\(18px\).*brightness\(1\.05\)/, 'the backdrop blur');
   assert.match(rest.shadow, /inset/, 'the white inner rims went');
   assert.equal(rest.before, 'none', 'the card still draws a ::before layer (glare or grain)');
-  const box = await page.$eval('#biz-card', (el) => { const r = el.getBoundingClientRect(); return { x: r.left + 40, y: r.top + 40 }; });
+  const box = await page.$eval('#business-card', (el) => { const r = el.getBoundingClientRect(); return { x: r.left + 40, y: r.top + 40 }; });
   await page.mouse.move(box.x, box.y);
   await page.mouse.move(box.x + 5, box.y + 5);
   await page.waitForTimeout(450);
@@ -1314,17 +1314,17 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
     // from the same frame
     await page.clock.install({ time: 0 });
     await page.clock.pauseAt(1000);
-    await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
+    await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(300);
-    const r = await page.$eval('#biz-scene', (el) => { const q = el.getBoundingClientRect(); return { x: q.right - 12, y: q.top + 12 }; });
+    const r = await page.$eval('#business-card-scene', (el) => { const q = el.getBoundingClientRect(); return { x: q.right - 12, y: q.top + 12 }; });
     await page.mouse.move(onCard ? r.x : 20, onCard ? r.y : 20);
     for (let i = 0; i < 30; i++) {
       await page.clock.runFor(100);
       await page.mouse.move((onCard ? r.x : 20) + (i % 2), onCard ? r.y : 20);
     }
     const out = await page.evaluate(() => ({
-      t: document.getElementById('biz-card').style.transform,
-      mail: (() => { const q = document.querySelector('#biz-card a[href^="mailto:"]').getBoundingClientRect(); return [q.left, q.top, q.width, q.height].map((v) => Math.round(v)); })(),
+      t: document.getElementById('business-card').style.transform,
+      mail: (() => { const q = document.querySelector('#business-card a[href^="mailto:"]').getBoundingClientRect(); return [q.left, q.top, q.width, q.height].map((v) => Math.round(v)); })(),
     }));
     await page.close();
     return out;
@@ -1339,16 +1339,16 @@ test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
   for (const [w, cardH] of [[320, 207.2], [375, 206.9], [387, null]]) {
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
-    await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
+    await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
     const r = await page.evaluate(() => {
-      const [mail, tel] = [...document.querySelectorAll('#biz-card .biz-contacts a')];
+      const [mail, tel] = [...document.querySelectorAll('#business-card .business-card-contacts a')];
       const m = mail.getBoundingClientRect(), t = tel.getBoundingClientRect();
       const cx = m.left + 20, cy = m.top + m.height / 2;
       // a finger landing 20px either side of the e-mail's centre still reaches it
       // (the two 44px hit areas meet exactly; the card's layer snaps to whole
       // pixels, so the last pixel at the seam can go either way)
       const reach = [-20, 20].map((dy) => mail.contains(document.elementFromPoint(cx, cy + dy)));
-      return { pitch: t.top - m.top, reach, card: document.getElementById('biz-card').getBoundingClientRect().height, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      return { pitch: t.top - m.top, reach, card: document.getElementById('business-card').getBoundingClientRect().height, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
     assert.ok(Math.abs(r.pitch - 44) < 0.5, `${w}px: e-mail to phone ${r.pitch.toFixed(1)}px apart`);
     assert.deepEqual(r.reach, [true, true], `${w}px: the e-mail's hit area is cut by its neighbours`);
@@ -1361,8 +1361,8 @@ test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44
   for (const [opts, top] of [[PHONE, 164.2], [MAC, 214.4]]) {
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });
     const r = await page.evaluate(() => {
-      const c = document.getElementById('biz-card').getBoundingClientRect();
-      return [...document.querySelectorAll('#biz-card .biz-contacts a')].map((a) => Math.round((a.getBoundingClientRect().top - c.top) * 10) / 10);
+      const c = document.getElementById('business-card').getBoundingClientRect();
+      return [...document.querySelectorAll('#business-card .business-card-contacts a')].map((a) => Math.round((a.getBoundingClientRect().top - c.top) * 10) / 10);
     });
     assert.deepEqual(r, [top, top], `${opts.viewport.width}px: the e-mail and phone moved`);
     await page.close();
@@ -1380,15 +1380,15 @@ test('buttons > title-style capitalisation on every button and link label, and o
   const r = await page.evaluate((textSrc) => {
     const text = eval('(' + textSrc + ')');
     const q = (s) => document.querySelector(s);
-    const sheetLinks = [...document.querySelectorAll('template')].flatMap((t) => [...t.content.querySelectorAll('a.exp-sheet-link')].map(text));
-    const resume = [...document.querySelectorAll('#resume a.resume-exp-link')].map((a) => {
+    const sheetLinks = [...document.querySelectorAll('template')].flatMap((t) => [...t.content.querySelectorAll('a.experience-sheet-link')].map(text));
+    const resume = [...document.querySelectorAll('#resume a.profile-experience-link')].map((a) => {
       const cs = getComputedStyle(a);
-      return { text: text(a), more: a.classList.contains('more'), chev: !!a.querySelector('.chev'), weight: cs.fontWeight, top: Math.round(a.getBoundingClientRect().top), inline: a.getAttribute('style') };
+      return { text: text(a), more: a.classList.contains('more'), chev: !!a.querySelector('.icon-chevron'), weight: cs.fontWeight, top: Math.round(a.getBoundingClientRect().top), inline: a.getAttribute('style') };
     });
     return {
-      hero: text(q('#hero .btn-pill')), all: text(q('[data-proj-all]')), contact: text(q('#contact .cta-pill')), sheetLinks, resume,
+      hero: text(q('#hero .button')), all: text(q('[data-proj-all]')), contact: text(q('#contact .closing-button')), sheetLinks, resume,
       cv: [...document.querySelectorAll('a[download][href$="CV.pdf"]')].map(text),
-      expCta: [...document.querySelectorAll('#experience .exp-card-cta')].map((b) => b.getAttribute('aria-label')),
+      expCta: [...document.querySelectorAll('#experience .experience-card-cta')].map((b) => b.getAttribute('aria-label')),
     };
   }, text.toString());
   assert.equal(r.hero, 'View Projects');
@@ -1428,7 +1428,7 @@ test('writing > FAQ answers speak in the first person; the structured data says 
       return {
         qa: [...document.querySelectorAll('#services .faq details')].map((d) => [text(d.querySelector('summary')), text(d.querySelector('p'))]),
         tel: [...document.querySelectorAll('#services .faq a[href^="tel:"]')].map(lines),
-        name: [...document.querySelectorAll('#services .faq a[href*="linkedin.com"] .nw')].map((n) => [text(n), lines(n)]),
+        name: [...document.querySelectorAll('#services .faq a[href*="linkedin.com"] .nowrap')].map((n) => [text(n), lines(n)]),
         wbr: [...document.querySelectorAll('#services .faq a[href*="linkedin.com"]')].map((a) => a.innerHTML.includes('/in/<wbr>')),
         sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
@@ -1454,9 +1454,9 @@ test('writing > abbreviations are spelled out in the text or carry their full na
       const lines = (el) => new Set([...el.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size;
       const abbr = [...document.querySelectorAll('abbr')];
       const inSheets = [...document.querySelectorAll('template')].flatMap((t) => [...t.content.querySelectorAll('abbr')]);
-      const tts = [...document.querySelectorAll('.profile-bio .nw')].find((n) => /^text-to-speech/.test(n.textContent));
+      const tts = [...document.querySelectorAll('.profile-copy .nowrap')].find((n) => /^text-to-speech/.test(n.textContent));
       return {
-        bio: text(document.querySelector('.profile-bio')),
+        bio: text(document.querySelector('.profile-copy')),
         tts: tts ? lines(tts) : -1,
         story: text(document.querySelector('[data-exp="protollcall"] .exp-card-desc, [data-exp="protollcall"] p')),
         card: text(document.querySelector('[data-exp="protollcall"]')),
@@ -1496,7 +1496,7 @@ test('writing > durations use whole words everywhere: years and months (duration
   const r = await page.evaluate((textSrc) => {
     const text = eval('(' + textSrc + ')');
     return {
-      chips: [...document.querySelectorAll('#experience .exp-duration')].map(text),
+      chips: [...document.querySelectorAll('#experience .experience-duration')].map(text),
       periods: [...document.querySelectorAll('#experience [data-exp="scg"] *')].filter((e) => !e.children.length || e.matches('strong, .exp-period')).map(text).filter((t) => /20\d\d - .* · /.test(t)),
       all: text(document.querySelector('#experience')),
     };
@@ -1513,16 +1513,16 @@ test('writing > durations use whole words everywhere: years and months (duration
 test('typography > at very large text a hyphenated name wraps rather than runs off its card; chips wrap at their spaces (nowrap-release-large-text)', async () => {
   const probe = () => {
     const cs = (s) => { const c = getComputedStyle(document.querySelector(s)); return c.display + ' ' + c.whiteSpaceCollapse + ' ' + c.textWrapMode; };
-    const qa = [...document.querySelectorAll('.nw')].filter((n) => n.getClientRects().length).find((n) => n.textContent === 'Question-Answering');
-    const box = qa.closest('.data-box').getBoundingClientRect();
-    const chips = [...document.querySelectorAll('#skill .skill-tools li, #services .svc-chips li')].filter((li) => li.getClientRects().length);
+    const qa = [...document.querySelectorAll('.nowrap')].filter((n) => n.getClientRects().length).find((n) => n.textContent === 'Question-Answering');
+    const box = qa.closest('.tile').getBoundingClientRect();
+    const chips = [...document.querySelectorAll('#skill .skill-tool-list li, #services .service-chips li')].filter((li) => li.getClientRects().length);
     return {
-      nw: cs('.profile-bio .nw'), svcNw: cs('#services .svc-nw'), skillChip: cs('#skill .skill-tools li'), svcChip: cs('#services .svc-chips li'),
+      nw: cs('.profile-copy .nowrap'), svcNw: cs('#services .service-nowrap'), skillChip: cs('#skill .skill-tool-list li'), svcChip: cs('#services .service-chips li'),
       qaOut: Math.round(qa.getBoundingClientRect().right - box.right),
       // (each chip against its own card: the skill cards sit in a sideways scroller)
       chipsOut: chips.filter((li) => li.getBoundingClientRect().right > li.closest('ul').parentElement.getBoundingClientRect().right + 0.5).length,
       // no punctuation is left outside a no-wrap span, where it could drop to a line of its own
-      loose: [...document.querySelectorAll('.nw, .svc-nw')].filter((n) => n.nextSibling && n.nextSibling.nodeType === 3 && /^[,.;:)]/.test(n.nextSibling.nodeValue)).length,
+      loose: [...document.querySelectorAll('.nowrap, .service-nowrap')].filter((n) => n.nextSibling && n.nextSibling.nodeType === 3 && /^[,.;:)]/.test(n.nextSibling.nodeValue)).length,
     };
   };
   const at = async (width) => {
@@ -1560,11 +1560,11 @@ test('typography > at very large text a hyphenated name wraps rather than runs o
 });
 
 test('layout > phones: an experience card gives its title the full width, and the logo follows the role details (exp-header-stack-phone)', async () => {
-  const probe = () => [...document.querySelectorAll('#experience .data-box[data-exp]')].map((c) => {
+  const probe = () => [...document.querySelectorAll('#experience .tile[data-exp]')].map((c) => {
     const head = c.querySelector(':scope > .d-flex');
     const logo = c.querySelector('.company-logo').getBoundingClientRect();
     const title = head.querySelector('h3').getBoundingClientRect();
-    const chip = c.querySelector('.exp-duration').getBoundingClientRect();
+    const chip = c.querySelector('.experience-duration').getBoundingClientRect();
     const cs = getComputedStyle(c);
     const next = head.nextElementSibling.getBoundingClientRect();
     return {
@@ -1650,13 +1650,13 @@ test('pointing devices > the hero graph does not react to the pointer, with or w
 
 test('motion > the three repeating hints stop at the end of a cycle about 10s after coming into view, and play again on return (hint-loops-finite, closest)', async () => {
   const { page, errors } = await open(MAC);
-  const endless = () => document.querySelector('.hero-scroll-hint').getAnimations({ subtree: true })
+  const endless = () => document.querySelector('.hero-scroll-indicator').getAnimations({ subtree: true })
     .filter((a) => a.effect.getTiming().iterations === Infinity).length;
   await page.waitForFunction(endless, null, { timeout: 5000 });   // loops as before while first in view
   await page.waitForTimeout(10600);
   assert.equal(await page.evaluate(endless), 0, 'the scroll hint still loops without end after 10s');
   // the cycle under way is finished, not cut: it ends on a whole iteration
-  const its = await page.evaluate(() => document.querySelector('.hero-scroll-hint')._capped.map((a) => a.effect.getTiming().iterations));
+  const its = await page.evaluate(() => document.querySelector('.hero-scroll-indicator')._capped.map((a) => a.effect.getTiming().iterations));
   assert.ok(its.length > 0 && its.every((n) => Number.isInteger(n) && n >= 1), `capped at ${its}`);
   // out of view and back: it plays again
   await page.evaluate(() => scrollTo(0, 3000));
@@ -1665,7 +1665,7 @@ test('motion > the three repeating hints stop at the end of a cycle about 10s af
   await page.waitForFunction(endless, null, { timeout: 5000 });
   // the other two hints are under the same cap
   const src = readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8');
-  assert.match(src, /'\.hero-scroll-hint, \.exp-status-active, \.exp-role-spark'/);
+  assert.match(src, /'\.hero-scroll-indicator, \.experience-status-active, \.experience-role-spark'/);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -1673,22 +1673,22 @@ test('motion > the three repeating hints stop at the end of a cycle about 10s af
 test('pointing devices > the arrow on buttons and on cards that open a sheet, the hand only on links, zoom-in on pictures that open full size (cursor-semantics)', async () => {
   const { page } = await open(MAC);
   const cur = (sel) => page.$eval(sel, (el) => getComputedStyle(el).cursor);
-  for (const sel of ['.filter-btn', '#back-to-top', '#services .faq summary', '#experience .data-box[data-exp]', '#experience .exp-card-cta',
-    '#portfolio .work-card', '#portfolio .work-card .card-plus', '.proj-all', '.paddlenav-arrow:not(:disabled)',
-    '.cert-lightbox-close', '.exp-lightbox-close', '[data-cookie-settings]']) {
+  for (const sel of ['.skills-filter-button', '#back-to-top', '#services .faq summary', '#experience .tile[data-exp]', '#experience .experience-card-cta',
+    '#portfolio .project-card', '#portfolio .project-card .card-more-button', '.project-all-button', '.paddlenav-arrow:not(:disabled)',
+    '.cert-lightbox-close', '.experience-sheet-close', '[data-cookie-settings]']) {
     assert.equal(await cur(sel), 'default', `${sel} shows the hand`);
   }
-  for (const sel of ['#hero a.btn-pill', 'a.footer-copy-link', 'a.footer-contact-link', '#contact a.btn-pill']) {
+  for (const sel of ['#hero a.button', 'a.footer-copy-link', 'a.footer-contact-link', '#contact a.button']) {
     assert.equal(await cur(sel), 'pointer', `${sel}: a link keeps the hand`);
   }
   for (const sel of ['#certificates .cert-card', '#certificates button.cert-img', '#certificates .cert-expand-btn',
-    '#portfolio .rf-cards-scroller-item:not(.work-card)', '#portfolio .rf-cards-scroller-item:not(.work-card) .card-plus']) {
+    '#portfolio .rf-cards-scroller-item:not(.project-card)', '#portfolio .rf-cards-scroller-item:not(.project-card) .card-more-button']) {
     assert.equal(await cur(sel), 'zoom-in', `${sel} opens a picture full size`);
   }
   // inside the sheet: the client pop-up button and the folding client names
-  await page.locator('#experience .data-box[data-exp]').first().click({ position: { x: 30, y: 30 } });
-  await page.waitForSelector('.exp-lightbox.open .exp-client-select');
-  for (const sel of ['.exp-lightbox .exp-client-select', '.exp-lightbox .exp-client-toggle']) {
+  await page.locator('#experience .tile[data-exp]').first().click({ position: { x: 30, y: 30 } });
+  await page.waitForSelector('.experience-sheet.open .experience-client-select');
+  for (const sel of ['.experience-sheet .experience-client-select', '.experience-sheet .experience-client-toggle']) {
     assert.equal(await cur(sel), 'default', `${sel} shows the hand`);
   }
   await page.close();
@@ -1701,26 +1701,26 @@ test('focus > a tap or click opens the sheet and the viewer without a ring on th
     return { cls: a.className, outline: getComputedStyle(a).outlineStyle, radius: getComputedStyle(a).borderRadius };
   });
   // an experience card, clicked
-  const card = page.locator('#experience .data-box[data-exp]').first();
+  const card = page.locator('#experience .tile[data-exp]').first();
   await card.click({ position: { x: 30, y: 30 } });
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.waitForSelector('.experience-sheet.open');
   let f = await focus();
-  assert.equal(f.cls, 'exp-lightbox-inner', 'a click put focus on the close button');
+  assert.equal(f.cls, 'experience-sheet-content', 'a click put focus on the close button');
   assert.equal(f.outline, 'none');
   await page.keyboard.press('Tab');
-  assert.equal((await focus()).cls, 'exp-lightbox-close', 'Tab did not reach the close button first');
+  assert.equal((await focus()).cls, 'experience-sheet-close', 'Tab did not reach the close button first');
   await page.keyboard.press('Escape');
-  await page.waitForSelector('.exp-lightbox.open', { state: 'detached', timeout: 3000 }).catch(() => {});
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForSelector('.experience-sheet.open', { state: 'detached', timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   // the same card from the keyboard: the close button has focus (and its ring)
-  await page.locator('#experience .exp-card-cta').first().focus();
+  await page.locator('#experience .experience-card-cta').first().focus();
   await page.keyboard.press('Enter');
-  await page.waitForSelector('.exp-lightbox.open');
-  assert.equal((await focus()).cls, 'exp-lightbox-close', 'a key press did not focus the close button');
+  await page.waitForSelector('.experience-sheet.open');
+  assert.equal((await focus()).cls, 'experience-sheet-close', 'a key press did not focus the close button');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   // a screenshot card, clicked: the viewer takes focus, square and ringless
-  await page.locator('#portfolio .rf-cards-scroller-item:not(.work-card) .project-img').first().click();
+  await page.locator('#portfolio .rf-cards-scroller-item:not(.project-card) .project-media').first().click();
   await page.waitForSelector('.cert-lightbox.open');
   f = await focus();
   assert.match(f.cls, /^cert-lightbox\b/, 'a click put focus on the viewer\'s close button');
@@ -1742,7 +1742,7 @@ test('layout > Back to top steps aside while it would cover another control, and
     const b = document.getElementById('back-to-top');
     const x = b.offsetLeft + b.offsetWidth / 2, y = b.offsetTop + b.offsetHeight / 2;
     return { visible: b.classList.contains('visible'),
-      control: document.elementsFromPoint(x, y).some((el) => el !== b && el.matches('.paddlenav-arrow, .card-plus, .exp-card-cta, .cert-expand-btn, #services .faq summary')) };
+      control: document.elementsFromPoint(x, y).some((el) => el !== b && el.matches('.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary')) };
   });
   // a question lies under the button's place: it stays away
   const q = await at('#services .faq details:nth-of-type(3) summary', 0);
@@ -1861,12 +1861,12 @@ test('layout > the page runs edge to edge on a phone held sideways, and the floa
 
 /** What the sheet's top bar shows right now, measured from the sheet's own edges. */
 const sheetBar = () => {
-  const inner = document.querySelector('.exp-lightbox-inner'), ir = inner.getBoundingClientRect();
-  const bar = inner.querySelector('.exp-sheet-bar');
+  const inner = document.querySelector('.experience-sheet-content'), ir = inner.getBoundingClientRect();
+  const bar = inner.querySelector('.experience-sheet-bar');
   if (!bar) return null;
-  const br = bar.getBoundingClientRect(), c = bar.querySelector('.exp-lightbox-close').getBoundingClientRect();
-  const t = bar.querySelector('.exp-sheet-bar-title'), ts = getComputedStyle(t), back = bar.querySelector('.proj-back');
-  const big = inner.querySelector('.exp-modal-title');
+  const br = bar.getBoundingClientRect(), c = bar.querySelector('.experience-sheet-close').getBoundingClientRect();
+  const t = bar.querySelector('.experience-sheet-bar-title'), ts = getComputedStyle(t), back = bar.querySelector('.proj-back');
+  const big = inner.querySelector('.experience-sheet-headline');
   return {
     h: br.height, edge: [br.left - ir.left, ir.right - br.right], closeTop: Math.round(c.top - ir.top), closeH: c.height,
     stuck: bar.classList.contains('is-stuck'), material: getComputedStyle(bar).backgroundColor,
@@ -1878,7 +1878,7 @@ const sheetBar = () => {
   };
 };
 const sheetScroll = async (page, y) => {
-  await page.evaluate((top) => { document.querySelector('.exp-lightbox-inner').scrollTop = top; }, y);
+  await page.evaluate((top) => { document.querySelector('.experience-sheet-content').scrollTop = top; }, y);
   await page.waitForTimeout(350);
 };
 
@@ -1898,7 +1898,7 @@ test('navigation > the sheet has a top bar: the close button rests where it was,
     const stuck = await page.evaluate(sheetBar);
     assert.deepEqual([stuck.stuck, stuck.closeTop, stuck.material, stuck.shown], [true, 8, 'rgba(255, 255, 255, 0.92)', false], `${where}: just scrolled`);
     // deep in the stories: the compact title shows
-    await page.evaluate(() => { const i = document.querySelector('.exp-lightbox-inner'); i.scrollTop = i.querySelector('.exp-client-section[data-client="netbay"]').offsetTop - 130; });
+    await page.evaluate(() => { const i = document.querySelector('.experience-sheet-content'); i.scrollTop = i.querySelector('.experience-client-section[data-client="netbay"]').offsetTop - 130; });
     await page.waitForTimeout(450);
     const deep = await page.evaluate(sheetBar);
     assert.deepEqual([deep.stuck, deep.closeTop, deep.title, deep.shown], [true, 8, 'Full Stack Developer', true], `${where}: scrolled into the stories`);
@@ -1909,16 +1909,16 @@ test('navigation > the sheet has a top bar: the close button rests where it was,
     await page.keyboard.press('Escape');
     // a project opened from See all: the way back, the title and the close button share the bar
     await page.$eval('[data-proj-all]', (b) => b.click());
-    await page.waitForSelector('.exp-lightbox.open .proj-row');
+    await page.waitForSelector('.experience-sheet.open .proj-row');
     await page.locator('.proj-row', { hasText: 'Sales campaign CRM' }).first().evaluate((r) => r.click());
-    await page.waitForSelector('.exp-sheet-bar .proj-back');
+    await page.waitForSelector('.experience-sheet-bar .proj-back');
     await page.waitForTimeout(450);
     const nested = await page.evaluate(sheetBar);
-    assert.deepEqual(nested.order, ['proj-back', 'exp-sheet-bar-title', 'exp-lightbox-close'].slice(0, 3).map((c, i) => (i === 1 && nested.cut ? 'is-cut' : c)), `${where}: the bar's order`);
+    assert.deepEqual(nested.order, ['proj-back', 'experience-sheet-bar-title', 'experience-sheet-close'].slice(0, 3).map((c, i) => (i === 1 && nested.cut ? 'is-cut' : c)), `${where}: the bar's order`);
     assert.deepEqual([nested.stuck, nested.backTop, nested.closeTop], [true, 8, 8], `${where}: the way back and the close button are not 8px from the edge`);
     // each button answers its own taps (their 44px hit regions do not spread over the bar)
-    const hits = await page.evaluate(() => ['.proj-back', '.exp-lightbox-close'].map((sel) => {
-      const el = document.querySelector('.exp-sheet-bar ' + sel), r = el.getBoundingClientRect();
+    const hits = await page.evaluate(() => ['.proj-back', '.experience-sheet-close'].map((sel) => {
+      const el = document.querySelector('.experience-sheet-bar ' + sel), r = el.getBoundingClientRect();
       return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('button') === el;
     }));
     assert.deepEqual(hits, [true, true], `${where}: a bar button is covered by another's hit region`);
@@ -1949,18 +1949,18 @@ test('gestures > a sheet or a picture is swiped down to close: a short slow pull
   const css = readFileSync(join(ROOT, 'assets/css/style.css'), 'utf8');
   assert.doesNotMatch(css, /\.cert-lightbox-frame\s*\{[^}]*touch-action/, 'a touch-action rule on the frame would stop pinch-zoom');
   const { page, errors } = await open(PHONE);
-  const sheet = () => page.evaluate(() => ({ open: !!document.querySelector('.exp-lightbox.open'), transform: document.querySelector('.exp-lightbox-inner').style.transform, depth: (history.state && history.state.overlay) || 0 }));
+  const sheet = () => page.evaluate(() => ({ open: !!document.querySelector('.experience-sheet.open'), transform: document.querySelector('.experience-sheet-content').style.transform, depth: (history.state && history.state.overlay) || 0 }));
   // the sheet
   await openProtollcall(page);
-  assert.equal(await page.$eval('.exp-lightbox-inner', (el) => getComputedStyle(el).overscrollBehaviorY), 'contain');
+  assert.equal(await page.$eval('.experience-sheet-content', (el) => getComputedStyle(el).overscrollBehaviorY), 'contain');
   await touchDrag(page, 195, 200, 260, { steps: 12, wait: 40 });
   await page.waitForTimeout(700); // the spring back settles
   assert.deepEqual(await sheet(), { open: true, transform: '', depth: 1 }, 'a slow 60px pull did not spring back');
   // scrolled, a downward drag scrolls the sheet and never closes it
-  await page.evaluate(() => { document.querySelector('.exp-lightbox-inner').scrollTop = 600; });
+  await page.evaluate(() => { document.querySelector('.experience-sheet-content').scrollTop = 600; });
   await touchDrag(page, 195, 300, 600);
   assert.equal((await sheet()).open, true, 'a drag in a scrolled sheet closed it');
-  await page.evaluate(() => { document.querySelector('.exp-lightbox-inner').scrollTop = 0; });
+  await page.evaluate(() => { document.querySelector('.experience-sheet-content').scrollTop = 0; });
   await page.waitForTimeout(200);
   // pinch-zoomed in: the drag moves around the zoomed page
   await page.evaluate(() => Object.defineProperty(window.visualViewport, 'scale', { configurable: true, get: () => 2 }));
@@ -1968,10 +1968,10 @@ test('gestures > a sheet or a picture is swiped down to close: a short slow pull
   assert.equal((await sheet()).open, true, 'a drag while zoomed in closed the sheet');
   await page.evaluate(() => { delete window.visualViewport.scale; });
   await touchDrag(page, 195, 200, 500);
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open') && !(history.state && history.state.overlay));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open') && !(history.state && history.state.overlay));
   // a picture
   const viewer = () => page.evaluate(() => ({ open: !!document.querySelector('.cert-lightbox.open'), transform: document.querySelector('.cert-lightbox-frame').style.transform }));
-  await page.$eval('#images-list .cert-card', (c) => c.click());
+  await page.$eval('#certificate-grid .cert-card', (c) => c.click());
   await page.waitForSelector('.cert-lightbox.open');
   await page.waitForTimeout(600);
   await touchDrag(page, 195, 400, 460, { steps: 12, wait: 40 });
@@ -2000,24 +2000,24 @@ test('modality > a screenshot opened from the See all list is the only thing ope
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' });
     await page.$eval('[data-proj-all]', (b) => b.click());
-    await page.waitForSelector('.exp-lightbox.open .proj-row');
+    await page.waitForSelector('.experience-sheet.open .proj-row');
     // the row brought into view first, so the click itself scrolls nothing
     await page.locator('.proj-row', { hasText: 'Classroom' }).evaluate((r) => r.scrollIntoView({ block: 'center' }));
-    const at = await page.$eval('.exp-lightbox-inner', (el) => el.scrollTop);
+    const at = await page.$eval('.experience-sheet-content', (el) => el.scrollTop);
     assert.ok(at > 300, `${where}: the row is not far down the list`);
     await page.locator('.proj-row', { hasText: 'Classroom' }).click();
     await page.waitForSelector('.cert-lightbox.open');
     await page.waitForTimeout(300);
     const one = await page.evaluate(() => ({
-      list: !!document.querySelector('.exp-lightbox.open'),
-      closeButtons: [...document.querySelectorAll('.exp-lightbox-close, .cert-lightbox-close')].filter((b) => b.checkVisibility({ visibilityProperty: true })).length,
+      list: !!document.querySelector('.experience-sheet.open'),
+      closeButtons: [...document.querySelectorAll('.experience-sheet-close, .cert-lightbox-close')].filter((b) => b.checkVisibility({ visibilityProperty: true })).length,
       depth: history.state && history.state.overlay,
     }));
     assert.deepEqual(one, { list: false, closeButtons: 1, depth: 1 }, `${where}: the list is still open under the picture`);
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open') && !!document.querySelector('.exp-lightbox.open .proj-row'));
+    await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open') && !!document.querySelector('.experience-sheet.open .proj-row'));
     await page.waitForTimeout(200);
-    const back = await page.evaluate(() => ({ top: document.querySelector('.exp-lightbox-inner').scrollTop, focus: document.activeElement.textContent, depth: history.state && history.state.overlay,
+    const back = await page.evaluate(() => ({ top: document.querySelector('.experience-sheet-content').scrollTop, focus: document.activeElement.textContent, depth: history.state && history.state.overlay,
       taps: getComputedStyle(document.querySelector('.cert-lightbox')).pointerEvents }));
     assert.equal(back.top, at, `${where}: the list did not come back where it was`);
     assert.match(back.focus, /Classroom/, `${where}: not back on the row`);
@@ -2026,9 +2026,9 @@ test('modality > a screenshot opened from the See all list is the only thing ope
     await page.locator('.proj-row', { hasText: 'Classroom' }).click();
     await page.waitForSelector('.cert-lightbox.open');
     await page.goBack();
-    await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open') && !!document.querySelector('.exp-lightbox.open .proj-row'));
-    await page.click('.exp-lightbox .exp-lightbox-close');
-    await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open') && !(history.state && history.state.overlay));
+    await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open') && !!document.querySelector('.experience-sheet.open .proj-row'));
+    await page.click('.experience-sheet .experience-sheet-close');
+    await page.waitForFunction(() => !document.querySelector('.experience-sheet.open') && !(history.state && history.state.overlay));
     assert.deepEqual(errors, []);
     await page.close();
   }
@@ -2036,7 +2036,7 @@ test('modality > a screenshot opened from the See all list is the only thing ope
 
 test('feedback > back in the See all list, the row you came from is filled light grey edge to edge; a keyboard return shows only the blue focus fill (see-all-return-highlight)', async () => {
   const fill = () => {
-    const rows = [...document.querySelectorAll('.exp-lightbox .proj-row.is-selected')];
+    const rows = [...document.querySelectorAll('.experience-sheet .proj-row.is-selected')];
     if (rows.length !== 1) return { marked: rows.length };
     const li = rows[0].closest('li'), r = li.getBoundingClientRect(), box = li.parentNode.getBoundingClientRect(), cs = getComputedStyle(li);
     return { marked: 1, name: rows[0].querySelector('.proj-name').textContent, bg: cs.backgroundColor, edge: [r.left - box.left, box.right - r.right],
@@ -2046,13 +2046,13 @@ test('feedback > back in the See all list, the row you came from is filled light
     const { page, errors } = await open({ ...opts, reducedMotion: 'reduce' });
     const tap = (loc) => (opts.hasTouch ? loc.tap() : loc.click());
     await tap(page.locator('[data-proj-all]'));
-    await page.waitForSelector('.exp-lightbox.open .proj-row');
+    await page.waitForSelector('.experience-sheet.open .proj-row');
     assert.equal(await page.locator('.proj-row.is-selected').count(), 0, `${where}: a row is marked before any was opened`);
     await tap(page.locator('.proj-row', { hasText: 'Sales campaign CRM' }).first());
     await page.waitForSelector('.proj-back');
     await page.waitForTimeout(300);
     await tap(page.locator('.proj-back'));
-    await page.waitForSelector('.exp-lightbox.open .proj-row.is-selected');
+    await page.waitForSelector('.experience-sheet.open .proj-row.is-selected');
     await page.waitForTimeout(300);
     const f = await page.evaluate(fill);
     assert.deepEqual([f.marked, f.name, f.ring], [1, 'Sales campaign CRM', false], `${where}: the row that was opened`);
@@ -2068,7 +2068,7 @@ test('feedback > back in the See all list, the row you came from is filled light
       // by keyboard: only the blue focus fill, no grey under it
       await page.keyboard.press('Enter');
     }
-    await page.waitForSelector('.exp-lightbox.open .proj-row.is-selected');
+    await page.waitForSelector('.experience-sheet.open .proj-row.is-selected');
     await page.waitForTimeout(300);
     const g = await page.evaluate(fill);
     assert.deepEqual([g.marked, g.name], [1, 'Chatbot and LINE images'], `${where}: the mark did not move to the row opened last`);

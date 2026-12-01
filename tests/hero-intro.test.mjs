@@ -67,7 +67,7 @@ const over = (page) => page.waitForFunction(() => window.__intro.last !== null &
 const inkOverCopy = () => {
   const c = document.getElementById('hero-net'), hero = document.getElementById('hero');
   if (!c.width) return 0;
-  const hr = hero.getBoundingClientRect(), r = document.querySelector('.hero-copy').getBoundingClientRect(), k = c.width / hr.width;
+  const hr = hero.getBoundingClientRect(), r = document.querySelector('.hero-content').getBoundingClientRect(), k = c.width / hr.width;
   const d = c.getContext('2d').getImageData(Math.round((r.left - hr.left) * k), Math.round((r.top - hr.top) * k),
     Math.round(r.width * k), Math.round(r.height * k)).data;
   let n = 0;
@@ -124,8 +124,8 @@ test('during the opening the name, role line and buttons are there and usable, a
             const seen = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (+getComputedStyle(e).opacity < 0.99 || getComputedStyle(e).visibility === 'hidden') return false; return true; };
             const hit = (el) => { const r = el.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (t === el || el.contains(t)); };
             const q = (s) => document.querySelector('#hero ' + s);
-            return { name: seen(q('.hero-name')), role: seen(q('.hero-role')), typed: q('.typed').textContent.length > 0,
-              projects: seen(q('.btn-pill')) && hit(q('.btn-pill')), cv: seen(q('.more')) && hit(q('.more')), live: window.__intro.frames > 0 && performance.now() - window.__intro.last < 300 };
+            return { name: seen(q('.hero-headline')), role: seen(q('.hero-subhead')), typed: q('.typed').textContent.length > 0,
+              projects: seen(q('.button')) && hit(q('.button')), cv: seen(q('.more')) && hit(q('.more')), live: window.__intro.frames > 0 && performance.now() - window.__intro.last < 300 };
           });
           assert.deepEqual(copy, { name: true, role: true, typed: true, projects: true, cv: true, live: true }, `${where} seed ${seed}: the copy 1.7 s in`);
         }
@@ -177,7 +177,7 @@ test('a scroll, a tap, a click or a key skips the opening to the graph', async (
     scroll: (page) => page.evaluate(() => window.scrollTo(0, 40)),
     tap: (page) => page.touchscreen.tap(195, 700),
     swipe: (page) => page.evaluate(() => window.dispatchEvent(new Event('touchstart'))),
-    button: (page) => page.click('#hero .btn-pill'),
+    button: (page) => page.click('#hero .button'),
   };
   for (const [where, opts, kinds] of [['Mac', MAC, ['wheel', 'click', 'key', 'scroll', 'button']], ['iPhone', PHONE, ['tap', 'swipe', 'scroll']]]) {
     for (const kind of kinds) {

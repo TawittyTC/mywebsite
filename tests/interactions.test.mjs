@@ -13,18 +13,18 @@ test('experience modal: opens from a card, filters by client, closes with Escape
   await page.evaluate(() => document.getElementById('experience').scrollIntoView());
   await page.waitForSelector('[data-exp="protollcall"]');
   await page.click('[data-exp="protollcall"]');
-  await page.waitForSelector('.exp-lightbox.open');
-  await page.waitForSelector('.exp-lightbox .exp-client-select');
+  await page.waitForSelector('.experience-sheet.open');
+  await page.waitForSelector('.experience-sheet .experience-client-select');
   // pick a specific client from the pop-up button → other client sections hide
-  const chosen = await page.$$eval('.exp-lightbox .exp-client-select option', (os) =>
+  const chosen = await page.$$eval('.experience-sheet .experience-client-select option', (os) =>
     os.map((o) => o.value).find((v) => v !== 'all' && v !== 'general'));
   assert.ok(chosen, 'no clients in the pop-up button');
-  await page.selectOption('.exp-lightbox .exp-client-select', chosen);
-  const shown = await page.$$eval('.exp-lightbox .exp-client-section', (ss) =>
+  await page.selectOption('.experience-sheet .experience-client-select', chosen);
+  const shown = await page.$$eval('.experience-sheet .experience-client-section', (ss) =>
     ss.filter((s) => s.style.display !== 'none').map((s) => s.dataset.client));
   assert.deepEqual(shown, [chosen], 'choosing a client did not filter the client sections');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   await page.waitForFunction(() => document.body.style.overflow === '');
   await page.close();
 });
@@ -34,9 +34,9 @@ test('client work leads Projects, and every card shows without a filter row', as
   const state = await page.evaluate(() => {
     const items = [...document.querySelectorAll('#portfolio .rf-cards-scroller-item')];
     return {
-      filters: document.querySelectorAll('#portfolio .filter-btn').length,
+      filters: document.querySelectorAll('#portfolio .skills-filter-button').length,
       hidden: items.filter((i) => getComputedStyle(i).display === 'none').length,
-      firstIsWork: items[0].classList.contains('work-card'),
+      firstIsWork: items[0].classList.contains('project-card'),
       total: items.length,
     };
   });
@@ -51,13 +51,13 @@ test('every project card opens something real, and work comes before the student
   const state = await page.evaluate(() => {
     const items = [...document.querySelectorAll('#scroller > .rf-cards-scroller-item')];
     const dead = items.filter((c) => {
-      if (!c.dataset.openExp) return !c.querySelector('.project-img img');
+      if (!c.dataset.openExp) return !c.querySelector('.project-media img');
       const t = document.getElementById('exp-' + c.dataset.openExp);
       if (!t) return true;
       const k = c.dataset.client;
-      return !!k && !t.content.querySelector(`.exp-client-select option[value="${k}"], .exp-client-section[data-client="${k}"]`);
+      return !!k && !t.content.querySelector(`.experience-client-select option[value="${k}"], .experience-client-section[data-client="${k}"]`);
     }).map((c) => c.querySelector('h3').textContent);
-    const shots = items.map((c) => !!c.querySelector('.project-img'));
+    const shots = items.map((c) => !!c.querySelector('.project-media'));
     const firstShot = shots.indexOf(true);
     return {
       dead,
@@ -65,53 +65,53 @@ test('every project card opens something real, and work comes before the student
       // a hyphenated name may stay only inside a no-wrap span
       hyphenated: [...document.querySelectorAll('#portfolio h3')].map((h) => {
         const c = h.cloneNode(true);
-        c.querySelectorAll('.nw').forEach((n) => n.remove());
+        c.querySelectorAll('.nowrap').forEach((n) => n.remove());
         return c.textContent;
       }).filter((t) => /\w-\w/.test(t)),
     };
   });
   assert.deepEqual(state.dead, [], 'a card whose + opens nothing, or a sheet without that client or project');
   assert.equal(state.workAfterShots, 0, 'standouts first: the student screenshot cards close the row');
-  assert.deepEqual(state.hyphenated, [], 'a card title can break at a hyphen; reword it or wrap it in <span class="nw">');
+  assert.deepEqual(state.hyphenated, [], 'a card title can break at a hyphen; reword it or wrap it in <span class="nowrap">');
   await page.close();
 });
 
 test('an SCG card opens the SCG sheet on its own project', async () => {
   const { page } = await ctx.openPage();
   const want = await page.$eval('#scroller [data-open-exp="scg"][data-client="scg-familyday"]', (c) => c.dataset.client);
-  await page.$eval('#scroller [data-client="scg-familyday"] .card-plus', (b) => b.click());
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.$eval('#scroller [data-client="scg-familyday"] .card-more-button', (b) => b.click());
+  await page.waitForSelector('.experience-sheet.open');
   await page.waitForTimeout(100);
   const top = await page.evaluate(() => {
-    const inner = document.querySelector('.exp-lightbox-inner');
+    const inner = document.querySelector('.experience-sheet-content');
     // the sheet's top bar covers its top edge: the project starts below it
-    const bar = inner.querySelector('.exp-sheet-bar');
+    const bar = inner.querySelector('.experience-sheet-bar');
     const edge = bar ? bar.getBoundingClientRect().bottom : inner.getBoundingClientRect().top;
-    const sec = [...inner.querySelectorAll('.exp-client-section')].find((s) => s.getBoundingClientRect().bottom > edge + 20);
+    const sec = [...inner.querySelectorAll('.experience-client-section')].find((s) => s.getBoundingClientRect().bottom > edge + 20);
     return sec && sec.dataset.client;
   });
   assert.equal(top, want, 'the SCG sheet did not open on the card\'s project');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   await page.close();
 });
 
 test('a client-work card opens its story in the experience sheet, on that client', async () => {
   const { page } = await ctx.openPage();
-  const want = await page.$eval('#portfolio .work-card[data-client]', (c) => c.dataset.client);
-  await page.$eval('#portfolio .work-card[data-client]', (c) => { c.scrollIntoView({ block: 'center' }); c.click(); });
-  await page.waitForSelector('.exp-lightbox.open');
+  const want = await page.$eval('#portfolio .project-card[data-client]', (c) => c.dataset.client);
+  await page.$eval('#portfolio .project-card[data-client]', (c) => { c.scrollIntoView({ block: 'center' }); c.click(); });
+  await page.waitForSelector('.experience-sheet.open');
   const sheet = await page.evaluate(() => {
-    const inner = document.querySelector('.exp-lightbox-inner');
-    const select = inner.querySelector('.exp-client-select');
-    const shown = [...inner.querySelectorAll('.exp-client-section')].filter((s) => s.style.display !== 'none');
+    const inner = document.querySelector('.experience-sheet-content');
+    const select = inner.querySelector('.experience-client-select');
+    const shown = [...inner.querySelectorAll('.experience-client-section')].filter((s) => s.style.display !== 'none');
     return { chosen: select && select.value, shown: [...new Set(shown.map((s) => s.dataset.client))] };
   });
   // the pop-up button shows the client it was opened on (it says so itself)
   assert.equal(sheet.chosen, want, 'the sheet did not open on the card\'s client');
   assert.deepEqual(sheet.shown, [want], 'other clients are still listed');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   await page.close();
 });
 
@@ -121,11 +121,11 @@ test('every project card shows its client\'s logo, a picture or its drawing, pho
   for (const width of [320, 390, 1440]) {
     const { page } = await ctx.openPage({ viewport: { width, height: 900 }, isMobile: width < 800, hasTouch: width < 800 });
     const bare = await page.$$eval('#scroller > .rf-cards-scroller-item', (cards) => cards.filter((c) => {
-      const v = c.querySelector('.work-logo img') || c.querySelector('.work-icon svg, .project-img img');
+      const v = c.querySelector('.project-card-logo img') || c.querySelector('.project-card-icon svg, .project-media img');
       const r = v && v.getBoundingClientRect();
       // a logo is sized by its shape: a square mark is narrower than a wordmark
-      const min = v && v.closest('.work-logo') ? 64 : 100;
-      return !r || r.width < min || r.height < 12 || getComputedStyle(v.closest('.work-logo, .work-icon, .project-img')).display === 'none';
+      const min = v && v.closest('.project-card-logo') ? 64 : 100;
+      return !r || r.width < min || r.height < 12 || getComputedStyle(v.closest('.project-card-logo, .project-card-icon, .project-media')).display === 'none';
     }).map((c) => c.querySelector('h3').textContent));
     assert.deepEqual(bare, [], `${width}px: a card with no visual, or one too small to see`);
     await page.close();
@@ -137,10 +137,10 @@ test('"See all" lists every project; a row opens it in the sheet and Back return
   const total = await page.$$eval('#scroller > .rf-cards-scroller-item', (c) => c.length);
   assert.match(await page.textContent('[data-proj-all]'), new RegExp(`See All ${total} Projects`));
   await page.$eval('[data-proj-all]', (b) => { b.scrollIntoView({ block: 'center' }); b.click(); });
-  await page.waitForSelector('.exp-lightbox.open .proj-row');
+  await page.waitForSelector('.experience-sheet.open .proj-row');
   // grouped by company, as SCG is: "Vehicle sales CRM" under "Inchcape Thailand";
   // every card once, its name in the row and its company as the heading
-  const rows = await page.$$eval('.exp-lightbox .proj-row', (rs) => rs.map((r) => ({
+  const rows = await page.$$eval('.experience-sheet .proj-row', (rs) => rs.map((r) => ({
     i: Number(r.dataset.i), name: r.querySelector('.proj-name').textContent,
     group: r.closest('.proj-group').querySelector('h3').textContent })));
   const cards = await page.$$eval('#scroller > .rf-cards-scroller-item', (n) => n.map((c) => ({
@@ -155,25 +155,25 @@ test('"See all" lists every project; a row opens it in the sheet and Back return
   const row = page.locator('.proj-group', { has: page.locator('h3', { hasText: 'Kasikorn' }) })
     .locator('.proj-row', { hasText: 'Sales campaign CRM' });
   // tapped where it is (a Playwright click would first scroll the sheet to suit itself)
-  await page.evaluate(() => { document.querySelector('.exp-lightbox-inner').scrollTop = 300; });
+  await page.evaluate(() => { document.querySelector('.experience-sheet-content').scrollTop = 300; });
   await row.evaluate((r) => r.click());
   await page.waitForSelector('.proj-back');
-  const opened = await page.evaluate(() => document.querySelector('.exp-lightbox .exp-client-select')?.value);
+  const opened = await page.evaluate(() => document.querySelector('.experience-sheet .experience-client-select')?.value);
   assert.equal(opened, 'kasikorn', 'the row did not open its own client');
   // it lands on that client's story, clear of the "All projects" pill
   await page.waitForTimeout(700);
   const land = await page.evaluate(() => {
-    const inner = document.querySelector('.exp-lightbox-inner');
+    const inner = document.querySelector('.experience-sheet-content');
     const top = (el) => el.getBoundingClientRect().top - inner.getBoundingClientRect().top;
     const pill = document.querySelector('.proj-back');
-    return { story: top(document.querySelector('.exp-client-section[data-client="kasikorn"]')),
+    return { story: top(document.querySelector('.experience-client-section[data-client="kasikorn"]')),
       pill: top(pill) + pill.offsetHeight, height: inner.clientHeight };
   });
   assert.ok(land.story >= land.pill && land.story < land.height / 3,
     `the client's story sits at ${Math.round(land.story)} of ${land.height}px (pill ends at ${Math.round(land.pill)})`);
   await page.goBack();
-  await page.waitForFunction(() => document.querySelector('.exp-lightbox.open .proj-row') && !document.querySelector('.proj-back'));
-  const back = await page.evaluate(() => ({ top: document.querySelector('.exp-lightbox-inner').scrollTop,
+  await page.waitForFunction(() => document.querySelector('.experience-sheet.open .proj-row') && !document.querySelector('.proj-back'));
+  const back = await page.evaluate(() => ({ top: document.querySelector('.experience-sheet-content').scrollTop,
     focus: document.activeElement.closest('.proj-group')?.querySelector('h3').textContent }));
   assert.equal(back.top, 300, 'the list did not come back where it was');
   assert.match(back.focus, /Kasikorn/, 'focus did not return to the row');
@@ -183,21 +183,21 @@ test('"See all" lists every project; a row opens it in the sheet and Back return
   await page.waitForSelector('.cert-lightbox.open');
   assert.ok(await page.evaluate(() => !!document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('.cert-lightbox')),
     'the screenshot opened under the list');
-  assert.ok(await page.evaluate(() => !document.querySelector('.exp-lightbox.open') && history.state && history.state.overlay === 1),
+  assert.ok(await page.evaluate(() => !document.querySelector('.experience-sheet.open') && history.state && history.state.overlay === 1),
     'the list stayed open under the picture');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
-  await page.waitForFunction(() => !!document.querySelector('.exp-lightbox.open .proj-row') && history.state && history.state.overlay === 1);
-  const again = await page.evaluate(() => ({ top: document.querySelector('.exp-lightbox-inner').scrollTop,
+  await page.waitForFunction(() => !!document.querySelector('.experience-sheet.open .proj-row') && history.state && history.state.overlay === 1);
+  const again = await page.evaluate(() => ({ top: document.querySelector('.experience-sheet-content').scrollTop,
     focus: document.activeElement.classList.contains('proj-row') ? document.activeElement.textContent : '' }));
   assert.equal(again.top, 300, 'the list did not come back where it was');
   assert.match(again.focus, /Classroom/, 'focus did not return to the screenshot row');
   // a new project, then the X: both history steps are taken back off
   await page.locator('.proj-group', { has: page.locator('h3', { hasText: 'Genius Track' }) }).locator('.proj-row').click();
   await page.waitForSelector('.proj-back');
-  assert.match(await page.textContent('.exp-lightbox .exp-modal-title'), /Genius Track/);
-  await page.click('.exp-lightbox-close');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open') && history.state === null);
+  assert.match(await page.textContent('.experience-sheet .experience-sheet-headline'), /Genius Track/);
+  await page.click('.experience-sheet-close');
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open') && history.state === null);
   await page.close();
 });
 
@@ -208,16 +208,16 @@ test('Back closes an open sheet or picture instead of leaving the site', async (
   await page.goto(site, { waitUntil: 'load' });
   await page.waitForFunction(styled, null, { timeout: 8000 });
   // certificate viewer: Back closes it and stays on the page
-  await page.$eval('#images-list .cert-card', (c) => c.click());
+  await page.$eval('#certificate-grid .cert-card', (c) => c.click());
   await page.waitForSelector('.cert-lightbox.open');
   await page.goBack();
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
   assert.equal(page.url(), site, 'Back left the site with the certificate open');
   // experience sheet closed by its X leaves no stray history entry: Back now leaves
-  await page.$eval('#experience .data-box[data-exp]', (c) => c.click());
-  await page.waitForSelector('.exp-lightbox.open');
-  await page.click('.exp-lightbox-close');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open') && history.state === null);
+  await page.$eval('#experience .tile[data-exp]', (c) => c.click());
+  await page.waitForSelector('.experience-sheet.open');
+  await page.click('.experience-sheet-close');
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open') && history.state === null);
   await page.goBack();
   await page.waitForURL(/robots\.txt$/);
   await page.close();
@@ -257,7 +257,7 @@ test('footer: live year, employment duration, labelled social + contact links', 
   const { page } = await ctx.openPage();
   assert.equal(await page.textContent('#current-year'), String(new Date().getFullYear()));
   assert.ok((await page.textContent('#protollcall-duration')).trim().length > 0, 'duration empty');
-  const social = await page.$$eval('.social-links-footer a', (as) =>
+  const social = await page.$$eval('.social-nav-footer a', (as) =>
     as.map((a) => ({ href: a.href, label: a.getAttribute('aria-label') || '' }))
   );
   assert.ok(social.length >= 3, 'social links missing');
@@ -273,8 +273,8 @@ test('footer: live year, employment duration, labelled social + contact links', 
 test('certificate lightbox also closes on backdrop click', async () => {
   const { page } = await ctx.openPage();
   await page.evaluate(() => document.getElementById('certificates').scrollIntoView());
-  await page.waitForSelector('#images-list .cert-card');
-  await page.click('#images-list .cert-card');
+  await page.waitForSelector('#certificate-grid .cert-card');
+  await page.click('#certificate-grid .cert-card');
   await page.waitForSelector('.cert-lightbox.open');
   await page.click('.cert-lightbox', { position: { x: 8, y: 8 } });
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
@@ -346,7 +346,7 @@ test('mouse sweep across the hero: nodes repel, no errors', async () => {
 test('name ink follows the nodes (CSS vars driven and changing)', async () => {
   const { page } = await ctx.openPage();
   await page.waitForTimeout(3000);
-  const read = () => page.$eval('#hero .hero-name', (el) => ({
+  const read = () => page.$eval('#hero .hero-headline', (el) => ({
     x: el.style.getPropertyValue('--ink-x'),
     c: el.style.getPropertyValue('--ink-c'),
   }));

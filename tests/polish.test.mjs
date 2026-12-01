@@ -17,7 +17,7 @@ test('the typed role line says "an" before a vowel and "a" before a consonant', 
   const seen = { vowel: false, consonant: false };
   const wrong = [];
   for (let i = 0; i < 220 && !(seen.vowel && seen.consonant); i++) {
-    const line = (await page.$eval('#hero .hero-role > [aria-hidden]', (el) => el.textContent)).replace(/\s+/g, ' ').trim();
+    const line = (await page.$eval('#hero .hero-subhead > [aria-hidden]', (el) => el.textContent)).replace(/\s+/g, ' ').trim();
     const m = line.match(/^I'm (an?) (\S.*)$/);
     if (m) {
       const vowel = /^[aeiou]/i.test(m[2]);
@@ -54,7 +54,7 @@ test('an Experience card enters once, without blinking, and lifts under the poin
   const { page } = await ctx.openPage();
   // scroll the first card in at a steady pace and read its opacity every frame
   const opacities = await page.evaluate(async () => {
-    const card = document.querySelector('#experience .data-box[data-exp]');
+    const card = document.querySelector('#experience .tile[data-exp]');
     const top = card.getBoundingClientRect().top + scrollY;
     const out = [];
     let y = top - innerHeight - 200;
@@ -84,7 +84,7 @@ test('an Experience card enters once, without blinking, and lifts under the poin
   assert.doesNotMatch(html, /card-enter/, 'the keyframe entrance must not come back beside the scroll scrub');
 
   // the lift: same values as a Projects card
-  const card = page.locator('#experience .data-box[data-exp]').first();
+  const card = page.locator('#experience .tile[data-exp]').first();
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
   await card.hover({ position: { x: 300, y: 60 } });
@@ -96,7 +96,7 @@ test('an Experience card enters once, without blinking, and lifts under the poin
 });
 
 test('on a touch screen a tapped Experience card does not stay raised', async () => {
-  const sel = '#experience .data-box[data-exp]';
+  const sel = '#experience .tile[data-exp]';
   // Touch browsers leave :hover on the last tapped element. The emulation does not, so the state
   // is forced; the pointer run shows that the forced state does lift the card where it should.
   const hovered = async (page) => {
@@ -126,9 +126,9 @@ test('on a touch screen a tapped Experience card does not stay raised', async ()
   assert.ok(flat(stuck.t), `on touch a card left in :hover is transformed: ${stuck.t}`);
   // and a real tap opens the sheet and leaves the card flat
   await page.tap(`${sel} h3`);
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.waitForSelector('.experience-sheet.open');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   await page.waitForTimeout(500);
   const t = await page.$eval(sel, (el) => getComputedStyle(el).transform);
   assert.ok(flat(t), `the card is left transformed after a tap: ${t}`);
@@ -139,9 +139,9 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
   assert.doesNotMatch(html, /logo\.clearbit\.com/, 'the retired Clearbit logo service must not be linked');
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const { page, failed } = await ctx.openPage({ viewport, reducedMotion: 'reduce' });
-    await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-    await page.waitForSelector('.exp-lightbox.open');
-    const rows = await page.$$eval('.exp-lightbox .exp-client-section-header', async (heads) => {
+    await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+    await page.waitForSelector('.experience-sheet.open');
+    const rows = await page.$$eval('.experience-sheet .experience-client-section-header', async (heads) => {
       const out = [];
       for (const head of heads) {
         const im = head.querySelector('img');
@@ -149,14 +149,14 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
         im.loading = 'eager';
         try { await im.decode(); } catch (e) { /* reported below */ }
         const name = head.querySelector('h3').getBoundingClientRect();
-        const tag = head.querySelector('.exp-client-tag').getBoundingClientRect();
+        const tag = head.querySelector('.experience-client-tag').getBoundingClientRect();
         const box = im.getBoundingClientRect();
         // what the row would be without its logo: does the tag still share the name's row?
         im.style.display = 'none';
-        const bare = head.querySelector('.exp-client-tag').getBoundingClientRect().top < head.querySelector('h3').getBoundingClientRect().bottom;
+        const bare = head.querySelector('.experience-client-tag').getBoundingClientRect().top < head.querySelector('h3').getBoundingClientRect().bottom;
         im.style.display = '';
         out.push({
-          client: head.closest('.exp-client-section').dataset.client, src: im.getAttribute('src'),
+          client: head.closest('.experience-client-section').dataset.client, src: im.getAttribute('src'),
           attrs: [im.getAttribute('width'), im.getAttribute('height')], natural: im.naturalWidth,
           h: box.height, w: im.naturalHeight ? box.height * im.naturalWidth / im.naturalHeight : 0,
           above: box.bottom <= name.top + 0.5, nameAtEdge: Math.abs(name.left - box.left) < 1,
@@ -172,8 +172,8 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
     });
     assert.equal(rows.length, 31, 'expected the 31 client logos');
     // every client whose logo the site has shows it; three have no file anywhere
-    const bare = await page.$$eval('.exp-lightbox .exp-client-section', (secs) => secs
-      .filter((sec) => !sec.querySelector('.exp-client-section-header img')).map((sec) => sec.dataset.client).sort());
+    const bare = await page.$$eval('.experience-sheet .experience-client-section', (secs) => secs
+      .filter((sec) => !sec.querySelector('.experience-client-section-header img')).map((sec) => sec.dataset.client).sort());
     assert.deepEqual(bare, ['ame', 'maneydaeng', 'merich24'], 'only the clients with no logo file go without one');
     for (const l of rows) {
       const at = `${l.client} at ${viewport.width}px`;
@@ -199,9 +199,9 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
 
   // on a dark forced-colours canvas a multiplied picture is all black: the blend is switched off
   const dark = await ctx.openPage({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' });
-  await dark.page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await dark.page.waitForSelector('.exp-lightbox.open');
-  const blends = await dark.page.$$eval('.exp-lightbox .exp-client-section-header img', (imgs) => ({
+  await dark.page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await dark.page.waitForSelector('.experience-sheet.open');
+  const blends = await dark.page.$$eval('.experience-sheet .experience-client-section-header img', (imgs) => ({
     forced: matchMedia('(forced-colors: active)').matches, modes: [...new Set(imgs.map((im) => getComputedStyle(im).mixBlendMode))],
   }));
   assert.ok(blends.forced, 'this run should be in forced colours');
@@ -250,8 +250,8 @@ test('the certificate grid draws small copies; the viewer opens at full size and
   }
   // (no service worker here: it would answer the original from its cache and skip the delay below)
   const { page, failed } = await ctx.openPage({ serviceWorkers: 'block' });
-  await page.$eval('#images-list', (el) => el.scrollIntoView());
-  const tiles = await page.$$eval('#images-list .cert-card img', async (imgs) => {
+  await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
+  const tiles = await page.$$eval('#certificate-grid .cert-card img', async (imgs) => {
     for (const im of imgs) { im.loading = 'eager'; try { await im.decode(); } catch (e) { /* reported below */ } }
     return imgs.map((im) => ({
       src: im.getAttribute('src'), w: im.naturalWidth, h: im.naturalHeight,
@@ -275,7 +275,7 @@ test('the certificate grid draws small copies; the viewer opens at full size and
     src: im.getAttribute('src'), w: im.offsetWidth, h: im.offsetHeight, natural: im.naturalWidth,
   }));
   for (const idx of [12, 0]) {
-    await page.$$eval('#images-list .cert-card', (cards, i) => {
+    await page.$$eval('#certificate-grid .cert-card', (cards, i) => {
       cards[i].scrollIntoView({ block: 'center' });
       cards[i].click();
     }, idx);
@@ -335,28 +335,28 @@ test('a focused control keeps its own shape, and one without a shape gets the 6p
     }
   };
   await check([
-    ['#portfolio [data-scroller-next]', null], ['.filter-btn', null],
+    ['#portfolio [data-scroller-next]', null], ['.skills-filter-button', null],
     // a certificate tile is one square-cornered button; its ring is drawn round the whole card
-    ['#images-list button.cert-img', '0px'],
-    ['a.btn-pill', null], ['.skip-link', null],
+    ['#certificate-grid button.cert-img', '0px'],
+    ['a.button', null], ['.skip-link', null],
     // these draw no box of their own; the round "+" is drawn by an inner element
-    ['#experience .exp-card-cta', '50%'], ['button.more.proj-all', '6px'], ['a.more', '6px'], ['.footer-contact-link', '6px'],
+    ['#experience .experience-card-cta', '50%'], ['button.more.project-all-button', '6px'], ['a.more', '6px'], ['.footer-contact-link', '6px'],
     // neither a link nor a button: the Skills row is a scroll region the keyboard can stop on
     ['#skill-scroller', '6px'],
   ], 'page:');
 
   // the certificate viewer's round close button, where focus lands when it opens
-  await page.$eval('#images-list .cert-expand-btn', (el) => el.click());
+  await page.$eval('#certificate-grid .cert-expand-btn', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   await check([['.cert-lightbox.open .cert-lightbox-close', null]], 'viewer:');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
 
-  await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open');
-  await check([['.exp-lightbox.open .exp-lightbox-close', null], ['.exp-lightbox.open .exp-client-select', null]], 'sheet:');
+  await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await page.waitForSelector('.experience-sheet.open');
+  await check([['.experience-sheet.open .experience-sheet-close', null], ['.experience-sheet.open .experience-client-select', null]], 'sheet:');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
 
   // the See-all list, then a project opened from it with Enter: focus lands on the "All projects" pill
   await page.$eval('[data-proj-all]', (el) => el.click());
@@ -381,21 +381,21 @@ test('a focused control keeps its own shape, and one without a shape gets the 6p
 });
 
 test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {
-  assert.doesNotMatch(html, /class="resume-title mt-5"/, 'mt-5 overrides the section\'s own heading margins');
+  assert.doesNotMatch(html, /class="section-subheader mt-5"/, 'mt-5 overrides the section\'s own heading margins');
   for (const [width, expected] of [[1440, ['0px', '72px', '72px']], [390, ['0px', '56px', '56px']]]) {
     const { page } = await ctx.openPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const r = await page.evaluate(() => {
       const gap = (sec, first) => Math.round(document.querySelector(`${sec} ${first}`).getBoundingClientRect().top -
-        document.querySelector(`${sec} .section-title`).getBoundingClientRect().bottom);
+        document.querySelector(`${sec} .section-header`).getBoundingClientRect().bottom);
       return {
-        margins: [...document.querySelectorAll('#resume .resume-title')].map((h) => getComputedStyle(h).marginTop),
+        margins: [...document.querySelectorAll('#resume .section-subheader')].map((h) => getComputedStyle(h).marginTop),
         // (Experience opens with its figures since v2.82.0)
-        resume: gap('#resume', '.resume-title'), experience: gap('#experience', '.exp-figures'),
+        resume: gap('#resume', '.section-subheader'), experience: gap('#experience', '.experience-figures'),
       };
     });
     assert.deepEqual(r.margins, expected, `heading margins at ${width}px`);
     assert.ok(Math.abs(r.resume - r.experience) <= 1,
-      `at ${width}px "Profile" starts ${r.resume}px under its section header, the first Experience card ${r.experience}px`);
+      `at ${width}px "Profile" starts ${r.section-resume}px under its section header, the first Experience card ${r.experience}px`);
     await page.close();
   }
 });
@@ -406,7 +406,7 @@ test('the hero chevron is a working link; no node, line or label is drawn throug
   for (const [width, height] of [[993, 700], [1024, 768], [1440, 900]]) {
     const { page } = await ctx.openPage({ viewport: { width, height } });
     await page.waitForTimeout(3000);   // the keep-out is in force, in the opening (its gears are growing by now) as after it
-    const box = await page.$eval('.hero-scroll-hint', (el) => {
+    const box = await page.$eval('.hero-scroll-indicator', (el) => {
       const r = el.querySelector('svg').getBoundingClientRect();
       const b = el.getBoundingClientRect();
       const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
@@ -432,7 +432,7 @@ test('the hero chevron is a working link; no node, line or label is drawn throug
           Math.ceil(sw * k), Math.ceil((sh + 20) * k)).data;
         let n = 0;
         for (let p = 3; p < d.length; p += 4) if (d[p] > 8) n++;
-        const hint = document.querySelector('.hero-scroll-hint').getBoundingClientRect();
+        const hint = document.querySelector('.hero-scroll-indicator').getBoundingClientRect();
         let on = 0, pos = 1, count = 0;
         document.querySelectorAll('.hero-net-label').forEach((l) => {
           const op = +getComputedStyle(l).opacity, r = l.getBoundingClientRect();
@@ -454,7 +454,7 @@ test('the hero chevron is a working link; no node, line or label is drawn throug
     await page.mouse.click(box.x + box.sw / 2, box.y + box.sh / 2);
     await page.waitForTimeout(1100);
     const at = await page.evaluate(() => ({ y: scrollY, resume: document.getElementById('resume').getBoundingClientRect().top + scrollY }));
-    assert.ok(Math.abs(at.y - (at.resume - 60)) <= 2, `the chevron should scroll to Resume (${at.resume - 60}), stopped at ${at.y}`);
+    assert.ok(Math.abs(at.y - (at.resume - 60)) <= 2, `the chevron should scroll to Resume (${at.section-resume - 60}), stopped at ${at.y}`);
     await page.close();
   }
 });
@@ -469,7 +469,7 @@ test('after a resize that makes the chevron appear or move, no label sits on it 
     let inked = 0, covered = 0, posLow = 1;
     for (let i = 0; i < 25; i++) {
       const look = await page.evaluate(() => {
-        const el = document.querySelector('.hero-scroll-hint');
+        const el = document.querySelector('.hero-scroll-indicator');
         const hint = el.getBoundingClientRect(), g = el.querySelector('svg').getBoundingClientRect();
         const c = document.querySelector('#hero-net'), cr = c.getBoundingClientRect(), k = c.width / cr.width;
         const d = c.getContext('2d').getImageData(Math.floor((g.left - cr.left) * k), Math.floor((g.top - 10 - cr.top) * k),
@@ -500,7 +500,7 @@ test('after a resize that makes the chevron appear or move, no label sits on it 
 test('in a short window the copy grid does not cover the chevron link', async () => {
   for (const [width, height] of [[1280, 500], [993, 440]]) {
     const { page } = await ctx.openPage({ viewport: { width, height } });
-    const reach = await page.$eval('.hero-scroll-hint', (el) => {
+    const reach = await page.$eval('.hero-scroll-indicator', (el) => {
       const b = el.getBoundingClientRect();
       return [[0.5, 0.5], [0.5, 0.2], [0.5, 0.8], [0.2, 0.5], [0.8, 0.5]]
         .filter(([fx, fy]) => el.contains(document.elementFromPoint(b.left + b.width * fx, b.top + b.height * fy))).length;
@@ -512,7 +512,7 @@ test('in a short window the copy grid does not cover the chevron link', async ()
 
 test('with Reduce Motion on, the chevron still glides to Resume (Reduce Motion is not followed, v2.80.0)', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce', keepMotion: true });
-  await page.$eval('.hero-scroll-hint', (el) => el.click());
+  await page.$eval('.hero-scroll-indicator', (el) => el.click());
   const first = await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(scrollY))));
   const resume = await page.evaluate(() => document.getElementById('resume').getBoundingClientRect().top + scrollY);
   assert.ok(first < resume - 60 - 2, `the page jumped straight to Resume (${first})`);
