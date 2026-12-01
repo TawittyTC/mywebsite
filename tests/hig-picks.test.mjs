@@ -344,7 +344,8 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       }
       return [...out].sort();
     }, BLUE);
-    assert.deepEqual(blue, ['exp-clients-more', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    // the second line of a section headline is blue too, as Apple sets one phrase in its colour (owner, v2.82.0)
+    assert.deepEqual(blue, ['exp-clients-more', 'h2-line', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .exp-card-highlights .hl')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
@@ -489,7 +490,11 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const r = await sizes(page, reading);
     // the bio, 4 Education and Achievement lines, 2 experience descriptions, 2 SCG role paragraphs
     assert.equal(r.length, 9, `${where}: ${r.length} reading paragraphs`);
-    for (const x of r) assert.deepEqual([x.size, x.lh], [15, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // Apple's scale (v2.82.0): the bio and the experience text read at 17/25 on
+    // phones too; the Education and Achievement lines keep 15/20
+    const meta = await sizes(page, '#resume p.profile-bio-small');
+    const metaTexts = new Set(meta.map((x) => x.t));
+    for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
@@ -528,13 +533,14 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
 });
 
 test('typography > hierarchy: on phones the Resume subsection titles are 28/34 under the 34px section title (resume-subhead-28)', async () => {
-  for (const [where, opts, sub] of [['small phone', SMALL, [28, 34]], ['iPhone', PHONE, [28, 34]], ['Mac', MAC, [32, 38]]]) {
+  // Apple's scale (v2.82.0): 28 on phones, 40 on a Mac, Semibold, under a 40 / 80 section headline
+  for (const [where, opts, sub] of [['small phone', SMALL, [28, 31]], ['iPhone', PHONE, [28, 31]], ['Mac', MAC, [40, 44]]]) {
     const { page } = await open(opts);
     const r = await sizes(page, '#resume .resume-title');
     assert.deepEqual(r.map((x) => x.t), ['Profile', 'Education', 'Achievement']);
     for (const x of r) assert.deepEqual([x.size, x.lh], sub, `${where}: ${x.t} is ${x.size}/${x.lh}`);
-    assert.equal(await page.$eval('#resume .resume-title', (el) => getComputedStyle(el).fontWeight), '700', `${where}: weight`);
-    if (where !== 'Mac') assert.equal((await sizes(page, '#resume .section-title h2'))[0].size, 34, `${where}: the Resume title moved`);
+    assert.equal(await page.$eval('#resume .resume-title', (el) => getComputedStyle(el).fontWeight), '600', `${where}: weight`);
+    if (where !== 'Mac') assert.equal((await sizes(page, '#resume .section-title h2'))[0].size, 40, `${where}: the Resume title moved`);
     await page.close();
   }
 });
@@ -584,7 +590,9 @@ test('writing > capitalization: the four university project cards use sentence c
 
 test('writing > titles: the section is "Projects", like Resume, Experience, Skills and Certificates (projects-heading)', async () => {
   const { page } = await open(MAC);
-  assert.equal(await page.$eval('#portfolio-title h2', (el) => el.textContent.trim()), 'Projects');
+  // Apple's headline (v2.82.0): the name, then its line in blue
+  assert.equal(await page.$eval('#portfolio-title h2', (el) => el.firstChild.textContent.trim()), 'Projects.');
+  assert.equal(await page.$eval('#portfolio-title h2 .h2-line', (el) => el.textContent.trim()), 'Every project, highlights first.');
   assert.equal(await page.$eval('#portfolio', (el) => el.getAttribute('aria-labelledby')), 'portfolio-title');
   await page.close();
 });
@@ -607,13 +615,14 @@ test('writing > voice: the Contact headline speaks as the owner, "Build what\'s 
   }
 });
 
-test('writing > plain words: the Certificates subtitle is "Certificates I\'ve earned.", one line on every screen (certificates-subtitle-plain)', async () => {
+test('writing > plain words: the Certificates headline reads "Certificates I\'ve earned.", its blue line whole on every screen (certificates-subtitle-plain)', async () => {
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
-    const r = await page.$eval('#certificates .section-title p', (p) => {
+    const r = await page.$eval('#certificates .section-title h2', (h) => {
+      const line = h.querySelector('.h2-line');
       const range = document.createRange();
-      range.selectNodeContents(p);
-      return { t: p.textContent.trim(), lines: new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size };
+      range.selectNodeContents(line);
+      return { t: h.textContent.replace(/\s+/g, ' ').trim(), lines: new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size };
     });
     assert.deepEqual(r, { t: "Certificates I've earned.", lines: 1 }, where);
     await page.close();
@@ -1162,11 +1171,15 @@ test('layout > the footer starts on the same left edge as every section and its 
     if (centred) assert.equal(r.align, 'center', `${where}: the copyright is no longer centred`);
     else assert.equal(r.copy, r.edge, `${where}: the copyright starts at ${r.copy}`);
     assert.equal(r.sideways, 0, `${where}: the page scrolls sideways`);
-    // the Contact column moves left with the rest: 948.8 / 538.8 in v2.71.0, 12.5px further left now
-    const was = { iPad: 538.8, Mac: 948.8 }[where];
-    if (was) {
-      const contact = await page.evaluate(() => [...document.querySelectorAll('#footer *')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Contact').getBoundingClientRect().left);
-      assert.ok(Math.abs(contact - (was - 12.5)) <= 1, `${where}: the footer Contact heading starts at ${contact}`);
+    // the Contact heading starts on its own column's edge, as the name does on the first
+    // (the columns follow the page's width: 87.5% of the window since v2.82.0)
+    if (!centred || where === 'iPad') {
+      const c = await page.evaluate(() => {
+        const h = [...document.querySelectorAll('#footer *')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Contact');
+        const col = h.closest('[class*="col-"]');
+        return { h: h.getBoundingClientRect().left, col: col.getBoundingClientRect().left + parseFloat(getComputedStyle(col).paddingLeft) };
+      });
+      assert.ok(Math.abs(c.h - c.col) <= 1, `${where}: the footer Contact heading starts at ${c.h}, its column at ${c.col}`);
     }
     await page.close();
   }
@@ -1194,11 +1207,13 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
   }
 });
 
-test('layout > compact height: a phone held sideways gets the phone spacing, 128px round each section and 56px under its title; other screens keep theirs (landscape-compact-height-spacing)', async () => {
+test('layout > compact height: a phone held sideways gets the phone spacing; other screens keep theirs (landscape-compact-height-spacing)', async () => {
+  // Apple's steps (v2.82.0), per section: Resume, Experience, Skills, Certificates, Services, Contact
+  const PHONE_PADS = ['100px', '112px', '80px'];
   for (const [where, opts, pad, title] of [
-    ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, '128px', '56px'],
-    ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, '128px', '56px'],
-    ['iPhone', PHONE, '128px', '56px'], ['iPad', IPAD, '220px', '96px'], ['Mac', MAC, '220px', '96px'],
+    ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '40px'],
+    ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '40px'],
+    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['120px', '150px', '97px'], '56px'], ['Mac', MAC, ['144px', '188px', '127px'], '64px'],
   ]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({
@@ -1207,7 +1222,7 @@ test('layout > compact height: a phone held sideways gets the phone spacing, 128
       hero: getComputedStyle(document.getElementById('hero')).paddingTop,
       sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }));
-    assert.deepEqual(r.pads, [pad], `${where}: section padding ${r.pads.join(', ')}`);
+    assert.deepEqual(r.pads, pad, `${where}: section padding ${r.pads.join(', ')}`);
     assert.equal(r.title, title, `${where}: the space under a section title`);
     assert.equal(r.sideways, 0, `${where}: the page scrolls sideways`);
     if (opts.viewport.height <= 500) assert.equal(r.hero, '0px', `${where}: the hero got padding back`);
@@ -1321,7 +1336,8 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
 });
 
 test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44px apart, so a finger on the e-mail never lands on the phone (biz-links-44-pitch-320)', async () => {
-  for (const [w, cardH] of [[320, 207.2], [375, 208.1], [387, null]]) {
+  // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
+  for (const [w, cardH] of [[320, 207.2], [375, 206.9], [387, null]]) {
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
     await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
     const r = await page.evaluate(() => {
@@ -1341,7 +1357,8 @@ test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44
     await page.close();
   }
   // side by side (388px and up) nothing moves: the gap only applies between stacked lines
-  for (const [opts, top] of [[PHONE, 165.3], [MAC, 214.4]]) {
+  // (164.2 on a phone since the page is 87.5% of the window, v2.82.0)
+  for (const [opts, top] of [[PHONE, 164.2], [MAC, 214.4]]) {
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });
     const r = await page.evaluate(() => {
       const c = document.getElementById('biz-card').getBoundingClientRect();
@@ -1459,7 +1476,8 @@ test('writing > abbreviations are spelled out in the text or carry their full na
     assert.match(r.card, /CRM \(customer relationship management\) systems/);
     assert.match(r.card, /IVR \(interactive voice response\)/);
     assert.doesNotMatch(r.card, /TTS\/ASR\/LLM/);
-    assert.equal(r.page, 69, `${where}: abbreviations marked on the page`);
+    // 69, plus the 8 the project highlights repeat from their cards (v2.82.0)
+    assert.equal(r.page, 77, `${where}: abbreviations marked on the page`);
     assert.equal(r.sheets, 88, 'abbreviations marked in the sheets');
     assert.equal(r.untitled, 0);
     assert.deepEqual(r.names, ['ASR=automatic speech recognition', 'CRM=customer relationship management', 'IVR=interactive voice response', 'LLM=large language model', 'TTS=text-to-speech']);

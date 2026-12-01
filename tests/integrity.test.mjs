@@ -100,7 +100,9 @@ test('asset size budgets hold', () => {
   // states, Increase Contrast colours, Mac-only rules for the footer and toast)
   // 74KB after v2.74 (v2.73's sheet title bar, cursors and copy rules; Dark
   // Mode was shipped in v2.73 and removed again at the owner's request)
-  budget('assets/css/style.min.css', 74);
+  // 84KB after v2.82 (Apple's system: one type scale on three widths, the
+  // Experience figures, the Skills banner and the project highlights gallery)
+  budget('assets/css/style.min.css', 84);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }

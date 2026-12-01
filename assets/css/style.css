@@ -3346,33 +3346,33 @@ html body .container {
 }
 @media (max-width: 768px) {
   /* phones and small iPads pad the container 20px a side: the content is still 87.5% */
-  html body .container { width: calc(87.5% + 40px); max-width: none; }
+  html body .container { width: min(100%, calc(87.5% + 40px)); max-width: none; }
 }
-html body #hero h1.hero-name { font-size: 96px; letter-spacing: -0.015em; line-height: 1.04; }
-html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
+html body #hero h1.hero-name { font-size: min(calc(80rem / 17), 8vw); letter-spacing: -0.015em; line-height: 1.04; }
+html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
 @media (max-width: 1068px) {
-  html body #hero h1.hero-name { font-size: 64px; line-height: 1.06; }
-  html body #hero .hero-role { font-size: 24px; }
+  html body #hero h1.hero-name { font-size: min(calc(64rem / 17), 9vw); line-height: 1.06; }
+  html body #hero .hero-role { font-size: calc(24rem / 17); }
 }
 @media (max-width: 734px) {
-  html body #hero h1.hero-name { font-size: 48px; line-height: 1.08; }
-  html body #hero .hero-role { font-size: 21px; }
+  html body #hero h1.hero-name { font-size: min(calc(48rem / 17), 12.5vw); line-height: 1.08; }
+  html body #hero .hero-role { font-size: min(calc(21rem / 17), 5.4vw); }
 }
 @media (max-width: 359px) {
-  html body #hero h1.hero-name { font-size: 40px; }
+  html body #hero h1.hero-name { font-size: min(calc(40rem / 17), 12.5vw); }
 }
-#main-content .section-title h2 { font-size: 80px; font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
-#main-content .section-title p { font-size: 24px; line-height: 1.33; letter-spacing: .009em; }
+#main-content .section-title h2 { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
+#main-content .section-title p { font-size: calc(24rem / 17); line-height: 1.33; letter-spacing: .009em; }
 #main-content .section-title { padding-bottom: 64px; }
-#main-content .closing-cta .cta-headline { font-size: 80px; font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
-#main-content .closing-cta .cta-sub { font-size: 24px; line-height: 1.33; }
-#main-content .resume .resume-title { font-size: 40px; font-weight: 600; line-height: 1.1; }
-#main-content #resume .profile-featured .h2 { font-size: 32px; font-weight: 600; line-height: 1.125; }
-#main-content #experience h3.h2 { font-size: 32px; font-weight: 600; line-height: 1.125; }
+#main-content .closing-cta .cta-headline { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
+#main-content .closing-cta .cta-sub { font-size: calc(24rem / 17); line-height: 1.33; }
+#main-content .resume .resume-title { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
+#main-content #resume .profile-featured .h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
+#main-content #experience h3.h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
 #main-content #portfolio .rf-cards-scroller-item h3,
 #main-content #skill .rf-cards-scroller-item .title,
-#main-content #services .svc-card h3 { font-size: 28px; line-height: 1.14; }
-#main-content #services .faq h3 { font-size: 40px; font-weight: 600; line-height: 1.1; }
+#main-content #services .svc-card h3 { font-size: calc(28rem / 17); line-height: 1.14; }
+#main-content #services .faq h3 { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
 /* reading lines stop near 640px (about 75 characters) */
 #main-content .profile-bio,
 #main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
@@ -3383,7 +3383,7 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
 #main-content .section-title p,
 #main-content .cta-sub { margin-left: auto; margin-right: auto; }
 /* the numbers in the cards, the facts a visitor should catch */
-#main-content .exp-stat-num { font-size: 40px; letter-spacing: -0.01em; }
+#main-content .exp-stat-num { font-size: calc(40rem / 17); letter-spacing: -0.01em; }
 /* each section its own air, on apple.com/environment's steps (188 / 144 / 127,
    150 / 120 / 97 on iPad, 112 / 100 / 80 on iPhone): the work leads */
 #main-content #experience { padding-top: 188px; padding-bottom: 188px; }
@@ -3398,18 +3398,18 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
 
 @media (max-width: 1068px) {
   #main-content .section-title h2,
-  #main-content .closing-cta .cta-headline { font-size: 64px; line-height: 1.0625; letter-spacing: -0.009em; }
+  #main-content .closing-cta .cta-headline { font-size: calc(64rem / 17); line-height: 1.0625; letter-spacing: -0.009em; }
   #main-content .section-title p,
-  #main-content .closing-cta .cta-sub { font-size: 21px; line-height: 1.38; }
+  #main-content .closing-cta .cta-sub { font-size: calc(21rem / 17); line-height: 1.38; }
   #main-content .section-title { padding-bottom: 56px; }
-  #main-content .resume .resume-title { font-size: 32px; }
+  #main-content .resume .resume-title { font-size: calc(32rem / 17); }
   #main-content #resume .profile-featured .h2,
-  #main-content #experience h3.h2 { font-size: 28px; line-height: 1.14; }
+  #main-content #experience h3.h2 { font-size: calc(28rem / 17); line-height: 1.14; }
   #main-content #portfolio .rf-cards-scroller-item h3,
   #main-content #skill .rf-cards-scroller-item .title,
-  #main-content #services .svc-card h3 { font-size: 24px; line-height: 1.17; }
-  #main-content #services .faq h3 { font-size: 32px; }
-  #main-content .exp-stat-num { font-size: 32px; }
+  #main-content #services .svc-card h3 { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content #services .faq h3 { font-size: calc(32rem / 17); }
+  #main-content .exp-stat-num { font-size: calc(32rem / 17); }
   #main-content #experience, #main-content .closing-cta { padding-top: 150px; padding-bottom: 150px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 120px; }
   #main-content #resume, #main-content #skill { padding-top: 120px; padding-bottom: 120px; }
@@ -3420,22 +3420,22 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
 
 @media (max-width: 734px) {
   #main-content .section-title h2,
-  #main-content .closing-cta .cta-headline { font-size: 40px; line-height: 1.1; letter-spacing: 0; }
+  #main-content .closing-cta .cta-headline { font-size: calc(40rem / 17); line-height: 1.1; letter-spacing: 0; }
   #main-content .section-title p,
-  #main-content .closing-cta .cta-sub { font-size: 19px; line-height: 1.42; }
+  #main-content .closing-cta .cta-sub { font-size: calc(19rem / 17); line-height: 1.42; }
   #main-content .section-title { padding-bottom: 40px; }
-  #main-content .resume .resume-title { font-size: 28px; }
+  #main-content .resume .resume-title { font-size: calc(28rem / 17); }
   #main-content #resume .profile-featured .h2,
-  #main-content #experience h3.h2 { font-size: 24px; line-height: 1.17; }
+  #main-content #experience h3.h2 { font-size: calc(24rem / 17); line-height: 1.17; }
   #main-content #portfolio .rf-cards-scroller-item h3,
   #main-content #skill .rf-cards-scroller-item .title,
-  #main-content #services .svc-card h3 { font-size: 21px; line-height: 1.19; }
-  #main-content #services .faq h3 { font-size: 28px; }
-  #main-content .exp-stat-num { font-size: 28px; }
+  #main-content #services .svc-card h3 { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content #services .faq h3 { font-size: calc(28rem / 17); }
+  #main-content .exp-stat-num { font-size: calc(28rem / 17); }
   /* reading text: 17px on phones too, at Apple's leading */
   #main-content #resume .profile-bio,
   #main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
-  #main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small { font-size: 17px; line-height: 1.47; }
+  #main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small { font-size: calc(17rem / 17); line-height: 1.47; }
   #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
   #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
@@ -3457,38 +3457,38 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
 #main-content .exp-figures div { min-width: 0; }
 #main-content .exp-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
 #main-content .exp-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
-#main-content .exp-fig-num { font-size: 64px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
-#main-content .exp-figures dd { margin: 10px 0 0; font-size: 17px; line-height: 1.47; color: var(--color-text-secondary); }
+#main-content .exp-fig-num { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
+#main-content .exp-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
 @media (max-width: 1068px) {
   #main-content .exp-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-bottom: 72px; }
-  #main-content .exp-fig-num { font-size: 48px; }
+  #main-content .exp-fig-num { font-size: calc(48rem / 17); }
 }
 @media (max-width: 734px) {
   #main-content .exp-figures { gap: 32px 20px; margin-bottom: 56px; }
   #main-content .exp-figures svg { width: 32px; height: 32px; }
-  #main-content .exp-fig-num { font-size: 40px; }
-  #main-content .exp-figures dd { font-size: 14px; line-height: 1.43; }
+  #main-content .exp-fig-num { font-size: calc(40rem / 17); }
+  #main-content .exp-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
 }
 
 /* Skills opens with a banner, as apple.com/environment's "your Apple
    products" card: the words on the left, the section's own line icons
    gathered large on the right in the brand blue */
 #main-content .skill-banner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
-#main-content .sb-head { margin: 0 0 12px; font-size: 28px; font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
-#main-content .sb-copy { margin: 0; font-size: 17px; line-height: 1.47; color: var(--color-text-secondary); }
+#main-content .sb-head { margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
+#main-content .sb-copy { margin: 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
 #main-content .sb-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: center; justify-items: center; max-width: 520px; width: 100%; margin-left: auto; }
 #main-content .sb-art span { display: block; width: 100%; max-width: 150px; transform: rotate(var(--r, 0deg)); }
 #main-content .sb-art span:nth-child(2n) { margin-top: 36px; }
 #main-content .sb-art svg { display: block; width: 100%; height: auto; }
 @media (max-width: 1068px) {
   #main-content .skill-banner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 48px 32px; }
-  #main-content .sb-head { font-size: 24px; line-height: 1.17; }
+  #main-content .sb-head { font-size: calc(24rem / 17); line-height: 1.17; }
   #main-content .sb-art { margin: 0 auto; max-width: 460px; }
 }
 @media (max-width: 734px) {
   #main-content .skill-banner { padding: 32px 24px 16px; margin-bottom: 40px; }
-  #main-content .sb-head { font-size: 21px; line-height: 1.19; }
-  #main-content .sb-copy { font-size: 14px; line-height: 1.43; }
+  #main-content .sb-head { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content .sb-copy { font-size: calc(14rem / 17); line-height: 1.43; }
   #main-content .sb-art { gap: 12px 20px; }
   #main-content .sb-art span:nth-child(2n) { margin-top: 20px; }
 }
@@ -3500,17 +3500,17 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
 #main-content .hl-track { display: flex; gap: 21px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 #main-content .hl-track::-webkit-scrollbar { display: none; }
 #main-content .hl-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 480px; padding: 64px 72px; border-radius: var(--r-card, 28px); background: #F5F5F7; }
-#main-content .hl-tag { display: block; font-size: 17px; font-weight: 600; color: var(--color-text-secondary); }
-#main-content .hl-title { margin: 8px 0 16px; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: 0; color: var(--color-text); text-wrap: balance; }
-#main-content .hl-copy { max-width: 30em; margin: 0; font-size: 21px; line-height: 1.38; color: var(--color-text-secondary); }
-#main-content .hl-more { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: 17px; }
+#main-content .hl-tag { display: block; font-size: calc(17rem / 17); font-weight: 600; color: var(--color-text-secondary); }
+#main-content .hl-title { margin: 8px 0 16px; font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; letter-spacing: 0; color: var(--color-text); text-wrap: balance; }
+#main-content .hl-copy { max-width: 30em; margin: 0; font-size: calc(21rem / 17); line-height: 1.38; color: var(--color-text-secondary); }
+#main-content .hl-more { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: calc(17rem / 17); }
 #main-content .hl-logo { display: grid; place-items: center; }
 #main-content .hl-logo img { width: min(320px, 100%); height: auto; }
 #main-content .hl-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
-#main-content .hl-dots { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 16px; border-radius: 22px; background: #E8E8ED; }
-#main-content .hl-dot { position: relative; width: 24px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
-#main-content .hl-dot span { position: absolute; left: 8px; right: 8px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
-#main-content .hl-dot.is-on { width: 56px; }
+#main-content .hl-dots { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 6px; border-radius: 22px; background: #E8E8ED; }
+#main-content .hl-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
+#main-content .hl-dot span { position: absolute; left: 18px; right: 18px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
+#main-content .hl-dot.is-on { width: 76px; }
 #main-content .hl-dot.is-on span { background: rgba(0, 0, 0, .18); }
 #main-content .hl-dot.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .56); transform: scaleX(1); transform-origin: left; }
 #main-content .hl-gallery.is-playing .hl-dot.is-on span::after { animation: hl-fill 4s linear both; }
@@ -3523,17 +3523,47 @@ html body #hero .hero-role { font-size: 28px; line-height: 1.43; }
   #main-content .hl-slide { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 48px 56px; }
   #main-content .hl-logo { order: -1; }
   #main-content .hl-logo img { width: 200px; }
-  #main-content .hl-title { font-size: 32px; line-height: 1.125; }
-  #main-content .hl-copy { font-size: 19px; line-height: 1.42; }
+  #main-content .hl-title { font-size: calc(32rem / 17); line-height: 1.125; }
+  #main-content .hl-copy { font-size: calc(19rem / 17); line-height: 1.42; }
 }
 @media (max-width: 734px) {
   #main-content .hl-gallery { margin-bottom: 56px; }
   #main-content .hl-track { gap: 10px; }
   #main-content .hl-slide { padding: 32px 24px; align-content: start; }
   #main-content .hl-logo img { width: 150px; }
-  #main-content .hl-title { font-size: 24px; line-height: 1.17; }
-  #main-content .hl-copy { font-size: 17px; line-height: 1.47; }
+  #main-content .hl-title { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content .hl-copy { font-size: calc(17rem / 17); line-height: 1.47; }
 }
 /* L6: no rules between the numbers in an experience card; space does it */
 #main-content .exp-card-stats { border-top: 0; border-bottom: 0; }
 #main-content .exp-stat-item { border-right: 0; }
+
+/* The fixed card widths (400 / 345 / 275) keep the project drawings at
+   their earlier size, so their lines still meet the service and skill
+   marks; Skills and Projects cards share one height per width again */
+#main-content #portfolio .work-icon svg { width: 206px; }
+#main-content #portfolio .rf-cards-scroller-item,
+#main-content #skill .rf-cards-scroller-item { min-height: 540px; }
+@media (max-width: 1068px) {
+  #main-content #portfolio .work-icon svg { width: 175px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { min-height: 520px; }
+}
+@media (max-width: 734px) {
+  #main-content #portfolio .work-icon svg { width: 126px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { min-height: 392px; }
+}
+/* a text button keeps a 44px target */
+#main-content .hl-more { min-height: 44px; display: inline-flex; align-items: center; }
+#main-content .hl-slide[inert] .hl-more { visibility: hidden; }
+/* A phone held sideways (or any window under 500px tall) takes the phone's
+   steps: the iPad's 150px round a section is most of a 390px-tall screen */
+@media (max-height: 500px) {
+  #main-content .section-title { padding-bottom: 40px; }
+  #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
+  #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
+  #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
+  #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
+}
+#main-content .section-title h2:last-child { margin-bottom: 0; }

@@ -3302,6 +3302,8 @@ document.addEventListener('click', function (e) {
   var DUR = 4000, i = 0, playing = window.__still !== true, onScreen = false, timer = 0, auto = false;
   function paint() {
     dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    // only the slide on show can be reached (as Apple's gallery does)
+    slides.forEach(function (sl, k) { sl.inert = k !== i; });
     // restart the active dot's fill
     g.classList.remove('is-playing'); void g.offsetWidth;
     g.classList.toggle('is-playing', playing && onScreen);
