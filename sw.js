@@ -5,7 +5,7 @@
 // Earlier versions stored the page and its files; a phone could then keep
 // showing an old version. The name below is only a version marker: an empty
 // cache, so the next version can tell that it replaces an older one.
-const CACHE = 'v179';
+const CACHE = 'v180';
 
 // nothing to download, so installing cannot fail
 self.addEventListener('install', e => { e.waitUntil(self.skipWaiting()); });

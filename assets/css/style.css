@@ -3487,13 +3487,13 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .skills-banner-button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 12px 22px; font-size: calc(17rem / 17); line-height: 1.17648; }
 @media (max-width: 1068px) {
   #main-content .skills-banner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "content"; gap: 32px; padding: 40px 48px 48px; text-align: center; }
-  #main-content .skills-banner-art { max-width: 420px; margin: 0 -24px 0 auto; }
+  #main-content .skills-banner-art { max-width: 420px; margin: 0 auto; }
   #main-content .skills-banner-headline { margin-left: auto; margin-right: auto; font-size: calc(24rem / 17); line-height: 1.17; }
 }
 @media (max-width: 734px) {
   #main-content .skills-banner { gap: 24px; padding: 32px 24px 40px; margin-bottom: 40px; }
-  /* the drawing runs past the card's right edge, as Apple's devices do */
-  #main-content .skills-banner-art { width: 112%; max-width: none; margin: 0 -18% 0 auto; }
+  /* centred over the centred words (the owner: off to one side it read as a slip) */
+  #main-content .skills-banner-art { width: 100%; max-width: 340px; margin: 0 auto; }
   #main-content .skills-banner-headline { font-size: calc(21rem / 17); line-height: 1.19; }
   #main-content .skills-banner-copy { font-size: calc(14rem / 17); line-height: 1.43; }
   #main-content .skills-banner-button { margin-top: 24px; padding: 8px 16px; min-height: 44px; font-size: calc(14rem / 17); }
