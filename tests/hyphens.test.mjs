@@ -27,7 +27,7 @@ function breaksIn({ sel, allowed }) {
   const r = document.createRange();
   const box = (n, i) => { r.setStart(n, i); r.setEnd(n, i + 1); return r.getClientRects()[0]; };
   const where = (el) => {
-    const b = el.closest('[id], [class]:not(.nw)') || el;
+    const b = el.closest('[id], [class]:not(.nowrap)') || el;
     return b.tagName.toLowerCase() + (b.id ? '#' + b.id : '.' + [...b.classList].join('.'));
   };
   const breaks = [];
@@ -74,7 +74,7 @@ async function settle(page) {
 
 async function closeOverlay(page) {
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open, .cert-lightbox.open') &&
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open, .cert-lightbox.open') &&
     !(history.state && history.state.overlay), null, { timeout: 4000 });
 }
 
@@ -100,8 +100,8 @@ async function measureAt(width) {
 
   // each experience sheet from its card, one project sheet per template, the See-all list
   const openers = await page.evaluate(() => {
-    const out = [...document.querySelectorAll('#experience .data-box[data-exp]')]
-      .map((c) => `#experience .data-box[data-exp="${c.dataset.exp}"]`);
+    const out = [...document.querySelectorAll('#experience .tile[data-exp]')]
+      .map((c) => `#experience .tile[data-exp="${c.dataset.exp}"]`);
     const seen = new Set();
     document.querySelectorAll('#scroller > .rf-cards-scroller-item[data-open-exp]').forEach((c) => {
       if (seen.has(c.dataset.openExp)) return;
@@ -112,20 +112,20 @@ async function measureAt(width) {
   });
   for (const sel of openers) {
     await page.$eval(sel, (el) => el.click());
-    await page.waitForSelector('.exp-lightbox.open .exp-lightbox-inner > div');
+    await page.waitForSelector('.experience-sheet.open .experience-sheet-content > div');
     // each client story is folded to its name (at every size): open them all
-    await page.evaluate(() => document.querySelectorAll('.exp-lightbox-inner .exp-clients-folded .exp-client-section:not(.is-open) .exp-client-section-header').forEach((h) => h.click()));
+    await page.evaluate(() => document.querySelectorAll('.experience-sheet-content .experience-clients-folded .experience-client-section:not(.is-open) .experience-client-section-header').forEach((h) => h.click()));
     await settle(page);
-    const r = await page.evaluate(breaksIn, { sel: '.exp-lightbox-inner', allowed });
-    const s = await page.$eval('.exp-lightbox-inner', (el) => ({
-      sw: el.scrollWidth, cw: el.clientWidth, title: (el.querySelector('.exp-modal-title') || el).textContent.slice(0, 80).replace(/\s+/g, ' ').trim(),
+    const r = await page.evaluate(breaksIn, { sel: '.experience-sheet-content', allowed });
+    const s = await page.$eval('.experience-sheet-content', (el) => ({
+      sw: el.scrollWidth, cw: el.clientWidth, title: (el.querySelector('.experience-sheet-headline') || el).textContent.slice(0, 80).replace(/\s+/g, ' ').trim(),
     }));
     const name = sel === '[data-proj-all]' ? 'See-all list' : `sheet "${s.title}"`;
     looked += r.looked;
     breaks.push(...r.breaks.map((b) => `${width}px ${name}: ${b}`));
     if (s.sw > s.cw) wide.push(`${width}px ${name}: scrollWidth ${s.sw} > clientWidth ${s.cw}`);
     if (sel === '[data-proj-all]') {
-      loose.push(...(await page.evaluate(looseCompounds, '.exp-lightbox-inner .proj-name, .exp-lightbox-inner .proj-group h3'))
+      loose.push(...(await page.evaluate(looseCompounds, '.experience-sheet-content .proj-name, .experience-sheet-content .proj-group h3'))
         .map((c) => `${width}px See-all list: "${c}"`));
     }
     await closeOverlay(page);

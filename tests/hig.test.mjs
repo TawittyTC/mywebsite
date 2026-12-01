@@ -28,18 +28,18 @@ const largeTextReport = () => {
   const right = (el) => el.getBoundingClientRect().right;
   return {
     sideways: document.documentElement.scrollWidth - W,
-    hero: ['.hero-name-line', '.hero-eyebrow', '.hero-role', '#hero .btn-pill']
+    hero: ['.hero-headline-line', '.hero-eyebrow', '.hero-subhead', '#hero .button']
       .flatMap((s) => [...document.querySelectorAll(s)])
       .filter((el) => right(el) > W + 0.5).map((el) => el.className),
-    stats: [...document.querySelectorAll('.exp-stat-item')]
-      .filter((el) => right(el) > right(el.closest('.exp-card-stats')) + 0.5).map((el) => el.textContent.trim()),
-    profile: [...document.querySelectorAll('.profile-featured-body *')]
-      .filter((el) => right(el) > right(document.querySelector('.data-box.profile-featured')) + 0.5)
+    stats: [...document.querySelectorAll('.experience-stat')]
+      .filter((el) => right(el) > right(el.closest('.experience-card-stats')) + 0.5).map((el) => el.textContent.trim()),
+    profile: [...document.querySelectorAll('.tile-profile-content *')]
+      .filter((el) => right(el) > right(document.querySelector('.tile.tile-profile')) + 0.5)
       .map((el) => el.tagName),
-    contact: [...document.querySelectorAll('.info-item > div')]
-      .filter((el) => right(el) > right(el.closest('.info-item')) + 0.5).map((el) => el.textContent.trim()),
+    contact: [...document.querySelectorAll('.contact-tile > div')]
+      .filter((el) => right(el) > right(el.closest('.contact-tile')) + 0.5).map((el) => el.textContent.trim()),
     // a date or period line is never cut by the description's three-line clamp
-    dates: [...document.querySelectorAll('#experience .data-box[data-exp] .profile-bio-small:not(.exp-card-highlights)')]
+    dates: [...document.querySelectorAll('#experience .tile[data-exp] .detail-copy:not(.experience-card-chips)')]
       .filter((el) => /\b(19|20)\d\d\b/.test(el.textContent) && el.textContent.trim().length < 60)
       .filter((el) => el.scrollHeight > el.clientHeight + 1).map((el) => el.textContent.trim()),
   };
@@ -76,9 +76,9 @@ test('typography > Dynamic Type: card, chip and FAQ text and the social icons gr
       const fs = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
       const w = (s) => document.querySelector(s).getBoundingClientRect().width;
       return {
-        skill: fs('#skill .skill-desc'), faqQ: fs('#services .faq summary'), faqA: fs('#services .faq details > p'),
-        chip: fs('#skill .skill-tools li'), footerIcon: w('.social-links-footer .social-icon'),
-        profileIcon: w('.profile-featured .social-links .social-icon'),
+        skill: fs('#skill .skill-copy'), faqQ: fs('#services .faq summary'), faqA: fs('#services .faq details > p'),
+        chip: fs('#skill .skill-tool-list li'), footerIcon: w('.social-nav-footer .social-nav-icon'),
+        profileIcon: w('.tile-profile .social-nav .social-nav-icon'),
       };
     });
     await page.close();
@@ -95,29 +95,29 @@ test('typography > Dynamic Type: card, chip and FAQ text and the social icons gr
 test('typography: on 2K screens the sizes written for the 17px root stay as drawn', async () => {
   const page = await ctx.browser.newPage({ viewport: { width: 2560, height: 1440 }, reducedMotion: 'reduce' });
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'load' });
-  const fs = await page.$eval('#skill .skill-desc', (el) => parseFloat(getComputedStyle(el).fontSize));
+  const fs = await page.$eval('#skill .skill-copy', (el) => parseFloat(getComputedStyle(el).fontSize));
   assert.equal(fs, 17);
   await page.close();
 });
 
 test('voiceover: the typed role line is read as one steady sentence naming all three roles', async () => {
   const { page } = await ctx.openPage(PHONE);
-  const said = () => page.locator('#hero .hero-role').ariaSnapshot();
+  const said = () => page.locator('#hero .hero-subhead').ariaSnapshot();
   const first = await said();
   await page.waitForTimeout(700);
   const second = await said();
   assert.equal(first, second, 'what VoiceOver reads changes while the line types');
   assert.match(first, /I'm a Full-Stack Developer, an AI Engineer and a\s+Software Engineer\./);
   // the typed words are still drawn, in the line's grey with the role in blue
-  const col = await page.$eval('#hero .hero-role > [aria-hidden]', (el) => getComputedStyle(el).color);
+  const col = await page.$eval('#hero .hero-subhead > [aria-hidden]', (el) => getComputedStyle(el).color);
   assert.equal(col, 'rgb(110, 110, 115)');
   await page.close();
 });
 
 test('modality: the page behind an open sheet or the full-screen viewer is inert', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.$eval('#experience [data-exp="protollcall"] .exp-card-cta', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
+  await page.waitForSelector('.experience-sheet.open');
   assert.equal(await page.$eval('#main-content', (el) => el.inert), true, 'the page under the sheet is not inert');
   assert.equal(await page.$eval('#footer', (el) => el.inert), true);
   // what the browser hands to VoiceOver: the page's headings are gone from it
@@ -126,10 +126,10 @@ test('modality: the page behind an open sheet or the full-screen viewer is inert
   const reach = nodes.filter((n) => !n.ignored && n.role?.value === 'heading' && n.name?.value === 'Resume');
   assert.equal(reach.length, 0, 'VoiceOver can still reach the page under the sheet');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   assert.equal(await page.$eval('#main-content', (el) => el.inert), false, 'the page stays inert after the sheet closed');
 
-  await page.$eval('#images-list .cert-card', (el) => el.click());
+  await page.$eval('#certificate-grid .cert-card', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   assert.equal(await page.$eval('#main-content', (el) => el.inert), true, 'the page under the viewer is not inert');
   await page.keyboard.press('Escape');
@@ -140,7 +140,7 @@ test('modality: the page behind an open sheet or the full-screen viewer is inert
 
 test('keyboards: "View projects" and Back to top move keyboard focus along with the page', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.focus('#hero .btn-pill.scrollto');
+  await page.focus('#hero .button.scrollto');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(300);
   await page.keyboard.press('Tab');
@@ -160,14 +160,14 @@ test('keyboards: "View projects" and Back to top move keyboard focus along with 
   }
   await pad.waitForFunction(() => document.getElementById('back-to-top').classList.contains('visible'));
   await pad.click('#back-to-top');
-  assert.equal(await pad.evaluate(() => document.activeElement.classList.contains('hero-name')), true,
+  assert.equal(await pad.evaluate(() => document.activeElement.classList.contains('hero-headline')), true,
     'focus stayed on Back to top');
   await pad.close();
 });
 
 test('images > alt text: each certificate is named by what is printed on it', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  const r = await page.$$eval('#images-list button.cert-img', (bs) => bs.map((b) => ({
+  const r = await page.$$eval('#certificate-grid button.cert-img', (bs) => bs.map((b) => ({
     label: b.getAttribute('aria-label'), alt: b.querySelector('img').alt, lang: b.lang,
     mark: b.querySelector('.cert-expand-btn').getAttribute('aria-hidden'),
   })));
@@ -177,7 +177,7 @@ test('images > alt text: each certificate is named by what is printed on it', as
   // the second scan of #21 is gone, so every certificate has a name of its own
   assert.equal(new Set(r.map((x) => x.label)).size, 32, 'certificate buttons share names');
   assert.ok(r.filter((x) => /[฀-๿]/.test(x.label)).every((x) => x.lang === 'th'), 'a Thai name is not marked as Thai');
-  await page.$eval('#images-list .cert-card', (el) => el.click());
+  await page.$eval('#certificate-grid .cert-card', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   assert.match(await page.$eval('.cert-lightbox', (el) => el.getAttribute('aria-label')), /^Certificate: /);
   await page.close();
@@ -186,21 +186,21 @@ test('images > alt text: each certificate is named by what is printed on it', as
 test('collections: one Tab stop per collection, and the arrow keys move inside it', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   // the project row
-  const stops = await page.$$eval('#scroller .card-plus', (bs) => bs.filter((b) => b.tabIndex === 0).length);
+  const stops = await page.$$eval('#scroller .card-more-button', (bs) => bs.filter((b) => b.tabIndex === 0).length);
   assert.equal(stops, 1, 'the project row should be one Tab stop');
-  await page.focus('#scroller .card-plus[tabindex="0"]');
+  await page.focus('#scroller .card-more-button[tabindex="0"]');
   await page.keyboard.press('ArrowRight');
-  const second = await page.evaluate(() => [...document.querySelectorAll('#scroller .card-plus')].indexOf(document.activeElement));
+  const second = await page.evaluate(() => [...document.querySelectorAll('#scroller .card-more-button')].indexOf(document.activeElement));
   assert.equal(second, 1, 'ArrowRight did not move to the next card');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => !!document.activeElement.closest('#scroller')), false, 'Tab stayed inside the row');
   // the certificate grid, three columns on a Mac
-  await page.focus('#images-list button.cert-img[tabindex="0"]');
+  await page.focus('#certificate-grid button.cert-img[tabindex="0"]');
   await page.keyboard.press('ArrowDown');
-  const down = await page.evaluate(() => [...document.querySelectorAll('#images-list button.cert-img')].indexOf(document.activeElement));
+  const down = await page.evaluate(() => [...document.querySelectorAll('#certificate-grid button.cert-img')].indexOf(document.activeElement));
   assert.equal(down, 3, 'ArrowDown did not move one row down the grid');
   await page.keyboard.press('End');
-  const end = await page.evaluate(() => [...document.querySelectorAll('#images-list button.cert-img')].indexOf(document.activeElement));
+  const end = await page.evaluate(() => [...document.querySelectorAll('#certificate-grid button.cert-img')].indexOf(document.activeElement));
   assert.equal(end, 31, 'End did not move to the last of the 32 certificates');
   // the See-all list
   await page.$eval('[data-proj-all]', (el) => el.click());
@@ -220,10 +220,10 @@ test('collections: one Tab stop per collection, and the arrow keys move inside i
 test('focus: a focused card or certificate is outlined whole in the system ring, and a focused See-all row fills', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   await page.keyboard.press('Tab');   // keyboard modality
-  await page.focus('#scroller .card-plus[tabindex="0"]');
-  assert.equal(await page.$eval('#scroller .card-plus[tabindex="0"]', (b) => getComputedStyle(b.closest('.rf-cards-scroller-item')).outlineStyle), 'auto');
-  await page.focus('#images-list button.cert-img[tabindex="0"]');
-  assert.equal(await page.$eval('#images-list button.cert-img[tabindex="0"]', (b) => getComputedStyle(b.closest('.cert-card')).outlineStyle), 'auto');
+  await page.focus('#scroller .card-more-button[tabindex="0"]');
+  assert.equal(await page.$eval('#scroller .card-more-button[tabindex="0"]', (b) => getComputedStyle(b.closest('.rf-cards-scroller-item')).outlineStyle), 'auto');
+  await page.focus('#certificate-grid button.cert-img[tabindex="0"]');
+  assert.equal(await page.$eval('#certificate-grid button.cert-img[tabindex="0"]', (b) => getComputedStyle(b.closest('.cert-card')).outlineStyle), 'auto');
   await page.$eval('[data-proj-all]', (el) => el.click());
   await page.waitForSelector('.proj-row');
   await page.focus('.proj-row[tabindex="0"]');
@@ -233,13 +233,13 @@ test('focus: a focused card or certificate is outlined whole in the system ring,
 
 test('focus: closing the viewer returns focus to the tile that opened it, even after a click', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.$eval('#images-list .cert-card', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.$eval('#certificate-grid .cert-card', (el) => el.scrollIntoView({ block: 'center' }));
   const y = await page.evaluate(() => scrollY);
-  await page.click('#images-list .cert-card');
+  await page.click('#certificate-grid .cert-card');
   await page.waitForSelector('.cert-lightbox.open');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
-  const r = await page.evaluate(() => ({ first: document.activeElement === document.querySelector('#images-list button.cert-img'), y: scrollY }));
+  const r = await page.evaluate(() => ({ first: document.activeElement === document.querySelector('#certificate-grid button.cert-img'), y: scrollY }));
   assert.ok(r.first, 'focus did not return to the certificate');
   assert.equal(r.y, y, 'the page moved');
   await page.close();
@@ -247,7 +247,7 @@ test('focus: closing the viewer returns focus to the tile that opened it, even a
 
 test("buttons > hit regions: the viewer's close button reaches 44 x 44", async () => {
   const { page } = await ctx.openPage({ ...PHONE, reducedMotion: 'reduce' });
-  await page.$eval('#images-list .cert-card', (el) => el.click());
+  await page.$eval('#certificate-grid .cert-card', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   const miss = await page.$eval('.cert-lightbox-close', (b) => {
     const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -286,7 +286,7 @@ test('pointing devices: on an iPad with a trackpad, Back to top comes back when 
 
 test('voiceover: a filter says what it left on screen', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.click('#skill .filter-btn[data-filter="ai"]');
+  await page.click('#skill .skills-filter-button[data-filter="ai"]');
   const said = await page.$eval('#skill [role="status"]', (el) => el.textContent);
   const n = await page.$$eval('#skill .rf-cards-scroller-item', (els) => els.filter((e) => e.style.display !== 'none').length);
   assert.equal(said, `Showing ${n} skill${n === 1 ? '' : 's'}: AI`);
@@ -296,7 +296,7 @@ test('voiceover: a filter says what it left on screen', async () => {
 test('feedback: a copy the browser refuses says so and selects the text', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('denied')); });
-  await page.click('.contact-strip a.info-item[href^="tel:"]');
+  await page.click('.contact-tiles a.contact-tile[href^="tel:"]');
   await page.waitForSelector('.toast.is-shown');
   const t = await page.evaluate(() => ({ text: document.querySelector('.toast-text').textContent, tick: document.querySelector('.toast-check').hidden, sel: String(getSelection()) }));
   assert.match(t.text, /^Couldn't copy/);
@@ -312,6 +312,6 @@ test('materials: Reduce Transparency makes Back to top and "All projects" opaque
   assert.equal(await page.$eval('#back-to-top', (b) => getComputedStyle(b).backdropFilter), 'none');
   await page.close();
   const forced = await ctx.openPage({ forcedColors: 'active' });
-  assert.equal(await forced.page.$eval('#hero .btn-pill', (b) => getComputedStyle(b).borderTopWidth), '1px');
+  assert.equal(await forced.page.$eval('#hero .button', (b) => getComputedStyle(b).borderTopWidth), '1px');
   await forced.page.close();
 });

@@ -124,7 +124,7 @@ test('on a touch screen Back to top stays while the page keeps moving, and for a
     let n = 0;
     // (v2.73: it steps aside while another control is under it, so a gap
     // only counts where its place, grown by 8px, is clear of controls)
-    const CONTROLS = '.paddlenav-arrow, .card-plus, .exp-card-cta, .cert-expand-btn, #services .faq summary';
+    const CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary';
     const clear = () => {
       const l = b.offsetLeft - 8, t = b.offsetTop - 8, r = l + b.offsetWidth + 16, bt = t + b.offsetHeight + 16;
       const vw = document.documentElement.clientWidth - 1, vh = innerHeight - 1;
@@ -224,7 +224,7 @@ test('turning the phone does not bring Back to top out', async () => {
   // button is clear of another round control (there it steps aside by design)
   const clear = await page.evaluate(async () => {
     const t = document.getElementById('back-to-top');
-    const sel = '.paddlenav-arrow, .card-plus, .exp-card-cta, .cert-expand-btn, #services .faq summary';
+    const sel = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary';
     const free = () => {
       const l = t.offsetLeft - 8, tp = t.offsetTop - 8, r = l + t.offsetWidth + 16, b = tp + t.offsetHeight + 16;
       for (const x of [l, (l + r) / 2, r]) for (const y of [tp, (tp + b) / 2, b]) {

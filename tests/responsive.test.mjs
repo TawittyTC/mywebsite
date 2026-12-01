@@ -14,7 +14,7 @@ test('hero holds together at 360 / 768 / 1024 wide', async () => {
       viewport: { width, height: 800 }, isMobile: width < 800, hasTouch: width < 800,
     });
     await page.waitForTimeout(1800);
-    const name = await page.$eval('#hero .hero-name', (el) => el.getBoundingClientRect());
+    const name = await page.$eval('#hero .hero-headline', (el) => el.getBoundingClientRect());
     assert.ok(name.left >= 0 && name.right <= width + 1, `${width}px: name overflows viewport`);
     assert.ok(await page.evaluate(inkCount()) > 300, `${width}px: constellation blank`);
     const overflow = await page.evaluate(() =>
@@ -215,7 +215,7 @@ test('the hero name never loses letters, on 4K screens or with a larger reader f
     await page.reload({ waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     // the gradient ink is painted only inside each line's own box, so the box must hold every glyph
-    const lines = await page.$$eval('.hero-name-line', (els) => els.map((el) => {
+    const lines = await page.$$eval('.hero-headline-line', (els) => els.map((el) => {
       const r = document.createRange(); r.selectNodeContents(el);
       return { text: r.getBoundingClientRect().width, box: el.getBoundingClientRect().width };
     }));
@@ -266,7 +266,7 @@ test('no card spills its words past its own edge, on any phone or desktop', asyn
 
 test('the Skills filter chips all fit on a 360px phone', async () => {
   const { page } = await ctx.openPage({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
-  const chips = await page.$$eval('#skill .filter-btn', (els) => els.map((e) => {
+  const chips = await page.$$eval('#skill .skills-filter-button', (els) => els.map((e) => {
     const r = e.getBoundingClientRect();
     return { label: e.textContent.trim(), left: r.left, right: r.right };
   }));
@@ -278,7 +278,7 @@ test('the Skills filter chips all fit on a 360px phone', async () => {
 test('a phone held sideways shows the name and role on the first screen', async () => {
   for (const [width, height] of [[844, 390], [932, 430]]) {
     const { page } = await ctx.openPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
-    const role = await page.$eval('#hero .hero-role', (el) => el.getBoundingClientRect().bottom);
+    const role = await page.$eval('#hero .hero-subhead', (el) => el.getBoundingClientRect().bottom);
     assert.ok(role <= height, `${width}x${height}: the role line ends at ${Math.round(role)}px, below the screen`);
     await page.close();
   }
@@ -308,9 +308,9 @@ test('the hero is laid out the same before the stylesheet arrives', async () => 
   // hero is on screen meanwhile (there is no loader curtain), layout shifts
   // count, and main.js sizes the constellation from that first layout — so
   // the inline critical CSS must already give the hero its final geometry.
-  const parts = ['#hero', '#hero .hero-grid', '#hero .hero-eyebrow', '#hero .hero-name-line:nth-child(1)',
-    '#hero .hero-name-line:nth-child(2)', '#hero .hero-role', '#hero .hero-actions', '#hero .hero-actions .btn-pill',
-    '#hero .hero-actions .more', '#hero .hero-actions .chev', '#hero-net', '#hero-net-labels'];
+  const parts = ['#hero', '#hero .hero-viewport-content', '#hero .hero-eyebrow', '#hero .hero-headline-line:nth-child(1)',
+    '#hero .hero-headline-line:nth-child(2)', '#hero .hero-subhead', '#hero .hero-cta-links', '#hero .hero-cta-links .button',
+    '#hero .hero-cta-links .more', '#hero .hero-cta-links .icon-chevron', '#hero-net', '#hero-net-labels'];
   for (const [width, height, mobile] of [[390, 844, true], [844, 390, true], [1440, 900, false]]) {
     const boxes = [];
     for (const withStylesheet of [false, true]) {
@@ -350,7 +350,7 @@ test('the hero name counts as painted from the first frame (LCP)', async () => {
         });
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     }));
-    assert.equal(el, 'hero-name-line', `${width}px: LCP element is "${el}", not the name`);
+    assert.equal(el, 'hero-headline-line', `${width}px: LCP element is "${el}", not the name`);
     assert.ok(lcp - fcp < 100, `${width}px: the name painted ${Math.round(lcp - fcp)}ms after first paint`);
     await page.close();
   }

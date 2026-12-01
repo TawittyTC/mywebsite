@@ -137,7 +137,7 @@ test('hero is rigid during scroll: no parallax transform, nodes stay put', async
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(500);
   assert.equal(
-    await page.$eval('#hero .hero-copy', (el) => el.style.transform || ''),
+    await page.$eval('#hero .hero-content', (el) => el.style.transform || ''),
     '', 'hero copy must not carry a scroll parallax transform'
   );
   const after = await page.$$eval('#hero-net-labels .hero-net-label',
@@ -150,12 +150,12 @@ test('hero is rigid during scroll: no parallax transform, nodes stay put', async
 test('certificates section renders every certificate and all images decode', async () => {
   const { page, failed } = await openPage();
   await page.evaluate(() => document.getElementById('certificates').scrollIntoView());
-  await page.waitForSelector('#images-list img');
+  await page.waitForSelector('#certificate-grid img');
   const expected = Number(
     readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8').match(/i <= (\d+); i\+\+/)[1]
   );
   await page.waitForFunction(
-    (n) => document.querySelectorAll('#images-list img').length === n, expected
+    (n) => document.querySelectorAll('#certificate-grid img').length === n, expected
   );
   // images are lazy — walk through the whole grid so every one loads
   await page.evaluate(async () => {
@@ -167,7 +167,7 @@ test('certificates section renders every certificate and all images decode', asy
     }
   });
   await page.waitForFunction(() =>
-    [...document.querySelectorAll('#images-list img')].every((i) => i.complete && i.naturalWidth > 0)
+    [...document.querySelectorAll('#certificate-grid img')].every((i) => i.complete && i.naturalWidth > 0)
   );
   assert.deepEqual(failed.filter((f) => f.includes('certificate')), [], 'certificate images failed to load');
   await page.close();
@@ -176,8 +176,8 @@ test('certificates section renders every certificate and all images decode', asy
 test('certificate lightbox opens on click and closes with Escape', async () => {
   const { page } = await openPage();
   await page.evaluate(() => document.getElementById('certificates').scrollIntoView());
-  await page.waitForSelector('#images-list .cert-card');
-  await page.click('#images-list .cert-card');
+  await page.waitForSelector('#certificate-grid .cert-card');
+  await page.click('#certificate-grid .cert-card');
   await page.waitForSelector('.cert-lightbox.open');
   assert.ok(await page.$eval('.cert-lightbox img', (i) => i.src.includes('certificate/')));
   await page.keyboard.press('Escape');
@@ -207,13 +207,13 @@ test('scroll reveal, Apple\'s way: an element comes in once, at 85% of the windo
   const { page } = await openPage();
   await page.waitForTimeout(600);
   const park = (frac) => page.evaluate(async (f) => {
-    const el = document.querySelector('#experience .data-box.js-reveal');
+    const el = document.querySelector('#experience .tile.js-reveal');
     let y = 0;
     for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
     window.scrollTo(0, Math.max(0, Math.round(y - window.innerHeight * f)));
     await new Promise((r) => setTimeout(r, 400));
   }, frac);
-  const state = () => page.$eval('#experience .data-box.js-reveal', (el) => ({
+  const state = () => page.$eval('#experience .tile.js-reveal', (el) => ({
     visible: el.classList.contains('is-visible'), opacity: +getComputedStyle(el).opacity,
     y: new DOMMatrix(getComputedStyle(el).transform).f,
   }));
@@ -246,9 +246,9 @@ test('prefers-reduced-motion is not followed: the scroll reveals arm as for ever
   await page.waitForTimeout(400);
   assert.ok(await page.locator('.js-reveal').count() > 0, 'the scroll reveals did not arm with Reduce Motion on');
   // a title the visitor scrolls to ends fully shown
-  await page.$eval('#experience .section-title', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.$eval('#experience .section-header', (el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(1200);
-  assert.equal(await page.$eval('#experience .section-title', (el) => getComputedStyle(el).opacity), '1', 'a title scrolled to stays hidden');
+  assert.equal(await page.$eval('#experience .section-header', (el) => getComputedStyle(el).opacity), '1', 'a title scrolled to stays hidden');
   await page.close();
 });
 
@@ -258,7 +258,7 @@ test('mobile viewport renders hero and certificates', async () => {
   });
   assert.match(await page.textContent('#hero h1'), /Tanapol/);
   await page.evaluate(() => document.getElementById('certificates').scrollIntoView());
-  await page.waitForSelector('#images-list img');
+  await page.waitForSelector('#certificate-grid img');
   assert.deepEqual(errors, [], `mobile console errors:\n${errors.join('\n')}`);
   await page.close();
 });
@@ -267,7 +267,7 @@ test('hero stays clean: no navbar, no CTA buttons; name lines carry the ink trea
   const { page } = await openPage();
   assert.equal(await page.locator('#site-nav').count(), 0, 'navbar should be removed');
   assert.equal(await page.locator('#hero .hero-btn').count(), 0, 'CTA buttons should be removed');
-  const clipped = await page.$$eval('#hero .hero-name-line', (els) =>
+  const clipped = await page.$$eval('#hero .hero-headline-line', (els) =>
     els.map((el) => getComputedStyle(el).webkitBackgroundClip || getComputedStyle(el).backgroundClip)
   );
   assert.equal(clipped.length, 2, 'expected two name lines');
@@ -299,7 +299,7 @@ test('mobile: constellation never draws inside the hero copy block', async () =>
   const inked = await page.evaluate(() => {
     const c = document.getElementById('hero-net');
     const hr = document.getElementById('hero').getBoundingClientRect();
-    const cr = document.querySelector('#hero .hero-copy').getBoundingClientRect();
+    const cr = document.querySelector('#hero .hero-content').getBoundingClientRect();
     const dpr = c.width / hr.width;
     const x = Math.max(0, Math.round((cr.left - hr.left) * dpr));
     const y = Math.max(0, Math.round((cr.top - hr.top) * dpr));

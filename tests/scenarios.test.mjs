@@ -19,9 +19,9 @@ test('full user journey produces zero console errors and zero failed requests', 
     await settle(page);
   }
   // exercise every filter chip
-  const filters = await page.$$eval('.filter-btn', (b) => b.length);
+  const filters = await page.$$eval('.skills-filter-button', (b) => b.length);
   for (let i = 0; i < filters; i++) {
-    await page.$$eval('.filter-btn', (btns, idx) => btns[idx].click(), i);
+    await page.$$eval('.skills-filter-button', (btns, idx) => btns[idx].click(), i);
     await settle(page, 250);
   }
   // paddle both scrollers back and forth
@@ -32,16 +32,16 @@ test('full user journey produces zero console errors and zero failed requests', 
     await settle(page, 350);
   }
   // open and close every experience modal
-  const keys = await page.$$eval('#experience .data-box[data-exp]', (els) => els.map((e) => e.dataset.exp));
+  const keys = await page.$$eval('#experience .tile[data-exp]', (els) => els.map((e) => e.dataset.exp));
   for (const key of keys) {
-    await page.$eval(`#experience .data-box[data-exp="${key}"]`, (el) => el.click());
-    await page.waitForSelector('.exp-lightbox.open');
+    await page.$eval(`#experience .tile[data-exp="${key}"]`, (el) => el.click());
+    await page.waitForSelector('.experience-sheet.open');
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+    await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   }
   // certificate lightbox open + backdrop close
-  await page.$eval('#images-list .cert-card', (el) => el.scrollIntoView({ block: 'center' }));
-  await page.$eval('#images-list .cert-card', (el) => el.click());
+  await page.$eval('#certificate-grid .cert-card', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.$eval('#certificate-grid .cert-card', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   await page.$eval('.cert-lightbox', (el) => el.click());
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
@@ -100,18 +100,18 @@ test('paddle arrows disable at the ends and re-enable after moving', async () =>
 
 test('filter cycle leaves every skill card visible, settled, and the row rewound', async () => {
   const { page } = await ctx.openPage();
-  await page.$eval('#skill .section-title', (el) => el.scrollIntoView());
+  await page.$eval('#skill .section-header', (el) => el.scrollIntoView());
   await settle(page, 700);
   // scroll the row, then run through every filter and land back on All
   await page.evaluate(() => { document.getElementById('skill-scroller').scrollLeft = 500; });
-  const nBtns = await page.$$eval('#skill .filter-btn', (b) => b.length);
+  const nBtns = await page.$$eval('#skill .skills-filter-button', (b) => b.length);
   for (let i = 1; i < nBtns; i++) {
-    await page.$$eval('#skill .filter-btn', (btns, idx) => btns[idx].click(), i);
+    await page.$$eval('#skill .skills-filter-button', (btns, idx) => btns[idx].click(), i);
     await settle(page, 250);
     const rewound = await page.evaluate(() => document.getElementById('skill-scroller').scrollLeft);
     assert.ok(rewound <= 1, `filter did not rewind the scroller (at ${rewound}px)`);
   }
-  await page.$eval('#skill .filter-btn[data-filter="all"]', (el) => el.click());
+  await page.$eval('#skill .skills-filter-button[data-filter="all"]', (el) => el.click());
   await settle(page, 600);
   const state = await page.evaluate(() => {
     const items = [...document.querySelectorAll('#skill .rf-cards-scroller-item')];
@@ -119,7 +119,7 @@ test('filter cycle leaves every skill card visible, settled, and the row rewound
       hidden: items.filter((i) => i.style.display === 'none').length,
       dim: items.filter((i) => getComputedStyle(i).opacity !== '1').length,
       prevDisabled: document.querySelector('#skill [data-scroller-prev]').disabled,
-      pressed: [...document.querySelectorAll('#skill .filter-btn')].map((b) => b.getAttribute('aria-pressed')),
+      pressed: [...document.querySelectorAll('#skill .skills-filter-button')].map((b) => b.getAttribute('aria-pressed')),
     };
   });
   assert.equal(state.hidden, 0, `${state.hidden} cards still hidden after All`);
@@ -132,9 +132,9 @@ test('filter cycle leaves every skill card visible, settled, and the row rewound
 
 test('skills filter shows only its category and never touches project cards', async () => {
   const { page } = await ctx.openPage();
-  await page.$eval('#skill .section-title', (el) => el.scrollIntoView());
+  await page.$eval('#skill .section-header', (el) => el.scrollIntoView());
   await settle(page, 500);
-  await page.$eval('#skill .filter-btn[data-filter="ai"]', (el) => el.click());
+  await page.$eval('#skill .skills-filter-button[data-filter="ai"]', (el) => el.click());
   await settle(page, 300);
   const state = await page.evaluate(() => ({
     shown: [...document.querySelectorAll('#skill .rf-cards-scroller-item')]
@@ -149,7 +149,7 @@ test('skills filter shows only its category and never touches project cards', as
   assert.equal(state.projectsHidden, 0, 'skills filter leaked into project cards');
   // multi-category cards (data-tech="web eng") must appear under BOTH filters
   for (const cat of ['web', 'eng']) {
-    await page.$eval(`#skill .filter-btn[data-filter="${cat}"]`, (el) => el.click());
+    await page.$eval(`#skill .skills-filter-button[data-filter="${cat}"]`, (el) => el.click());
     await settle(page, 300);
     const bad = await page.evaluate((c) =>
       [...document.querySelectorAll('#skill .rf-cards-scroller-item')]
@@ -160,7 +160,7 @@ test('skills filter shows only its category and never touches project cards', as
         }).length, cat);
     assert.equal(bad, 0, `${cat} filter shows/hides the wrong cards`);
   }
-  await page.$eval('#skill .filter-btn[data-filter="all"]', (el) => el.click());
+  await page.$eval('#skill .skills-filter-button[data-filter="all"]', (el) => el.click());
   await settle(page, 300);
   const { restored, total } = await page.evaluate(() => {
     const cards = [...document.querySelectorAll('#skill .rf-cards-scroller-item')];
@@ -172,9 +172,9 @@ test('skills filter shows only its category and never touches project cards', as
 
 test('experience stats count up to their exact data-count values', async () => {
   const { page } = await ctx.openPage();
-  await page.$eval('#experience .data-box[data-exp]', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.$eval('#experience .tile[data-exp]', (el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(1600); // stagger + 700ms count animation
-  const wrong = await page.$$eval('#experience .data-box[data-exp]:first-of-type .js-count[data-count]',
+  const wrong = await page.$$eval('#experience .tile[data-exp]:first-of-type .js-count[data-count]',
     (els) => els
       .filter((el) => el.textContent.trim() !== el.dataset.count)
       .map((el) => `${el.textContent.trim()} != ${el.dataset.count}`));
@@ -184,25 +184,25 @@ test('experience stats count up to their exact data-count values', async () => {
 
 test('each experience card opens ITS OWN modal (title matches its template)', async () => {
   const { page } = await ctx.openPage();
-  const keys = await page.$$eval('#experience .data-box[data-exp]', (els) => els.map((e) => e.dataset.exp));
+  const keys = await page.$$eval('#experience .tile[data-exp]', (els) => els.map((e) => e.dataset.exp));
   assert.ok(keys.length >= 3, 'expected several experience cards');
   for (const key of keys) {
-    await page.$eval(`#experience .data-box[data-exp="${key}"]`, (el) => el.scrollIntoView({ block: 'center' }));
+    await page.$eval(`#experience .tile[data-exp="${key}"]`, (el) => el.scrollIntoView({ block: 'center' }));
     await settle(page, 300);
-    await page.$eval(`#experience .data-box[data-exp="${key}"]`, (el) => el.click());
-    await page.waitForSelector('.exp-lightbox.open');
+    await page.$eval(`#experience .tile[data-exp="${key}"]`, (el) => el.click());
+    await page.waitForSelector('.experience-sheet.open');
     const ok = await page.evaluate((k) => {
       const tpl = document.getElementById('exp-' + k);
-      const want = tpl.content.querySelector('.exp-modal-title').textContent.trim();
-      const got = document.querySelector('.exp-lightbox.open .exp-modal-title');
-      const company = tpl.content.querySelector('.exp-modal-company').textContent.trim();
-      const gotCompany = document.querySelector('.exp-lightbox.open .exp-modal-company');
+      const want = tpl.content.querySelector('.experience-sheet-headline').textContent.trim();
+      const got = document.querySelector('.experience-sheet.open .experience-sheet-headline');
+      const company = tpl.content.querySelector('.experience-sheet-company').textContent.trim();
+      const gotCompany = document.querySelector('.experience-sheet.open .experience-sheet-company');
       return { want, got: got && got.textContent.trim(), company, gotCompany: gotCompany && gotCompany.textContent.trim() };
     }, key);
     assert.equal(ok.got, ok.want, `${key}: modal title mismatch`);
     assert.equal(ok.gotCompany, ok.company, `${key}: modal company mismatch`);
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
+    await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
   }
   // body scroll must be restored after the deferred unlock
   await page.waitForTimeout(400);
@@ -212,14 +212,14 @@ test('each experience card opens ITS OWN modal (title matches its template)', as
 
 test('certificate lightbox shows the exact card clicked, replays, and unlocks scroll', async () => {
   const { page } = await ctx.openPage();
-  await page.$eval('#images-list', (el) => el.scrollIntoView());
-  await page.waitForSelector('#images-list .cert-card img');
+  await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
+  await page.waitForSelector('#certificate-grid .cert-card img');
   for (const idx of [3, 7]) {
     // the tile draws a small copy (certificate/thumb/); the viewer ends on
     // the original of that same certificate
-    const expected = await page.$$eval('#images-list .cert-card img',
+    const expected = await page.$$eval('#certificate-grid .cert-card img',
       (imgs, i) => imgs[i].src.replace('/certificate/thumb/', '/certificate/'), idx);
-    await page.$$eval('#images-list .cert-card', (cards, i) => {
+    await page.$$eval('#certificate-grid .cert-card', (cards, i) => {
       cards[i].scrollIntoView({ block: 'center' });
       cards[i].click();
     }, idx);
@@ -239,25 +239,25 @@ test('certificate lightbox shows the exact card clicked, replays, and unlocks sc
 
 test('3D business card sways on its own, also with Reduce Motion on (not followed, v2.80.0)', async () => {
   const { page } = await ctx.openPage();
-  await page.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
+  await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(700);
-  const a = await page.$eval('#biz-card', (el) => el.style.transform);
+  const a = await page.$eval('#business-card', (el) => el.style.transform);
   await page.waitForTimeout(500);
-  const b = await page.$eval('#biz-card', (el) => el.style.transform);
+  const b = await page.$eval('#business-card', (el) => el.style.transform);
   assert.ok(a.includes('rotate'), `card is not tilting (transform: "${a}")`);
   assert.notEqual(a, b, 'card transform frozen — sway loop not running');
   // contacts on the card are real links
-  const links = await page.$$eval('#biz-card a', (els) => els.map((e) => e.getAttribute('href')));
+  const links = await page.$$eval('#business-card a', (els) => els.map((e) => e.getAttribute('href')));
   assert.ok(links.some((h) => h.startsWith('mailto:')), 'no mailto link on the card');
   assert.ok(links.some((h) => h.startsWith('tel:')), 'no tel link on the card');
   await page.close();
 
   const { page: rp } = await ctx.openPage({ reducedMotion: 'reduce', keepMotion: true });
-  await rp.$eval('#biz-scene', (el) => el.scrollIntoView({ block: 'center' }));
+  await rp.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
   await rp.waitForTimeout(700);
-  const ra = await rp.$eval('#biz-card', (el) => el.style.transform);
+  const ra = await rp.$eval('#business-card', (el) => el.style.transform);
   await rp.waitForTimeout(500);
-  assert.notEqual(await rp.$eval('#biz-card', (el) => el.style.transform), ra, 'the card stands still with Reduce Motion on');
+  assert.notEqual(await rp.$eval('#business-card', (el) => el.style.transform), ra, 'the card stands still with Reduce Motion on');
   await rp.close();
 });
 
@@ -280,17 +280,17 @@ test('hero intro replays when the page returns from the back-forward cache', asy
 test('cert grid shows everything at once; exp teasers clamp to three lines', async () => {
   const { page } = await ctx.openPage();
   await page.$eval('#certificates', (el) => el.scrollIntoView());
-  await page.waitForSelector('#images-list .cert-card');
+  await page.waitForSelector('#certificate-grid .cert-card');
   // the Show-all disclosure was removed on request — every card visible, no button
   const grid = await page.evaluate(() => ({
-    hidden: [...document.querySelectorAll('#images-list > div')]
+    hidden: [...document.querySelectorAll('#certificate-grid > div')]
       .filter((d) => getComputedStyle(d).display === 'none').length,
     btn: !!document.querySelector('.certs-more'),
   }));
   assert.equal(grid.hidden, 0, `${grid.hidden} cert cards hidden — disclosure should be gone`);
   assert.equal(grid.btn, false, 'the Show-all button should no longer exist');
   // experience teaser clamps to three lines; the modal carries the full story
-  const clamp = await page.$$eval('#experience .data-box[data-exp] .profile-bio-small',
+  const clamp = await page.$$eval('#experience .tile[data-exp] .detail-copy',
     (els) => els
       .map((el) => ({ clamped: getComputedStyle(el).webkitLineClamp, h: el.offsetHeight, sh: el.scrollHeight }))
       .sort((a, b) => (b.sh - b.h) - (a.sh - a.h))[0]); // the most-overflowing card
@@ -298,7 +298,7 @@ test('cert grid shows everything at once; exp teasers clamp to three lines', asy
   assert.ok(clamp.h < clamp.sh, 'clamp has no effect — teaser shows everything');
   // the highlight-chip row shares the type class but must stay flex —
   // clamping it once shattered the pills across lines
-  const chips = await page.$eval('#experience .data-box[data-exp] .exp-card-highlights',
+  const chips = await page.$eval('#experience .tile[data-exp] .experience-card-chips',
     (el) => ({ display: getComputedStyle(el).display, clamp: getComputedStyle(el).webkitLineClamp }));
   assert.equal(chips.display, 'flex', 'chip row lost its flex layout');
   assert.notEqual(String(chips.clamp), '3', 'chip row must not be line-clamped');
@@ -323,11 +323,11 @@ test('320px (small phones): no horizontal overflow anywhere', async () => {
 
 test('reduced motion: modals and lightbox still fully functional', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.$eval('#experience .data-box[data-exp]', (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.$eval('#experience .tile[data-exp]', (el) => el.click());
+  await page.waitForSelector('.experience-sheet.open');
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open'));
-  await page.$eval('#images-list .cert-card', (el) => el.click());
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open'));
+  await page.$eval('#certificate-grid .cert-card', (el) => el.click());
   await page.waitForSelector('.cert-lightbox.open');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.cert-lightbox.open'));
@@ -361,7 +361,7 @@ test('section headings are a headline and a line of text, with nothing moving un
   // removed at the owner's request: they did not read as an Apple product page
   for (const opts of [{}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]) {
     const { page } = await ctx.openPage({ ...opts, reducedMotion: 'no-preference' });
-    const heads = await page.$$eval('section .section-title', (els) => els.map((t) => {
+    const heads = await page.$$eval('section .section-header', (els) => els.map((t) => {
       // a headline (its second line in blue), or a headline and a line of text
       const sub = t.lastElementChild, r = t.getBoundingClientRect();
       let next = t.nextElementSibling;
@@ -397,12 +397,12 @@ test('the SCG timeline pulse rides the connector from the oldest entry to the ne
   await page.waitForFunction((sel) => document.querySelector(sel).classList.contains('card-visible'), card);
 
   // one pulse per connector: the last entry has none below it
-  const sparks = await page.$$eval(`${card} .exp-role-spark`, (els) =>
+  const sparks = await page.$$eval(`${card} .experience-role-spark`, (els) =>
     els.map((el) => getComputedStyle(el).display));
   assert.equal(sparks.length, 2, 'expected a pulse element on each timeline entry');
   assert.deepEqual(sparks, ['block', 'none'], 'only the entry with a connector may show a pulse');
 
-  const orb = await page.$eval(`${card} .exp-role-spark`, (el) => {
+  const orb = await page.$eval(`${card} .experience-role-spark`, (el) => {
     const cs = getComputedStyle(el, '::after');
     const track = el.getBoundingClientRect();
     return { anim: cs.animationName, radius: cs.borderTopLeftRadius, trackH: track.height };
@@ -412,12 +412,12 @@ test('the SCG timeline pulse rides the connector from the oldest entry to the ne
 
   // node, connector and pulse must sit on one vertical axis — a half-pixel
   // of drift here is plainly visible against a 1.5px line
-  const axis = await page.$eval(`${card} .exp-role`, (role) => {
+  const axis = await page.$eval(`${card} .experience-role`, (role) => {
     const mid = (pseudo) => {
       const cs = getComputedStyle(role, pseudo);
       return parseFloat(cs.left) + parseFloat(cs.width) / 2;
     };
-    const track = role.querySelector('.exp-role-spark');
+    const track = role.querySelector('.experience-role-spark');
     const ts = getComputedStyle(track);
     const os = getComputedStyle(track, '::after');
     return {
@@ -435,7 +435,7 @@ test('the SCG timeline pulse rides the connector from the oldest entry to the ne
   // sample a full cycle: where the orb actually goes, and what colour it is
   const frames = [];
   for (let i = 0; i < 14; i++) {
-    frames.push(await page.$eval(`${card} .exp-role-spark`, (el) => {
+    frames.push(await page.$eval(`${card} .experience-role-spark`, (el) => {
       const cs = getComputedStyle(el, '::after');
       return { y: el.getBoundingClientRect().top + parseFloat(cs.top),
         rgb: (cs.backgroundColor.match(/\d+/g) || []).map(Number), op: parseFloat(cs.opacity) };
@@ -446,7 +446,7 @@ test('the SCG timeline pulse rides the connector from the oldest entry to the ne
   assert.ok(seen.length >= 4, 'expected to catch the pulse mid-travel');
 
   // the two ends of the run are the two nodes themselves, not points near them
-  const dots = await page.$$eval(`${card} .exp-role`, (roles) => roles.map((r) => {
+  const dots = await page.$$eval(`${card} .experience-role`, (roles) => roles.map((r) => {
     const cs = getComputedStyle(r, '::before');
     return r.getBoundingClientRect().top + parseFloat(cs.top) + parseFloat(cs.height) / 2;
   }));
@@ -473,7 +473,7 @@ test('the SCG timeline pulse rides the connector from the oldest entry to the ne
 test('looping decorations rest off screen and carry on from the same spot', async () => {
   const { page } = await ctx.openPage();
   // the "Active" pulse and the spark on the SCG timeline (the spark moves by its top: a layout each frame)
-  for (const sel of ['.exp-status-active', '#experience [data-exp="scg"] .exp-role-spark']) {
+  for (const sel of ['.experience-status-active', '#experience [data-exp="scg"] .experience-role-spark']) {
     const state = () => page.$eval(sel, (el) => el.getAnimations({ subtree: true })
       .filter((a) => a.effect.getTiming().iterations === Infinity)
       .map((a) => ({ s: a.playState, t: a.currentTime })));
@@ -496,7 +496,7 @@ test('looping decorations rest off screen and carry on from the same spot', asyn
 test('a sheet grows from the card that opened it and never jumps back when re-grabbed', async () => {
   const { page } = await ctx.openPage();
   const card = '#experience [data-exp="scg"]';
-  const scale = () => page.$eval('.exp-lightbox-inner', (el) =>
+  const scale = () => page.$eval('.experience-sheet-content', (el) =>
     new DOMMatrixReadOnly(getComputedStyle(el).transform).a);
 
   // park the card high in the viewport on purpose: centring it would put its
@@ -504,16 +504,16 @@ test('a sheet grows from the card that opened it and never jumps back when re-gr
   await page.$eval(card, (el) => el.scrollIntoView({ block: 'start' }));
   await settle(page, 400);
   await page.$eval(card, (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.waitForSelector('.experience-sheet.open');
   await page.waitForFunction(() =>
-    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.exp-lightbox-inner')).transform).a > 0.995);
+    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.experience-sheet-content')).transform).a > 0.995);
 
   // The growth point must track the trigger. Pinning it to an exact pixel
   // would be chasing sub-pixel reflow (the scroll lock and the reveal scrub
   // both nudge the card as it opens), so prove the behaviour instead: move
   // the trigger, and the origin has to travel with it and stay on the sheet.
   const originOf = () => page.evaluate(() => {
-    const inner = document.querySelector('.exp-lightbox-inner');
+    const inner = document.querySelector('.experience-sheet-content');
     const prev = inner.style.transform;
     inner.style.transform = 'none';
     const h = inner.getBoundingClientRect().height;
@@ -526,27 +526,27 @@ test('a sheet grows from the card that opened it and never jumps back when re-gr
 
   await page.keyboard.press('Escape');
   // closing also takes the sheet's history entry back off; scroll once it has
-  await page.waitForFunction(() => !document.querySelector('.exp-lightbox.open') && history.state === null);
+  await page.waitForFunction(() => !document.querySelector('.experience-sheet.open') && history.state === null);
   await page.evaluate(() => window.scrollBy(0, 140));
   await settle(page, 250);
   await page.$eval(card, (el) => el.click());
-  await page.waitForSelector('.exp-lightbox.open');
+  await page.waitForSelector('.experience-sheet.open');
   const second = await originOf();
   assert.ok(Math.abs(second.y - first.y) > 40,
     `growth origin barely moved (${first.y} -> ${second.y}) — it is not following the card`);
   assert.ok(second.y >= 0 && second.y <= second.h,
     `growth origin ${second.y} sits outside the sheet (0..${second.h})`);
   await page.waitForFunction(() =>
-    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.exp-lightbox-inner')).transform).a > 0.995);
+    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.experience-sheet-content')).transform).a > 0.995);
 
   // catch it mid-close and re-open: the motion must carry on from where it
   // is, not restart. Measured inside one frame pair so a slow runner cannot
   // drift the reading.
   await page.keyboard.press('Escape');
   await page.waitForFunction(() =>
-    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.exp-lightbox-inner')).transform).a < 0.99);
+    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.experience-sheet-content')).transform).a < 0.99);
   const caught = await page.evaluate((sel) => new Promise((done) => {
-    const inner = document.querySelector('.exp-lightbox-inner');
+    const inner = document.querySelector('.experience-sheet-content');
     const read = () => new DOMMatrixReadOnly(getComputedStyle(inner).transform).a;
     const before = read();
     document.querySelector(sel).click();
@@ -557,7 +557,7 @@ test('a sheet grows from the card that opened it and never jumps back when re-gr
 
   // and it still lands fully open
   await page.waitForFunction(() =>
-    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.exp-lightbox-inner')).transform).a > 0.995);
+    new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.experience-sheet-content')).transform).a > 0.995);
   assert.ok(await scale() > 0.995, 'sheet did not settle open after the interruption');
   await page.close();
 });
@@ -567,7 +567,7 @@ test('type follows the reader\'s own text-size setting, layout and all', async (
   const read = () => page.evaluate(() => ({
     root: parseFloat(getComputedStyle(document.documentElement).fontSize),
     body: parseFloat(getComputedStyle(document.body).fontSize),
-    head: parseFloat(getComputedStyle(document.querySelector('.section-title h2')).fontSize),
+    head: parseFloat(getComputedStyle(document.querySelector('.section-header h2')).fontSize),
     small: parseFloat(getComputedStyle(document.querySelector('#footer')).fontSize),
   }));
   const normal = await read();

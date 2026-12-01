@@ -23,20 +23,20 @@ test('the hero offers "View Projects" and "Download CV" under the role line', as
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   await page.waitForTimeout(900);   // the entrance holds each line back by up to 0.55s, also with reduced motion
   const a = await page.evaluate(() => {
-    const row = document.querySelector('#hero .hero-copy > .hero-actions');
+    const row = document.querySelector('#hero .hero-content > .hero-cta-links');
     const [pill, more] = row.children;
-    const closing = document.querySelector('.cta-row .more');
+    const closing = document.querySelector('.closing-cta-links .more');
     const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, b: r.bottom }; };
     return {
       count: row.children.length, after: row.previousElementSibling.className,
       pill: { text: pill.textContent.trim(), href: pill.getAttribute('href'), cls: pill.className, ...box(pill), bg: getComputedStyle(pill).backgroundColor, radius: getComputedStyle(pill).borderRadius },
       more: { text: more.textContent.trim(), href: more.getAttribute('href'), download: more.hasAttribute('download'), ...box(more), color: getComputedStyle(more).color },
-      closingHref: closing.getAttribute('href'), role: box(document.querySelector('.hero-role')), name: box(document.querySelector('.hero-name')),
+      closingHref: closing.getAttribute('href'), role: box(document.querySelector('.hero-subhead')), name: box(document.querySelector('.hero-headline')),
       opacity: getComputedStyle(row).opacity,
     };
   });
   assert.equal(a.count, 2);
-  assert.equal(a.after, 'hero-role', 'the actions come straight after the role line');
+  assert.equal(a.after, 'hero-subhead', 'the actions come straight after the role line');
   assert.equal(a.pill.text, 'View Projects');
   assert.equal(a.pill.href, '#portfolio');
   assert.match(a.pill.cls, /\bscrollto\b/);
@@ -55,7 +55,7 @@ test('the hero offers "View Projects" and "Download CV" under the role line', as
   assert.ok(Math.abs((a.pill.y + a.pill.h / 2) - (a.more.y + a.more.h / 2)) < 1.5, 'the pill and the link share one centre line');
 
   // "View Projects" takes the visitor to the Projects section
-  await page.$eval('#hero .hero-actions .btn-pill', (el) => el.click());
+  await page.$eval('#hero .hero-cta-links .button', (el) => el.click());
   const at = await page.evaluate(() => ({ y: scrollY, top: document.getElementById('portfolio').getBoundingClientRect().top + scrollY }));
   assert.ok(Math.abs(at.y - (at.top - 60)) <= 2, `expected to land at ${at.top - 60}, at ${at.y}`);
   await page.close();
@@ -74,9 +74,9 @@ test('the hero pair is the closing section\'s pair, at the same size', async () 
       };
       const chev = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.width, r.height].map((v) => Math.round(v * 10) / 10).join('x'); };
       return {
-        heroPill: pick('#hero .hero-actions .btn-pill'), ctaPill: pick('.cta-row .cta-pill'),
-        heroMore: pick('#hero .hero-actions .more'), ctaMore: pick('.cta-row .more'),
-        heroChev: chev('#hero .hero-actions .chev'), ctaChev: chev('.cta-row .chev'),
+        heroPill: pick('#hero .hero-cta-links .button'), ctaPill: pick('.closing-cta-links .closing-button'),
+        heroMore: pick('#hero .hero-cta-links .more'), ctaMore: pick('.closing-cta-links .more'),
+        heroChev: chev('#hero .hero-cta-links .icon-chevron'), ctaChev: chev('.closing-cta-links .icon-chevron'),
       };
     });
     assert.deepEqual(s.heroPill, s.ctaPill, `${viewport.width}px: the two pills differ`);
@@ -92,11 +92,11 @@ test('on every screen the actions fit on one row, centred on a phone, and nothin
     await page.waitForTimeout(900);
     const m = await page.evaluate(() => {
       const r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, h: b.height }; };
-      const hint = document.querySelector('.hero-scroll-hint');
+      const hint = document.querySelector('.hero-scroll-indicator');
       return {
-        sw: document.documentElement.scrollWidth, vw: innerWidth, hero: r('#hero'), copy: r('.hero-copy'), role: r('.hero-role'),
-        pill: r('.hero-actions .btn-pill'), more: r('.hero-actions .more'),
-        hint: getComputedStyle(hint).display === 'none' ? null : r('.hero-scroll-hint'),
+        sw: document.documentElement.scrollWidth, vw: innerWidth, hero: r('#hero'), copy: r('.hero-content'), role: r('.hero-subhead'),
+        pill: r('.hero-cta-links .button'), more: r('.hero-cta-links .more'),
+        hint: getComputedStyle(hint).display === 'none' ? null : r('.hero-scroll-indicator'),
       };
     });
     const at = `${w}x${h}`;
@@ -128,7 +128,7 @@ test('up to 992px the hero copy is centred on the screen', async () => {
     await page.waitForTimeout(900);
     const off = await page.evaluate(() => {
       const mid = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return (r.left + r.right) / 2; };
-      return { name: mid('.hero-name') - innerWidth / 2, role: mid('.hero-role') - innerWidth / 2 };
+      return { name: mid('.hero-headline') - innerWidth / 2, role: mid('.hero-subhead') - innerWidth / 2 };
     });
     assert.ok(Math.abs(off.name) < 1.5 && Math.abs(off.role) < 1.5,
       `${w}x${h}: the name is ${off.name.toFixed(1)}px and the role line ${off.role.toFixed(1)}px off the centre of the screen`);
@@ -141,9 +141,9 @@ test('the glow stays behind the name, not behind the middle of a taller copy blo
     const { page } = await ctx.openPage({ ...opts, reducedMotion: 'reduce' });
     await page.waitForTimeout(900);
     const g = await page.evaluate(() => {
-      const copy = document.querySelector('.hero-copy'), c = copy.getBoundingClientRect();
+      const copy = document.querySelector('.hero-content'), c = copy.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(copy, '::before').top);   // the glow's centre line (it is pulled up by half its height)
-      const eyebrow = document.querySelector('.hero-eyebrow').getBoundingClientRect(), role = document.querySelector('.hero-role').getBoundingClientRect();
+      const eyebrow = document.querySelector('.hero-eyebrow').getBoundingClientRect(), role = document.querySelector('.hero-subhead').getBoundingClientRect();
       return { glow: c.top + top, words: (eyebrow.top + role.bottom) / 2 };
     });
     assert.ok(Math.abs(g.glow - g.words) <= 3,
@@ -166,7 +166,7 @@ async function labels(opts) {
       const hit = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
       for (let i = 0; i < 20; i++) {
         await new Promise((res) => setTimeout(res, 150));
-        const hero = document.querySelector('#hero').getBoundingClientRect(), copy = document.querySelector('.hero-copy').getBoundingClientRect();
+        const hero = document.querySelector('#hero').getBoundingClientRect(), copy = document.querySelector('.hero-content').getBoundingClientRect();
         const ls = [...document.querySelectorAll('.hero-net-label')].map((l) => ({ t: l.textContent, op: +getComputedStyle(l).opacity, r: l.getBoundingClientRect() }));
         for (const l of ls) out.sum[l.t] = (out.sum[l.t] || 0) + l.op;
         const vis = ls.filter((l) => l.op > 0.3);
@@ -230,7 +230,7 @@ test('from 993px the graph takes the field to the right of the copy, and all six
   await page.waitForFunction(styled, null, { timeout: 8000 });
   await page.waitForTimeout(2600);
   const below = await page.evaluate(() => {
-    const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+    const copy = document.querySelector('.hero-content').getBoundingClientRect();
     return [...document.querySelectorAll('.hero-net-label')].filter((l) => l.getBoundingClientRect().top > copy.bottom).length;
   });
   assert.equal(below, 6, 'at 992px every labelled node should sit below the centred copy');

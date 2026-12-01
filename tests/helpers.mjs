@@ -27,19 +27,19 @@ export const STILL_CSS = `
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 [data-aos]{opacity:1!important;transform:none!important;transition:none!important}
 #hero .typed::after{display:none!important}
-.hero-name-line{animation:none;opacity:1;transform:none}
+.hero-headline-line{animation:none;opacity:1;transform:none}
 .js-reveal{opacity:1!important;transform:none!important;transition:none!important}
-.btn-pill{transition:background .2s ease}
-.btn-pill:active{transform:none}
-a,button,[role="button"],.cert-card,.info-item,#experience .data-box[data-exp]{transition:color .2s ease,background-color .2s ease}
-.social-links a:active,.social-links-footer a:active,.footer-contact-link:active,.biz-contacts a:active,.info-item:active{transform:none}
+.button{transition:background .2s ease}
+.button:active{transform:none}
+a,button,[role="button"],.cert-card,.contact-tile,#experience .tile[data-exp]{transition:color .2s ease,background-color .2s ease}
+.social-nav a:active,.social-nav-footer a:active,.footer-contact-link:active,.business-card-contacts a:active,.contact-tile:active{transform:none}
 #services .faq summary::after{transition:none}
-.biz-scene::before,.biz-scene::after{animation:none}
-.exp-clients-folded .exp-client-section-header::after{transition:none}
-#experience .data-box[data-exp]:hover{transform:none}
+.business-card-scene::before,.business-card-scene::after{animation:none}
+.experience-clients-folded .experience-client-section-header::after{transition:none}
+#experience .tile[data-exp]:hover{transform:none}
 .toast{transition:opacity .2s ease;transform:translate(-50%,0)}
-.exp-role-spark{display:none}
-.exp-lightbox,.exp-lightbox *{transition-property:none!important}
+.experience-role-spark{display:none}
+.experience-sheet,.experience-sheet *{transition-property:none!important}
 `;
 export const STILL = (css) => {
   window.__still = true;

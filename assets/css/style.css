@@ -110,7 +110,7 @@ footer {
 }
 
 /* Left copy over a full-bleed constellation (concept 10) */
-#hero .hero-grid {
+#hero .hero-viewport-content {
   display: flex;
   align-items: center;
 }
@@ -118,7 +118,7 @@ footer {
 
 /* The chevron is a link to the next section. It stays where it was, 80px
    up: the 11px of padding only widens what a pointer can hit (44x50). */
-.hero-scroll-hint {
+.hero-scroll-indicator {
   position: absolute;
   bottom: 69px;
   left: 50%;
@@ -131,8 +131,8 @@ footer {
   transition: opacity .2s ease;
 }
 /* two rules, not a list: a browser without :focus-visible drops a whole list */
-.hero-scroll-hint:hover { color: var(--color-text); opacity: 1; }
-.hero-scroll-hint:focus-visible { color: var(--color-text); opacity: 1; }
+.hero-scroll-indicator:hover { color: var(--color-text); opacity: 1; }
+.hero-scroll-indicator:focus-visible { color: var(--color-text); opacity: 1; }
 @keyframes hero-bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50% { transform: translateX(-50%) translateY(10px); }
@@ -159,12 +159,12 @@ section {
    the page length jump around. Images already lazy-load, which covers
    the meaningful part of the perf win. */
 
-.section-title {
+.section-header {
   text-align: center;
   padding-bottom: 96px;
 }
 
-.section-title h2 {
+.section-header h2 {
   font-size: 3.2941rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -174,7 +174,7 @@ section {
   padding-bottom: 0;
 }
 
-.section-title p {
+.section-header p {
   font-size: 1.1176rem;
   color: var(--color-text-secondary);
   line-height: 1.6;
@@ -184,7 +184,7 @@ section {
 /*--------------------------------------------------------------
 # Resume
 --------------------------------------------------------------*/
-.resume .resume-title {
+.section-resume .section-subheader {
   font-size: 1.8824rem;
   font-weight: 700;
   margin-top: 20px;
@@ -193,7 +193,7 @@ section {
 }
 /* phones: the subsection titles step down to 28/34 under the 34px section title */
 @media (max-width: 768px) {
-  .resume .resume-title { font-size: 1.6471rem; line-height: 1.2143; }
+  .section-resume .section-subheader { font-size: 1.6471rem; line-height: 1.2143; }
 }
 
 /*--------------------------------------------------------------
@@ -234,7 +234,7 @@ section {
 .mb-1  { margin-bottom: 0.25rem; }
 .mb-5  { margin-bottom: 1.25rem; }
 
-.data-box {
+.tile {
   border-radius: var(--r-card);
   /* flat cards: the hairline alone defines the surface — no shadows */
   border: 1px solid rgba(0, 0, 0, .07);
@@ -244,7 +244,7 @@ section {
   transition: transform 0.3s ease-in-out;
 }
 
-.data-box:hover {
+.tile:hover {
   transform: translateY(-4px);
 }
 
@@ -257,7 +257,7 @@ section {
   margin-top: 12px;
 }
 
-.company-logo--lg {
+.company-logo-large {
   height: 72px;
   max-width: 160px;
 }
@@ -267,7 +267,7 @@ section {
     height: 32px;
     max-width: 100px;
   }
-  .company-logo--lg {
+  .company-logo-large {
     height: 56px;
     max-width: 130px;
   }
@@ -279,7 +279,7 @@ section {
    the story below, which otherwise reads as a caption under the logo.
    (!important: the markup's .gap-3 utility is !important too) */
 @media (max-width: 576px) {
-  #experience .data-box[data-exp] > .d-flex { flex-direction: column; align-items: flex-start; gap: 16px !important; margin-bottom: 28px; }
+  #experience .tile[data-exp] > .d-flex { flex-direction: column; align-items: flex-start; gap: 16px !important; margin-bottom: 28px; }
   .company-logo { margin-top: 0; }
 }
 
@@ -535,17 +535,17 @@ button {
 }
 
 /* Certificate Grid — CSS Grid (bypasses Bootstrap col system entirely) */
-.images-list {
+.certificate-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   padding: 0 0.75rem;
 }
 @media (min-width: 768px) {
-  .images-list { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
+  .certificate-grid { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
 }
 /* Reset Bootstrap col padding — grid gap handles spacing */
-.images-list > div {
+.certificate-grid > div {
   width: 100% !important;
   max-width: 100% !important;
   flex: none !important;
@@ -556,7 +556,7 @@ button {
 /*--------------------------------------------------------------
 # Project Filters
 --------------------------------------------------------------*/
-.project-filters {
+.skills-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -564,7 +564,7 @@ button {
   margin-bottom: 1.5rem;
 }
 
-.filter-btn {
+.skills-filter-button {
   padding: 12px 28px;
   border: none;
   border-radius: var(--r-capsule);
@@ -576,7 +576,7 @@ button {
   transition: transform 0.3s var(--ease-swift), background 0.2s ease, color 0.2s ease;
 }
 
-.filter-btn.active {
+.skills-filter-button.active {
   background: var(--color-link);
   color: #fff;
 }
@@ -588,8 +588,8 @@ button {
    keep its flex layout — clamping it shattered the pills. The date and
    period lines are not clamped: at larger text they wrap instead of
    being cut.) */
-#experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
-#experience .data-box[data-exp] .exp-role > p.profile-bio-small {
+#experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
+#experience .tile[data-exp] .experience-role > p.detail-copy {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -662,7 +662,7 @@ button {
 }
 /* the sheet and the viewer take focus themselves after a tap or click:
    no ring, and no rounded corners from the generic focus rule */
-.exp-lightbox-inner:focus,
+.experience-sheet-content:focus,
 .cert-lightbox:focus { outline: none; }
 .cert-lightbox:focus { border-radius: 0; }
 @keyframes lb-fade { from { opacity: 0; } }
@@ -704,10 +704,10 @@ button {
 /* Press feedback — instant down, springy release; every pointer type.
    The :active duration is shorter than the release so touches feel
    tactile, and the release overshoots slightly (Apple-style pop). */
-.filter-btn,
+.skills-filter-button,
 .cert-expand-btn,
 .cert-lightbox-close,
-.exp-lightbox-close,
+.experience-sheet-close,
 .paddlenav-arrow,
 #back-to-top {
   transition: transform 0.4s var(--spring-pop), background 0.2s ease, color 0.2s ease, box-shadow 0.3s var(--ease-swift), opacity 0.3s ease;
@@ -727,10 +727,10 @@ button {
     transform: scale(1.1);
   }
 }
-.filter-btn:active,
+.skills-filter-button:active,
 .cert-expand-btn:active,
 .cert-lightbox-close:active,
-.exp-lightbox-close:active {
+.experience-sheet-close:active {
   transform: scale(0.96);
   transition-duration: 0.08s;
 }
@@ -748,7 +748,7 @@ button {
   #portfolio .rf-cards-scroller-item:active {
     transform: scale(0.97);
   }
-  #images-list .cert-card:active {
+  #certificate-grid .cert-card:active {
     transform: scale(0.97);
   }
 }
@@ -756,12 +756,12 @@ button {
 /* Touch devices fire :hover on tap and it sticks — keep lift/zoom motion
    for real pointers only; press feedback covers touch. */
 @media (hover: none), (pointer: coarse) {
-  .data-box:hover {
+  .tile:hover {
     transform: none;
   }
   /* the Experience cards carry an older, more specific lift in the page's
      inline styles; a tap must not leave a card raised */
-  #experience .data-box[data-exp]:hover {
+  #experience .tile[data-exp]:hover {
     transform: none;
   }
   #portfolio .rf-cards-scroller-item:hover,
@@ -775,7 +775,7 @@ button {
 }
 /* after the rule above, so the press still shows while the finger is down */
 @media (max-width: 768px) {
-  #experience .data-box[data-exp]:active {
+  #experience .tile[data-exp]:active {
     transform: scale(0.985);
   }
 }
@@ -794,8 +794,8 @@ button {
 #resume, #skill, #portfolio { background: #fff; }
 #certificates.bg-light { background-color: #F5F5F7 !important; }
 
-#experience .data-box { background: #fff; }
-#certificates .data-box { background: #fff; color: var(--color-text); }
+#experience .tile { background: #fff; }
+#certificates .tile { background: #fff; color: var(--color-text); }
 /* Eyebrow + stacked editorial name over the constellation.
    Three quiet elements only: who / the name / what he builds. */
 #hero .hero-eyebrow {
@@ -806,7 +806,7 @@ button {
   text-transform: uppercase;
   color: var(--color-text-secondary-small);
 }
-#hero h1.hero-name {
+#hero h1.hero-headline {
   margin: 0;
   font-size: clamp(2.8235rem, 6.4vw, 5.7647rem);
   font-weight: 700;
@@ -817,17 +817,17 @@ button {
 /* The name is lit by the constellation: a colored glow sits in the
    letters on the side facing the nearest node, in that node's own
    ink — JS eases --ink-x / --ink-c toward it every frame. */
-#hero .hero-name {
+#hero .hero-headline {
   --ink-x: 62%;
   --ink-c: #1264CE;
 }
-.hero-name-line {
+.hero-headline-line {
   display: block;
   color: var(--color-text); /* fallback: solid ink, never invisible text */
   animation: name-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .hero-name-line {
+  .hero-headline-line {
     background-image: linear-gradient(100deg,
       #1d1d1f 0%,
       #1d1d1f calc(var(--ink-x) - 30%),
@@ -839,7 +839,7 @@ button {
     -webkit-text-fill-color: transparent;
   }
 }
-.hero-name-line:nth-child(2) {
+.hero-headline-line:nth-child(2) {
   animation-delay: 0.14s;
 }
 /* from 1%, not 0: see heroFadeIn in index.html (LCP skips opacity:0 text) */
@@ -848,12 +848,12 @@ button {
   to   { opacity: 1; transform: none; }
 }
 
-#hero .hero-role {
+#hero .hero-subhead {
   margin: 18px 0 0;
   font-size: clamp(1.1765rem, 2vw, 1.5294rem);
   color: var(--color-text-secondary);
 }
-#hero .hero-role .typed { color: var(--color-link); }
+#hero .hero-subhead .typed { color: var(--color-link); }
 #hero .typed::after {
   content: "";
   display: inline-block;
@@ -897,12 +897,12 @@ button {
 }
 
 /* left copy block, calm zone with a soft warm glow behind it */
-#hero .hero-grid { position: relative; z-index: 2; }
-#hero .hero-copy {
+#hero .hero-viewport-content { position: relative; z-index: 2; }
+#hero .hero-content {
   max-width: 620px;
   text-align: left;
 }
-#hero .hero-copy::before {
+#hero .hero-content::before {
   content: "";
   position: absolute;
   left: -12%;
@@ -924,13 +924,13 @@ button {
      the constellation owns the lower half.
      !important needed to beat Bootstrap's .justify-content-center */
   #hero { justify-content: flex-start !important; }
-  #hero .hero-grid { margin: 0 auto; padding-top: calc(48px + 9vh); }
-  #hero .hero-copy { text-align: center; margin: 0 auto; }
-  #hero .hero-copy::before { left: 50%; top: calc(50% - 34px); transform: translate(-50%, -50%); width: 480px; height: 480px; }
+  #hero .hero-viewport-content { margin: 0 auto; padding-top: calc(48px + 9vh); }
+  #hero .hero-content { text-align: center; margin: 0 auto; }
+  #hero .hero-content::before { left: 50%; top: calc(50% - 34px); transform: translate(-50%, -50%); width: 480px; height: 480px; }
   #hero .hero-eyebrow { font-size: 0.6471rem; letter-spacing: 0.1em; margin-bottom: 14px; }
-  #hero h1.hero-name { font-size: min(clamp(2.2353rem, 10.5vw, 2.8235rem), 12.5vw); line-height: 1.12; }
+  #hero h1.hero-headline { font-size: min(clamp(2.2353rem, 10.5vw, 2.8235rem), 12.5vw); line-height: 1.12; }
   .hero-net-label { letter-spacing: 0.08em; } /* 11px like every other width; tighter tracking keeps the capsule's footprint */
-  .hero-scroll-hint { display: none; }
+  .hero-scroll-indicator { display: none; }
 }
 
 /*--------------------------------------------------------------
@@ -958,12 +958,12 @@ button {
   display: block;
   margin-bottom: 16px;
 }
-#skill .rf-cards-scroller-item .title {
+#skill .rf-cards-scroller-item .card-headline {
   font-weight: 600;
   color: var(--color-text);
   margin-bottom: 12px;
 }
-#skill .rf-cards-scroller-item .skill-desc {
+#skill .rf-cards-scroller-item .skill-copy {
   font-size: 0.9412rem;
   color: var(--color-text-secondary);
   line-height: 1.6;
@@ -976,14 +976,14 @@ button {
 /*--------------------------------------------------------------
 # Closing CTA
 --------------------------------------------------------------*/
-.closing-cta {
+.section-closing {
   position: relative;
   overflow: hidden;
   text-align: center;
   padding: 220px 0;
   background: #F5F5F7;
 }
-.closing-cta::before {
+.section-closing::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -995,8 +995,8 @@ button {
   background: radial-gradient(closest-side, rgba(18, 100, 206, 0.08) 0%, rgba(18, 100, 206, 0.03) 55%, rgba(18, 100, 206, 0) 100%);
   pointer-events: none;
 }
-.cta-inner { position: relative; }
-.cta-headline {
+.closing-content { position: relative; }
+.closing-headline {
   font-size: clamp(2.4706rem, 7vw, 4.4706rem);
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -1005,7 +1005,7 @@ button {
   margin: 0 0 22px;
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .cta-headline {
+  .closing-headline {
     background-image: linear-gradient(100deg,
       #1d1d1f 0%,
       #1d1d1f 42%,
@@ -1017,7 +1017,7 @@ button {
     color: transparent;
   }
 }
-.cta-sub {
+.closing-copy {
   font-size: 1.1176rem;
   color: #636366;   /* AA over the blue glow on the grey band */
   line-height: 1.65;
@@ -1025,9 +1025,9 @@ button {
   margin: 0 auto 40px;
 }
 @media (prefers-contrast: more) {
-  .cta-sub { color: var(--color-text-secondary); }
+  .closing-copy { color: var(--color-text-secondary); }
 }
-.cta-actions {
+.closing-actions {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1036,12 +1036,12 @@ button {
 }
 /* ── 3D business card — Apple Card feel: a slow idle sway of its own;
    it does not follow the pointer, so its links stay put under it ── */
-.biz-scene {
+.business-card-scene {
   perspective: 1100px;
   width: min(430px, 88vw);
   margin: 10px auto 0;
 }
-.biz-card {
+.business-card {
   position: relative;
   aspect-ratio: 1.586; /* real credit-card proportions */
   border-radius: var(--r-card-sm);
@@ -1056,31 +1056,31 @@ button {
   text-align: left;
   padding: 6.5% 7.5%;
 }
-.biz-row {
+.business-card-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.biz-logo {
+.business-card-logo {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.7647rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--color-text-secondary);
 }
-.biz-name {
+.business-card-name {
   font-size: clamp(1.1765rem, 5.6vw, 1.5294rem);
   font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.18;
   color: var(--color-text);
 }
-.biz-role {
+.business-card-role {
   font-size: 0.7059rem;
   color: var(--color-text-secondary);
   margin-top: 4px;
 }
-.biz-contacts {
+.business-card-contacts {
   /* when the e-mail and phone stack (up to 387px wide, or with larger
      text) the 28px links sit 16px apart: a 44px pitch, so their 44pt hit
      areas no longer overlap. Side by side only the 14px column gap counts,
@@ -1088,35 +1088,35 @@ button {
   gap: 16px 14px;
   flex-wrap: wrap;
 }
-.biz-contacts a {
+.business-card-contacts a {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.7059rem;
   color: var(--color-text-secondary);
 }
-.biz-contacts a:hover { color: var(--color-link); }
+.business-card-contacts a:hover { color: var(--color-link); }
 
 @media (max-width: 735px) {
-  .closing-cta { padding: 128px 0; }
-  .cta-sub { font-size: 1rem; margin-bottom: 32px; }
+  .section-closing { padding: 128px 0; }
+  .closing-copy { font-size: 1rem; margin-bottom: 32px; }
 }
 
 /*--------------------------------------------------------------
 # Contact strip (Resume) — icon + label + value rows in one card
 --------------------------------------------------------------*/
-.info-grid {
+.contact-tile-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 
-.info-item {
+.contact-tile {
   display: flex;
   align-items: flex-start;
   gap: 14px;
   text-decoration: none;
 }
 
-.info-icon {
+.contact-tile-icon {
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
@@ -1129,12 +1129,12 @@ button {
   justify-content: center;
 }
 
-.info-icon svg {
+.contact-tile-icon svg {
   width: 20px;
   height: 20px;
 }
 
-.info-label {
+.contact-tile-eyebrow {
   font-size: 0.7059rem;
   font-weight: 600;
   letter-spacing: .02em;
@@ -1143,7 +1143,7 @@ button {
   margin-bottom: 2px;
 }
 
-.info-value {
+.contact-tile-copy {
   font-size: 1rem;
   font-weight: 500;
   color: var(--color-text);
@@ -1151,27 +1151,27 @@ button {
   transition: color .2s ease;
 }
 
-a.info-item:hover .info-value {
+a.contact-tile:hover .contact-tile-copy {
   color: var(--color-link);
 }
 
 
 @media (max-width: 768px) {
-  .info-grid {
+  .contact-tile-grid {
     grid-template-columns: 1fr;
     gap: 26px;
   }
 
-  .info-value {
+  .contact-tile-copy {
     font-size: 0.8235rem;
   }
 
 
   /* phones keep the compact sizes — desktop-only bumps above
-     (.profile-bio/.profile-bio-small are overridden next to their base
+     (.profile-copy/.detail-copy are overridden next to their base
      rules further down, where the reading paragraphs step up to 15px:
      source order decides ties in specificity) */
-  #skill .rf-cards-scroller-item .skill-desc { font-size: 0.7647rem; }
+  #skill .rf-cards-scroller-item .skill-copy { font-size: 0.7647rem; }
   .rf-cards-scroller-item p.fw-light { font-size: 0.8235rem; }
   .fw-light { font-size: 0.8824rem; }
 }
@@ -1179,53 +1179,53 @@ a.info-item:hover .info-value {
 /*--------------------------------------------------------------
 # Profile Featured Card
 --------------------------------------------------------------*/
-.data-box.profile-featured {
+.tile.tile-profile {
   display: flex;
   align-items: center;
   gap: 40px;
   padding: 48px;
 }
-.profile-featured-img { flex-shrink: 0; }
-.profile-featured-img img {
+.tile-profile-media { flex-shrink: 0; }
+.tile-profile-media img {
   width: 180px;
   height: 180px;
   /* concentric floor: gap (56px) exceeds the card radius */
   border-radius: var(--r-min);
   object-fit: cover;
 }
-.profile-featured-body { flex: 1; min-width: 0; }
-.profile-bio { font-size: 1rem; color: var(--color-text-secondary); margin: 0; line-height: 1.7; }
-.profile-bio-small { font-size: 0.9412rem; color: var(--color-text-secondary); margin: 0; line-height: 1.7; }
+.tile-profile-content { flex: 1; min-width: 0; }
+.profile-copy { font-size: 1rem; color: var(--color-text-secondary); margin: 0; line-height: 1.7; }
+.detail-copy { font-size: 0.9412rem; color: var(--color-text-secondary); margin: 0; line-height: 1.7; }
 
 /* Phones set both bio tiers at a compact 13px, with the reading paragraphs
    one step up at 15px (these overrides MUST come after the base rules
    above — equal specificity, last wins) */
 @media (max-width: 768px) {
-  .profile-bio { font-size: 0.7647rem; }
+  .profile-copy { font-size: 0.7647rem; }
   /* 13px here, so grey lines take the darker small-text grey */
-  .profile-bio-small { font-size: 0.7647rem; color: var(--color-text-secondary-small); }
+  .detail-copy { font-size: 0.7647rem; color: var(--color-text-secondary-small); }
   /* reading paragraphs one step up, at the 15/20 Subhead size: the bio, the
      Education and Achievement lines, the experience descriptions and the SCG
      role paragraphs; date and period lines keep the compact 13px */
-  #resume .profile-bio,
-  #resume p.profile-bio-small,
-  #resume .data-box > .profile-bio-small:not(.exp-card-highlights),
-  #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
-  #experience .data-box[data-exp] .exp-role > p.profile-bio-small { font-size: 0.8824rem; line-height: 1.33334; }
+  #resume .profile-copy,
+  #resume p.detail-copy,
+  #resume .tile > .detail-copy:not(.experience-card-chips),
+  #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
+  #experience .tile[data-exp] .experience-role > p.detail-copy { font-size: 0.8824rem; line-height: 1.33334; }
 }
 
 @media (max-width: 576px) {
-  .data-box.profile-featured {
+  .tile.tile-profile {
     flex-direction: column;
     align-items: flex-start;
     padding: 24px;
     gap: 20px;
   }
-  .profile-featured-body { align-self: stretch; }
-  .profile-featured-img {
+  .tile-profile-content { align-self: stretch; }
+  .tile-profile-media {
     width: 100%;
   }
-  .profile-featured-img img {
+  .tile-profile-media img {
     width: 100%;
     height: 300px;
   }
@@ -1246,18 +1246,18 @@ h1, h2, h3, h4, h5, h6 { color: var(--color-text); }
 /* Desktop >1068px: 56px / 700 / -0.01em / 1.06 */
 /* Tablet 735–1068px: 44px */
 @media (max-width: 1068px) {
-  .section-title h2 { font-size: 2.5882rem; letter-spacing: -0.004em; line-height: 1.12; }
+  .section-header h2 { font-size: 2.5882rem; letter-spacing: -0.004em; line-height: 1.12; }
 }
 /* Mobile <735px: 34px */
 @media (max-width: 735px) {
-  .section-title h2 { font-size: 2rem; letter-spacing: 0; line-height: 1.16; }
-  .section-title p { font-size: 1rem; }
+  .section-header h2 { font-size: 2rem; letter-spacing: 0; line-height: 1.16; }
+  .section-header p { font-size: 1rem; }
   section { padding: 128px 0; }
-  .section-title { padding-bottom: 56px; }
+  .section-header { padding-bottom: 56px; }
 }
 
 /* ── Touch Targets: 44×44px minimum (Apple HIG) ── */
-.filter-btn {
+.skills-filter-button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1266,7 +1266,7 @@ h1, h2, h3, h4, h5, h6 { color: var(--color-text); }
 
 /* ── Transitions: swift ease-out, 300–350ms (buttons carry their own
    springy transform timing and are not grouped here) ── */
-.data-box,
+.tile,
 .rf-cards-scroller-item {
   transition-timing-function: var(--ease-swift);
   transition-duration: 0.3s;
@@ -1312,7 +1312,7 @@ h1, h2, h3, h4, h5, h6 { color: var(--color-text); }
 :where(:focus-visible),
 button:where(:focus-visible) { border-radius: 6px; }
 /* the round "+" on an Experience card is drawn by an inner element */
-.exp-card-cta:focus-visible { border-radius: 50%; }
+.experience-card-cta:focus-visible { border-radius: 50%; }
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -1324,20 +1324,20 @@ select:focus-visible {
 }
 /* where a jump link or Back to top leaves keyboard focus: the heading is
    only a starting point for the next Tab, not a control, so no ring */
-.section-title[tabindex="-1"]:focus,
-#hero .hero-name:focus { outline: none; }
+.section-header[tabindex="-1"]:focus,
+#hero .hero-headline:focus { outline: none; }
 
 /* ── Inline SVG Icons (replaces Boxicons + Bootstrap Icons + Font Awesome) ── */
-.social-icon {
+.social-nav-icon {
   width: 48px;
   height: 48px;
   display: block;
   transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
-.social-links .social-icon { width: 22px; height: 22px; }
+.social-nav .social-nav-icon { width: 22px; height: 22px; }
 /* WCAG 2.5.8: keep every tap target at least 24×24px */
-.social-links a,
-.social-links-footer a {
+.social-nav a,
+.social-nav-footer a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1345,9 +1345,9 @@ select:focus-visible {
   min-height: calc(28rem / 17 / var(--tier));
 }
 .footer-contact-link { display: inline-block; padding: 5px 0; }
-.biz-contacts a { display: inline-block; padding: 4px 0; }
+.business-card-contacts a { display: inline-block; padding: 4px 0; }
 /* icon sizes follow the reader's text size, like the words around them */
-.social-links-footer .social-icon { width: calc(24rem / 17 / var(--tier)); height: calc(24rem / 17 / var(--tier)); }
+.social-nav-footer .social-nav-icon { width: calc(24rem / 17 / var(--tier)); height: calc(24rem / 17 / var(--tier)); }
 
 /* ── Mobile: iOS input zoom fix (font-size ≥ 16px prevents auto-zoom) ── */
 @media (max-width: 768px) {
@@ -1363,21 +1363,21 @@ select:focus-visible {
      push the page sideways, so it stops there (default text: unchanged) */
   .row { --bs-gutter-x: min(1.5rem, 40px); }
   /* Filter buttons: horizontal scroll on mobile (App Store style) */
-  .project-filters-wrap {
+  .skills-filter-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     margin: 0 -20px;
     padding: 0 20px;
   }
-  .project-filters-wrap::-webkit-scrollbar { display: none; }
-  .project-filters {
+  .skills-filter-wrapper::-webkit-scrollbar { display: none; }
+  .skills-filter {
     flex-wrap: nowrap;
     justify-content: flex-start;
     padding-bottom: 4px;
     margin-bottom: 1rem;
   }
-  .filter-btn { flex-shrink: 0; }
+  .skills-filter-button { flex-shrink: 0; }
   /* Skill card: tighter on mobile */
   #skill .rf-cards-scroller-item {
     width: 260px;
@@ -1433,7 +1433,7 @@ select:focus-visible {
 # Scroll reveals
 --------------------------------------------------------------*/
 /* Hero copy gets a subtle scroll transform from JS */
-#hero .hero-copy { position: relative; z-index: 2; }
+#hero .hero-content { position: relative; z-index: 2; }
 
 /* Scroll reveal — only armed by JS (adds .js-reveal), so no-JS content stays visible */
 .js-reveal {
@@ -1458,9 +1458,9 @@ select:focus-visible {
    measured at 4K. The cap is written in ch, which is font-relative, so one
    value holds the line identical on every tier. It is a no-op at HD. */
 @media (min-width: 992px) {
-  .profile-bio,
-  #experience .data-box[data-exp] .profile-bio-small:not(.exp-card-highlights),
-  .exp-role > p.profile-bio-small {
+  .profile-copy,
+  #experience .tile[data-exp] .detail-copy:not(.experience-card-chips),
+  .experience-role > p.detail-copy {
     max-width: 105ch;
   }
 }
@@ -1496,7 +1496,7 @@ select:focus-visible {
 /*--------------------------------------------------------------
 # Pill button — filled capsule, the one shape Apple uses for actions
 --------------------------------------------------------------*/
-.btn-pill {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1514,8 +1514,8 @@ select:focus-visible {
   transition: background 0.2s ease, transform 0.2s ease-out;
 }
 
-.btn-pill:hover { background: var(--color-link-hover); color: #fff; }
-.btn-pill:active { transform: scale(0.97); }
+.button:hover { background: var(--color-link-hover); color: #fff; }
+.button:active { transform: scale(0.97); }
 
 
 
@@ -1531,35 +1531,35 @@ a,
 button,
 [role="button"],
 .cert-card,
-.info-item,
-#experience .data-box[data-exp] {
+.contact-tile,
+#experience .tile[data-exp] {
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
     opacity 0.2s ease, transform 0.2s var(--ease-swift);
 }
 
 /* pressing anything acknowledges the press itself, not the release */
-.social-links a:active,
-.social-links-footer a:active,
+.social-nav a:active,
+.social-nav-footer a:active,
 .footer-contact-link:active,
-.biz-contacts a:active,
-.info-item:active {
+.business-card-contacts a:active,
+.contact-tile:active {
   transform: scale(0.96);
 }
 
 /* icons carry the accent, the same as every other icon on the page — a mark that
    only turns blue on hover never turns blue at all on a touch screen */
-.social-links a,
-.social-links-footer a {
+.social-nav a,
+.social-nav-footer a {
   color: var(--color-link);
 }
 
-.social-links a:hover,
-.social-links-footer a:hover {
+.social-nav a:hover,
+.social-nav-footer a:hover {
   color: var(--color-link-hover);
 }
 
 /* a link that is also a row: the whole row answers, not just the text */
-a.info-item:hover .info-value { color: var(--color-link); }
+a.contact-tile:hover .contact-tile-copy { color: var(--color-link); }
 
 
 
@@ -1583,8 +1583,8 @@ a.info-item:hover .info-value { color: var(--color-link); }
   its size: a centred hit-slop where there is room around it, and 44-pitch
   spacing on touch screens where neighbours sit closer than that.
 --------------------------------------------------------------*/
-.social-links,
-.social-links-footer {
+.social-nav,
+.social-nav-footer {
   display: flex;
   flex-direction: row;
   gap: 12px;
@@ -1592,11 +1592,11 @@ a.info-item:hover .info-value { color: var(--color-link); }
 }
 
 .cert-expand-btn::after,
-.exp-card-cta::after,
-.exp-lightbox-close::after,
+.experience-card-cta::after,
+.experience-sheet-close::after,
 .proj-back::after,
-.biz-contacts a::after,
-.resume-exp-link::after,
+.business-card-contacts a::after,
+.profile-experience-link::after,
 .footer-copy-link::after {
   content: '';
   position: absolute;
@@ -1606,8 +1606,8 @@ a.info-item:hover .info-value { color: var(--color-link); }
   height: max(100%, 44px);
   transform: translate(-50%, -50%);
 }
-.biz-contacts a,
-.resume-exp-link,
+.business-card-contacts a,
+.profile-experience-link,
 .footer-copy-link { position: relative; }
 /* the name link sits inside grey text of almost the same lightness (1.11:1),
    so it is underlined rather than told apart by colour alone */
@@ -1628,16 +1628,16 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   button.footer-copy-link::after { top: 0; transform: translateX(-50%); }
 }
 
-.info-item { min-height: 44px; }
+.contact-tile { min-height: 44px; }
 
 @media (pointer: coarse) {
   /* each icon owns a 44 square; the row is pulled back by the extra margin
      so the first icon still lines up with the text above it */
-  .social-links {
+  .social-nav {
     gap: 0;
     margin: 8px 0 -8px -8px;
   }
-  .social-links a {
+  .social-nav a {
     min-width: 44px;
     min-height: 44px;
   }
@@ -1645,11 +1645,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 /* The footer's icons and contact lines answer a 44 square with a mouse
    too, not only on touch screens: the icon pitch goes from 40 to 44px and
    the glyphs stay where they were */
-.social-links-footer {
+.social-nav-footer {
   gap: 0;
   margin: 8px 0 -8px -8px;
 }
-.social-links-footer a {
+.social-nav-footer a {
   min-width: 44px;
   min-height: 44px;
 }
@@ -1660,18 +1660,18 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 # Kept from the apple.com redesign (v2.37.0)
 --------------------------------------------------------------*/
 /* Contact: three tiles — the mark on top, a quiet label, the value large */
-.data-box.contact-strip {
+.tile.contact-tiles {
   padding: 0;
   border: 0;
   background: none;
 }
-.data-box.contact-strip:hover { transform: none; }
-.contact-strip .info-grid {
+.tile.contact-tiles:hover { transform: none; }
+.contact-tiles .contact-tile-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
 }
-.contact-strip .info-item {
+.contact-tiles .contact-tile {
   /* 19em holds the email address on one line; below that the tiles wrap */
   flex: 1 1 19em;
   min-width: 0;
@@ -1685,51 +1685,51 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: #F5F5F7;
   color: var(--color-text);
 }
-.contact-strip .info-icon {
+.contact-tiles .contact-tile-icon {
   width: 1.6471rem;
   height: 1.6471rem;
   margin: 0 0 0.7059rem;
   border-radius: 0;
   background: none;
 }
-.contact-strip .info-icon svg { width: 100%; height: 100%; }
+.contact-tiles .contact-tile-icon svg { width: 100%; height: 100%; }
 /* Location's pin is blue like Phone and Email (the owner's call, v2.78.0),
    though only those two tiles are links */
-.contact-strip div.info-item .info-icon { color: var(--color-link); }
-.contact-strip .info-label {
+.contact-tiles div.contact-tile .contact-tile-icon { color: var(--color-link); }
+.contact-tiles .contact-tile-eyebrow {
   margin: 0 0 0.2353rem;
   font-size: 0.8235rem;
   letter-spacing: -0.016em;
   text-transform: none;
 }
-.contact-strip .info-value {
+.contact-tiles .contact-tile-copy {
   font-size: 1.1176rem;
   font-weight: 600;
   line-height: 1.26316;
   overflow-wrap: break-word;
 }
-.contact-strip .info-item[href^="tel:"] .info-value { white-space: nowrap; }
+.contact-tiles .contact-tile[href^="tel:"] .contact-tile-copy { white-space: nowrap; }
 @media (max-width: 734px) {
-  .contact-strip .info-grid { gap: 14px; }
-  .contact-strip .info-item { padding: 1.1765rem 1.4118rem; }
+  .contact-tiles .contact-tile-grid { gap: 14px; }
+  .contact-tiles .contact-tile { padding: 1.1765rem 1.4118rem; }
 }
 
 /* social marks: the accent glyph in a white well on the grey card */
-.profile-featured .social-links { flex-wrap: wrap; gap: 10px; margin: 1.4118rem 0 0; }
-.profile-featured .social-links a {
+.tile-profile .social-nav { flex-wrap: wrap; gap: 10px; margin: 1.4118rem 0 0; }
+.tile-profile .social-nav a {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   background: #fff;
 }
-.profile-featured .social-links a:hover { background: #E8E8ED; }
-.profile-featured .social-links .social-icon { width: calc(20rem / 17 / var(--tier)); height: calc(20rem / 17 / var(--tier)); }
+.tile-profile .social-nav a:hover { background: #E8E8ED; }
+.tile-profile .social-nav .social-nav-icon { width: calc(20rem / 17 / var(--tier)); height: calc(20rem / 17 / var(--tier)); }
 
 /* the name's gradient ink paints only inside each line's box, so the box
    must hold every glyph (2K/4K screens, larger reader fonts) */
-.hero-name-line { width: fit-content; }
+.hero-headline-line { width: fit-content; }
 @media (max-width: 992px) {
-  .hero-name-line { margin-inline: auto; }
+  .hero-headline-line { margin-inline: auto; }
 }
 
 /*--------------------------------------------------------------
@@ -1779,7 +1779,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   }
 }
 /* eyebrow: Apple sets it as plain semibold text, not a pill */
-#portfolio .project-tag {
+#portfolio .project-eyebrow {
   order: 1;
   align-self: flex-start;
   margin: 0 0 10px;
@@ -1793,7 +1793,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   letter-spacing: -0.022em;
 }
 #portfolio .rf-cards-scroller-item h3,
-#skill .rf-cards-scroller-item .title {
+#skill .rf-cards-scroller-item .card-headline {
   order: 2;
   margin: 0 0 14px;
   padding: 0;
@@ -1804,7 +1804,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   color: #1D1D1F;
 }
 #portfolio .rf-cards-scroller-item p.fw-light,
-#skill .rf-cards-scroller-item .skill-desc {
+#skill .rf-cards-scroller-item .skill-copy {
   order: 2;
   margin: 0;
   padding: 0;
@@ -1816,7 +1816,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 #portfolio .rf-cards-scroller-item h3 { text-wrap: balance; }
 #portfolio .rf-cards-scroller-item p.fw-light { text-wrap: pretty; }   /* no lone last word */
-.nw { white-space: nowrap; }   /* a hyphenated name stays on one line */
+.nowrap { white-space: nowrap; }   /* a hyphenated name stays on one line */
 /* the skill's mark, top left, as on Apple's values cards */
 #skill .rf-cards-scroller-item .skill-icon {
   display: block;
@@ -1826,7 +1826,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   margin: -8px 0 28px -10px;   /* the drawing keeps its own margin inside the box */
 }
 /* the picture: whole, at the foot of the card, never cut by its edge */
-#portfolio .project-img {
+#portfolio .project-media {
   order: 3;
   width: 100%;
   height: auto;
@@ -1836,7 +1836,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   border-radius: 0;
   overflow: visible;
 }
-#portfolio .project-img img,
+#portfolio .project-media img,
 #portfolio .rf-cards-scroller-item img {
   display: block;
   width: 100%;
@@ -1846,7 +1846,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 8px 24px rgba(0, 0, 0, .14);
 }
 /* the round button in the corner */
-.card-plus {
+.card-more-button {
   position: absolute;
   right: 22px;
   bottom: 22px;
@@ -1861,8 +1861,8 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   color: rgba(0, 0, 0, .56);
   transition: background .2s ease, color .2s ease;
 }
-.card-plus svg { width: 36px; height: 36px; fill: currentColor; }
-.card-plus::after {
+.card-more-button svg { width: 36px; height: 36px; fill: currentColor; }
+.card-more-button::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -1871,7 +1871,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   height: 44px;
   transform: translate(-50%, -50%);
 }
-#portfolio .rf-cards-scroller-item:hover .card-plus { background: rgba(223, 223, 227, .9); color: rgba(0, 0, 0, .64); }
+#portfolio .rf-cards-scroller-item:hover .card-more-button { background: rgba(223, 223, 227, .9); color: rgba(0, 0, 0, .64); }
 
 /* iPad and small laptops: Apple's medium step */
 @media (max-width: 1068px) {
@@ -1879,7 +1879,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #skill .rf-cards-scroller-item { width: 376px; min-height: 500px; padding: 32px; margin-right: 26px; }
   #portfolio .rf-cards-scroller-item { min-height: 460px; padding-bottom: 84px; }
   #portfolio .rf-cards-scroller-item h3,
-  #skill .rf-cards-scroller-item .title { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
+  #skill .rf-cards-scroller-item .card-headline { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
   #skill .rf-cards-scroller-item .skill-icon { width: 80px; height: 80px; margin-bottom: 24px; }
 }
 /* iPhone: the measured card, about 10% larger */
@@ -1896,14 +1896,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
     transform: none;
   }
   #portfolio .rf-cards-scroller-item { padding-bottom: 80px; }
-  #portfolio .project-tag { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.28577; letter-spacing: -0.016em; }
+  #portfolio .project-eyebrow { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.28577; letter-spacing: -0.016em; }
   #portfolio .rf-cards-scroller-item h3,
-  #skill .rf-cards-scroller-item .title { font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; margin-bottom: 12px; }
+  #skill .rf-cards-scroller-item .card-headline { font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; margin-bottom: 12px; }
   #portfolio .rf-cards-scroller-item p.fw-light,
-  #skill .rf-cards-scroller-item .skill-desc { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
+  #skill .rf-cards-scroller-item .skill-copy { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
   #skill .rf-cards-scroller-item .skill-icon { width: 72px; height: 72px; margin: -6px 0 20px -8px; }
-  #portfolio .project-img { padding-top: 24px; }
-  .card-plus { right: 21px; bottom: 21px; }
+  #portfolio .project-media { padding-top: 24px; }
+  .card-more-button { right: 21px; bottom: 21px; }
 }
 
 
@@ -1974,7 +1974,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   padding: 8px;
   border-radius: 20px;
 }
-#skill .skill-tag {
+#skill .skill-eyebrow {
   order: 2;
   margin: 0 0 8px;
   color: var(--color-text-secondary);   /* a label, not a link: blue is kept for what can be tapped */
@@ -1983,7 +1983,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   line-height: 1.23536;
   letter-spacing: -0.022em;
 }
-#skill .skill-tools {
+#skill .skill-tool-list {
   order: 3;
   display: flex;
   flex-wrap: wrap;
@@ -1992,7 +1992,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   padding: 24px 0 0;
   list-style: none;
 }
-#skill .skill-tools li {
+#skill .skill-tool-list li {
   padding: 6px 14px;
   border-radius: 980px;
   background: #fff;
@@ -2008,12 +2008,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (max-width: 734px) {
   #skill .rf-cards-scroller-item .skill-icon { width: 56px; height: 56px; padding: 6px; margin: 0 0 20px; border-radius: 16px; }
   /* 14px here, so the label takes the darker small-text grey */
-  #skill .skill-tag { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.28577; letter-spacing: -0.016em; color: var(--color-text-secondary-small); }
-  #skill .skill-tools { gap: 6px; padding-top: 20px; }
-  #skill .skill-tools li { padding: 5px 12px; font-size: calc(12rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.01em; }
+  #skill .skill-eyebrow { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.28577; letter-spacing: -0.016em; color: var(--color-text-secondary-small); }
+  #skill .skill-tool-list { gap: 6px; padding-top: 20px; }
+  #skill .skill-tool-list li { padding: 5px 12px; font-size: calc(12rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.01em; }
 }
 @media (prefers-contrast: more) {
-  #skill .skill-tools li { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
+  #skill .skill-tool-list li { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
 }
 
 /*--------------------------------------------------------------
@@ -2025,10 +2025,10 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   (500 / 460px, and 392-430px on phones).
 --------------------------------------------------------------*/
 #skill .rf-cards-scroller-item { min-height: 500px; }
-#skill .skill-tag { order: 1; margin: 0 0 8px; }
-#skill .rf-cards-scroller-item .title { order: 2; }
-#skill .rf-cards-scroller-item .skill-desc { order: 3; }
-#skill .skill-tools { order: 4; margin: 0; padding: 20px 0 0; }
+#skill .skill-eyebrow { order: 1; margin: 0 0 8px; }
+#skill .rf-cards-scroller-item .card-headline { order: 2; }
+#skill .rf-cards-scroller-item .skill-copy { order: 3; }
+#skill .skill-tool-list { order: 4; margin: 0; padding: 20px 0 0; }
 #skill .rf-cards-scroller-item .skill-icon {
   order: 5;
   flex: none;
@@ -2054,7 +2054,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (max-width: 734px) {
   /* the project card's phone height, which grows a little less than its width */
   #skill .rf-cards-scroller-item { aspect-ratio: auto; min-height: clamp(392px, calc(228px + 40.3vw), 430px); }
-  #skill .skill-tools { padding-top: 16px; }
+  #skill .skill-tool-list { padding-top: 16px; }
   #skill .rf-cards-scroller-item .skill-icon { width: 72px; height: 72px; margin: auto 0 -10px; }
   /* drawn this small, the skill marks take heavier lines to meet the
      project drawings on screen (7.7 = 3.26px x 170 / 72), keeping 4/5/6 */
@@ -2079,12 +2079,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 --------------------------------------------------------------*/
 #services { background: #fff; }
 
-#services .svc-grid {
+#services .service-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
 }
-#services .svc-card {
+#services .service-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -2096,7 +2096,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   text-align: left;
 }
 /* the drawing's own space at the top of the card, on the card's grey */
-#services .svc-icon {
+#services .service-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2104,7 +2104,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   margin: -16px -16px 28px;
 }
 /* the drawing fills about 72% of its space's height at every step */
-#services .svc-icon svg {
+#services .service-icon svg {
   display: block;
   width: 24%;
   height: auto;
@@ -2112,8 +2112,8 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* one stroke weight for every line drawing: the services are drawn smaller
    than the skill marks, so their lines are set heavier to match */
-.svc-icon svg [stroke-width='5'] { stroke-width: 6.3; }
-#services .svc-card h3 {
+.service-icon svg [stroke-width='5'] { stroke-width: 6.3; }
+#services .service-card h3 {
   margin: 0 0 14px;
   padding: 0;
   font-size: calc(28rem / 17 / var(--tier));
@@ -2122,7 +2122,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   letter-spacing: .007em;
   color: #1D1D1F;
 }
-#services .svc-card p {
+#services .service-card p {
   margin: 0;
   font-size: calc(17rem / 17 / var(--tier));
   font-weight: 400;
@@ -2132,11 +2132,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   text-wrap: pretty;
 }
 /* a hyphenated name stays whole on its line */
-#services .svc-nw { white-space: nowrap; }
+#services .service-nowrap { white-space: nowrap; }
 
 /* the rest of the work: a fifth card, the full width of the grid, its
    label a quiet line beside the chips (above them on smaller screens) */
-#services .svc-more {
+#services .service-more {
   grid-column: 1 / -1;
   flex-direction: row;
   align-items: baseline;
@@ -2144,7 +2144,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   padding-top: 28px;
   padding-bottom: 28px;
 }
-#services .svc-card.svc-more h3 {
+#services .service-card.service-more h3 {
   flex: none;
   margin: 0;
   font-size: calc(17rem / 17 / var(--tier));
@@ -2153,7 +2153,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* the chips run as a line of text so balancing can even out the rows
    and no chip is left alone on the last one */
-#services .svc-chips {
+#services .service-chips {
   min-width: 0;
   margin: 0 -10px -10px 0;
   padding: 0;
@@ -2161,7 +2161,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   font-size: 0;                 /* no stray spaces between chips */
   text-wrap: balance;
 }
-#services .svc-chips li {
+#services .service-chips li {
   display: inline-block;
   margin: 0 10px 10px 0;
   padding: 6px 14px;
@@ -2268,12 +2268,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 
 /* iPad and small laptops: Apple's medium step */
 @media (max-width: 1068px) {
-  #services .svc-grid { gap: 26px; }
-  #services .svc-card { padding: 32px; }
-  #services .svc-icon { aspect-ratio: 5 / 2; margin: -12px -12px 24px; }
-  #services .svc-icon svg { width: 29%; }
-  #services .svc-card h3 { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
-  #services .svc-more { padding-top: 28px; padding-bottom: 28px; }
+  #services .service-grid { gap: 26px; }
+  #services .service-card { padding: 32px; }
+  #services .service-icon { aspect-ratio: 5 / 2; margin: -12px -12px 24px; }
+  #services .service-icon svg { width: 29%; }
+  #services .service-card h3 { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
+  #services .service-more { padding-top: 28px; padding-bottom: 28px; }
   #services .faq { margin-top: 100px; }
   #services .faq h3 { margin-bottom: 32px; font-size: calc(32rem / 17 / var(--tier)); line-height: 1.125; }
   #services .faq-list { --faq-pull: -8px; padding: 4px 32px; }
@@ -2283,20 +2283,20 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* below the iPad's width the label sits above its chips */
 @media (max-width: 767px) {
-  #services .svc-more { flex-direction: column; align-items: stretch; gap: 14px; }
+  #services .service-more { flex-direction: column; align-items: stretch; gap: 14px; }
 }
 /* iPhone: one column, the measured 14 / 21 / 14 type */
 @media (max-width: 734px) {
-  #services .svc-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  #services .svc-card { padding: 28px; }
-  #services .svc-icon { aspect-ratio: 8 / 3; margin: -8px -8px 20px; }
-  #services .svc-icon svg { width: 27%; }
-  #services .svc-card h3 { margin-bottom: 12px; font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; }
-  #services .svc-card p { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
-  #services .svc-more { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
-  #services .svc-card.svc-more h3 { margin: 0; font-size: calc(15rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.016em; }
-  #services .svc-chips { margin: 0 -6px -6px 0; }
-  #services .svc-chips li { margin: 0 6px 6px 0; padding: 5px 12px; font-size: calc(12rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.01em; }
+  #services .service-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #services .service-card { padding: 28px; }
+  #services .service-icon { aspect-ratio: 8 / 3; margin: -8px -8px 20px; }
+  #services .service-icon svg { width: 27%; }
+  #services .service-card h3 { margin-bottom: 12px; font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; }
+  #services .service-card p { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
+  #services .service-more { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
+  #services .service-card.service-more h3 { margin: 0; font-size: calc(15rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.016em; }
+  #services .service-chips { margin: 0 -6px -6px 0; }
+  #services .service-chips li { margin: 0 6px 6px 0; padding: 5px 12px; font-size: calc(12rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.01em; }
   #services .faq { margin-top: 80px; }
   #services .faq h3 { margin-bottom: 28px; font-size: calc(28rem / 17 / var(--tier)); line-height: 1.14286; }
   #services .faq-list { --faq-pull: -6px; padding: 4px 20px; }
@@ -2306,7 +2306,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 
 @media (prefers-contrast: more) {
-  #services .svc-chips li { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
+  #services .service-chips li { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
   #services .faq details + details { border-top-color: rgba(0, 0, 0, .35); }
   #services .faq details > p { color: #1D1D1F; }
 }
@@ -2325,12 +2325,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   contrast a solid white one with a drawn edge, and browsers without
   backdrop filters the frosty one.
 --------------------------------------------------------------*/
-.biz-scene {
+.business-card-scene {
   position: relative;
   isolation: isolate;
 }
-.biz-scene::before,
-.biz-scene::after {
+.business-card-scene::before,
+.business-card-scene::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -2338,14 +2338,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   aspect-ratio: 1;
   pointer-events: none;
 }
-.biz-scene::before {
+.business-card-scene::before {
   width: 70%;
   left: -12%;
   top: -30%;
   background: radial-gradient(circle, rgba(18, 100, 206, .30), rgba(18, 100, 206, 0) 66%);
   animation: biz-drift-a 16s ease-in-out infinite alternate;
 }
-.biz-scene::after {
+.business-card-scene::after {
   width: 66%;
   right: -14%;
   bottom: -34%;
@@ -2355,7 +2355,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @keyframes biz-drift-a { to { transform: translate(14%, 10%); } }
 @keyframes biz-drift-b { to { transform: translate(-12%, -8%); } }
 
-.biz-card {
+.business-card {
   transform-style: flat;          /* a backdrop filter samples through a flat surface */
   background: rgba(255, 255, 255, .55);
   -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
@@ -2372,20 +2372,20 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* the scene paints after the content around it, so the pill is lifted
    to stay above the light that reaches up behind it */
-.cta-pill {
+.closing-button {
   position: relative;
   z-index: 1;
 }
 /* small grey type keeps AA contrast with the blue light behind the glass */
-.biz-card .biz-logo,
-.biz-card .biz-role,
-.biz-card .biz-contacts a { color: #545458; }
-.biz-card .biz-contacts a:hover { color: var(--color-link); }
+.business-card .business-card-logo,
+.business-card .business-card-role,
+.business-card .business-card-contacts a { color: #545458; }
+.business-card .business-card-contacts a:hover { color: var(--color-link); }
 
 
 /* frostier, not gone: the light still shows through as colour */
 @media (prefers-reduced-transparency: reduce) {
-  .biz-card {
+  .business-card {
     background: rgba(255, 255, 255, .8);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -2398,12 +2398,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .biz-card { background: rgba(255, 255, 255, .8); }
+  .business-card { background: rgba(255, 255, 255, .8); }
 }
 @media (prefers-contrast: more) {
-  .biz-scene::before,
-  .biz-scene::after { display: none; }
-  .biz-card {
+  .business-card-scene::before,
+  .business-card-scene::after { display: none; }
+  .business-card {
     background: #fff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -2411,9 +2411,9 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   }
 }
 @media (forced-colors: active) {
-  .biz-scene::before,
-  .biz-scene::after { display: none; }
-  .biz-card { border-color: CanvasText; }
+  .business-card-scene::before,
+  .business-card-scene::after { display: none; }
+  .business-card { border-color: CanvasText; }
 }
 
 /*--------------------------------------------------------------
@@ -2427,7 +2427,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    padding there. */
 @media (orientation: landscape) and (max-height: 500px) {
   #hero { padding: 0; height: auto; min-height: 100svh; }
-  #hero .hero-grid { padding-top: 40px; padding-bottom: 40px; }
+  #hero .hero-viewport-content { padding-top: 40px; padding-bottom: 40px; }
 }
 /* Compact height (a phone held sideways): 220 + 220px between two sections
    was more than a whole 390px-tall screen of nothing. The phone spacing
@@ -2435,30 +2435,30 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    keep theirs. The Contact band sets its own 220px, so it is named too. */
 @media (max-height: 500px) {
   section,
-  .closing-cta { padding: 128px 0; }
-  .section-title { padding-bottom: 56px; }
+  .section-closing { padding: 128px 0; }
+  .section-header { padding-bottom: 56px; }
 }
 
 /* Skills filter on phones: the track is as wide as its four segments,
    centred (the segmented control below sets the rest; all four fit from
    320px up) */
 @media (max-width: 768px) {
-  #skill .project-filters {
+  #skill .skills-filter {
     width: max-content;
     margin-left: auto;
     margin-right: auto;
   }
 }
 @media (max-width: 480px) {
-  #skill .project-filters { gap: 6px; }
-  #skill .filter-btn { min-width: 58px; justify-content: center; padding-left: 16px; padding-right: 16px; }
+  #skill .skills-filter { gap: 6px; }
+  #skill .skills-filter-button { min-width: 58px; justify-content: center; padding-left: 16px; padding-right: 16px; }
 }
 
 /* The four skill filters are one segmented control: equal segments in a
    grey track, the chosen one a white thumb. The wrapper centres the
    track, as the separate pills were centred. */
-#skill .project-filters-wrap { text-align: center; }
-#skill .project-filters {
+#skill .skills-filter-wrapper { text-align: center; }
+#skill .skills-filter {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -2468,14 +2468,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: #E8E8ED;
   vertical-align: top;
 }
-#skill .filter-btn {
+#skill .skills-filter-button {
   min-height: 44px;
   min-width: 96px;
   justify-content: center;
   background: transparent;
 }
-#skill .filter-btn.active,
-#skill .filter-btn[aria-pressed="true"] {
+#skill .skills-filter-button.active,
+#skill .skills-filter-button[aria-pressed="true"] {
   background: #fff;
   color: #1D1D1F;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
@@ -2483,48 +2483,48 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (hover: hover) {
   /* a pointed-at segment that is not the chosen one tints light grey: it
      never grows into its neighbours and never looks chosen */
-  #skill .filter-btn:hover { transform: none; }
-  #skill .filter-btn:not(.active):hover { background: rgba(0, 0, 0, .04); }
+  #skill .skills-filter-button:hover { transform: none; }
+  #skill .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
 }
 @media (max-width: 734px) {
-  #skill .project-filters { grid-auto-columns: auto; }
-  #skill .filter-btn { min-width: 0; }
+  #skill .skills-filter { grid-auto-columns: auto; }
+  #skill .skills-filter-button { min-width: 0; }
 }
 @media (max-width: 374px) {
-  #skill .filter-btn { min-width: 44px; padding-left: 10px; padding-right: 10px; }
+  #skill .skills-filter-button { min-width: 44px; padding-left: 10px; padding-right: 10px; }
 }
 /* Increase Contrast: a darker track and an edge round the chosen segment */
 @media (prefers-contrast: more) {
-  #skill .project-filters { background: #D2D2D7; }
-  #skill .filter-btn.active,
-  #skill .filter-btn[aria-pressed="true"] { box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+  #skill .skills-filter { background: #D2D2D7; }
+  #skill .skills-filter-button.active,
+  #skill .skills-filter-button[aria-pressed="true"] { box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
 }
 
 /* Recruiters never opened "Read more", so the client names were never
    seen: six of them sit under the current job's numbers */
-.exp-clients-line {
+.experience-clients-line {
   margin: 20px 0 0;
   font-size: 0.8235rem;
   line-height: 1.5;
   color: var(--color-text-secondary-small);
   text-wrap: pretty;
 }
-.exp-clients-more { color: var(--color-link); white-space: nowrap; }
+.experience-clients-more { color: var(--color-link); white-space: nowrap; }
 @media (max-width: 768px) {
-  .exp-clients-line { font-size: 0.7647rem; }
+  .experience-clients-line { font-size: 0.7647rem; }
 }
 
 /* Projects, the apple.com gallery card: eyebrow, headline and one
    line on top, the project's own line drawing large at the foot on every
    screen (phones too), the round "+" beside it. The tools live in the
    sheet the card opens. */
-#portfolio .work-card { cursor: default; padding-bottom: 32px; }
-#portfolio .work-icon {
+#portfolio .project-card { cursor: default; padding-bottom: 32px; }
+#portfolio .project-card-icon {
   order: 3;
   margin-top: auto;
   padding-top: 28px;
 }
-#portfolio .work-icon svg {
+#portfolio .project-card-icon svg {
   display: block;
   width: 56%;
   height: auto;
@@ -2533,20 +2533,20 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* the project drawings are larger than the skill marks: lighter lines
    give the same weight on screen, each drawing keeping its 4/5/6 steps */
-.work-icon svg [stroke-width='4'] { stroke-width: 3.5; }
-.work-icon svg [stroke-width='5'] { stroke-width: 4.4; }
-.work-icon svg [stroke-width='6'] { stroke-width: 5.25; }
+.project-card-icon svg [stroke-width='4'] { stroke-width: 3.5; }
+.project-card-icon svg [stroke-width='5'] { stroke-width: 4.4; }
+.project-card-icon svg [stroke-width='6'] { stroke-width: 5.25; }
 @media (max-width: 734px) {
   /* the 2:3 phone card (260 x 392) grows less than its width on bigger
      phones, so the words and the drawing don't drift apart */
   #portfolio .rf-cards-scroller-item { aspect-ratio: auto; min-height: clamp(392px, calc(228px + 40.3vw), 430px); }
-  #portfolio .work-card { padding-bottom: 24px; }
-  #portfolio .work-icon { padding-top: 16px; }
-  #portfolio .work-icon svg { width: 62%; }
+  #portfolio .project-card { padding-bottom: 24px; }
+  #portfolio .project-card-icon { padding-top: 16px; }
+  #portfolio .project-card-icon svg { width: 62%; }
 }
 
 /* Under the row: "See all" on the left, the paddles on the right */
-.proj-all {
+.project-all-button {
   margin-right: auto;
   padding: 10px 0;
   font-size: calc(17rem / 17 / var(--tier));
@@ -2606,7 +2606,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 .proj-kind { display: block; color: #6E6E73; font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; }
 @media (hover: hover) { .proj-row:hover .proj-name { color: var(--color-link); } }
 .proj-text { flex: 1; }
-.proj-row .chev { flex: none; color: #86868B; }
+.proj-row .icon-chevron { flex: none; color: #86868B; }
 /* a project opened from the list: "All projects" at the leading end of
    the sheet's top bar, the story starting below it */
 .proj-back {
@@ -2622,9 +2622,9 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   backdrop-filter: saturate(180%) blur(20px);
   font-size: calc(15rem / 17 / var(--tier));
 }
-.proj-back .chev { margin: 0 6px 0 0; transform: scaleX(-1); }
+.proj-back .icon-chevron { margin: 0 6px 0 0; transform: scaleX(-1); }
 .proj-back:hover { text-decoration: none; background: #D8D8DF; }
-.exp-lightbox-inner:has(.proj-back) .exp-client-filter { position: static; box-shadow: none; }
+.experience-sheet-content:has(.proj-back) .experience-client-filter { position: static; box-shadow: none; }
 
 /* The sheet's top bar: the close button, and a compact title that fades in
    once the big one has scrolled out of the sheet. It sticks at the sheet's
@@ -2638,7 +2638,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    on the moment it sticks (is-stuck), before any text can pass under the
    close button, so at rest it is not an empty strip; the compact title
    fades in later, once the big one has left (is-scrolled). */
-.exp-sheet-bar {
+.experience-sheet-bar {
   position: sticky;
   top: calc(0px - var(--st));
   z-index: 10;
@@ -2649,13 +2649,13 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   margin: -8px calc(0px - var(--sx)) 8px;
   padding: 8px var(--sx) 4px;
 }
-.exp-sheet-bar.is-stuck {
+.experience-sheet-bar.is-stuck {
   background: rgba(255, 255, 255, .92);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   box-shadow: 0 1px 0 #e5e5e7;
 }
-.exp-sheet-bar-title {
+.experience-sheet-bar-title {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -2668,25 +2668,25 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   opacity: 0;
   transition: opacity .2s;
 }
-.exp-sheet-bar.is-scrolled .exp-sheet-bar-title { opacity: 1; }
-.exp-sheet-bar-title.is-cut { visibility: hidden; }
+.experience-sheet-bar.is-scrolled .experience-sheet-bar-title { opacity: 1; }
+.experience-sheet-bar-title.is-cut { visibility: hidden; }
 /* both stay positioned: each carries its own 44px hit region (::after),
    which would otherwise stretch across the whole bar */
-.exp-sheet-bar .exp-lightbox-close { position: relative; top: auto; float: none; flex: none; margin: 0; }
+.experience-sheet-bar .experience-sheet-close { position: relative; top: auto; float: none; flex: none; margin: 0; }
 @media (prefers-reduced-transparency: reduce) {
-  .exp-sheet-bar.is-stuck { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience-sheet-bar.is-stuck { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* The current job's sheet: each client folds to its name until it is
    opened, at every size */
-.exp-clients-folded .exp-client-section-header {
+.experience-clients-folded .experience-client-section-header {
   position: relative;
   margin-bottom: 0;
   padding-right: 26px;
   cursor: default;
   -webkit-tap-highlight-color: transparent;
 }
-.exp-clients-folded .exp-client-section-header::after {
+.experience-clients-folded .experience-client-section-header::after {
   content: '';
   position: absolute;
   right: 0;
@@ -2699,11 +2699,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.2 1.2 6.8 7l-5.6 5.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform .3s var(--ease-swift);
 }
-.exp-clients-folded .exp-client-section.is-open .exp-client-section-header { margin-bottom: 16px; }
-.exp-clients-folded .exp-client-section.is-open .exp-client-section-header::after { transform: rotate(90deg); }
-.exp-clients-folded .exp-client-section:not(.is-open) > :not(.exp-client-section-header) { display: none; }
-.exp-clients-folded .exp-client-section:not(.is-open) { cursor: default; }
-.exp-client-toggle {
+.experience-clients-folded .experience-client-section.is-open .experience-client-section-header { margin-bottom: 16px; }
+.experience-clients-folded .experience-client-section.is-open .experience-client-section-header::after { transform: rotate(90deg); }
+.experience-clients-folded .experience-client-section:not(.is-open) > :not(.experience-client-section-header) { display: none; }
+.experience-clients-folded .experience-client-section:not(.is-open) { cursor: default; }
+.experience-client-toggle {
   margin: 0;
   padding: 0;
   border: 0;
@@ -2714,14 +2714,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   text-align: left;
   cursor: pointer;
 }
-.exp-client-toggle:focus-visible { outline: auto; outline-color: -webkit-focus-ring-color; outline-offset: 3px; border-radius: 4px; }
+.experience-client-toggle:focus-visible { outline: auto; outline-color: -webkit-focus-ring-color; outline-offset: 3px; border-radius: 4px; }
 
 /* On a phone the client picker stays at the top while you read, clear of
    the close button */
 @media (max-width: 734px) {
   /* the stuck row sits right under the sheet's top bar (the sheet keeps
      26px, 24px under 600px, of padding above its content) */
-  .exp-clients-folded .exp-client-filter {
+  .experience-clients-folded .experience-client-filter {
     position: sticky;
     top: 26px;
     z-index: 5;
@@ -2736,13 +2736,13 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
     box-shadow: 0 1px 0 #E8E8ED;
   }
   @media (max-width: 600px) {
-    .exp-clients-folded .exp-client-filter { top: 24px; padding-top: 14px; }
+    .experience-clients-folded .experience-client-filter { top: 24px; padding-top: 14px; }
   }
   /* a focused client header is never left hidden under the bar and the stuck picker */
-  .exp-lightbox-inner:has(.exp-clients-folded) { scroll-padding-top: 116px; }
+  .experience-sheet-content:has(.experience-clients-folded) { scroll-padding-top: 116px; }
 }
 @media (forced-colors: active) {
-  .exp-clients-folded .exp-client-section-header::after { forced-color-adjust: none; background-color: CanvasText; }
+  .experience-clients-folded .experience-client-section-header::after { forced-color-adjust: none; background-color: CanvasText; }
 }
 
 
@@ -2768,7 +2768,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 .cert-lightbox-caption[hidden] { display: none; }
 /* the sheet's own scroll never chains to the page, so a pull at its top
    is the sheet's to handle */
-.exp-lightbox-inner { overscroll-behavior: contain; }
+.experience-sheet-content { overscroll-behavior: contain; }
 /* while it fades out the viewer takes no taps: the list it came from is
    already back underneath */
 .cert-lightbox:not(.open) { pointer-events: none; }
@@ -2810,17 +2810,17 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    360px the cells pad less, and the labels keep the 11px phone size (the
    iOS minimum) rather than dropping to 10px */
 @media (max-width: 400px) {
-  .exp-stat-item { flex: 1 1 0; min-width: min-content; padding: 0 4px; }
+  .experience-stat { flex: 1 1 0; min-width: min-content; padding: 0 4px; }
 }
 @media (max-width: 359px) {
-  .exp-stat-item { padding: 0 2px; }
+  .experience-stat { padding: 0 2px; }
 }
 
 /* Larger text (browser text size or zoom): a stat cell never gets narrower
    than its own words, and the row wraps instead of clipping. At default
    sizes every row fits on one line, so nothing moves. */
-.exp-card-stats { flex-wrap: wrap; row-gap: 12px; }
-.exp-stat-item { min-width: min-content; }
+.experience-card-stats { flex-wrap: wrap; row-gap: 12px; }
+.experience-stat { min-width: min-content; }
 
 /* Matches only when the text is very large for the window (200% text on a
    phone, or 200% page zoom); 16em is 256px at the default text size. */
@@ -2829,23 +2829,23 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    their spaces, and an address longer than the tile breaks rather than
    running off it */
 @media (max-width: 19em) {
-  .info-item > div { min-width: 0; max-width: 100%; }
-  .info-value,
-  .contact-strip .info-item[href^="tel:"] .info-value { white-space: normal; overflow-wrap: break-word; }
+  .contact-tile > div { min-width: 0; max-width: 100%; }
+  .contact-tile-copy,
+  .contact-tiles .contact-tile[href^="tel:"] .contact-tile-copy { white-space: normal; overflow-wrap: break-word; }
 }
 
 /* From 13.5em down (216px at the default size, where the longest chip
    would start to run off its card): the skill and service chips wrap at
    their spaces */
 @media (max-width: 13.5em) {
-  #skill .skill-tools li, #services .svc-chips li { white-space: normal; }
+  #skill .skill-tool-list li, #services .service-chips li { white-space: normal; }
 }
 
 @media (max-width: 16em) {
   .container { padding-left: 10px; padding-right: 10px; }
   .row { --bs-gutter-x: 20px; }
-  .data-box.profile-featured { padding: 16px; }
-  .section-title h2 { font-size: min(2rem, 13vw); }
+  .tile.tile-profile { padding: 16px; }
+  .section-header h2 { font-size: min(2rem, 13vw); }
 }
 
 /* Larger still (14em is 224px at the default size: about 175% page zoom
@@ -2853,7 +2853,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    line whole, and wraps at its hyphen only when it is wider than the whole
    line, rather than run off its card */
 @media (max-width: 14em) {
-  .nw, #services .svc-nw { display: inline-block; white-space: normal; }
+  .nowrap, #services .service-nowrap { display: inline-block; white-space: normal; }
 }
 
 /* the LinkedIn name and the phone number in FAQ answers stay whole; only an
@@ -2861,10 +2861,10 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    wrap, so they never run off the card */
 #services .faq details > p { container-type: inline-size; }
 @container (max-width: 10.5em) {
-  #services .faq details > p a[href*="linkedin.com"] .nw { white-space: normal; }
+  #services .faq details > p a[href*="linkedin.com"] .nowrap { white-space: normal; }
 }
 @container (max-width: 8em) {
-  #services .faq details > p a[href^="tel:"] .nw { white-space: normal; }
+  #services .faq details > p a[href^="tel:"] .nowrap { white-space: normal; }
 }
 
 /* links inside FAQ answers are told apart by more than their colour */
@@ -2876,11 +2876,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 
 /* High contrast: every filter chip keeps an outline and the chosen one is filled */
 @media (forced-colors: active) {
-  .filter-btn { border: 1px solid ButtonText; }
-  .filter-btn[aria-pressed="true"],
+  .skills-filter-button { border: 1px solid ButtonText; }
+  .skills-filter-button[aria-pressed="true"],
   /* the skill segmented control's white thumb is set by ID, so it is named here too */
-  #skill .filter-btn.active,
-  #skill .filter-btn[aria-pressed="true"] {
+  #skill .skills-filter-button.active,
+  #skill .skills-filter-button[aria-pressed="true"] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
@@ -2904,36 +2904,36 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 --------------------------------------------------------------*/
 
 /* Resume on the white band: grey cards, white chips, no hairline */
-#resume .data-box { background: #F5F5F7; }
-#resume .hl { background: #fff; }
-#resume .data-box,
-#resume .contact-strip .info-item { border: 0; }
+#resume .tile { background: #F5F5F7; }
+#resume .chip { background: #fff; }
+#resume .tile,
+#resume .contact-tiles .contact-tile { border: 0; }
 /* the strip only wraps the three tiles; painted grey it would fuse them */
-#resume .data-box.contact-strip { background: none; }
+#resume .tile.contact-tiles { background: none; }
 /* cards that are not links stay still under the pointer */
-#resume .data-box:hover { transform: none; }
+#resume .tile:hover { transform: none; }
 
 /* Experience: white tiles on the grey band, no hairline, no resting
    shadow; the approved Projects corner "+" is the one control */
 #experience { background: #F5F5F7; }
-#experience .data-box[data-exp] { background: #fff; border: 0; box-shadow: none; }
-#experience .data-box[data-exp]::after { display: none; }   /* the shimmer sweep */
+#experience .tile[data-exp] { background: #fff; border: 0; box-shadow: none; }
+#experience .tile[data-exp]::after { display: none; }   /* the shimmer sweep */
 /* The lift and its shadow sit on the card itself, as on the Projects cards:
    a shadow on ::before was cut off by the card's own overflow: hidden. The
    entrance is the scroll scrub every other card uses; a second keyframe
    entrance used to restart it from 0 and held the transform, so the card
    blinked on the way in and never answered the pointer. */
 @media (hover: hover) and (pointer: fine) {
-  #experience .data-box[data-exp] { transition: transform .3s cubic-bezier(0, 0, .5, 1), box-shadow .3s cubic-bezier(0, 0, .5, 1); }
-  #experience .data-box[data-exp]:hover { transform: scale(1.01); box-shadow: 2px 4px 16px rgba(0, 0, 0, .16); }
+  #experience .tile[data-exp] { transition: transform .3s cubic-bezier(0, 0, .5, 1), box-shadow .3s cubic-bezier(0, 0, .5, 1); }
+  #experience .tile[data-exp]:hover { transform: scale(1.01); box-shadow: 2px 4px 16px rgba(0, 0, 0, .16); }
 }
-.exp-card-cta { right: 22px; bottom: 22px; gap: 0; }
-.exp-card-cta-label { display: none; }   /* the button keeps its "Read more: …" name */
-.exp-card-btn { width: 36px; height: 36px; background: var(--sk-paddlenav-background); box-shadow: none; }
-.exp-card-btn svg { width: 36px; height: 36px; fill: rgba(0, 0, 0, .56); transition: fill .2s ease; }
-#experience .data-box[data-exp]:hover .exp-card-btn { background: rgba(223, 223, 227, .9); transform: none; }
-#experience .data-box[data-exp]:hover .exp-card-btn svg { fill: rgba(0, 0, 0, .64); }
-.exp-card-btn.hint-loop { animation: none; }
+.experience-card-cta { right: 22px; bottom: 22px; gap: 0; }
+.experience-card-cta-label { display: none; }   /* the button keeps its "Read more: …" name */
+.experience-card-button { width: 36px; height: 36px; background: var(--sk-paddlenav-background); box-shadow: none; }
+.experience-card-button svg { width: 36px; height: 36px; fill: rgba(0, 0, 0, .56); transition: fill .2s ease; }
+#experience .tile[data-exp]:hover .experience-card-button { background: rgba(223, 223, 227, .9); transform: none; }
+#experience .tile[data-exp]:hover .experience-card-button svg { fill: rgba(0, 0, 0, .64); }
+.experience-card-button.hint-loop { animation: none; }
 
 
 /* Certificates: each document on a white tile on the grey band, a
@@ -2974,15 +2974,15 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    the paddles' own press fill and shrink a little; text links dim; rows
    tint; whole cards give way slightly at every width (the ID selectors
    outrank the hover rules above) */
-#portfolio .rf-cards-scroller-item .card-plus:active,
-#experience .data-box[data-exp] .exp-card-cta:active .exp-card-btn,
+#portfolio .rf-cards-scroller-item .card-more-button:active,
+#experience .tile[data-exp] .experience-card-cta:active .experience-card-button,
 #certificates .cert-expand-btn:active {
   background: rgba(194, 194, 199, .655);
   transform: scale(.94);
   transition-duration: .08s;
 }
 .more:active,
-.resume-exp-link:active { opacity: .6; }
+.profile-experience-link:active { opacity: .6; }
 #services .faq summary:active,
 .proj-row:active { background: rgba(0, 0, 0, .05); }
 /* a See-all row's tint fills its band of the grouped list, edge to edge,
@@ -2992,10 +2992,10 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 .proj-rows li:first-child .proj-row:active { border-top-left-radius: 18px; border-top-right-radius: 18px; }
 .proj-rows li:last-child .proj-row:active { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 #portfolio .rf-cards-scroller-item:active,
-#images-list .cert-card:active { transform: scale(.98) !important; }
-@media (min-width: 768px) { #certificates .images-list { gap: 24px; } }
+#certificate-grid .cert-card:active { transform: scale(.98) !important; }
+@media (min-width: 768px) { #certificates .certificate-grid { gap: 24px; } }
 @media (max-width: 767px) {
-  #certificates .images-list { gap: 12px; }
+  #certificates .certificate-grid { gap: 12px; }
   #certificates .cert-img { padding: 16px; }
   #certificates .cert-expand-btn { right: 8px; bottom: 8px; width: 30px; height: 30px; }
   #certificates .cert-expand-btn::before { width: 30px; height: 30px; -webkit-mask-size: 30px; mask-size: 30px; }
@@ -3005,64 +3005,64 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
    Light, and grey like the Education lines: it reads easily and stays
    quiet, so titles, numbers and tags lead (owner, v2.81.0) */
 .fw-light { font-weight: 400 !important; }
-.profile-bio,
-p.profile-bio-small,
-#experience .data-box[data-exp] .fw-light,
-.exp-role-period { line-height: 1.47059; }
+.profile-copy,
+p.detail-copy,
+#experience .tile[data-exp] .fw-light,
+.experience-role-period { line-height: 1.47059; }
 @media (max-width: 768px) {
-  .profile-bio,
-  p.profile-bio-small,
-  #experience .data-box[data-exp] .fw-light,
-  .exp-role-period { line-height: 1.42859; }
+  .profile-copy,
+  p.detail-copy,
+  #experience .tile[data-exp] .fw-light,
+  .experience-role-period { line-height: 1.42859; }
 }
-.profile-bio,
-#experience .data-box[data-exp] > .profile-bio-small.mt-3,
-#experience .exp-role > p.profile-bio-small { color: var(--color-text-secondary); }
+.profile-copy,
+#experience .tile[data-exp] > .detail-copy.mt-3,
+#experience .experience-role > p.detail-copy { color: var(--color-text-secondary); }
 /* small text on phones takes the darker grey, as the Education lines do */
 @media (max-width: 768px) {
-  .profile-bio,
-  #experience .data-box[data-exp] > .profile-bio-small.mt-3,
-  #experience .exp-role > p.profile-bio-small,
+  .profile-copy,
+  #experience .tile[data-exp] > .detail-copy.mt-3,
+  #experience .experience-role > p.detail-copy,
   #portfolio .rf-cards-scroller-item p.fw-light,
-  #skill .rf-cards-scroller-item .skill-desc { color: var(--color-text-secondary-small); }
+  #skill .rf-cards-scroller-item .skill-copy { color: var(--color-text-secondary-small); }
 }
 @media (min-width: 769px) {
-  #experience .data-box[data-exp] > .profile-bio-small.mt-3,
-  #experience .exp-role > p.profile-bio-small { font-size: 1rem; letter-spacing: -0.022em; }
+  #experience .tile[data-exp] > .detail-copy.mt-3,
+  #experience .experience-role > p.detail-copy { font-size: 1rem; letter-spacing: -0.022em; }
 }
 
 /* One spacing ladder, from the approved cards: 36 / 32 / 28px inside,
    one 28px gutter (20px on phones) between cards, a sub-heading closer to
    its own card than to the one above, and Projects sharing the Skills
    band without doubling its padding */
-#resume .data-box:not(.contact-strip),
-#experience .data-box[data-exp] { padding: 36px; }
-#experience .data-box[data-exp] { padding-bottom: 88px; }
-#experience .data-box { margin: 0 auto 28px; }
-#resume .data-box { margin: 0 auto; }
-#resume .contact-strip { margin-top: 28px; }
-#resume .resume-title { margin: 72px 0 24px; }
-#resume .resume-title:first-child { margin-top: 0; }
-#portfolio.portfolio { padding-top: 0; margin-bottom: 0 !important; }
+#resume .tile:not(.contact-tiles),
+#experience .tile[data-exp] { padding: 36px; }
+#experience .tile[data-exp] { padding-bottom: 88px; }
+#experience .tile { margin: 0 auto 28px; }
+#resume .tile { margin: 0 auto; }
+#resume .contact-tiles { margin-top: 28px; }
+#resume .section-subheader { margin: 72px 0 24px; }
+#resume .section-subheader:first-child { margin-top: 0; }
+#portfolio.section-portfolio { padding-top: 0; margin-bottom: 0 !important; }
 @media (max-width: 1068px) {
-  #resume .data-box:not(.contact-strip),
-  #experience .data-box[data-exp] { padding: 32px; }
-  #experience .data-box[data-exp] { padding-bottom: 84px; }
+  #resume .tile:not(.contact-tiles),
+  #experience .tile[data-exp] { padding: 32px; }
+  #experience .tile[data-exp] { padding-bottom: 84px; }
 }
 @media (max-width: 734px) {
-  #resume .data-box:not(.contact-strip),
-  #experience .data-box[data-exp] { padding: 28px; }
-  #experience .data-box[data-exp] { padding-bottom: 80px; }
-  #experience .data-box { margin-bottom: 20px; }
-  #resume .contact-strip { margin-top: 20px; }
-  #resume .resume-title { margin: 56px 0 20px; }
+  #resume .tile:not(.contact-tiles),
+  #experience .tile[data-exp] { padding: 28px; }
+  #experience .tile[data-exp] { padding-bottom: 80px; }
+  #experience .tile { margin-bottom: 20px; }
+  #resume .contact-tiles { margin-top: 20px; }
+  #resume .section-subheader { margin: 56px 0 20px; }
 }
 
 /* High contrast and forced colours: borderless cards get their edge back */
 @media (prefers-contrast: more) {
-  #resume .data-box:not(.contact-strip),
-  #resume .contact-strip .info-item,
-  #experience .data-box[data-exp],
+  #resume .tile:not(.contact-tiles),
+  #resume .contact-tiles .contact-tile,
+  #experience .tile[data-exp],
   #portfolio .rf-cards-scroller-item,
   #skill .rf-cards-scroller-item,
   #certificates .cert-card,
@@ -3071,12 +3071,12 @@ p.profile-bio-small,
   .proj-kind { color: #1D1D1F; }
 }
 @media (forced-colors: active) {
-  #resume .data-box:not(.contact-strip),
-  #resume .contact-strip .info-item,
-  #experience .data-box[data-exp],
+  #resume .tile:not(.contact-tiles),
+  #resume .contact-tiles .contact-tile,
+  #experience .tile[data-exp],
   #portfolio .rf-cards-scroller-item,
   #skill .rf-cards-scroller-item,
-  .card-plus,
+  .card-more-button,
   .proj-rows,
   #certificates .cert-card { border: 1px solid CanvasText; }
 }
@@ -3096,8 +3096,8 @@ p.profile-bio-small,
   text-decoration: none;
 }
 .more:hover { color: var(--color-link-hover); text-decoration: underline; text-underline-offset: .12em; }
-.more .chev,
-.proj-row .chev {
+.more .icon-chevron,
+.proj-row .icon-chevron {
   display: inline-block;
   width: .42em;
   height: .72em;
@@ -3108,13 +3108,13 @@ p.profile-bio-small,
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.2 1.2 6.8 7l-5.6 5.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (forced-colors: active) {
-  .more .chev { forced-color-adjust: none; background: LinkText; }
-  .proj-row .chev { forced-color-adjust: none; background: ButtonText; }
+  .more .icon-chevron { forced-color-adjust: none; background: LinkText; }
+  .proj-row .icon-chevron { forced-color-adjust: none; background: ButtonText; }
 }
 
 /* the ring fills as the page is read: the end is always in sight */
 #back-to-top { --p: 0; }
-#back-to-top .btt-ring {
+#back-to-top .back-to-top-ring {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3122,7 +3122,7 @@ p.profile-bio-small,
   transform: rotate(-90deg);
   pointer-events: none;
 }
-#back-to-top .btt-ring circle {
+#back-to-top .back-to-top-ring circle {
   fill: none;
   stroke: var(--color-link);
   stroke-width: 2;
@@ -3131,10 +3131,10 @@ p.profile-bio-small,
   stroke-dashoffset: calc(100 - var(--p) * 100);
   opacity: .9;
 }
-@media (forced-colors: active) { #back-to-top .btt-ring circle { stroke: CanvasText; } }
+@media (forced-colors: active) { #back-to-top .back-to-top-ring circle { stroke: CanvasText; } }
 
 /* closing CTA: the pill and its companion link on one row, Apple's size */
-.cta-row {
+.closing-cta-links {
   position: relative;
   z-index: 1;
   display: flex;
@@ -3143,7 +3143,7 @@ p.profile-bio-small,
   justify-content: center;
   gap: 16px 32px;
 }
-.cta-row .cta-pill {
+.closing-cta-links .closing-button {
   margin: 0;
   padding: 12px 22px;
   font-size: 1rem;
@@ -3151,9 +3151,9 @@ p.profile-bio-small,
   letter-spacing: -0.022em;
   line-height: 1.17648;
 }
-.cta-row .more { padding: 8px 0; font-size: 1rem; }   /* 44px for a finger, same look */
-.biz-scene { margin-top: 64px; }
-.biz-save {
+.closing-cta-links .more { padding: 8px 0; font-size: 1rem; }   /* 44px for a finger, same look */
+.business-card-scene { margin-top: 64px; }
+.business-card-save {
   display: inline-block;
   position: relative;
   margin-top: 28px;
@@ -3161,12 +3161,12 @@ p.profile-bio-small,
   font-size: 1rem;
 }
 @media (max-width: 734px) {
-  .biz-scene { margin-top: 48px; }
-  .biz-save { margin-top: 20px; }
+  .business-card-scene { margin-top: 48px; }
+  .business-card-save { margin-top: 20px; }
 }
 
 /* the foot of every experience sheet: a way forward, not a dead end */
-.exp-sheet-cta {
+.experience-sheet-cta {
   margin: 32px 0 0;
   padding-top: 24px;
   border-top: 1px solid #E8E8ED;
@@ -3176,7 +3176,7 @@ p.profile-bio-small,
   letter-spacing: -0.022em;
   text-wrap: pretty;
 }
-.exp-sheet-link { white-space: nowrap; }
+.experience-sheet-link { white-space: nowrap; }
 
 /* "Copied" toast: a small glass capsule near the bottom of the screen */
 .toast {
@@ -3262,13 +3262,13 @@ p.profile-bio-small,
   transform: translate(-50%, -50%);
 }
 /* a focused card or tile is outlined whole, not just its corner "+" */
-#portfolio .rf-cards-scroller-item:has(.card-plus:focus-visible),
+#portfolio .rf-cards-scroller-item:has(.card-more-button:focus-visible),
 #certificates .cert-card:has(.cert-img:focus-visible) {
   outline: auto;
   outline-color: -webkit-focus-ring-color;
   outline-offset: 3px;
 }
-#portfolio .card-plus:focus-visible,
+#portfolio .card-more-button:focus-visible,
 #certificates button.cert-img:focus-visible { outline: 2px solid transparent; }
 /* a focused row of the See-all list fills edge to edge, as a selected
    row does in a grouped list */
@@ -3283,7 +3283,7 @@ p.profile-bio-small,
 .proj-rows li:only-child:has(> .proj-row:focus-visible) { border-radius: 18px; }
 .proj-rows li:has(> .proj-row:focus-visible) .proj-name,
 .proj-rows li:has(> .proj-row:focus-visible) .proj-kind,
-.proj-rows li:has(> .proj-row:focus-visible) .chev { color: #fff; }
+.proj-rows li:has(> .proj-row:focus-visible) .icon-chevron { color: #fff; }
 /* back from a project: the row it came from stays marked, in the same
    edge-to-edge shape as the focus fill; while that fill shows, it wins */
 .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) {
@@ -3298,7 +3298,7 @@ p.profile-bio-small,
   .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) { forced-color-adjust: none; background: Highlight; }
   .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) .proj-name,
   .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) .proj-kind { color: HighlightText; }
-  .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) .chev { background: HighlightText; }
+  .proj-rows li:has(> .proj-row.is-selected:not(:focus-visible)) .icon-chevron { background: HighlightText; }
 }
 /* Reduce Transparency: Back to top and "All projects" turn opaque too
    (after their base rules, so this wins) */
@@ -3313,7 +3313,7 @@ p.profile-bio-small,
 }
 /* Windows contrast themes draw no fill: the capsule keeps an edge */
 @media (forced-colors: active) {
-  .btn-pill { border: 1px solid LinkText; }
+  .button { border: 1px solid LinkText; }
 }
 
 /* Pointers, as the platforms draw them: the arrow on buttons and on cards
@@ -3324,11 +3324,11 @@ p.profile-bio-small,
 button:not(:disabled),
 [role=button],
 summary,
-#experience .data-box[data-exp],
-#portfolio .work-card { cursor: default; }
+#experience .tile[data-exp],
+#portfolio .project-card { cursor: default; }
 .cert-card { cursor: zoom-in; }
 /* the corner "+" does what its card does, so it shows the card's pointer */
-#portfolio .card-plus { cursor: inherit; }
+#portfolio .card-more-button { cursor: inherit; }
 
 /*--------------------------------------------------------------
 # Apple's system (v2.82.0), measured on apple.com
@@ -3348,42 +3348,42 @@ html body .container {
   /* phones and small iPads pad the container 20px a side: the content is still 87.5% */
   html body .container { width: min(100%, calc(87.5% + 40px)); max-width: none; }
 }
-html body #hero h1.hero-name { font-size: min(calc(80rem / 17), 8vw); letter-spacing: -0.015em; line-height: 1.04; }
-html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
+html body #hero h1.hero-headline { font-size: min(calc(80rem / 17), 8vw); letter-spacing: -0.015em; line-height: 1.04; }
+html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; }
 @media (max-width: 1068px) {
-  html body #hero h1.hero-name { font-size: min(calc(64rem / 17), 9vw); line-height: 1.06; }
-  html body #hero .hero-role { font-size: calc(24rem / 17); }
+  html body #hero h1.hero-headline { font-size: min(calc(64rem / 17), 9vw); line-height: 1.06; }
+  html body #hero .hero-subhead { font-size: calc(24rem / 17); }
 }
 @media (max-width: 734px) {
-  html body #hero h1.hero-name { font-size: min(calc(48rem / 17), 12.5vw); line-height: 1.08; }
-  html body #hero .hero-role { font-size: min(calc(21rem / 17), 5.4vw); }
+  html body #hero h1.hero-headline { font-size: min(calc(48rem / 17), 12.5vw); line-height: 1.08; }
+  html body #hero .hero-subhead { font-size: min(calc(21rem / 17), 5.4vw); }
 }
 @media (max-width: 359px) {
-  html body #hero h1.hero-name { font-size: min(calc(40rem / 17), 12.5vw); }
+  html body #hero h1.hero-headline { font-size: min(calc(40rem / 17), 12.5vw); }
 }
-#main-content .section-title h2 { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
-#main-content .section-title p { font-size: calc(24rem / 17); line-height: 1.33; letter-spacing: .009em; }
-#main-content .section-title { padding-bottom: 64px; }
-#main-content .closing-cta .cta-headline { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
-#main-content .closing-cta .cta-sub { font-size: calc(24rem / 17); line-height: 1.33; }
-#main-content .resume .resume-title { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
-#main-content #resume .profile-featured .h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
+#main-content .section-header h2 { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
+#main-content .section-header p { font-size: calc(24rem / 17); line-height: 1.33; letter-spacing: .009em; }
+#main-content .section-header { padding-bottom: 64px; }
+#main-content .section-closing .closing-headline { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
+#main-content .section-closing .closing-copy { font-size: calc(24rem / 17); line-height: 1.33; }
+#main-content .section-resume .section-subheader { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
+#main-content #resume .tile-profile .h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
 #main-content #experience h3.h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
 #main-content #portfolio .rf-cards-scroller-item h3,
-#main-content #skill .rf-cards-scroller-item .title,
-#main-content #services .svc-card h3 { font-size: calc(28rem / 17); line-height: 1.14; }
+#main-content #skill .rf-cards-scroller-item .card-headline,
+#main-content #services .service-card h3 { font-size: calc(28rem / 17); line-height: 1.14; }
 #main-content #services .faq h3 { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
 /* reading lines stop near 640px (about 75 characters) */
-#main-content .profile-bio,
-#main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
-#main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small,
-#main-content .exp-clients-line,
-#main-content .section-title p,
-#main-content .cta-sub { max-width: 640px; }
-#main-content .section-title p,
-#main-content .cta-sub { margin-left: auto; margin-right: auto; }
+#main-content .profile-copy,
+#main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
+#main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
+#main-content .experience-clients-line,
+#main-content .section-header p,
+#main-content .closing-copy { max-width: 640px; }
+#main-content .section-header p,
+#main-content .closing-copy { margin-left: auto; margin-right: auto; }
 /* the numbers in the cards, the facts a visitor should catch */
-#main-content .exp-stat-num { font-size: calc(40rem / 17); letter-spacing: -0.01em; }
+#main-content .experience-stat-number { font-size: calc(40rem / 17); letter-spacing: -0.01em; }
 /* each section its own air, on apple.com/environment's steps (188 / 144 / 127,
    150 / 120 / 97 on iPad, 112 / 100 / 80 on iPhone): the work leads */
 #main-content #experience { padding-top: 188px; padding-bottom: 188px; }
@@ -3391,26 +3391,26 @@ html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
 #main-content #portfolio { padding-top: 0; padding-bottom: 144px; }
 #main-content #resume, #main-content #skill { padding-top: 144px; padding-bottom: 144px; }
 #main-content #certificates, #main-content #services { padding-top: 127px; padding-bottom: 127px; }
-#main-content .closing-cta { padding-top: 188px; padding-bottom: 188px; }
+#main-content .section-closing { padding-top: 188px; padding-bottom: 188px; }
 /* cards keep a fixed width; a wider screen shows more of them */
 #main-content #portfolio .rf-cards-scroller-item,
 #main-content #skill .rf-cards-scroller-item { width: 400px; margin-right: 21px; }
 
 @media (max-width: 1068px) {
-  #main-content .section-title h2,
-  #main-content .closing-cta .cta-headline { font-size: calc(64rem / 17); line-height: 1.0625; letter-spacing: -0.009em; }
-  #main-content .section-title p,
-  #main-content .closing-cta .cta-sub { font-size: calc(21rem / 17); line-height: 1.38; }
-  #main-content .section-title { padding-bottom: 56px; }
-  #main-content .resume .resume-title { font-size: calc(32rem / 17); }
-  #main-content #resume .profile-featured .h2,
+  #main-content .section-header h2,
+  #main-content .section-closing .closing-headline { font-size: calc(64rem / 17); line-height: 1.0625; letter-spacing: -0.009em; }
+  #main-content .section-header p,
+  #main-content .section-closing .closing-copy { font-size: calc(21rem / 17); line-height: 1.38; }
+  #main-content .section-header { padding-bottom: 56px; }
+  #main-content .section-resume .section-subheader { font-size: calc(32rem / 17); }
+  #main-content #resume .tile-profile .h2,
   #main-content #experience h3.h2 { font-size: calc(28rem / 17); line-height: 1.14; }
   #main-content #portfolio .rf-cards-scroller-item h3,
-  #main-content #skill .rf-cards-scroller-item .title,
-  #main-content #services .svc-card h3 { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content #skill .rf-cards-scroller-item .card-headline,
+  #main-content #services .service-card h3 { font-size: calc(24rem / 17); line-height: 1.17; }
   #main-content #services .faq h3 { font-size: calc(32rem / 17); }
-  #main-content .exp-stat-num { font-size: calc(32rem / 17); }
-  #main-content #experience, #main-content .closing-cta { padding-top: 150px; padding-bottom: 150px; }
+  #main-content .experience-stat-number { font-size: calc(32rem / 17); }
+  #main-content #experience, #main-content .section-closing { padding-top: 150px; padding-bottom: 150px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 120px; }
   #main-content #resume, #main-content #skill { padding-top: 120px; padding-bottom: 120px; }
   #main-content #certificates, #main-content #services { padding-top: 97px; padding-bottom: 97px; }
@@ -3419,24 +3419,24 @@ html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
 }
 
 @media (max-width: 734px) {
-  #main-content .section-title h2,
-  #main-content .closing-cta .cta-headline { font-size: calc(40rem / 17); line-height: 1.1; letter-spacing: 0; }
-  #main-content .section-title p,
-  #main-content .closing-cta .cta-sub { font-size: calc(19rem / 17); line-height: 1.42; }
-  #main-content .section-title { padding-bottom: 40px; }
-  #main-content .resume .resume-title { font-size: calc(28rem / 17); }
-  #main-content #resume .profile-featured .h2,
+  #main-content .section-header h2,
+  #main-content .section-closing .closing-headline { font-size: calc(40rem / 17); line-height: 1.1; letter-spacing: 0; }
+  #main-content .section-header p,
+  #main-content .section-closing .closing-copy { font-size: calc(19rem / 17); line-height: 1.42; }
+  #main-content .section-header { padding-bottom: 40px; }
+  #main-content .section-resume .section-subheader { font-size: calc(28rem / 17); }
+  #main-content #resume .tile-profile .h2,
   #main-content #experience h3.h2 { font-size: calc(24rem / 17); line-height: 1.17; }
   #main-content #portfolio .rf-cards-scroller-item h3,
-  #main-content #skill .rf-cards-scroller-item .title,
-  #main-content #services .svc-card h3 { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content #skill .rf-cards-scroller-item .card-headline,
+  #main-content #services .service-card h3 { font-size: calc(21rem / 17); line-height: 1.19; }
   #main-content #services .faq h3 { font-size: calc(28rem / 17); }
-  #main-content .exp-stat-num { font-size: calc(28rem / 17); }
+  #main-content .experience-stat-number { font-size: calc(28rem / 17); }
   /* reading text: 17px on phones too, at Apple's leading */
-  #main-content #resume .profile-bio,
-  #main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
-  #main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small { font-size: calc(17rem / 17); line-height: 1.47; }
-  #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
+  #main-content #resume .profile-copy,
+  #main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
+  #main-content #experience .tile[data-exp] .experience-role > p.detail-copy { font-size: calc(17rem / 17); line-height: 1.47; }
+  #main-content #experience, #main-content .section-closing { padding-top: 112px; padding-bottom: 112px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
   #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
   #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
@@ -3447,123 +3447,159 @@ html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
 /* Apple's section headline: one sentence, its second half in the brand
    blue (as "ความตั้งใจดีๆ" in red on apple.com/th/red); the intro under a
    headline is Semibold so it holds its own under the large type */
-#main-content .section-title h2 .h2-line { display: block; color: var(--color-link); }
-#main-content .section-title p { font-weight: 600; color: var(--color-text); }
-#main-content #services .section-title p { font-weight: 400; color: var(--color-text-secondary); }
+#main-content .section-header h2 .section-header-headline-highlight { display: block; color: var(--color-link); }
+#main-content .section-header p { font-weight: 600; color: var(--color-text); }
+#main-content #services .section-header p { font-weight: 400; color: var(--color-text-secondary); }
 
 /* Experience opens with its numbers drawn large, as apple.com/environment
    sets 60% / 50% / 70%: an icon, the figure, one line saying what it counts */
-#main-content .exp-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; }
-#main-content .exp-figures div { min-width: 0; }
-#main-content .exp-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
-#main-content .exp-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
-#main-content .exp-fig-num { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
-#main-content .exp-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
+#main-content .experience-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; }
+#main-content .experience-figures div { min-width: 0; }
+#main-content .experience-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
+#main-content .experience-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
+#main-content .experience-figure-number { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
+#main-content .experience-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
 @media (max-width: 1068px) {
-  #main-content .exp-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-bottom: 72px; }
-  #main-content .exp-fig-num { font-size: calc(48rem / 17); }
+  /* under the centred headline, each figure is centred in its column (owner, v2.83.0) */
+  #main-content .experience-figures { gap: 24px; margin-bottom: 72px; text-align: center; }
+  #main-content .experience-figures dt { align-items: center; }
+  #main-content .experience-figure-number { font-size: calc(40rem / 17); }
 }
+/* on a phone: two by two, each figure centred (the owner's pick, v2.83.0) */
 @media (max-width: 734px) {
-  #main-content .exp-figures { gap: 32px 20px; margin-bottom: 56px; }
-  #main-content .exp-figures svg { width: 32px; height: 32px; }
-  #main-content .exp-fig-num { font-size: calc(40rem / 17); }
-  #main-content .exp-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
+  #main-content .experience-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-bottom: 56px; }
+  #main-content .experience-figures svg { width: 32px; height: 32px; }
+  #main-content .experience-figure-number { font-size: calc(40rem / 17); }
+  #main-content .experience-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
 }
 
+
 /* Skills opens with a banner, as apple.com/environment's "your Apple
-   products" card: the words on the left, the section's own line icons
-   gathered large on the right in the brand blue */
-#main-content .skill-banner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
-#main-content .sb-head { margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
-#main-content .sb-copy { margin: 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
-#main-content .sb-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: center; justify-items: center; max-width: 520px; width: 100%; margin-left: auto; }
-#main-content .sb-art span { display: block; width: 100%; max-width: 150px; transform: rotate(var(--r, 0deg)); }
-#main-content .sb-art span:nth-child(2n) { margin-top: 36px; }
-#main-content .sb-art svg { display: block; width: 100%; height: auto; }
+   products" card: one drawing of the work's tools, overlapping and tilted,
+   in the brand blue, beside (Mac) or above (iPad, iPhone) a short headline,
+   a line of copy and one button, centred on narrow screens */
+#main-content .skills-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "content media"; align-items: center; gap: 48px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
+#main-content .skills-banner-content { grid-area: content; }
+#main-content .skills-banner-media { grid-area: media; }
+#main-content .skills-banner-art { display: block; width: 100%; max-width: 460px; height: auto; margin-left: auto; overflow: visible; }
+#main-content .skills-banner-headline { max-width: 15em; margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
+#main-content .skills-banner-copy { margin: 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
+#main-content .skills-banner-button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 12px 22px; font-size: calc(17rem / 17); line-height: 1.17648; }
 @media (max-width: 1068px) {
-  #main-content .skill-banner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 48px 32px; }
-  #main-content .sb-head { font-size: calc(24rem / 17); line-height: 1.17; }
-  #main-content .sb-art { margin: 0 auto; max-width: 460px; }
+  #main-content .skills-banner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "content"; gap: 32px; padding: 40px 48px 48px; text-align: center; }
+  #main-content .skills-banner-art { max-width: 420px; margin: 0 -24px 0 auto; }
+  #main-content .skills-banner-headline { margin-left: auto; margin-right: auto; font-size: calc(24rem / 17); line-height: 1.17; }
 }
 @media (max-width: 734px) {
-  #main-content .skill-banner { padding: 32px 24px 16px; margin-bottom: 40px; }
-  #main-content .sb-head { font-size: calc(21rem / 17); line-height: 1.19; }
-  #main-content .sb-copy { font-size: calc(14rem / 17); line-height: 1.43; }
-  #main-content .sb-art { gap: 12px 20px; }
-  #main-content .sb-art span:nth-child(2n) { margin-top: 20px; }
+  #main-content .skills-banner { gap: 24px; padding: 32px 24px 40px; margin-bottom: 40px; }
+  /* the drawing runs past the card's right edge, as Apple's devices do */
+  #main-content .skills-banner-art { width: 112%; max-width: none; margin: 0 -18% 0 auto; }
+  #main-content .skills-banner-headline { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content .skills-banner-copy { font-size: calc(14rem / 17); line-height: 1.43; }
+  #main-content .skills-banner-button { margin-top: 24px; padding: 8px 16px; min-height: 44px; font-size: calc(14rem / 17); }
 }
 
 /* Project highlights: apple.com/environment's media-card gallery. One
    large card at a time, 4s each, the active dot fills as its time runs;
    swipe, a dot or the pause button take over */
-#main-content .hl-gallery { margin: 0 0 80px; }
-#main-content .hl-track { display: flex; gap: 21px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-#main-content .hl-track::-webkit-scrollbar { display: none; }
-#main-content .hl-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 480px; padding: 64px 72px; border-radius: var(--r-card, 28px); background: #F5F5F7; }
-#main-content .hl-tag { display: block; font-size: calc(17rem / 17); font-weight: 600; color: var(--color-text-secondary); }
-#main-content .hl-title { margin: 8px 0 16px; font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; letter-spacing: 0; color: var(--color-text); text-wrap: balance; }
-#main-content .hl-copy { max-width: 30em; margin: 0; font-size: calc(21rem / 17); line-height: 1.38; color: var(--color-text-secondary); }
-#main-content .hl-more { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: calc(17rem / 17); }
-#main-content .hl-logo { display: grid; place-items: center; }
-#main-content .hl-logo img { width: min(320px, 100%); height: auto; }
-#main-content .hl-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
-#main-content .hl-dots { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 6px; border-radius: 22px; background: #E8E8ED; }
-#main-content .hl-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
-#main-content .hl-dot span { position: absolute; left: 18px; right: 18px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
-#main-content .hl-dot.is-on { width: 76px; }
-#main-content .hl-dot.is-on span { background: rgba(0, 0, 0, .18); }
-#main-content .hl-dot.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .56); transform: scaleX(1); transform-origin: left; }
-#main-content .hl-gallery.is-playing .hl-dot.is-on span::after { animation: hl-fill 4s linear both; }
+#main-content .highlights-gallery { margin: 0 0 80px; }
+#main-content .highlights-gallery-items { display: flex; gap: 21px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+#main-content .highlights-gallery-items::-webkit-scrollbar { display: none; }
+#main-content .gallery-item { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 480px; padding: 64px 72px; border-radius: var(--r-card, 28px); background: #F5F5F7; }
+#main-content .caption-eyebrow { display: block; font-size: calc(17rem / 17); font-weight: 600; color: var(--color-text-secondary); }
+#main-content .caption-headline { margin: 8px 0 16px; font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; letter-spacing: 0; color: var(--color-text); text-wrap: balance; }
+#main-content .caption-copy { max-width: 30em; margin: 0; font-size: calc(21rem / 17); line-height: 1.38; color: var(--color-text-secondary); }
+#main-content .caption-link { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: calc(17rem / 17); }
+#main-content .gallery-item-media { display: grid; place-items: center; }
+#main-content .gallery-item-media img { width: min(320px, 100%); height: auto; }
+#main-content .gallery-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+#main-content .dotnav { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 6px; border-radius: 22px; background: #E8E8ED; }
+#main-content .dotnav-item { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
+#main-content .dotnav-item span { position: absolute; left: 18px; right: 18px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
+#main-content .dotnav-item.is-on { width: 76px; }
+#main-content .dotnav-item.is-on span { background: rgba(0, 0, 0, .18); }
+#main-content .dotnav-item.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .56); transform: scaleX(1); transform-origin: left; }
+#main-content .highlights-gallery.is-playing .dotnav-item.is-on span::after { animation: hl-fill 4s linear both; }
 @keyframes hl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-#main-content .hl-play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E8E8ED; color: rgba(0, 0, 0, .56); }
-#main-content .hl-play svg { width: 14px; height: 14px; fill: currentColor; }
-#main-content .hl-gallery.is-playing .hl-play .i-play,
-#main-content .hl-gallery:not(.is-playing) .hl-play .i-pause { display: none; }
+#main-content .play-pause-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E8E8ED; color: rgba(0, 0, 0, .56); }
+#main-content .play-pause-button svg { width: 14px; height: 14px; fill: currentColor; }
+#main-content .highlights-gallery.is-playing .play-pause-button .icon-play,
+#main-content .highlights-gallery:not(.is-playing) .play-pause-button .icon-pause { display: none; }
 @media (max-width: 1068px) {
-  #main-content .hl-slide { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 48px 56px; }
-  #main-content .hl-logo { order: -1; }
-  #main-content .hl-logo img { width: 200px; }
-  #main-content .hl-title { font-size: calc(32rem / 17); line-height: 1.125; }
-  #main-content .hl-copy { font-size: calc(19rem / 17); line-height: 1.42; }
+  #main-content .gallery-item { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 48px 56px; }
+  #main-content .gallery-item-media { order: -1; }
+  #main-content .gallery-item-media img { width: 200px; }
+  #main-content .caption-headline { font-size: calc(32rem / 17); line-height: 1.125; }
+  #main-content .caption-copy { font-size: calc(19rem / 17); line-height: 1.42; }
 }
 @media (max-width: 734px) {
-  #main-content .hl-gallery { margin-bottom: 56px; }
-  #main-content .hl-track { gap: 10px; }
-  #main-content .hl-slide { padding: 32px 24px; align-content: start; }
-  #main-content .hl-logo img { width: 150px; }
-  #main-content .hl-title { font-size: calc(24rem / 17); line-height: 1.17; }
-  #main-content .hl-copy { font-size: calc(17rem / 17); line-height: 1.47; }
+  #main-content .highlights-gallery { margin-bottom: 56px; }
+  #main-content .highlights-gallery-items { gap: 10px; }
+  #main-content .gallery-item { padding: 32px 24px; align-content: start; }
+  #main-content .gallery-item-media img { width: 150px; }
+  #main-content .caption-headline { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content .caption-copy { font-size: calc(17rem / 17); line-height: 1.47; }
 }
 /* L6: no rules between the numbers in an experience card; space does it */
-#main-content .exp-card-stats { border-top: 0; border-bottom: 0; }
-#main-content .exp-stat-item { border-right: 0; }
+#main-content .experience-card-stats { border-top: 0; border-bottom: 0; }
+#main-content .experience-stat { border-right: 0; }
 
 /* The fixed card widths (400 / 345 / 275) keep the project drawings at
    their earlier size, so their lines still meet the service and skill
    marks; Skills and Projects cards share one height per width again */
-#main-content #portfolio .work-icon svg { width: 206px; }
+#main-content #portfolio .project-card-icon svg { width: 206px; }
 #main-content #portfolio .rf-cards-scroller-item,
 #main-content #skill .rf-cards-scroller-item { min-height: 540px; }
 @media (max-width: 1068px) {
-  #main-content #portfolio .work-icon svg { width: 175px; }
+  #main-content #portfolio .project-card-icon svg { width: 175px; }
   #main-content #portfolio .rf-cards-scroller-item,
   #main-content #skill .rf-cards-scroller-item { min-height: 520px; }
 }
 @media (max-width: 734px) {
-  #main-content #portfolio .work-icon svg { width: 126px; }
+  #main-content #portfolio .project-card-icon svg { width: 126px; }
   #main-content #portfolio .rf-cards-scroller-item,
   #main-content #skill .rf-cards-scroller-item { min-height: 392px; }
 }
 /* a text button keeps a 44px target */
-#main-content .hl-more { min-height: 44px; display: inline-flex; align-items: center; }
-#main-content .hl-slide[inert] .hl-more { visibility: hidden; }
+#main-content .caption-link { min-height: 44px; display: inline-flex; align-items: center; }
+#main-content .gallery-item[inert] .caption-link { visibility: hidden; }
 /* A phone held sideways (or any window under 500px tall) takes the phone's
    steps: the iPad's 150px round a section is most of a 390px-tall screen */
 @media (max-height: 500px) {
-  #main-content .section-title { padding-bottom: 40px; }
-  #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
+  #main-content .section-header { padding-bottom: 40px; }
+  #main-content #experience, #main-content .section-closing { padding-top: 112px; padding-bottom: 112px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
   #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
   #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
 }
-#main-content .section-title h2:last-child { margin-bottom: 0; }
+#main-content .section-header h2:last-child { margin-bottom: 0; }
+
+/* The gallery's controls float, as apple.com's "all-access pass": while the
+   gallery is on screen they hold 24px above the bottom of the window, over
+   the cards on a frosted material, and settle under the cards at the end.
+   They grow in (0.9 to 1) as the gallery arrives. (Projects clips instead of
+   hiding its overflow, so it is not a scroll box and the controls can stick.) */
+#main-content #portfolio { overflow: clip; }
+#main-content .gallery-controls {
+  position: sticky;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .5s cubic-bezier(.45, 0, .55, 1), transform .5s cubic-bezier(.45, 0, .55, 1);
+}
+#main-content .highlights-gallery.is-inview .gallery-controls { opacity: 1; transform: none; }
+#main-content .dotnav,
+#main-content .play-pause-button {
+  background: rgba(232, 232, 237, .72);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  backdrop-filter: saturate(1.8) blur(20px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #main-content .dotnav,
+  #main-content .play-pause-button { background: #E8E8ED; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Each role's dates lead its lines in black, as the Education headlines do;
+   what the role was stays grey under them (the owner: the dates and the
+   text ran together) */
+#main-content #experience .experience-role-period { color: var(--color-text); }

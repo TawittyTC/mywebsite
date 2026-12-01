@@ -75,7 +75,7 @@
         scrollto(this.hash);
         // keyboard focus follows the jump, so the next Tab continues from
         // the section it landed on instead of pulling the page back up
-        var to = select(this.hash).querySelector('.section-title[tabindex="-1"]');
+        var to = select(this.hash).querySelector('.section-header[tabindex="-1"]');
         if (to) to.focus({ preventScroll: true });
       }
     },
@@ -166,7 +166,7 @@ function afterPaint(fn) {
  * layer. Called after each overlay opens or closes; it reads which are open.
  */
 function syncPageInert() {
-  var on = !!document.querySelector(".exp-lightbox.open, .cert-lightbox.open");
+  var on = !!document.querySelector(".experience-sheet.open, .cert-lightbox.open");
   ["body > .skip-link", "#main-content", "#footer", "#back-to-top"].forEach(function (sel) {
     var el = document.querySelector(sel);
     if (el) el.inert = on;
@@ -225,13 +225,13 @@ function rovingFocus(container, selector, mode) {
 
 /**
  * Card text copied into the See-all list or the viewer's caption, as HTML:
- * escaped first, then each hyphenated compound ("Covid-19") wrapped in .nw,
+ * escaped first, then each hyphenated compound ("Covid-19") wrapped in .nowrap,
  * so it keeps to one line there as it does on the card.
  */
 function nwHtml(t) {
   var d = document.createElement("div");
   d.textContent = t;
-  return d.innerHTML.replace(/[^\W_]+(?:-[^\W_]+)+/g, '<span class="nw">$&</span>');
+  return d.innerHTML.replace(/[^\W_]+(?:-[^\W_]+)+/g, '<span class="nowrap">$&</span>');
 }
 
 /**
@@ -531,7 +531,7 @@ var overlayHistory = (function () {
     lastFocus = document.activeElement;
     if (!lastFocus || lastFocus === document.body) {
       var holder = source && source.closest ? source.closest(".cert-card, .rf-cards-scroller-item") : null;
-      var ctl = holder && holder.querySelector("button.cert-img, .card-plus");
+      var ctl = holder && holder.querySelector("button.cert-img, .card-more-button");
       if (ctl) lastFocus = ctl;
     }
     syncPageInert();
@@ -557,7 +557,7 @@ var overlayHistory = (function () {
     // the overlay stays painted until the spring settles, so hold the frame
     lightbox.style.display = "flex";
     // scroll is handed back on the dismissal itself, not when the fade ends
-    if (!document.querySelector(".exp-lightbox.open")) document.body.style.overflow = "";
+    if (!document.querySelector(".experience-sheet.open")) document.body.style.overflow = "";
     if (reduce) motion.jump(0); else motion.to(0);
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
     lastFocus = null;
@@ -588,22 +588,22 @@ var overlayHistory = (function () {
 // Experience details lightbox (text modal)
 (function () {
   const lightbox = document.createElement('div');
-  lightbox.className = 'exp-lightbox';
+  lightbox.className = 'experience-sheet';
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   lightbox.setAttribute('aria-label', 'Experience details');
   const inner = document.createElement('div');
-  inner.className = 'exp-lightbox-inner';
+  inner.className = 'experience-sheet-content';
   const closeBtn = document.createElement('button');
-  closeBtn.className = 'exp-lightbox-close';
+  closeBtn.className = 'experience-sheet-close';
   closeBtn.setAttribute('aria-label', 'Close');
   closeBtn.innerHTML = '&#x2715;';
   // a sticky top bar: the close button, and once the big title has scrolled
   // out of the sheet a compact copy of it, so you always know where you are
   const bar = document.createElement('div');
-  bar.className = 'exp-sheet-bar';
+  bar.className = 'experience-sheet-bar';
   const barTitle = document.createElement('span');
-  barTitle.className = 'exp-sheet-bar-title';
+  barTitle.className = 'experience-sheet-bar-title';
   barTitle.setAttribute('aria-hidden', 'true'); // the dialog is already labelled by the title
   bar.appendChild(barTitle);
   bar.appendChild(closeBtn);
@@ -684,7 +684,7 @@ var overlayHistory = (function () {
     pull = null;
     if (e.touches.length !== 1 || !lightbox.classList.contains('open') || inner.scrollTop > 0 ||
         (window.visualViewport && visualViewport.scale > 1.01) ||
-        e.target.closest('.exp-client-filter')) return;
+        e.target.closest('.experience-client-filter')) return;
     var t = e.touches[0];
     // a spring-back still settling: stop it, the finger takes the sheet from where it is
     var from = pullY;
@@ -784,7 +784,7 @@ var overlayHistory = (function () {
     inner.appendChild(content);
     inner.scrollTop = 0;
     // label the dialog by its title so screen readers announce which role opened
-    var title = inner.querySelector('.exp-modal-title');
+    var title = inner.querySelector('.experience-sheet-headline');
     if (title) {
       title.id = 'exp-lightbox-title';
       lightbox.setAttribute('aria-labelledby', 'exp-lightbox-title');
@@ -826,28 +826,28 @@ var overlayHistory = (function () {
     }
 
     // Initialize the client pop-up button
-    var select = inner.querySelector('.exp-client-select');
-    var sections = inner.querySelectorAll('.exp-client-section');
+    var select = inner.querySelector('.experience-client-select');
+    var sections = inner.querySelectorAll('.experience-client-section');
     if (select && sections.length) {
-      var clientsBlock = select.closest('.exp-modal-section');
+      var clientsBlock = select.closest('.experience-sheet-section');
       var heads = [];
       // The client list is the proof, so it follows the role overview
       // straight away, each client folded to its name until opened (at
       // every size: unfolded, the stories ran to 21 sheet heights on a Mac)
       if (clientsBlock) {
-        var overview = inner.querySelector('.exp-modal-overview');
-        var overviewBlock = overview && overview.closest('.exp-modal-section');
+        var overview = inner.querySelector('.experience-sheet-overview');
+        var overviewBlock = overview && overview.closest('.experience-sheet-section');
         if (overviewBlock && overviewBlock.nextElementSibling !== clientsBlock) overviewBlock.after(clientsBlock);
-        clientsBlock.classList.add('exp-clients-folded');
+        clientsBlock.classList.add('experience-clients-folded');
         sections.forEach(function (sec) {
-          var head = sec.querySelector('.exp-client-section-header');
+          var head = sec.querySelector('.experience-client-section-header');
           var h3 = head && head.querySelector('h3');
           if (!h3) return;
           // a real button inside the heading (the accordion pattern), so the
           // client names stay headings for screen readers; the whole row taps
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'exp-client-toggle';
+          btn.className = 'experience-client-toggle';
           btn.setAttribute('aria-expanded', 'false');
           while (h3.firstChild) btn.appendChild(h3.firstChild);
           h3.appendChild(btn);
@@ -870,7 +870,7 @@ var overlayHistory = (function () {
           // one client chosen: its story shows open
           if (show && filter !== 'all') {
             sec.classList.add('is-open');
-            var toggle = sec.querySelector('.exp-client-toggle');
+            var toggle = sec.querySelector('.experience-client-toggle');
             if (toggle) toggle.setAttribute('aria-expanded', 'true');
           }
         });
@@ -888,7 +888,7 @@ var overlayHistory = (function () {
       }
     } else if (client) {
       // a sheet without a client picker (SCG): open it on that project
-      var sec = inner.querySelector('.exp-client-section[data-client="' + client + '"]');
+      var sec = inner.querySelector('.experience-client-section[data-client="' + client + '"]');
       if (sec) inner.scrollTop = Math.max(0, sec.offsetTop - bar.offsetHeight - 8);
     }
     syncStuck();
@@ -901,7 +901,7 @@ var overlayHistory = (function () {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'more proj-back';
-    b.innerHTML = '<span class="chev" aria-hidden="true"></span>All Projects';
+    b.innerHTML = '<span class="icon-chevron" aria-hidden="true"></span>All Projects';
     // screen readers hear which project they are in, not just the way back
     var nm = source && source.querySelector('.proj-name');
     if (nm) {
@@ -918,8 +918,8 @@ var overlayHistory = (function () {
     fitBarTitle();
     b.focus({ preventScroll: true });
     // the sheet opened on a project (scrolled to it): start it below the pill
-    var picker = inner.querySelector('.exp-client-select');
-    var t = inner.scrollTop && (picker ? picker.closest('.exp-modal-section') : inner.querySelector('.exp-client-section[data-client="' + client + '"]'));
+    var picker = inner.querySelector('.experience-client-select');
+    var t = inner.scrollTop && (picker ? picker.closest('.experience-sheet-section') : inner.querySelector('.experience-client-section[data-client="' + client + '"]'));
     if (t) inner.scrollTop = Math.max(0, t.offsetTop - bar.offsetHeight - 8);
     syncStuck();
   };
@@ -930,11 +930,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var protollcallTmpl = document.getElementById('exp-protollcall');
   if (protollcallTmpl) {
     var options = protollcallTmpl.content.querySelectorAll(
-      '.exp-client-select option[value]:not([value="all"]):not([value="general"])'
+      '.experience-client-select option[value]:not([value="all"]):not([value="general"])'
     );
     var clientCount = options.length;
     // Update stat number + data-count for count-up
-    var statSpan = document.querySelector('[data-exp="protollcall"] .exp-stat-clients');
+    var statSpan = document.querySelector('[data-exp="protollcall"] .experience-stat-clients');
     if (statSpan) { statSpan.dataset.count = clientCount; statSpan.textContent = clientCount; }
     // Update the count wherever it is written: the card and its sheet
     document.querySelectorAll('[data-exp="protollcall"] .js-client-count-text').forEach(function (el) {
@@ -948,7 +948,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (more) more.textContent = Math.max(0, clientCount - 6);
   }
 
-  document.querySelectorAll('#experience .data-box[data-exp]').forEach(function (card) {
+  document.querySelectorAll('#experience .tile[data-exp]').forEach(function (card) {
     card.addEventListener('click', function (e) {
       var tmpl = document.getElementById('exp-' + card.dataset.exp);
       if (tmpl) window._expLightboxOpen(tmpl.innerHTML, card, undefined, e);
@@ -975,7 +975,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ── Card stagger + count-up when card enters viewport ──
-  var expCards = Array.from(document.querySelectorAll('#experience .data-box[data-exp]'));
+  var expCards = Array.from(document.querySelectorAll('#experience .tile[data-exp]'));
   if ('IntersectionObserver' in window) {
     var cardObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -984,7 +984,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // the class starts the count-up and the timeline pulse; the card's
         // entrance itself is the scroll scrub below
         entry.target.classList.add('card-visible');
-        var btn = entry.target.querySelector('.exp-card-btn');
+        var btn = entry.target.querySelector('.experience-card-button');
         if (btn) setTimeout(function () { btn.classList.add('hint-loop'); }, idx * 80 + 400);
         var countEls = entry.target.querySelectorAll('.js-count[data-count]');
         if (countEls.length) setTimeout(function () { countEls.forEach(countUp); }, idx * 80 + 300);
@@ -1012,11 +1012,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       return;
     }
-    var img = card.querySelector(".project-img img");
+    var img = card.querySelector(".project-media img");
     if (!img) return;
     var title = card.querySelector("h3");
     card.addEventListener("click", function (e) {
-      window._certLightboxOpen(img.currentSrc || img.src, img.alt, card.querySelector(".project-img"), "Project screenshot",
+      window._certLightboxOpen(img.currentSrc || img.src, img.alt, card.querySelector(".project-media"), "Project screenshot",
         title ? title.textContent : "", e);
     });
   });
@@ -1030,18 +1030,18 @@ document.addEventListener("DOMContentLoaded", function () {
  */
 document.addEventListener("DOMContentLoaded", function () {
   var btn = document.querySelector("[data-proj-all]");
-  var inner = document.querySelector(".exp-lightbox-inner");
+  var inner = document.querySelector(".experience-sheet-content");
   if (!btn || !inner || !window._expLightboxNest) return;
   var cards = Array.prototype.slice.call(document.querySelectorAll("#scroller > .rf-cards-scroller-item"));
-  var count = btn.querySelector(".js-proj-count");
+  var count = btn.querySelector(".js-project-count");
   if (count) count.textContent = cards.length;
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML.replace(/"/g, "&quot;"); };
   var at = 0, from = null;
   function list() {
     var groups = {}, order = [], logos = {};
     cards.forEach(function (c, i) {
-      var tag = c.querySelector(".project-tag").textContent, cut = tag.indexOf(" · ");
-      var icon = c.querySelector(".work-icon svg"), img = c.querySelector(".project-img img");
+      var tag = c.querySelector(".project-eyebrow").textContent, cut = tag.indexOf(" · ");
+      var icon = c.querySelector(".project-card-icon svg"), img = c.querySelector(".project-media img");
       // grouped by company, as SCG is: "Vehicle sales CRM, Inchcape Thailand"
       // sits under "Inchcape Thailand"; work with no client in its title
       // names its company (Protollcall R&D, the university) in data-company
@@ -1060,10 +1060,10 @@ document.addEventListener("DOMContentLoaded", function () {
       groups[g].push('<li><button type="button" class="proj-row" data-i="' + i + '" aria-describedby="pg' + order.indexOf(g) + '"><span class="proj-well" aria-hidden="true">' +
         (icon ? icon.outerHTML : '<img src="' + esc(img.getAttribute("src")) + '" alt="">') +
         '</span><span class="proj-text"><span class="proj-name">' + nwHtml(k > 0 ? t.slice(0, k) : t) + "</span>" +
-        (kind ? ' <span class="proj-kind"><span class="nw">' + esc(kind) + "</span></span>" : "") +
-        '</span><span class="chev" aria-hidden="true"></span></button></li>');
+        (kind ? ' <span class="proj-kind"><span class="nowrap">' + esc(kind) + "</span></span>" : "") +
+        '</span><span class="icon-chevron" aria-hidden="true"></span></button></li>');
     });
-    return '<div class="exp-modal-header"><h2 class="exp-modal-title">All projects</h2><div class="exp-modal-company">' +
+    return '<div class="experience-sheet-header"><h2 class="experience-sheet-headline">All projects</h2><div class="experience-sheet-company">' +
       cards.length + " projects</div></div>" + order.map(function (g, j) {
         return '<div class="proj-group"><h3 id="pg' + j + '"><span>' + nwHtml(g) + '</span>' +
           (logos[g] ? '<img class="proj-logo" srcset="' + esc(logos[g][0]) + ' 3x" width="' + esc(logos[g][1][0] || "") +
@@ -1096,14 +1096,14 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!c.dataset.openExp) {
       at = inner.scrollTop;
       from = row.dataset.i;
-      var img = c.querySelector(".project-img img"), h = c.querySelector("h3");
+      var img = c.querySelector(".project-media img"), h = c.querySelector("h3");
       window._expLightboxClose();
       overlayHistory.afterSettle(function () {
         // in a task of its own, not inside the animation frame that ran this:
         // the viewer's fade starts on the next frame, so opening it here
         // would paint one frame of the picture at full strength first
         setTimeout(function () {
-          window._certLightboxOpen(img.currentSrc || img.src, img.alt, c.querySelector(".project-img"), "Project screenshot",
+          window._certLightboxOpen(img.currentSrc || img.src, img.alt, c.querySelector(".project-media"), "Project screenshot",
             h ? h.textContent : "", e, showList);
         }, 0);
       });
@@ -1119,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // final length from the start (deferring it made the page grow ~4000px
 // mid-scroll — the scrollbar jumped). Only the IMAGES stay lazy.
 document.addEventListener("DOMContentLoaded", function () {
-  const imagesList = document.getElementById("images-list");
+  const imagesList = document.getElementById("certificate-grid");
   if (!imagesList) return;
 
   // There is no img-24: it was a second scan of img-21 (the same Computer
@@ -1492,7 +1492,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     // the project row is one Tab stop; the arrow keys walk its cards
     var row = document.getElementById('scroller');
-    if (row) rovingFocus(row, '.card-plus', 'row');
+    if (row) rovingFocus(row, '.card-more-button', 'row');
   });
 });
 
@@ -1502,16 +1502,16 @@ document.addEventListener('DOMContentLoaded', function () {
 /**
  * CardFilter — companion component to CardScroller.
  *
- * A .project-filters chip group filters the scroller cards inside ITS
+ * A .skills-filter chip group filters the scroller cards inside ITS
  * OWN <section> only (chips carry data-filter, cards carry data-tech,
  * "all" shows everything) and rewinds that section's scroller. Drop the
  * group into any section with a card scroller and it just works — no
  * ids, no extra JS.
  */
 document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.project-filters').forEach(function (group) {
+  document.querySelectorAll('.skills-filter').forEach(function (group) {
     var root = group.closest('section') || document;
-    var btns = group.querySelectorAll('.filter-btn');
+    var btns = group.querySelectorAll('.skills-filter-button');
     var items = root.querySelectorAll('.rf-cards-scroller-item');
     var scroller = root.querySelector('[data-card-scroller]');
     if (!btns.length || !items.length) return;
@@ -1578,7 +1578,7 @@ function scrollHint() {
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.exp-body').forEach(function (body) {
     var btn = body.nextElementSibling;
-    if (!btn || !btn.classList.contains('exp-toggle')) return;
+    if (!btn || !btn.classList.contains('experience-toggle')) return;
     // If content fits within max-height, remove restriction and hide button
     if (body.scrollHeight <= 105) {
       body.style.maxHeight = 'none';
@@ -1600,7 +1600,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var hintObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var btn = entry.target.querySelector('.exp-toggle:not([hidden])');
+        var btn = entry.target.querySelector('.experience-toggle:not([hidden])');
         if (btn && !btn.classList.contains('open')) {
           btn.classList.add('hint');
           btn.addEventListener('animationend', function () {
@@ -1610,7 +1610,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hintObs.unobserve(entry.target);
       });
     }, { threshold: 0.5 });
-    document.querySelectorAll('#experience .data-box').forEach(function (box) {
+    document.querySelectorAll('#experience .tile').forEach(function (box) {
       hintObs.observe(box);
     });
   }
@@ -1695,13 +1695,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // erratically still reveal everything.)
   if (!reduce) {
     var GROUPS = [
-      { sel: '.section-title' },
-      { sel: '#resume .data-box' },
-      { sel: '#experience .data-box' },
+      { sel: '.section-header' },
+      { sel: '#resume .tile' },
+      { sel: '#experience .tile' },
       { sel: '#skill .boxWhyScg' },
       { sel: '#portfolio .rf-cards-scroller-item', stagger: true },
-      { sel: '#images-list .cert-card', stagger: true, mod: 2 },
-      { sel: '.closing-cta .cta-inner' }
+      { sel: '#certificate-grid .cert-card', stagger: true, mod: 2 },
+      { sel: '.section-closing .closing-content' }
     ];
     var items = null;
     // Everything armed here starts below the fold, so the arming waits for
@@ -1797,7 +1797,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // grown by 8px so the two read as separate, is probed at the four corners,
   // the centre and the middle of each side (30px apart, so nothing 30px or
   // larger slips between two probes); while one is under it, it steps aside.
-  var CONTROLS = '.paddlenav-arrow, .card-plus, .exp-card-cta, .cert-expand-btn, #services .faq summary';
+  var CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary, .dotnav-item, .play-pause-button';
   function overControl() {
     // offsetLeft/Top give the fixed box without its hidden-state nudge
     var l = toTop.offsetLeft - 8, t = toTop.offsetTop - 8;
@@ -1872,7 +1872,7 @@ document.addEventListener('DOMContentLoaded', function () {
   toTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     // focus goes back to the top too: the next Tab starts at the hero
-    var top = document.querySelector('#hero .hero-name');
+    var top = document.querySelector('#hero .hero-headline');
     if (top) top.focus({ preventScroll: true });
   });
 })();
@@ -1953,7 +1953,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // right of the copy, phones put it in the band below
   var layoutMobile = null;
   // eased state for the node-lit name ink
-  var nameEl = hero.querySelector('.hero-name');
+  var nameEl = hero.querySelector('.hero-headline');
   var inkX = 62, inkR = 24, inkG = 119, inkB = 242;
   var inkNode = null, nextInkSwitch = 1.6;
   var inkXWritten = '', inkCWritten = '';
@@ -2499,13 +2499,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Keep-out zone: nodes and lines shrink as they approach the copy
   // block and vanish just before touching it.
-  var copyEl = hero.querySelector('.hero-copy');
+  var copyEl = hero.querySelector('.hero-content');
   var copyRect = null, nameRect = null;
   // The scroll chevron gets the same protection, so no node or line is
   // drawn through it. Offset geometry again: `left` is the hero's centre
   // line (the CSS centres the box with a transform) and the bounce carries
   // it 10px down. No box while the chevron is hidden (992px and below).
-  var hintEl = hero.querySelector('.hero-scroll-hint');
+  var hintEl = hero.querySelector('.hero-scroll-indicator');
   var hintRect = null;
   function updateHintRect() {
     hintRect = null;
@@ -3067,8 +3067,8 @@ document.addEventListener('DOMContentLoaded', function () {
  * entirely under reduced motion.
  */
 (function () {
-  var card = document.getElementById('biz-card');
-  var scene = document.getElementById('biz-scene');
+  var card = document.getElementById('business-card');
+  var scene = document.getElementById('business-card-scene');
   if (!card || !scene) return;
   var reduce = window.__still === true;
   if (reduce) return; // the card is fully readable standing still
@@ -3106,7 +3106,7 @@ document.addEventListener('DOMContentLoaded', function () {
  */
 (function () {
   if (!('IntersectionObserver' in window) || !document.documentElement.getAnimations) return;
-  var hosts = document.querySelectorAll('.exp-status-active, .exp-role-spark, .biz-scene');
+  var hosts = document.querySelectorAll('.experience-status-active, .experience-role-spark, .business-card-scene');
   if (!hosts.length) return;
   var held = new Map(); // host -> the animations this paused
   var io = new IntersectionObserver(function (entries) {
@@ -3139,7 +3139,7 @@ document.addEventListener('DOMContentLoaded', function () {
  */
 (function () {
   if (!('IntersectionObserver' in window) || !document.documentElement.getAnimations) return;
-  var hosts = document.querySelectorAll('.hero-scroll-hint, .exp-status-active, .exp-role-spark');
+  var hosts = document.querySelectorAll('.hero-scroll-indicator, .experience-status-active, .experience-role-spark');
   if (!hosts.length) return;
   var loops = function (host) {
     return host.getAnimations({ subtree: true }).filter(function (a) {
@@ -3234,7 +3234,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var m = /^(mailto|tel):([^?]+)/i.exec(href);
     if (!m || !desk || !desk.matches || !navigator.clipboard) return;
     var tel = m[1].toLowerCase() === 'tel';
-    var shown = (a.querySelector('.info-value') || a).textContent.trim();
+    var shown = (a.querySelector('.contact-tile-copy') || a).textContent.trim();
     var value = tel && /^\+?[\d\s-]{6,}$/.test(shown) ? shown : decodeURIComponent(m[2]);
     if (tel) e.preventDefault();
     navigator.clipboard.writeText(value).then(function () {
@@ -3242,7 +3242,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, function () {
       // the browser refused the copy: select the text so Command-C works
       var sel = window.getSelection && window.getSelection();
-      if (sel) sel.selectAllChildren(a.querySelector('.info-value') || a);
+      if (sel) sel.selectAllChildren(a.querySelector('.contact-tile-copy') || a);
       show(tel ? "Couldn't copy. The number is selected" : "Couldn't copy. The address is selected", true);
     });
   });
@@ -3274,10 +3274,10 @@ document.addEventListener('DOMContentLoaded', function () {
  * scroll back where the sheet was opened).
  */
 document.addEventListener('click', function (e) {
-  var link = e.target.closest && e.target.closest('.exp-sheet-link');
+  var link = e.target.closest && e.target.closest('.experience-sheet-link');
   if (!link) return;
   e.preventDefault();
-  var close = document.querySelector('.exp-lightbox.open .exp-lightbox-close');
+  var close = document.querySelector('.experience-sheet.open .experience-sheet-close');
   if (close) close.click();
   overlayHistory.afterSettle(function () {
     var target = document.getElementById('contact');
@@ -3293,12 +3293,12 @@ document.addEventListener('click', function (e) {
  * "Read more" opens the same story as the card in the row below.
  */
 (function () {
-  var g = document.querySelector('.hl-gallery');
+  var g = document.querySelector('.highlights-gallery');
   if (!g) return;
-  var track = g.querySelector('.hl-track');
+  var track = g.querySelector('.highlights-gallery-items');
   var slides = Array.prototype.slice.call(track.children);
-  var dots = Array.prototype.slice.call(g.querySelectorAll('.hl-dot'));
-  var play = g.querySelector('.hl-play');
+  var dots = Array.prototype.slice.call(g.querySelectorAll('.dotnav-item'));
+  var play = g.querySelector('.play-pause-button');
   var DUR = 4000, i = 0, playing = window.__still !== true, onScreen = false, timer = 0, auto = false;
   function paint() {
     dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
@@ -3321,26 +3321,30 @@ document.addEventListener('click', function (e) {
   }
   dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
   play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
-  // a finger on the gallery stops the clock; where it lands becomes the slide
-  track.addEventListener('pointerdown', function () { if (playing) { playing = false; paint(); arm(); } });
+  // Only the pause button stops it. A finger that touches the gallery on
+  // its way to scrolling the page must not (it used to, on phones); a swipe
+  // through the cards just moves the clock to the card it lands on.
   var settle = 0;
   track.addEventListener('scroll', function () {
     clearTimeout(settle);
     settle = setTimeout(function () {
-      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth));
+      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)));
       if (k !== i) { i = Math.max(0, Math.min(slides.length - 1, k)); paint(); arm(); }
     }, 120);
   }, { passive: true });
   g.addEventListener('click', function (e) {
-    var b = e.target.closest('.hl-more');
+    var b = e.target.closest('.caption-link');
     if (!b) return;
-    var card = document.querySelectorAll('#scroller .work-card')[+b.getAttribute('data-card')];
-    var plus = card && card.querySelector('.card-plus');
+    var card = document.querySelectorAll('#scroller .project-card')[+b.getAttribute('data-card')];
+    var plus = card && card.querySelector('.card-more-button');
     if (plus) plus.click();
   });
   document.addEventListener('visibilitychange', arm);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; paint(); arm(); }, { threshold: 0.5 }).observe(g);
+    // the floating controls grow in as soon as any of the gallery is on screen
+    new IntersectionObserver(function (en) { g.classList.toggle('is-inview', en[en.length - 1].isIntersecting); }, { threshold: 0 }).observe(g);
   }
+  if (window.__still === true || !('IntersectionObserver' in window)) g.classList.add('is-inview');
   paint();
 })();
