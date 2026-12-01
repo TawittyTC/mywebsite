@@ -1597,7 +1597,8 @@ a.contact-tile:hover .contact-tile-copy { color: var(--color-link); }
 .proj-back::after,
 .business-card-contacts a::after,
 .profile-experience-link::after,
-.footer-copy-link::after {
+.footer-copy-link::after,
+.footer-language-link::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -1608,7 +1609,8 @@ a.contact-tile:hover .contact-tile-copy { color: var(--color-link); }
 }
 .business-card-contacts a,
 .profile-experience-link,
-.footer-copy-link { position: relative; }
+.footer-copy-link,
+.footer-language-link { position: relative; }
 /* the name link sits inside grey text of almost the same lightness (1.11:1),
    so it is underlined rather than told apart by colour alone */
 .footer-copy-link {

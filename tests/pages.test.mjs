@@ -1,0 +1,112 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, relative, dirname, resolve } from 'node:path';
+import { ROOT } from './helpers.mjs';
+
+const SITE = 'https://tawittytc.github.io/mywebsite/';
+const SKIPPED_DIRECTORIES = new Set(['node_modules', 'tests', 'docs', 'assets', '.git', '.claude', '.harness', '.playwright-mcp']);
+const PAGE_BUDGET_KB = 100;
+
+function htmlPages(directory = ROOT) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.isDirectory()) return SKIPPED_DIRECTORIES.has(entry.name) ? [] : htmlPages(join(directory, entry.name));
+    return entry.name.endsWith('.html') ? [join(directory, entry.name)] : [];
+  });
+}
+
+const pages = htmlPages().map((file) => ({
+  file,
+  name: relative(ROOT, file),
+  html: readFileSync(file, 'utf8'),
+  url: SITE + relative(ROOT, dirname(file)).split('\\').join('/').replace(/(.)$/, '$1/'),
+}));
+const subPages = pages.filter((page) => page.name !== 'index.html');
+
+function localFileFor(target, fromFile) {
+  const path = target.split('#')[0].split('?')[0];
+  if (!path) return null;
+  const absolute = path.startsWith(SITE) ? join(ROOT, path.slice(SITE.length)) : resolve(dirname(fromFile), path);
+  return path.endsWith('/') || (existsSync(absolute) && statSync(absolute).isDirectory()) ? join(absolute, 'index.html') : absolute;
+}
+
+function localReferences(html) {
+  const attributes = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  const cssUrls = [...html.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map((match) => match[1]);
+  return [...attributes, ...cssUrls].filter((target) =>
+    !/^(?:[a-z]+:|#|\/\/)/i.test(target) || target.startsWith(SITE));
+}
+
+test('every page except the English home stays under the page weight budget', () => {
+  for (const page of subPages) {
+    const kb = statSync(page.file).size / 1024;
+    assert.ok(kb <= PAGE_BUDGET_KB, `${page.name} is ${kb.toFixed(0)}KB (budget ${PAGE_BUDGET_KB}KB)`);
+  }
+});
+
+test('every page has a title, a description and a canonical URL that is its own address', () => {
+  for (const page of pages) {
+    assert.match(page.html, /<title>[^<]{10,}<\/title>/, `${page.name}: title`);
+    assert.match(page.html, /<meta\s+name="description"\s+content="[^"]{50,}">/, `${page.name}: description`);
+    const canonical = page.html.match(/<link rel="canonical" href="([^"]+)">/);
+    assert.ok(canonical, `${page.name}: canonical`);
+    assert.equal(canonical[1], page.url, `${page.name}: canonical`);
+  }
+});
+
+test('every link, asset and font a page references exists on disk', () => {
+  for (const page of pages) {
+    const missing = localReferences(page.html)
+      .map((target) => [target, localFileFor(target, page.file)])
+      .filter(([, file]) => file && !existsSync(file))
+      .map(([target]) => target);
+    assert.deepEqual(missing, [], `${page.name} points at files that do not exist`);
+  }
+});
+
+test('no page ships an unfilled template placeholder', () => {
+  for (const page of pages) {
+    assert.doesNotMatch(page.html, /__[A-Z][A-Z_]+__/, `${page.name} still has a template placeholder`);
+  }
+});
+
+test('every page loads the shared assets at the same version as the home page', () => {
+  const home = pages.find((page) => page.name === 'index.html').html;
+  const version = home.match(/style\.min\.css\?v=([\d.]+)/)[1];
+  for (const page of subPages) {
+    for (const [, asset, pageVersion] of page.html.matchAll(/((?:style|blog|main)\.min\.(?:css|js))\?v=([\d.]+)/g)) {
+      assert.equal(pageVersion, version, `${page.name}: ${asset} at v${pageVersion}, home page at v${version}`);
+    }
+  }
+});
+
+test('every JSON-LD block on every page parses', () => {
+  for (const page of pages) {
+    for (const [, block] of page.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => JSON.parse(block), `${page.name}: JSON-LD`);
+    }
+  }
+});
+
+test('the sitemap lists only pages that exist and may be indexed, with their hreflang partners', () => {
+  const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  for (const url of [...listed, ...[...sitemap.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)].map((match) => match[1])]) {
+    const file = localFileFor(url, join(ROOT, 'index.html'));
+    assert.ok(existsSync(file), `sitemap lists ${url}, which has no page`);
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /<meta name="robots" content="noindex/, `sitemap lists ${url}, which is noindex`);
+  }
+  for (const page of pages) {
+    if (/<meta name="robots" content="index/.test(page.html)) {
+      assert.ok(listed.includes(page.url), `${page.name} may be indexed but is not in the sitemap`);
+    }
+  }
+});
+
+test('every hreflang alternate points at a page that exists', () => {
+  for (const page of pages) {
+    for (const [, url] of page.html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)) {
+      assert.ok(existsSync(localFileFor(url, page.file)), `${page.name}: hreflang target ${url} does not exist`);
+    }
+  }
+});
