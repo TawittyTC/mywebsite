@@ -395,7 +395,7 @@ test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {
     });
     assert.deepEqual(r.margins, expected, `heading margins at ${width}px`);
     assert.ok(Math.abs(r.resume - r.experience) <= 1,
-      `at ${width}px "Profile" starts ${r.section-resume}px under its section header, the first Experience card ${r.experience}px`);
+      `at ${width}px "Profile" starts ${r.resume}px under its section header, the first Experience card ${r.experience}px`);
     await page.close();
   }
 });
@@ -454,7 +454,7 @@ test('the hero chevron is a working link; no node, line or label is drawn throug
     await page.mouse.click(box.x + box.sw / 2, box.y + box.sh / 2);
     await page.waitForTimeout(1100);
     const at = await page.evaluate(() => ({ y: scrollY, resume: document.getElementById('resume').getBoundingClientRect().top + scrollY }));
-    assert.ok(Math.abs(at.y - (at.resume - 60)) <= 2, `the chevron should scroll to Resume (${at.section-resume - 60}), stopped at ${at.y}`);
+    assert.ok(Math.abs(at.y - (at.resume - 60)) <= 2, `the chevron should scroll to Resume (${at.resume - 60}), stopped at ${at.y}`);
     await page.close();
   }
 });

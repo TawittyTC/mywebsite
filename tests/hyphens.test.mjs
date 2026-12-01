@@ -120,7 +120,7 @@ async function measureAt(width) {
     const s = await page.$eval('.experience-sheet-content', (el) => ({
       sw: el.scrollWidth, cw: el.clientWidth, title: (el.querySelector('.experience-sheet-headline') || el).textContent.slice(0, 80).replace(/\s+/g, ' ').trim(),
     }));
-    const name = sel === '[data-proj-all]' ? 'See-all list' : `sheet "${s.card-headline}"`;
+    const name = sel === '[data-proj-all]' ? 'See-all list' : `sheet "${s.title}"`;
     looked += r.looked;
     breaks.push(...r.breaks.map((b) => `${width}px ${name}: ${b}`));
     if (s.sw > s.cw) wide.push(`${width}px ${name}: scrollWidth ${s.sw} > clientWidth ${s.cw}`);
