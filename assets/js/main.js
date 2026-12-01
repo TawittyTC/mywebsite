@@ -3285,3 +3285,60 @@ document.addEventListener('click', function (e) {
     if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 });
+
+/**
+ * Project highlights (apple.com/environment's media-card gallery): one large
+ * card at a time, moving on every 4s while it is on screen; the active dot
+ * fills as the time runs. A swipe, a dot or the pause button takes over;
+ * "Read more" opens the same story as the card in the row below.
+ */
+(function () {
+  var g = document.querySelector('.hl-gallery');
+  if (!g) return;
+  var track = g.querySelector('.hl-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(g.querySelectorAll('.hl-dot'));
+  var play = g.querySelector('.hl-play');
+  var DUR = 4000, i = 0, playing = window.__still !== true, onScreen = false, timer = 0, auto = false;
+  function paint() {
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    // restart the active dot's fill
+    g.classList.remove('is-playing'); void g.offsetWidth;
+    g.classList.toggle('is-playing', playing && onScreen);
+    play.setAttribute('aria-label', playing ? 'Pause highlights' : 'Play highlights');
+  }
+  function arm() {
+    clearTimeout(timer);
+    if (playing && onScreen && !document.hidden) timer = setTimeout(function () { go(i + 1, true); }, DUR);
+  }
+  function go(n, isAuto) {
+    i = (n + slides.length) % slides.length;
+    auto = !!isAuto;
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    paint(); arm();
+  }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
+  // a finger on the gallery stops the clock; where it lands becomes the slide
+  track.addEventListener('pointerdown', function () { if (playing) { playing = false; paint(); arm(); } });
+  var settle = 0;
+  track.addEventListener('scroll', function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth));
+      if (k !== i) { i = Math.max(0, Math.min(slides.length - 1, k)); paint(); arm(); }
+    }, 120);
+  }, { passive: true });
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('.hl-more');
+    if (!b) return;
+    var card = document.querySelectorAll('#scroller .work-card')[+b.getAttribute('data-card')];
+    var plus = card && card.querySelector('.card-plus');
+    if (plus) plus.click();
+  });
+  document.addEventListener('visibilitychange', arm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; paint(); arm(); }, { threshold: 0.5 }).observe(g);
+  }
+  paint();
+})();
