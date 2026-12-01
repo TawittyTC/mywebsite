@@ -1208,12 +1208,12 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
 });
 
 test('layout > compact height: a phone held sideways gets the phone spacing; other screens keep theirs (landscape-compact-height-spacing)', async () => {
-  // Apple's steps (v2.82.0), per section: Resume, Experience, Skills, Certificates, Services, Contact
-  const PHONE_PADS = ['100px', '112px', '80px'];
+  // One padding for every section (v2.85.0 rhythm): Resume, Experience, Skills, Certificates, Services, Contact
+  const PHONE_PADS = ['96px'];
   for (const [where, opts, pad, title] of [
     ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '40px'],
     ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '40px'],
-    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['120px', '150px', '97px'], '56px'], ['Mac', MAC, ['144px', '188px', '127px'], '64px'],
+    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['128px'], '56px'], ['Mac', MAC, ['160px'], '64px'],
   ]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({

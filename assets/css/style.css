@@ -3626,10 +3626,11 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 
 /* off-scale sizes -> Apple scale (12 / 14 / 17) */
 #main-content .experience-role-headline { font-size: calc(17rem / 17); line-height: 1.29; margin-bottom: 4px; }
-#main-content .detail-copy, #main-content .experience-duration, #main-content .experience-stat-label,
-#main-content .experience-clients-line { font-size: calc(14rem / 17); line-height: 1.43; }
+@media (min-width: 735px) {
+  #main-content .detail-copy, #main-content .experience-duration, #main-content .experience-stat-label,
+  #main-content .experience-clients-line { font-size: calc(14rem / 17); line-height: 1.43; } }
 #main-content .chip { font-size: calc(12rem / 17); }
-#main-content .experience-status-active, .hero-net-label { font-size: calc(12rem / 17); }
+#main-content .experience-status-active { font-size: calc(12rem / 17); }
 #main-content .skills-filter-button { font-size: calc(14rem / 17); font-weight: 400; }
 #main-content .skills-filter-button.active { font-weight: 600; }
 
@@ -3637,8 +3638,8 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .js-count, #main-content .stat-suffix, #main-content .experience-stat-clients { font-weight: 600; }
 #main-content .button { font-weight: 400; }
 
-/* one grey for supporting text; black for what matters */
+/* one grey system: #6E6E73 for large text, its 7:1 twin for 14px and below (both darken under Increase Contrast) */
 #main-content .contact-tile-eyebrow, #main-content .experience-duration, #main-content .experience-stat-label,
-#main-content .experience-clients-line, #main-content .closing-copy, .hero-eyebrow { color: #6e6e73; }
-#main-content .project-eyebrow { color: #6e6e73; }
+#main-content .experience-clients-line { color: var(--color-text-secondary-small); }
+#main-content .closing-copy, #main-content .project-eyebrow { color: var(--color-text-secondary); }
 #main-content .stat-suffix { font-size: calc(14rem / 17); }
