@@ -389,7 +389,8 @@ test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {
         document.querySelector(`${sec} .section-title`).getBoundingClientRect().bottom);
       return {
         margins: [...document.querySelectorAll('#resume .resume-title')].map((h) => getComputedStyle(h).marginTop),
-        resume: gap('#resume', '.resume-title'), experience: gap('#experience', '.data-box'),
+        // (Experience opens with its figures since v2.82.0)
+        resume: gap('#resume', '.resume-title'), experience: gap('#experience', '.exp-figures'),
       };
     });
     assert.deepEqual(r.margins, expected, `heading margins at ${width}px`);

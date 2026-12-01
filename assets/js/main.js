@@ -1686,29 +1686,27 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
   }
 
-  // ---- Scroll-scrub reveals (Apple product-page feel) ----
-  // Progress is a pure function of where the element sits in the
-  // viewport, so entrances scrub with the scroll in both directions and
-  // can never desync or be skipped (no IntersectionObserver, no one-shot
-  // state). Elements ease from translate/scale/fade to identity as they
-  // travel from the viewport bottom to ~60% up; once settled the inline
-  // styles are cleared so CSS hover transforms take over.
+  // ---- Scroll reveals, Apple's way (measured on apple.com/environment) ----
+  // Once, not scrubbed: when an element's top reaches 85% of the window it
+  // gets .is-visible, and CSS fades it in over 0.9s while it rises 30px
+  // over 0.7s on Apple's curve; the cards of a row follow 0.15s apart.
+  // Scrolling back up leaves it shown. (Positions are read every frame and
+  // on a 250ms timer, so in-app webviews that deliver scroll events
+  // erratically still reveal everything.)
   if (!reduce) {
     var GROUPS = [
-      { sel: '.section-title', travel: 64, scale: 0 },
-      { sel: '#resume .data-box', travel: 56, scale: 1 },
-      { sel: '#experience .data-box', travel: 56, scale: 1 },
-      { sel: '#skill .boxWhyScg', travel: 56, scale: 1 },
-      { sel: '#portfolio .rf-cards-scroller-item', travel: 56, scale: 1, stagger: 0.05 },
-      { sel: '#images-list .cert-card', travel: 44, scale: 1, stagger: 0.06, mod: 3 },
-      { sel: '.closing-cta .cta-inner', travel: 56, scale: 0 }
+      { sel: '.section-title' },
+      { sel: '#resume .data-box' },
+      { sel: '#experience .data-box' },
+      { sel: '#skill .boxWhyScg' },
+      { sel: '#portfolio .rf-cards-scroller-item', stagger: true },
+      { sel: '#images-list .cert-card', stagger: true, mod: 2 },
+      { sel: '.closing-cta .cta-inner' }
     ];
     var items = null;
     // Everything armed here starts below the fold, so the arming waits for
     // the first paint; all positions are read before any class is written,
-    // so the page is laid out once, not once per element. The elements are
-    // the ones on the page now, as the script runs (the certificate grid is
-    // built later, on DOMContentLoaded, and has never been part of this).
+    // so the page is laid out once, not once per element.
     var lists = GROUPS.map(function (g) { return document.querySelectorAll(g.sel); });
     afterPaint(function () {
       var found = [];
@@ -1717,28 +1715,14 @@ document.addEventListener('DOMContentLoaded', function () {
         var els = lists[gi];
         for (var i = 0; i < els.length; i++) {
           if (els[i].getBoundingClientRect().top < limit) continue; // in view at load — leave as-is
-          found.push({
-            el: els[i], travel: g.travel, scale: g.scale, done: false, curY: 0, lastP: -1,
-            // shift the scrub window per column/index so grids cascade
-            shift: (g.mod ? (i % g.mod) : Math.min(i, 5)) * (g.stagger || 0)
-          });
+          var step = g.stagger ? (g.mod ? i % g.mod : Math.min(i, 4)) : 0;
+          found.push({ el: els[i], done: false, delay: step * 0.15 });
         }
       });
       found.forEach(function (it) { it.el.classList.add('js-reveal'); });
       items = found;
       if (items.length) setInterval(function () { scrubFrame(true); }, 250);
     });
-    // Continuous rAF loop, like the hero canvas: progress is recomputed
-    // from live viewport geometry every frame, so it needs no scroll
-    // events, no scrollY, and no cached offsets — in-app webviews that
-    // deliver scroll/resize events erratically still animate correctly.
-    // Position reads subtract our own applied translate so the
-    // animation never pollutes the measurement. A frame in which the
-    // page has neither scrolled nor changed size or length would give
-    // every element the progress it already has, so it reads nothing
-    // more; the 250ms pass below measures everything regardless.
-    // (The loop starts now, ahead of the hero's, so it reads layout
-    // before the hero writes to it in each frame.)
     var seen = { top: -1, vh: -1, len: -1 };
     function scrubFrame(force) {
       if (!items) return; // not armed yet
@@ -1747,43 +1731,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var top = se.scrollTop, len = se.scrollHeight;
       if (force !== true && top === seen.top && vh === seen.vh && len === seen.len) return;
       seen.top = top; seen.vh = vh; seen.len = len;
-      // at the very end of the page nothing can travel further — settle all
+      // at the very end of the page nothing can travel further: show the rest
       var atEnd = top + vh >= len - 2;
-      var end = vh * 0.58;
       var i, tops = [];
-      for (i = 0; i < items.length; i++) { // read pass — no writes until all rects are taken
-        tops.push(items[i].el.getBoundingClientRect().top - items[i].curY);
-      }
+      for (i = 0; i < items.length; i++) tops.push(items[i].done ? 0 : items[i].el.getBoundingClientRect().top);
       for (i = 0; i < items.length; i++) {
         var it = items[i];
-        var start = vh * (1.02 - it.shift);
-        var p = atEnd ? 1 : (start - tops[i]) / (start - end);
-        if (p > 1) p = 1;
-        if (p < 0) p = 0;
-        if (p === it.lastP) continue;
-        it.lastP = p;
-        if (p === 1) {
-          if (!it.done) {
-            it.done = true;
-            it.curY = 0;
-            it.el.classList.add('is-visible');
-            it.el.style.transition = '';
-            it.el.style.opacity = '';
-            it.el.style.transform = '';
-          }
-        } else {
-          var e = 1 - Math.pow(1 - p, 3);
-          if (it.done) { it.done = false; it.el.classList.remove('is-visible'); }
-          it.curY = it.travel * (1 - e);
-          it.el.style.transition = 'none';
-          it.el.style.opacity = e.toFixed(3);
-          it.el.style.transform = 'translateY(' + it.curY.toFixed(1) + 'px)' +
-            (it.scale ? ' scale(' + (0.94 + 0.06 * e).toFixed(4) + ')' : '');
-        }
+        if (it.done || !(atEnd || tops[i] < vh * 0.85)) continue;
+        it.done = true;
+        if (it.delay) it.el.style.setProperty('--reveal-delay', it.delay + 's');
+        it.el.classList.add('is-visible');
+        // once it has played, the card's own hover transitions come back
+        (function (el, ms) { setTimeout(function () { el.classList.add('revealed'); }, ms); })(it.el, (it.delay + 1) * 1000);
       }
     }
     function tick() {
-      if (items && !items.length) return; // nothing below the fold to reveal
+      if (items && items.every(function (it) { return it.done; })) return; // all shown
       scrubFrame();
       requestAnimationFrame(tick);
     }
@@ -3322,3 +3285,62 @@ document.addEventListener('click', function (e) {
     if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 });
+
+/**
+ * Project highlights (apple.com/environment's media-card gallery): one large
+ * card at a time, moving on every 4s while it is on screen; the active dot
+ * fills as the time runs. A swipe, a dot or the pause button takes over;
+ * "Read more" opens the same story as the card in the row below.
+ */
+(function () {
+  var g = document.querySelector('.hl-gallery');
+  if (!g) return;
+  var track = g.querySelector('.hl-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(g.querySelectorAll('.hl-dot'));
+  var play = g.querySelector('.hl-play');
+  var DUR = 4000, i = 0, playing = window.__still !== true, onScreen = false, timer = 0, auto = false;
+  function paint() {
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    // only the slide on show can be reached (as Apple's gallery does)
+    slides.forEach(function (sl, k) { sl.inert = k !== i; });
+    // restart the active dot's fill
+    g.classList.remove('is-playing'); void g.offsetWidth;
+    g.classList.toggle('is-playing', playing && onScreen);
+    play.setAttribute('aria-label', playing ? 'Pause highlights' : 'Play highlights');
+  }
+  function arm() {
+    clearTimeout(timer);
+    if (playing && onScreen && !document.hidden) timer = setTimeout(function () { go(i + 1, true); }, DUR);
+  }
+  function go(n, isAuto) {
+    i = (n + slides.length) % slides.length;
+    auto = !!isAuto;
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    paint(); arm();
+  }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
+  // a finger on the gallery stops the clock; where it lands becomes the slide
+  track.addEventListener('pointerdown', function () { if (playing) { playing = false; paint(); arm(); } });
+  var settle = 0;
+  track.addEventListener('scroll', function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      var k = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth));
+      if (k !== i) { i = Math.max(0, Math.min(slides.length - 1, k)); paint(); arm(); }
+    }, 120);
+  }, { passive: true });
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('.hl-more');
+    if (!b) return;
+    var card = document.querySelectorAll('#scroller .work-card')[+b.getAttribute('data-card')];
+    var plus = card && card.querySelector('.card-plus');
+    if (plus) plus.click();
+  });
+  document.addEventListener('visibilitychange', arm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; paint(); arm(); }, { threshold: 0.5 }).observe(g);
+  }
+  paint();
+})();

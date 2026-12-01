@@ -1439,9 +1439,13 @@ select:focus-visible {
 .js-reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0s);
+}
+/* Apple's reveal: 0.9s fade, 0.7s rise, on its ease-in-out curve */
+/* (!important: card rules set their own transitions; the reveal plays
+   once, then hover effects are back to their own timing via .revealed) */
+.js-reveal.is-visible:not(.revealed) {
+  transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1) var(--reveal-delay, 0s),
+              transform 0.7s cubic-bezier(0.45, 0, 0.55, 1) var(--reveal-delay, 0s) !important;
 }
 .js-reveal.is-visible { opacity: 1; transform: none; }
 
@@ -1482,53 +1486,12 @@ select:focus-visible {
 
    The 4K tier also requires height ≥ 1700px: a 3440×1440 ultrawide is
    3000px+ wide but only ~109 PPI, so it belongs on the 2K step. */
-@media (min-width: 1500px) {
-  .fw-light { font-size: 1rem; }
-  .profile-bio { font-size: 1.0588rem; }
-  .profile-bio-small { font-size: 1rem; }
-  #skill .rf-cards-scroller-item .skill-desc { font-size: 1rem; }
-  .rf-cards-scroller-item p.fw-light { font-size: 1rem; }
-  .info-value { font-size: 1.0588rem; }
-}
-/* 2K tier — 1.13× */
-@media (min-width: 2000px) {
-  html { font-size: 118.75%; }
-  /* sizes written in px at the 17px root keep their size on this tier */
-  :root { --tier: 1.117647; }
 
-  /* layout scales with the type so proportions stay put */
-  .container { max-width: 1490px; }
-  section { padding: 248px 0; }
-  .section-title { padding-bottom: 108px; }
-  .data-box { padding: 54px; margin: 63px auto; }
-  .data-box.profile-featured { padding: 63px; gap: 45px; }
-  .profile-featured-img img { width: 203px; height: 203px; }
-  .company-logo { height: 50px; max-width: 147px; }
-  .company-logo--lg { height: 81px; max-width: 181px; }
-  .rf-cards-scroller-item { width: 339px; margin-right: 63px; }
-  #skill .rf-cards-scroller-item { width: 384px; min-height: 508px; padding: 54px; }
-  :root { --sk-paddlenav-diameter: 41px; }
-}
+/* 2K tier — 1.13× */
+
 
 /* 4K tier — 1.45× (height guard keeps 3440×1440 ultrawides on the 2K step) */
-@media (min-width: 3000px) and (min-height: 1700px) {
-  html { font-size: 156.25%; }
-  :root { --tier: 1.470588; }
 
-  .container { max-width: 1910px; }
-  section { padding: 319px 0; }
-  .section-title { padding-bottom: 139px; }
-  .data-box { padding: 70px; margin: 81px auto; }
-  .data-box.profile-featured { padding: 81px; gap: 58px; }
-  .profile-featured-img img { width: 261px; height: 261px; }
-  .company-logo { height: 64px; max-width: 189px; }
-  .company-logo--lg { height: 104px; max-width: 232px; }
-  .rf-cards-scroller-item { width: 435px; margin-right: 81px; }
-  #skill .rf-cards-scroller-item { width: 493px; min-height: 653px; padding: 70px; }
-  :root { --sk-paddlenav-diameter: 52px; }
-
-  /* the hero's clamps top out well below the viewport at this width */
-}
 
 /*--------------------------------------------------------------
 # Pill button — filled capsule, the one shape Apple uses for actions
@@ -1942,16 +1905,8 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #portfolio .project-img { padding-top: 24px; }
   .card-plus { right: 21px; bottom: 21px; }
 }
-@media (min-width: 2000px) {
-  #portfolio .rf-cards-scroller-item,
-  #skill .rf-cards-scroller-item { width: 497px; min-height: 622px; }
-  #portfolio .rf-cards-scroller-item { min-height: 515px; }
-}
-@media (min-width: 3000px) and (min-height: 1700px) {
-  #portfolio .rf-cards-scroller-item,
-  #skill .rf-cards-scroller-item { width: 638px; min-height: 798px; }
-  #portfolio .rf-cards-scroller-item { min-height: 610px; }
-}
+
+
 
 /*--------------------------------------------------------------
 # Carousel paddles, the apple.com way: grey 36px circles under the row,
@@ -2107,12 +2062,8 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #skill .skill-icon [stroke-width='5'] { stroke-width: 7.7; }
   #skill .skill-icon [stroke-width='6'] { stroke-width: 9.25; }
 }
-@media (min-width: 2000px) {
-  #skill .rf-cards-scroller-item { min-height: 515px; }
-}
-@media (min-width: 3000px) and (min-height: 1700px) {
-  #skill .rf-cards-scroller-item { min-height: 610px; }
-}
+
+
 
 /*--------------------------------------------------------------
 # Services & FAQ, the apple.com way: values cards and an
@@ -3378,3 +3329,241 @@ summary,
 .cert-card { cursor: zoom-in; }
 /* the corner "+" does what its card does, so it shows the card's pointer */
 #portfolio .card-plus { cursor: inherit; }
+
+/*--------------------------------------------------------------
+# Apple's system (v2.82.0), measured on apple.com
+# Three widths only: 1069px and up (Mac and every larger screen, which
+# keeps these sizes and only gets a wider page), 735-1068 (iPad), 734
+# and down (iPhone). Each style takes one step of one fixed scale
+# (80 64 48 40 32 28 24 21 19 17 14) and moves down one step per width.
+# Headlines are far larger than text (80 to 17), Semibold; reading
+# lines stop near 640px; each section gets its own air.
+--------------------------------------------------------------*/
+/* the page: 87.5% of the window, up to 1260px, as apple.com/environment (same rule inline in index.html) */
+html body .container {
+  width: calc(87.5% + var(--bs-gutter-x, 1.5rem));
+  max-width: calc(1260px + var(--bs-gutter-x, 1.5rem));
+}
+@media (max-width: 768px) {
+  /* phones and small iPads pad the container 20px a side: the content is still 87.5% */
+  html body .container { width: min(100%, calc(87.5% + 40px)); max-width: none; }
+}
+html body #hero h1.hero-name { font-size: min(calc(80rem / 17), 8vw); letter-spacing: -0.015em; line-height: 1.04; }
+html body #hero .hero-role { font-size: calc(28rem / 17); line-height: 1.43; }
+@media (max-width: 1068px) {
+  html body #hero h1.hero-name { font-size: min(calc(64rem / 17), 9vw); line-height: 1.06; }
+  html body #hero .hero-role { font-size: calc(24rem / 17); }
+}
+@media (max-width: 734px) {
+  html body #hero h1.hero-name { font-size: min(calc(48rem / 17), 12.5vw); line-height: 1.08; }
+  html body #hero .hero-role { font-size: min(calc(21rem / 17), 5.4vw); }
+}
+@media (max-width: 359px) {
+  html body #hero h1.hero-name { font-size: min(calc(40rem / 17), 12.5vw); }
+}
+#main-content .section-title h2 { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
+#main-content .section-title p { font-size: calc(24rem / 17); line-height: 1.33; letter-spacing: .009em; }
+#main-content .section-title { padding-bottom: 64px; }
+#main-content .closing-cta .cta-headline { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
+#main-content .closing-cta .cta-sub { font-size: calc(24rem / 17); line-height: 1.33; }
+#main-content .resume .resume-title { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
+#main-content #resume .profile-featured .h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
+#main-content #experience h3.h2 { font-size: calc(32rem / 17); font-weight: 600; line-height: 1.125; }
+#main-content #portfolio .rf-cards-scroller-item h3,
+#main-content #skill .rf-cards-scroller-item .title,
+#main-content #services .svc-card h3 { font-size: calc(28rem / 17); line-height: 1.14; }
+#main-content #services .faq h3 { font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; }
+/* reading lines stop near 640px (about 75 characters) */
+#main-content .profile-bio,
+#main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
+#main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small,
+#main-content .exp-clients-line,
+#main-content .section-title p,
+#main-content .cta-sub { max-width: 640px; }
+#main-content .section-title p,
+#main-content .cta-sub { margin-left: auto; margin-right: auto; }
+/* the numbers in the cards, the facts a visitor should catch */
+#main-content .exp-stat-num { font-size: calc(40rem / 17); letter-spacing: -0.01em; }
+/* each section its own air, on apple.com/environment's steps (188 / 144 / 127,
+   150 / 120 / 97 on iPad, 112 / 100 / 80 on iPhone): the work leads */
+#main-content #experience { padding-top: 188px; padding-bottom: 188px; }
+/* Projects shares the Skills band (both white): no second gap on top */
+#main-content #portfolio { padding-top: 0; padding-bottom: 144px; }
+#main-content #resume, #main-content #skill { padding-top: 144px; padding-bottom: 144px; }
+#main-content #certificates, #main-content #services { padding-top: 127px; padding-bottom: 127px; }
+#main-content .closing-cta { padding-top: 188px; padding-bottom: 188px; }
+/* cards keep a fixed width; a wider screen shows more of them */
+#main-content #portfolio .rf-cards-scroller-item,
+#main-content #skill .rf-cards-scroller-item { width: 400px; margin-right: 21px; }
+
+@media (max-width: 1068px) {
+  #main-content .section-title h2,
+  #main-content .closing-cta .cta-headline { font-size: calc(64rem / 17); line-height: 1.0625; letter-spacing: -0.009em; }
+  #main-content .section-title p,
+  #main-content .closing-cta .cta-sub { font-size: calc(21rem / 17); line-height: 1.38; }
+  #main-content .section-title { padding-bottom: 56px; }
+  #main-content .resume .resume-title { font-size: calc(32rem / 17); }
+  #main-content #resume .profile-featured .h2,
+  #main-content #experience h3.h2 { font-size: calc(28rem / 17); line-height: 1.14; }
+  #main-content #portfolio .rf-cards-scroller-item h3,
+  #main-content #skill .rf-cards-scroller-item .title,
+  #main-content #services .svc-card h3 { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content #services .faq h3 { font-size: calc(32rem / 17); }
+  #main-content .exp-stat-num { font-size: calc(32rem / 17); }
+  #main-content #experience, #main-content .closing-cta { padding-top: 150px; padding-bottom: 150px; }
+  #main-content #portfolio { padding-top: 0; padding-bottom: 120px; }
+  #main-content #resume, #main-content #skill { padding-top: 120px; padding-bottom: 120px; }
+  #main-content #certificates, #main-content #services { padding-top: 97px; padding-bottom: 97px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { width: 345px; margin-right: 18px; }
+}
+
+@media (max-width: 734px) {
+  #main-content .section-title h2,
+  #main-content .closing-cta .cta-headline { font-size: calc(40rem / 17); line-height: 1.1; letter-spacing: 0; }
+  #main-content .section-title p,
+  #main-content .closing-cta .cta-sub { font-size: calc(19rem / 17); line-height: 1.42; }
+  #main-content .section-title { padding-bottom: 40px; }
+  #main-content .resume .resume-title { font-size: calc(28rem / 17); }
+  #main-content #resume .profile-featured .h2,
+  #main-content #experience h3.h2 { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content #portfolio .rf-cards-scroller-item h3,
+  #main-content #skill .rf-cards-scroller-item .title,
+  #main-content #services .svc-card h3 { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content #services .faq h3 { font-size: calc(28rem / 17); }
+  #main-content .exp-stat-num { font-size: calc(28rem / 17); }
+  /* reading text: 17px on phones too, at Apple's leading */
+  #main-content #resume .profile-bio,
+  #main-content #experience .data-box[data-exp] > .profile-bio-small:not(.exp-card-highlights),
+  #main-content #experience .data-box[data-exp] .exp-role > p.profile-bio-small { font-size: calc(17rem / 17); line-height: 1.47; }
+  #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
+  #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
+  #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
+  #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { width: 275px; margin-right: 10px; }
+}
+
+/* Apple's section headline: one sentence, its second half in the brand
+   blue (as "ความตั้งใจดีๆ" in red on apple.com/th/red); the intro under a
+   headline is Semibold so it holds its own under the large type */
+#main-content .section-title h2 .h2-line { display: block; color: var(--color-link); }
+#main-content .section-title p { font-weight: 600; color: var(--color-text); }
+#main-content #services .section-title p { font-weight: 400; color: var(--color-text-secondary); }
+
+/* Experience opens with its numbers drawn large, as apple.com/environment
+   sets 60% / 50% / 70%: an icon, the figure, one line saying what it counts */
+#main-content .exp-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; }
+#main-content .exp-figures div { min-width: 0; }
+#main-content .exp-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
+#main-content .exp-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
+#main-content .exp-fig-num { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
+#main-content .exp-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
+@media (max-width: 1068px) {
+  #main-content .exp-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-bottom: 72px; }
+  #main-content .exp-fig-num { font-size: calc(48rem / 17); }
+}
+@media (max-width: 734px) {
+  #main-content .exp-figures { gap: 32px 20px; margin-bottom: 56px; }
+  #main-content .exp-figures svg { width: 32px; height: 32px; }
+  #main-content .exp-fig-num { font-size: calc(40rem / 17); }
+  #main-content .exp-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
+}
+
+/* Skills opens with a banner, as apple.com/environment's "your Apple
+   products" card: the words on the left, the section's own line icons
+   gathered large on the right in the brand blue */
+#main-content .skill-banner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
+#main-content .sb-head { margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
+#main-content .sb-copy { margin: 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
+#main-content .sb-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: center; justify-items: center; max-width: 520px; width: 100%; margin-left: auto; }
+#main-content .sb-art span { display: block; width: 100%; max-width: 150px; transform: rotate(var(--r, 0deg)); }
+#main-content .sb-art span:nth-child(2n) { margin-top: 36px; }
+#main-content .sb-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 1068px) {
+  #main-content .skill-banner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 48px 32px; }
+  #main-content .sb-head { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content .sb-art { margin: 0 auto; max-width: 460px; }
+}
+@media (max-width: 734px) {
+  #main-content .skill-banner { padding: 32px 24px 16px; margin-bottom: 40px; }
+  #main-content .sb-head { font-size: calc(21rem / 17); line-height: 1.19; }
+  #main-content .sb-copy { font-size: calc(14rem / 17); line-height: 1.43; }
+  #main-content .sb-art { gap: 12px 20px; }
+  #main-content .sb-art span:nth-child(2n) { margin-top: 20px; }
+}
+
+/* Project highlights: apple.com/environment's media-card gallery. One
+   large card at a time, 4s each, the active dot fills as its time runs;
+   swipe, a dot or the pause button take over */
+#main-content .hl-gallery { margin: 0 0 80px; }
+#main-content .hl-track { display: flex; gap: 21px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+#main-content .hl-track::-webkit-scrollbar { display: none; }
+#main-content .hl-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 480px; padding: 64px 72px; border-radius: var(--r-card, 28px); background: #F5F5F7; }
+#main-content .hl-tag { display: block; font-size: calc(17rem / 17); font-weight: 600; color: var(--color-text-secondary); }
+#main-content .hl-title { margin: 8px 0 16px; font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; letter-spacing: 0; color: var(--color-text); text-wrap: balance; }
+#main-content .hl-copy { max-width: 30em; margin: 0; font-size: calc(21rem / 17); line-height: 1.38; color: var(--color-text-secondary); }
+#main-content .hl-more { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: calc(17rem / 17); }
+#main-content .hl-logo { display: grid; place-items: center; }
+#main-content .hl-logo img { width: min(320px, 100%); height: auto; }
+#main-content .hl-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+#main-content .hl-dots { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 6px; border-radius: 22px; background: #E8E8ED; }
+#main-content .hl-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
+#main-content .hl-dot span { position: absolute; left: 18px; right: 18px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
+#main-content .hl-dot.is-on { width: 76px; }
+#main-content .hl-dot.is-on span { background: rgba(0, 0, 0, .18); }
+#main-content .hl-dot.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .56); transform: scaleX(1); transform-origin: left; }
+#main-content .hl-gallery.is-playing .hl-dot.is-on span::after { animation: hl-fill 4s linear both; }
+@keyframes hl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+#main-content .hl-play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E8E8ED; color: rgba(0, 0, 0, .56); }
+#main-content .hl-play svg { width: 14px; height: 14px; fill: currentColor; }
+#main-content .hl-gallery.is-playing .hl-play .i-play,
+#main-content .hl-gallery:not(.is-playing) .hl-play .i-pause { display: none; }
+@media (max-width: 1068px) {
+  #main-content .hl-slide { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 48px 56px; }
+  #main-content .hl-logo { order: -1; }
+  #main-content .hl-logo img { width: 200px; }
+  #main-content .hl-title { font-size: calc(32rem / 17); line-height: 1.125; }
+  #main-content .hl-copy { font-size: calc(19rem / 17); line-height: 1.42; }
+}
+@media (max-width: 734px) {
+  #main-content .hl-gallery { margin-bottom: 56px; }
+  #main-content .hl-track { gap: 10px; }
+  #main-content .hl-slide { padding: 32px 24px; align-content: start; }
+  #main-content .hl-logo img { width: 150px; }
+  #main-content .hl-title { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content .hl-copy { font-size: calc(17rem / 17); line-height: 1.47; }
+}
+/* L6: no rules between the numbers in an experience card; space does it */
+#main-content .exp-card-stats { border-top: 0; border-bottom: 0; }
+#main-content .exp-stat-item { border-right: 0; }
+
+/* The fixed card widths (400 / 345 / 275) keep the project drawings at
+   their earlier size, so their lines still meet the service and skill
+   marks; Skills and Projects cards share one height per width again */
+#main-content #portfolio .work-icon svg { width: 206px; }
+#main-content #portfolio .rf-cards-scroller-item,
+#main-content #skill .rf-cards-scroller-item { min-height: 540px; }
+@media (max-width: 1068px) {
+  #main-content #portfolio .work-icon svg { width: 175px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { min-height: 520px; }
+}
+@media (max-width: 734px) {
+  #main-content #portfolio .work-icon svg { width: 126px; }
+  #main-content #portfolio .rf-cards-scroller-item,
+  #main-content #skill .rf-cards-scroller-item { min-height: 392px; }
+}
+/* a text button keeps a 44px target */
+#main-content .hl-more { min-height: 44px; display: inline-flex; align-items: center; }
+#main-content .hl-slide[inert] .hl-more { visibility: hidden; }
+/* A phone held sideways (or any window under 500px tall) takes the phone's
+   steps: the iPad's 150px round a section is most of a 390px-tall screen */
+@media (max-height: 500px) {
+  #main-content .section-title { padding-bottom: 40px; }
+  #main-content #experience, #main-content .closing-cta { padding-top: 112px; padding-bottom: 112px; }
+  #main-content #portfolio { padding-top: 0; padding-bottom: 100px; }
+  #main-content #resume, #main-content #skill { padding-top: 100px; padding-bottom: 100px; }
+  #main-content #certificates, #main-content #services { padding-top: 80px; padding-bottom: 80px; }
+}
+#main-content .section-title h2:last-child { margin-bottom: 0; }

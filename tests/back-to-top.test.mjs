@@ -220,7 +220,26 @@ test('turning the phone does not bring Back to top out', async () => {
   assert.deepEqual(cameOut, [], `the turn brought the button out at scrollY ${cameOut.join(', ')}`);
   assertGone(turned, 'after the turn');
 
-  // and a real scroll up still does, on the turned screen
+  // and a real scroll up still does, on the turned screen, wherever the
+  // button is clear of another round control (there it steps aside by design)
+  const clear = await page.evaluate(async () => {
+    const t = document.getElementById('back-to-top');
+    const sel = '.paddlenav-arrow, .card-plus, .exp-card-cta, .cert-expand-btn, #services .faq summary';
+    const free = () => {
+      const l = t.offsetLeft - 8, tp = t.offsetTop - 8, r = l + t.offsetWidth + 16, b = tp + t.offsetHeight + 16;
+      for (const x of [l, (l + r) / 2, r]) for (const y of [tp, (tp + b) / 2, b]) {
+        if (document.elementsFromPoint(Math.min(x, innerWidth - 1), Math.min(y, innerHeight - 1)).some((e) => e.matches && e.matches(sel))) return false;
+      }
+      return true;
+    };
+    for (let y = scrollY; y < scrollY + 3000; y += 40) {
+      window.scrollTo(0, y - 80); await new Promise((r) => requestAnimationFrame(r));
+      if (free()) { window.scrollTo(0, y); return y; }
+    }
+    return null;
+  });
+  assert.ok(clear !== null, 'no spot clear of other controls on the turned screen');
+  await page.waitForTimeout(1200);
   await scrollBy(page, -80);
   assertOut(await look(page, 600), 'after 80px up on the turned screen');
   assertGone(await look(page, 2400), '2.4s later on the turned screen');

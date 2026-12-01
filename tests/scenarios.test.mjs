@@ -362,7 +362,8 @@ test('section headings are a headline and a line of text, with nothing moving un
   for (const opts of [{}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]) {
     const { page } = await ctx.openPage({ ...opts, reducedMotion: 'no-preference' });
     const heads = await page.$$eval('section .section-title', (els) => els.map((t) => {
-      const sub = t.querySelector('p'), r = t.getBoundingClientRect();
+      // a headline (its second line in blue), or a headline and a line of text
+      const sub = t.lastElementChild, r = t.getBoundingClientRect();
       let next = t.nextElementSibling;
       while (next && !next.getClientRects().length) next = next.nextElementSibling;
       return {
@@ -379,7 +380,7 @@ test('section headings are a headline and a line of text, with nothing moving un
     const at = opts.viewport ? '390px' : '1440px';
     assert.deepEqual(heads.map((h) => h.id), ['resume', 'experience', 'skill', 'portfolio', 'certificates', 'services']);
     for (const h of heads) {
-      assert.equal(h.kids, 'h2,p', `${at} #${h.id}: the heading holds ${h.kids}`);
+      assert.ok(['h2', 'h2,p'].includes(h.kids), `${at} #${h.id}: the heading holds ${h.kids}`);
       assert.equal(h.drawings, 0, `${at} #${h.id}: a drawing is back under the heading`);
       assert.equal(h.moving, 0, `${at} #${h.id}: something under the heading is animated`);
       assert.equal(h.bottom, h.pad, `${at} #${h.id}: the heading ends ${h.bottom}px under its text, expected its ${h.pad}px spacing`);

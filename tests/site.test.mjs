@@ -203,42 +203,38 @@ test('scrolling the whole page leaves no reveal-hidden content behind', async ()
   await page.close();
 });
 
-test('scroll-scrub: entering elements animate with scroll, then settle clean', async () => {
+test('scroll reveal, Apple\'s way: an element comes in once, at 85% of the window, and stays', async () => {
   const { page } = await openPage();
   await page.waitForTimeout(600);
-  // park a mid-page card just inside the scrub window (top at ~88% of viewport)
-  // (bootstrap sets scroll-behavior: smooth, so wait for the scroll to arrive)
   const park = (frac) => page.evaluate(async (f) => {
     const el = document.querySelector('#experience .data-box.js-reveal');
     let y = 0;
     for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
-    const target = Math.max(0, Math.round(y - window.innerHeight * f));
-    window.scrollTo(0, target);
-    await new Promise((resolve) => {
-      const t0 = performance.now();
-      (function poll() {
-        if (Math.abs(window.scrollY - target) <= 2 || performance.now() - t0 > 5000) resolve();
-        else setTimeout(poll, 50);
-      })();
-    });
+    window.scrollTo(0, Math.max(0, Math.round(y - window.innerHeight * f)));
+    await new Promise((r) => setTimeout(r, 400));
   }, frac);
-  await park(0.88);
-  await page.waitForTimeout(200);
-  const mid = await page.$eval('#experience .data-box.js-reveal',
-    (el) => ({ opacity: el.style.opacity, transform: el.style.transform }));
-  const midOpacity = parseFloat(mid.opacity);
-  assert.ok(midOpacity > 0 && midOpacity < 0.99,
-    `mid-entry element should be partially faded, got opacity "${mid.opacity}"`);
-  assert.ok(mid.transform.includes('translateY'),
-    `mid-entry element should be translated, got "${mid.transform}"`);
-  // scroll it well past the settle line — inline styles must clear (hover CSS owns it again)
-  await park(0.25);
-  await page.waitForTimeout(200);
-  const done = await page.$eval('#experience .data-box.js-reveal',
-    (el) => ({ visible: el.classList.contains('is-visible'), transform: el.style.transform, opacity: el.style.opacity }));
-  assert.ok(done.visible, 'element should be settled (is-visible) past the scrub window');
-  assert.equal(done.transform, '', 'inline transform must be cleared after settling');
-  assert.equal(done.opacity, '', 'inline opacity must be cleared after settling');
+  const state = () => page.$eval('#experience .data-box.js-reveal', (el) => ({
+    visible: el.classList.contains('is-visible'), opacity: +getComputedStyle(el).opacity,
+    y: new DOMMatrix(getComputedStyle(el).transform).f,
+  }));
+  // below the line it waits, 30px down and clear
+  await park(0.95);
+  const before = await state();
+  assert.equal(before.visible, false, 'it came in before reaching 85% of the window');
+  assert.equal(before.opacity, 0);
+  assert.equal(Math.round(before.y), 30);
+  // over the line it comes in, over about a second (0.9s fade, 0.7s rise)
+  await park(0.6);
+  const mid = await state();
+  assert.equal(mid.visible, true, 'it did not come in at 85% of the window');
+  await page.waitForTimeout(1200);
+  const done = await state();
+  assert.equal(done.opacity, 1);
+  assert.equal(Math.round(done.y), 0);
+  // and it stays when the visitor scrolls back up
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(500);
+  assert.equal((await state()).visible, true, 'it left again on the way up');
   await page.close();
 });
 
