@@ -1849,7 +1849,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   font-weight: 400 !important;
   line-height: 1.47059;
   letter-spacing: -0.022em;
-  color: #1D1D1F;
+  color: var(--color-text-secondary);
 }
 #portfolio .rf-cards-scroller-item h3 { text-wrap: balance; }
 #portfolio .rf-cards-scroller-item p.fw-light { text-wrap: pretty; }   /* no lone last word */
@@ -3050,8 +3050,9 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #certificates .cert-expand-btn::before { width: 30px; height: 30px; -webkit-mask-size: 30px; mask-size: 30px; }
 }
 
-/* Reading text in Regular (never Light), at Apple's leading; the
-   sentences that tell the story in #1D1D1F, meta lines stay grey */
+/* Supporting text (bios, descriptions, card blurbs) in Regular, never
+   Light, and grey like the Education lines: it reads easily and stays
+   quiet, so titles, numbers and tags lead (owner, v2.81.0) */
 .fw-light { font-weight: 400 !important; }
 .profile-bio,
 p.profile-bio-small,
@@ -3065,7 +3066,15 @@ p.profile-bio-small,
 }
 .profile-bio,
 #experience .data-box[data-exp] > .profile-bio-small.mt-3,
-#experience .exp-role > p.profile-bio-small { color: #1D1D1F; }
+#experience .exp-role > p.profile-bio-small { color: var(--color-text-secondary); }
+/* small text on phones takes the darker grey, as the Education lines do */
+@media (max-width: 768px) {
+  .profile-bio,
+  #experience .data-box[data-exp] > .profile-bio-small.mt-3,
+  #experience .exp-role > p.profile-bio-small,
+  #portfolio .rf-cards-scroller-item p.fw-light,
+  #skill .rf-cards-scroller-item .skill-desc { color: var(--color-text-secondary-small); }
+}
 @media (min-width: 769px) {
   #experience .data-box[data-exp] > .profile-bio-small.mt-3,
   #experience .exp-role > p.profile-bio-small { font-size: 1rem; letter-spacing: -0.022em; }
