@@ -1458,7 +1458,7 @@ test('writing > abbreviations are spelled out in the text or carry their full na
       return {
         bio: text(document.querySelector('.profile-copy')),
         tts: tts ? lines(tts) : -1,
-        story: text(document.querySelector('[data-exp="protollcall"] .exp-card-desc, [data-exp="protollcall"] p')),
+        story: text(document.querySelector('[data-exp="protollcall"] .exp-card-desc, [data-exp="protollcall"] > .detail-copy')),
         card: text(document.querySelector('[data-exp="protollcall"]')),
         page: abbr.length, sheets: inSheets.length,
         untitled: [...abbr, ...inSheets].filter((a) => !a.title).length,
