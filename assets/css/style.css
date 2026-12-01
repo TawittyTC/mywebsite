@@ -3451,25 +3451,6 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .section-header p { font-weight: 600; color: var(--color-text); }
 #main-content #services .section-header p { font-weight: 400; color: var(--color-text-secondary); }
 
-/* Experience opens with its numbers drawn large, as apple.com/environment
-   sets 60% / 50% / 70%: an icon, the figure, one line saying what it counts */
-#main-content .experience-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; }
-#main-content .experience-figures div { min-width: 0; }
-#main-content .experience-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
-#main-content .experience-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
-#main-content .experience-figure-number { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
-#main-content .experience-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
-@media (max-width: 1068px) {
-  #main-content .experience-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-bottom: 72px; }
-  #main-content .experience-figure-number { font-size: calc(48rem / 17); }
-}
-@media (max-width: 734px) {
-  #main-content .experience-figures { gap: 32px 20px; margin-bottom: 56px; }
-  #main-content .experience-figures svg { width: 32px; height: 32px; }
-  #main-content .experience-figure-number { font-size: calc(40rem / 17); }
-  #main-content .experience-figures dd { font-size: calc(14rem / 17); line-height: 1.43; }
-}
-
 /* Skills opens with a banner, as apple.com/environment's "your Apple
    products" card: the words on the left, the section's own line icons
    gathered large on the right in the brand blue */
