@@ -3470,26 +3470,28 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 
 
 /* Skills opens with a banner, as apple.com/environment's "your Apple
-   products" card: the words on the left, the section's own line icons
-   gathered large on the right in the brand blue */
-#main-content .skills-banner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
-#main-content .skills-banner-headline { margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
+   products" card: one drawing of the work's tools, overlapping and tilted,
+   in the brand blue, beside (Mac) or above (iPad, iPhone) a short headline,
+   a line of copy and one button, centred on narrow screens */
+#main-content .skills-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "content media"; align-items: center; gap: 48px; margin: 0 0 56px; padding: 56px 64px; border-radius: var(--r-card, 28px); background: #F5F5F7; overflow: hidden; }
+#main-content .skills-banner-content { grid-area: content; }
+#main-content .skills-banner-media { grid-area: media; }
+#main-content .skills-banner-art { display: block; width: 100%; max-width: 460px; height: auto; margin-left: auto; overflow: visible; }
+#main-content .skills-banner-headline { max-width: 15em; margin: 0 0 12px; font-size: calc(28rem / 17); font-weight: 600; line-height: 1.14; letter-spacing: .007em; color: var(--color-text); text-wrap: balance; }
 #main-content .skills-banner-copy { margin: 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
-#main-content .skills-banner-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: center; justify-items: center; max-width: 520px; width: 100%; margin-left: auto; }
-#main-content .skills-banner-media span { display: block; width: 100%; max-width: 150px; transform: rotate(var(--r, 0deg)); }
-#main-content .skills-banner-media span:nth-child(2n) { margin-top: 36px; }
-#main-content .skills-banner-media svg { display: block; width: 100%; height: auto; }
+#main-content .skills-banner-button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 12px 22px; font-size: calc(17rem / 17); line-height: 1.17648; }
 @media (max-width: 1068px) {
-  #main-content .skills-banner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 48px 32px; }
-  #main-content .skills-banner-headline { font-size: calc(24rem / 17); line-height: 1.17; }
-  #main-content .skills-banner-media { margin: 0 auto; max-width: 460px; }
+  #main-content .skills-banner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "content"; gap: 32px; padding: 40px 48px 48px; text-align: center; }
+  #main-content .skills-banner-art { max-width: 420px; margin: 0 -24px 0 auto; }
+  #main-content .skills-banner-headline { margin-left: auto; margin-right: auto; font-size: calc(24rem / 17); line-height: 1.17; }
 }
 @media (max-width: 734px) {
-  #main-content .skills-banner { padding: 32px 24px 16px; margin-bottom: 40px; }
+  #main-content .skills-banner { gap: 24px; padding: 32px 24px 40px; margin-bottom: 40px; }
+  /* the drawing runs past the card's right edge, as Apple's devices do */
+  #main-content .skills-banner-art { width: 112%; max-width: none; margin: 0 -18% 0 auto; }
   #main-content .skills-banner-headline { font-size: calc(21rem / 17); line-height: 1.19; }
   #main-content .skills-banner-copy { font-size: calc(14rem / 17); line-height: 1.43; }
-  #main-content .skills-banner-media { gap: 12px 20px; }
-  #main-content .skills-banner-media span:nth-child(2n) { margin-top: 20px; }
+  #main-content .skills-banner-button { margin-top: 24px; padding: 8px 16px; min-height: 44px; font-size: calc(14rem / 17); }
 }
 
 /* Project highlights: apple.com/environment's media-card gallery. One
