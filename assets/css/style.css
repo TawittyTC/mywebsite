@@ -11,7 +11,7 @@
   --color-text: #1D1D1F;
   --color-text-secondary: #6E6E73;
   /* grey text at 14px and below: 7.26:1 on #F5F5F7, 7.91:1 on white */
-  --color-text-secondary-small: #515154;
+  --color-text-secondary-small: #6E6E73;   /* one grey as on apple.com (v2.93.0) */
   --color-link: #1264CE; /* WCAG AA: 5.62:1 on white (the old #1877F2 managed only 4.23:1) */
   --color-link-hover: #0F57B5; /* hover goes darker: 6.32:1 on #F5F5F7, white on it 6.88:1 */
   --color-fill: #F5F5F7;
@@ -3649,3 +3649,147 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 
 /* Apple's paragraph voice (v2.92.0): grey copy, the facts that matter in black */
 #main-content .copy-em { color: var(--color-text); }
+/* ===== Apple product-page type and interaction (v2.93.0), after iPhone Air, iPhone 18 Pro and AirPods Pro 3 ===== */
+
+/* Type: Inter 4 with optical sizes (the 'Inter' face now loads inter-opsz-latin.woff2), as SF Pro switches between Text and Display by size */
+body, #main-content { font-optical-sizing: auto; }
+
+/* Apple's headlines are 600, never 700 */
+#hero .hero-headline, #hero .hero-headline-line, #main-content .experience-stat-clients, #main-content .js-count { font-weight: 600; }
+
+/* item headlines: the 28 / 24 / 21 approved in v2.85.0 (an id rule kept them at 32) */
+#main-content #resume .tile-profile .h2, #main-content #experience h3.h2 { font-size: var(--rh-item); line-height: 1.14286; }
+
+/* off-scale sizes and line heights onto Apple's tokens */
+#main-content #experience .fw-light.mb-1 { font-size: calc(17rem / 17); }
+#main-content a.more, #main-content .more { line-height: 1.47059; }
+#main-content .chip { line-height: 1.33337; }
+
+/* Interaction, measured on Apple's pages:
+   colour, background and opacity change in 0.1s linear; nothing shrinks when pressed;
+   only cards and pictures move, 0.3s cubic-bezier(0, 0, .5, 1), a 1% lift with a soft shadow */
+:root { --ease-card: cubic-bezier(0, 0, .5, 1); }
+.button, a.more, .more, .social-nav a, .contact-tile, .experience-card-cta, .card-more-button, .play-pause-button,
+.paddlenav-arrow, .skills-filter-button, .cert-expand-btn, .cert-img, .cert-lightbox-close, .experience-sheet-close,
+.footer-copy-link, .footer-language-link, .footer-contact-link, .text-decoration-none, .text-body-secondary,
+#main-content a:not(.rf-cards-scroller-item) {
+  transition: color .1s linear, background-color .1s linear, border-color .1s linear, opacity .1s linear;
+}
+.button:active, .paddlenav-arrow:active, .rf-cards-scroller .paddlenav-arrow:not(:disabled):active,
+.experience-sheet-close:active, .cert-lightbox-close:active, .contact-tile:active, .skills-filter-button:active,
+.cert-expand-btn:active, #back-to-top.visible:active { transform: none !important; }
+.button:active { background-color: var(--color-link-hover); }
+#portfolio .rf-cards-scroller-item, #experience .tile[data-exp], #certificates .cert-card {
+  transition: transform .3s var(--ease-card), box-shadow .3s var(--ease-card);
+}
+#portfolio .rf-cards-scroller-item:active, #experience .tile[data-exp]:active, #certificate-grid .cert-card:active { transform: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  #portfolio .rf-cards-scroller-item:hover, #experience .tile[data-exp]:hover, #certificates .cert-card:hover {
+    transform: scale(1.01); box-shadow: 2px 4px 16px rgba(0, 0, 0, .16);
+  }
+}
+#main-content .dotnav-item { transition: width .4s var(--ease-card), background-color .25s linear; }
+
+/* Apple's tracking for each size (SF Pro tokens), measured element by element (v2.93.0) */
+#main-content #hero .visuallyhidden { letter-spacing: 0.007em; }
+#main-content #resume .section-subheader { letter-spacing: 0em; }
+#main-content #resume .h2 { letter-spacing: 0.007em; }
+#main-content #resume .contact-tile-copy { letter-spacing: 0.012em; }
+#main-content #experience .experience-figure-number { letter-spacing: -0.009em; }
+#main-content #experience .h2 { letter-spacing: 0.007em; }
+#main-content #experience .js-count.experience-stat-clients { letter-spacing: 0em; }
+#main-content #experience .js-count { letter-spacing: 0em; }
+#main-content #portfolio .caption-copy { letter-spacing: 0.011em; }
+#main-content #portfolio .caption-copy abbr { letter-spacing: 0.011em; }
+#main-content #services .service-card.service-more h3 { letter-spacing: 0.007em; }
+#main-content #services .faq-list summary { letter-spacing: 0.012em; }
+#main-content #services .faq-list span { letter-spacing: 0.012em; }
+#main-content #services .faq-list abbr { letter-spacing: 0.012em; }
+#main-content #contact .closing-copy { letter-spacing: 0.009em; }
+#main-content #contact .closing-copy span { letter-spacing: 0.009em; }
+#main-content #contact .closing-copy abbr { letter-spacing: 0.009em; }
+#main-content #hero .hero-subhead { letter-spacing: 0.007em; }
+@media (max-width: 1068px) {
+  #main-content #hero .hero-headline-line { letter-spacing: -0.009em; }
+  #main-content #hero .visuallyhidden { letter-spacing: 0.009em; }
+  #main-content #resume .section-subheader { letter-spacing: 0.004em; }
+  #main-content #resume .h2 { letter-spacing: 0.009em; }
+  #main-content #resume .contact-tile-copy { letter-spacing: 0.012em; }
+  #main-content #experience .experience-figure-number { letter-spacing: 0em; }
+  #main-content #experience .h2 { letter-spacing: 0.009em; }
+  #main-content #experience .js-count.experience-stat-clients { letter-spacing: 0.004em; }
+  #main-content #experience .js-count { letter-spacing: 0.004em; }
+  #main-content #portfolio .caption-headline { letter-spacing: 0.004em; }
+  #main-content #portfolio .caption-headline abbr { letter-spacing: 0.004em; }
+  #main-content #portfolio .caption-copy { letter-spacing: 0.012em; }
+  #main-content #portfolio .caption-copy abbr { letter-spacing: 0.012em; }
+  #main-content #services .service-card.service-more h3 { letter-spacing: 0.009em; }
+  #main-content #services .faq h3 { letter-spacing: 0.004em; }
+  #main-content #contact .closing-copy { letter-spacing: 0.011em; }
+  #main-content #contact .closing-copy span { letter-spacing: 0.011em; }
+  #main-content #contact .closing-copy abbr { letter-spacing: 0.011em; }
+  #main-content #hero .hero-subhead { letter-spacing: 0.009em; }
+}
+@media (max-width: 734px) {
+  #main-content #hero .hero-headline-line { letter-spacing: -0.003em; }
+  #main-content #hero .visuallyhidden { letter-spacing: 0.011em; }
+  #main-content #resume .section-subheader { letter-spacing: 0.007em; }
+  #main-content #resume .h2 { letter-spacing: 0.011em; }
+  #main-content #resume .contact-tile-copy { letter-spacing: 0.012em; }
+  #main-content #experience .experience-figure-number { letter-spacing: 0em; }
+  #main-content #experience .h2 { letter-spacing: 0.011em; }
+  #main-content #experience .js-count.experience-stat-clients { letter-spacing: 0.007em; }
+  #main-content #experience .js-count { letter-spacing: 0.007em; }
+  #main-content #skill .skills-banner-headline { letter-spacing: 0.011em; }
+  #main-content #portfolio .caption-headline { letter-spacing: 0.009em; }
+  #main-content #portfolio .caption-headline abbr { letter-spacing: 0.009em; }
+  #main-content #services .section-header-copy { letter-spacing: 0.012em; }
+  #main-content #services .section-header-copy abbr { letter-spacing: 0.012em; }
+  #main-content #services .service-card.service-more h3 { letter-spacing: 0.011em; }
+  #main-content #services .faq h3 { letter-spacing: 0.007em; }
+  #main-content #contact .closing-copy { letter-spacing: 0.012em; }
+  #main-content #contact .closing-copy span { letter-spacing: 0.012em; }
+  #main-content #contact .closing-copy abbr { letter-spacing: 0.012em; }
+  #main-content #hero .hero-subhead { letter-spacing: 0.011em; }
+}
+
+
+/* Thai is never tracked, as on apple.com/th (Thai marks sit on their letters) */
+html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
+
+/* ===== Icons (v2.93.0): one original set drawn to SF Symbols' rules, placed as on Apple's values cards ===== */
+/* SF-style icons: one weight everywhere (3 units on a 56 grid, about SF Regular), round ends */
+.sf-icon { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.sf-icon * { stroke: currentColor !important; fill: none; }
+.sf-icon .dot { fill: currentColor !important; stroke: none !important; }
+.sf-icon .knob { fill: var(--sf-ground, #fff) !important; }
+#skill .rf-cards-scroller-item { --sf-ground: #f5f5f7; }
+#experience, #services .service-card { --sf-ground: #f5f5f7; }
+
+/* A: Apple's values cards: a 56px glyph in near-black at the top left, then the eyebrow and headline */
+.sf-icon { color: #1d1d1f; }
+#skill .rf-cards-scroller-item { display: flex; flex-direction: column; }
+#skill .rf-cards-scroller-item .skill-icon { order: -1; width: 56px !important; height: 56px !important; margin: 0 0 24px !important; position: static !important; transform: none !important; align-self: flex-start; }
+#services .service-icon { aspect-ratio: auto !important; height: auto !important; margin: 0 0 24px !important; display: block; background: none !important; }
+#services .service-icon svg { width: 56px !important; height: 56px !important; }
+.experience-figures svg { width: 40px !important; height: 40px !important; }
+.contact-tile svg { width: 28px !important; height: 28px !important; }
+
+
+#skill .rf-cards-scroller-item { min-height: 0 !important; height: auto !important; }
+/* small sizes carry a heavier line, as SF Symbols do, so 28-40px glyphs keep the same visual weight */
+.contact-tile .sf-icon, .experience-figures .sf-icon { stroke-width: 3.8; }
+
+/* tracking for the article galleries and banner (v2.93.0) */
+#main-content #popular .caption-copy { letter-spacing: 0.011em; }
+@media (max-width: 1068px) {
+  #main-content #popular .caption-headline { letter-spacing: 0.004em; }
+  #main-content #popular .caption-copy { letter-spacing: 0.012em; }
+}
+@media (max-width: 734px) {
+  #main-content #popular .caption-headline { letter-spacing: 0.009em; }
+  #main-content #explore .skills-banner-headline { letter-spacing: 0.011em; }
+}
+
+/* Thai is never tracked (re-stated after the article rules) */
+html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
