@@ -54,7 +54,7 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: 'Thai System', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   color: var(--color-text);
@@ -292,7 +292,7 @@ ul.fw-light li { margin-bottom: 10px; line-height: 1.7; }
 ul.fw-light li:last-child { margin-bottom: 0; }
 
 html {
-  font-family: 'Thai System', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* 17px when the browser default is 16px — and it grows when the reader
      has asked for larger text, which a fixed px root would simply ignore */
   font-size: 106.25%;
@@ -306,10 +306,9 @@ html {
 
 body:lang(th) {
   font-family:
-    'Thai System',
+    'Noto Sans Thai',
     -apple-system,
     BlinkMacSystemFont,
-    'Noto Sans Thai',
     'SF Pro Display',
     'SF Pro Text',
     'Inter',
