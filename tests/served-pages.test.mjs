@@ -58,3 +58,21 @@ for (const path of ['/', '/th/']) {
     assert.equal(r.contactCardShown, 1);
   });
 }
+
+for (const path of ['/', '/th/']) {
+  test(`every certificate picture on ${path} loads`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
+    const missing = [];
+    page.on('response', (response) => { if (/certificate/.test(response.url()) && response.status() >= 400) missing.push(response.url()); });
+    await page.goto(base + path, { waitUntil: 'load' });
+    await page.locator('#certificates').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelectorAll('#certificates .cert-img img').length > 0);
+    const sources = await page.$$eval('#certificates .cert-img img', (images) => images.map((image) => image.getAttribute('src')));
+    const statuses = await Promise.all(sources.map((source) => page.evaluate((url) => fetch(url).then((r) => r.status), source)));
+    assert.equal(sources.length, 32);
+    assert.deepEqual(statuses.filter((status) => status !== 200), [], `broken certificate pictures: ${missing.slice(0, 3)}`);
+    await context.close();
+  });
+}

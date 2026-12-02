@@ -1144,6 +1144,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // button that opens it and for the full-screen viewer. A missing entry
   // falls back to its place in the grid.
   const CERT_TITLES = (imagesList.getAttribute("data-titles") || "").split("|");
+  const CERT_DIR = new URL("../img/certificate/", document.querySelector('script[src*="main.min.js"]').src).href;
 
   function buildCerts() {
     if (imagesList.dataset.loaded) return;
@@ -1159,16 +1160,16 @@ document.addEventListener("DOMContentLoaded", function () {
       wrapper.type = "button";
       wrapper.classList.add("cert-img");
       const imgElement = document.createElement("img");
-      const src = `assets/img/certificate/img-${certFile(i)}.avif`;
+      const src = CERT_DIR + `img-${certFile(i)}.avif`;
       const title = CERT_TITLES[i - 1] || "";
-      const alt = title || "Certificate " + i + " of 32";
+      const alt = title || siteText("Certificate " + i + " of 32", "ใบรับรอง " + i + " จาก 32");
       // a certificate printed in Thai is named in Thai, and read with a Thai voice
       const thai = /[\u0E00-\u0E7F]/.test(title);
       if (thai) wrapper.lang = "th";
-      wrapper.setAttribute("aria-label", title ? (thai ? "ดูใบรับรอง " : "View certificate: ") + title :
-        "View certificate " + i + " of 32, full screen");
+      wrapper.setAttribute("aria-label", title ? (thai ? "ดูใบรับรอง " : siteText("View certificate: ", "ดูใบรับรอง ")) + title :
+        siteText("View certificate " + i + " of 32, full screen", "ดูใบรับรอง " + i + " จาก 32 แบบเต็มจอ"));
       const size = (CERT_SIZES[i - 1] || "").split("x");
-      imgElement.src = `assets/img/certificate/thumb/img-${certFile(i)}.avif`;
+      imgElement.src = CERT_DIR + `thumb/img-${certFile(i)}.avif`;
       if (size.length === 2) {
         imgElement.setAttribute("data-full-w", size[0]);
         imgElement.setAttribute("data-full-h", size[1]);
