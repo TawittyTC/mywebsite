@@ -54,7 +54,7 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   color: var(--color-text);
@@ -292,7 +292,7 @@ ul.fw-light li { margin-bottom: 10px; line-height: 1.7; }
 ul.fw-light li:last-child { margin-bottom: 0; }
 
 html {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* 17px when the browser default is 16px — and it grows when the reader
      has asked for larger text, which a fixed px root would simply ignore */
   font-size: 106.25%;
@@ -305,17 +305,8 @@ html {
 }
 
 body:lang(th) {
-  font-family:
-    'Noto Sans Thai',
-    -apple-system,
-    BlinkMacSystemFont,
-    'SF Pro Display',
-    'SF Pro Text',
-    'Inter',
-    'Helvetica Neue',
-    Helvetica,
-    Arial,
-    sans-serif;
+  /* one type on every device (owner, v2.89.0): Inter for Latin, Noto Sans Thai for Thai */
+  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -1743,7 +1734,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   iPad widths; 440 x 550 from 1069px. Both rows share the build: grey
   cards on a white band, the row running to the window edge. Project cards
   close with the screenshot and a round "+"; skill cards open with their
-  mark, as Apple's values cards do. SF Pro on Apple devices, Inter elsewhere.
+  mark, as Apple's values cards do. Inter on every device.
 --------------------------------------------------------------*/
 #portfolio, #skill { background: #fff; overflow-x: clip; }
 #portfolio .rf-cards-scroller-overflow,
