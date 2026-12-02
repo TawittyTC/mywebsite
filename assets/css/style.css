@@ -3489,7 +3489,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content .skills-banner-art { width: 100%; max-width: 340px; margin: 0 auto; }
   #main-content .skills-banner-headline { font-size: calc(21rem / 17); line-height: 1.19; }
   #main-content .skills-banner-copy { font-size: calc(14rem / 17); line-height: 1.43; }
-  #main-content .skills-banner-button { margin-top: 24px; padding: 8px 16px; min-height: 44px; font-size: calc(14rem / 17); }
+  #main-content .skills-banner-button { margin-top: 24px; }   /* same size as every other call to action (v2.89.0) */
 }
 
 /* Project highlights: apple.com/environment's media-card gallery. One
@@ -3657,7 +3657,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #ac-localeswitcher .ac-ls-actions { flex: 1; display: flex; align-items: center; justify-content: flex-end; padding-inline-start: 29px; }
 #ac-localeswitcher .ac-ls-dropdown { position: relative; flex: 1; max-width: 349px; min-width: 252px; }
 #ac-localeswitcher .ac-ls-dropdown-select,
-#ac-localeswitcher .ac-ls-dropdown-option { position: relative; display: flex; align-items: center; width: 100%; height: 42px; padding: 0 14px; cursor: default; text-align: start; }
+#ac-localeswitcher .ac-ls-dropdown-option { position: relative; display: flex; align-items: center; width: 100%; height: 44px; padding: 0 14px; cursor: default; text-align: start; }
 #ac-localeswitcher .ac-ls-dropdown-select { border: 3px solid var(--ls-tint); border-radius: 11px; background: var(--ls-bg); padding: 0 11px; }
 #ac-localeswitcher .ac-ls-dropdown-select:focus-visible { outline: 2px solid #0071e3; outline-offset: 0; }
 #ac-localeswitcher .ac-ls-dropdown-check { position: absolute; inset-inline-start: 12px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; visibility: hidden; }
@@ -3671,7 +3671,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #ac-localeswitcher .ac-ls-dropdown-options { position: absolute; z-index: 3; top: 0; left: 0; right: 0; list-style: none; overflow: hidden;
   background: var(--ls-bg); border: 3px solid var(--ls-bg); border-radius: 11px; box-shadow: 0 0 0 1px var(--ls-tint), 0 8px 24px rgba(0, 0, 0, .08); outline: none; }
 #ac-localeswitcher .select-collapsed .ac-ls-dropdown-options { display: none; }
-#ac-localeswitcher .ac-ls-dropdown-option { height: 42px; border-bottom: 3px solid var(--ls-bg); background: var(--ls-bg); outline: none; }
+#ac-localeswitcher .ac-ls-dropdown-option { height: 44px; border-bottom: 3px solid var(--ls-bg); background: var(--ls-bg); outline: none; }
 #ac-localeswitcher .ac-ls-dropdown-option:first-child { border-radius: 8px 8px 0 0; }
 #ac-localeswitcher .ac-ls-dropdown-option:last-child { border-bottom: 0; border-radius: 0 0 8px 8px; }
 #ac-localeswitcher .ac-ls-dropdown-option::after { content: ""; position: absolute; inset: 0; background: var(--ls-tint); border-radius: inherit; pointer-events: none; }
@@ -3681,6 +3681,8 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #ac-localeswitcher .ac-ls-dropdown-option.ac-ls-selected .ac-ls-dropdown-check { visibility: visible; }
 #ac-localeswitcher .ac-ls-continue { flex: none; display: block; margin-inline-start: 13px; max-height: 36px; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px;
   background: rgb(29, 29, 31); color: #fff; font-size: 14px; line-height: 1.28577; letter-spacing: -0.016em; text-align: center; text-decoration: none; white-space: nowrap; }
+#ac-localeswitcher .ac-ls-continue { position: relative; }
+#ac-localeswitcher .ac-ls-continue::before { content: ""; position: absolute; inset: -5px -1px; }   /* a 44px target around the 36px button */
 #ac-localeswitcher .ac-ls-continue:lang(th) { line-height: 1.35718; letter-spacing: 0; }
 #ac-localeswitcher .ac-ls-continue:hover { background: #272729; color: #fff; text-decoration: none; }
 #ac-localeswitcher .ac-ls-continue:active { background: #18181a; }
