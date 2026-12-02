@@ -3455,16 +3455,15 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 
 /* Experience opens with its numbers drawn large, as apple.com/environment
    sets 60% / 50% / 70%: an icon, the figure, one line saying what it counts */
-#main-content .experience-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; }
+#main-content .experience-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin: 0 0 88px; text-align: center; }
 #main-content .experience-figures div { min-width: 0; }
-#main-content .experience-figures dt { display: flex; flex-direction: column; gap: 16px; font-weight: 600; }
+#main-content .experience-figures dt { display: flex; flex-direction: column; align-items: center; gap: 16px; font-weight: 600; }
 #main-content .experience-figures svg { width: 40px; height: 40px; color: var(--color-link); --bg-fig: #F5F5F7; }
 #main-content .experience-figure-number { font-size: calc(64rem / 17); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-text); }
 #main-content .experience-figures dd { margin: 10px 0 0; font-size: calc(17rem / 17); line-height: 1.47; color: var(--color-text-secondary); }
 @media (max-width: 1068px) {
   /* under the centred headline, each figure is centred in its column (owner, v2.83.0) */
-  #main-content .experience-figures { gap: 24px; margin-bottom: 72px; text-align: center; }
-  #main-content .experience-figures dt { align-items: center; }
+  #main-content .experience-figures { gap: 24px; margin-bottom: 72px; }
   #main-content .experience-figure-number { font-size: calc(40rem / 17); }
 }
 /* on a phone: two by two, each figure centred (the owner's pick, v2.83.0) */

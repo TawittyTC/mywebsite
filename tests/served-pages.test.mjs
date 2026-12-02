@@ -38,6 +38,7 @@ async function contactLinks(userAgent, path) {
     return {
       tappable: document.querySelectorAll(links).length + inTemplates.length,
       contactCardShown: [...document.querySelectorAll('a[href$=".vcf"]')].filter((a) => a.getClientRects().length).length,
+      iconsShown: [...document.querySelectorAll('.social-nav a.email, .social-nav a.phone')].filter((a) => a.getClientRects().length).length,
       addressStillReadable: /\S+@\S+\.\w+/.test(document.querySelector('#contact').innerText),
     };
   });
@@ -50,6 +51,7 @@ for (const path of ['/', '/th/']) {
     const r = await contactLinks(userAgent, path);
     assert.equal(r.tappable, 0, 'an email or phone link can still be tapped');
     assert.equal(r.contactCardShown, 0, 'Add to Contacts is still shown');
+    assert.equal(r.iconsShown, 0, 'an email or phone icon is still shown, and it can do nothing there');
     assert.ok(r.addressStillReadable, 'the email address disappeared from the contact section');
   });
 
