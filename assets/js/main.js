@@ -3370,3 +3370,22 @@ document.addEventListener('click', function (e) {
   plain(document);
   document.querySelectorAll('template').forEach(function (t) { plain(t.content); });
 })();
+
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-card-scroller]').forEach(function (scroller) {
+    var ahead = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.loading = 'eager';
+        ahead.unobserve(entry.target);
+      });
+    }, { root: scroller, rootMargin: '0px 200% 0px 200%' });
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      near.disconnect();
+      scroller.querySelectorAll('img[loading="lazy"]').forEach(function (img) { ahead.observe(img); });
+    }, { rootMargin: '600px 0px' });
+    near.observe(scroller);
+  });
+})();
