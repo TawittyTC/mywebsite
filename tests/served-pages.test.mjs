@@ -76,3 +76,36 @@ for (const path of ['/', '/th/']) {
     await context.close();
   });
 }
+
+for (const path of ['/', '/th/']) {
+  test(`every picture on ${path} declares its real shape, so nothing moves when it arrives`, async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
+    await page.goto(base + path, { waitUntil: 'load' });
+    const wrong = await page.evaluate(async () => {
+      const images = [...document.querySelectorAll('img[src]'), ...[...document.querySelectorAll('template')].flatMap((t) => [...t.content.querySelectorAll('img[src]')])];
+      return (await Promise.all(images.map((image) => new Promise((resolve) => {
+        const probe = new Image();
+        probe.onload = () => resolve([image, probe.naturalWidth, probe.naturalHeight]);
+        probe.onerror = () => resolve([image, 0, 0]);
+        probe.src = image.src || new URL(image.getAttribute('src'), location.href).href;
+      })))).filter(([image, naturalWidth, naturalHeight]) => {
+        const width = +image.getAttribute('width'), height = +image.getAttribute('height');
+        return !width || !height || !naturalWidth || Math.abs(width / height - naturalWidth / naturalHeight) / (naturalWidth / naturalHeight) > 0.03;
+      }).map(([image, naturalWidth, naturalHeight]) => `${image.getAttribute('src')} says ${image.getAttribute('width')}x${image.getAttribute('height')}, is ${naturalWidth}x${naturalHeight}`);
+    });
+    assert.deepEqual([...new Set(wrong)], []);
+    await context.close();
+  });
+
+  test(`on ${path} every highlight picture is fetched once the gallery is in sight, before it slides in`, async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
+    await page.goto(base + path, { waitUntil: 'load' });
+    await page.locator('.highlights-gallery').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.highlights-gallery img')].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: 5000 });
+    await context.close();
+  });
+}
