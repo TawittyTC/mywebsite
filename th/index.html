@@ -103,7 +103,7 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 1rem;
       font-weight: 400;
       line-height: 1.5;
@@ -183,7 +183,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Thai', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
       line-height: 1.65;
       color: #1d1d1f;
       font-size: 1rem;
@@ -866,7 +866,7 @@
     }
 
     .experience-card-button.hint-loop {
-      animation: card-btn-hint 2s ease-in-out infinite
+      animation: none   /* still: Apple's controls never pulse for attention (v2.92.0) */
     }
 
     .experience-card-chips {
@@ -930,7 +930,7 @@
       height: 6px;
       background: #1264CE;
       border-radius: 50%;
-      animation: pulse-active 2s ease-in-out infinite;
+      animation: none;   /* a steady dot (v2.92.0) */
       flex-shrink: 0
     }
 
@@ -1132,7 +1132,7 @@
 
     /* starts only once the card has revealed itself */
     .tile.card-visible .experience-role-spark::after {
-      animation: exp-role-spark 4s cubic-bezier(.45, .05, .3, 1) infinite;
+      animation: none;   /* the timeline rests (v2.92.0) */
     }
 
     @keyframes exp-role-spark {
@@ -1824,10 +1824,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.91.1" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.92.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.91.1" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.92.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2113,7 +2113,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.91.1" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.92.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2403,8 +2403,8 @@
                     <img src="../assets/img/protollcall-logo.avif" alt="Protollcall Advance Service"
                       class="company-logo company-logo-large" loading="lazy" decoding="async" width="320" height="211">
                   </div>
-                  <div class="fw-light detail-copy mt-3">ผมออกแบบและส่งมอบระบบ CRM (customer relationship management) ระดับองค์กรแบบ<span class="nowrap">สั่งทำเฉพาะ</span>
-                    ให้ลูกค้า <span class="js-client-count-text">33</span> รายทั่วประเทศไทย —
+                  <div class="fw-light detail-copy mt-3">ผมออกแบบและส่งมอบ<span class="copy-em">ระบบ CRM</span> (customer relationship management) <span class="copy-em">ระดับองค์กร</span>แบบ<span class="nowrap">สั่งทำเฉพาะ</span>
+                    ให้<span class="copy-em">ลูกค้า <span class="js-client-count-text">33</span> รายทั่วประเทศไทย</span> —
                     เชื่อมต่อระบบโทรศัพท์ Asterisk PBX (AGI, AMI, Dialplan), IVR (interactive voice response) แบบ<span class="nowrap">ใช้ AI</span>, Predictive
                     Dialer, Dashboard วิเคราะห์ข้อมูลแบบ<span class="nowrap">เรียลไทม์</span> และการเชื่อมต่อ API <span class="nowrap">หลายช่องทาง</span> นอกจากนี้ยังศึกษาและทำต้นแบบระบบ agentic AI — orchestration แบบ <span class="nowrap">multi-agent</span> (orchestrator + <span class="nowrap">sub-agents),</span> voice pipeline แบบ <span class="nowrap"><abbr title="large language model">LLM</abbr>-powered</span>
                     และการแปลงเสียงแบบ<span class="nowrap">เรียลไทม์</span> <span class="nowrap">speech-to-speech</span> (STS) — เพื่องานอัตโนมัติในธุรกิจ ส่งมอบงาน customization ไปแล้ว 60+
@@ -2463,13 +2463,13 @@
                     <div class="experience-role">
                       <span class="experience-role-spark" aria-hidden="true"></span>
                       <div class="experience-role-period detail-copy">ธันวาคม 2023 - มีนาคม 2024 &middot; 4&nbsp;เดือน</div>
-                      <p class="fw-light detail-copy">ส่งมอบแอปภายใน 4 ตัวที่ใช้งานจริง ร่วมกับฝ่าย 'Center of
+                      <p class="fw-light detail-copy">ส่งมอบ<span class="copy-em">แอปภายใน 4 ตัวที่ใช้งานจริง</span> ร่วมกับฝ่าย 'Center of
                         Excellence &amp; Data Driven' — ระบบจองอัจฉริยะ, ระบบติดตามเอกสารอ้างอิง, แพลตฟอร์มกระจายงาน<span class="nowrap">ตามพื้นที่</span> และร้าน <span class="nowrap">e-commerce</span> สำหรับงานอีเวนต์พร้อมระบบจัดการสต็อกสินค้า</p>
                     </div>
                     <div class="experience-role">
                       <span class="experience-role-spark" aria-hidden="true"></span>
                       <div class="experience-role-period detail-copy">เมษายน 2023 - กรกฎาคม 2023 &middot; 4&nbsp;เดือน</div>
-                      <p class="fw-light detail-copy">สร้างแพลตฟอร์มองค์กร 2 ระบบที่ใช้กัน<span class="nowrap">ทั้งกลุ่ม</span> — workflow จัดซื้อและอนุมัติ
+                      <p class="fw-light detail-copy">สร้าง<span class="copy-em">แพลตฟอร์มองค์กร 2 ระบบที่ใช้กัน<span class="nowrap">ทั้งกลุ่ม</span></span> — workflow จัดซื้อและอนุมัติ
                         license ซอฟต์แวร์ และแพลตฟอร์มติดตามทรัพย์สิน IT <span class="nowrap">ทั้งบริษัท</span> พร้อมการจัดการครบทั้งวงจรชีวิต</p>
                     </div>
                   </div>
@@ -2520,7 +2520,7 @@
                     <img src="../assets/img/advice-logo.avif" alt="Advice IT Infinite" class="company-logo" loading="lazy"
                       decoding="async" width="320" height="94">
                   </div>
-                  <p class="fw-light detail-copy  mt-3">ทำงาน<span class="nowrap">หน้าร้าน</span> ตรวจเช็กฮาร์ดแวร์ ซ่อม และให้ซัพพอร์ตด้านเทคนิคที่ร้านค้าปลีกไอทีเครือใหญ่ที่สุดแห่งหนึ่งของไทย — ดูแลอุปกรณ์ 5+ เครื่องและลูกค้า 10+ รายต่อวันทั้งโน้ตบุ๊ก คอมพิวเตอร์ตั้งโต๊ะ และอุปกรณ์ต่อพ่วง ได้ฝึกวิธีแก้ปัญหาที่ใช้ได้จริง การหาอะไหล่ การลง OS ใหม่ และการสื่อสารกับลูกค้าโดยตรง ในหน้าร้านที่<span class="nowrap">งานเร็ว</span> <span class="nowrap">ลูกค้าเยอะ</span>
+                  <p class="fw-light detail-copy  mt-3">ทำงาน<span class="nowrap">หน้าร้าน</span> ตรวจเช็กฮาร์ดแวร์ ซ่อม และให้ซัพพอร์ตด้านเทคนิคที่<span class="copy-em">ร้านค้าปลีกไอทีเครือใหญ่ที่สุดแห่งหนึ่งของไทย</span> — ดูแลอุปกรณ์ 5+ เครื่องและลูกค้า 10+ รายต่อวันทั้งโน้ตบุ๊ก คอมพิวเตอร์ตั้งโต๊ะ และอุปกรณ์ต่อพ่วง ได้ฝึกวิธีแก้ปัญหาที่ใช้ได้จริง การหาอะไหล่ การลง OS ใหม่ และการสื่อสารกับลูกค้าโดยตรง ในหน้าร้านที่<span class="nowrap">งานเร็ว</span> <span class="nowrap">ลูกค้าเยอะ</span>
                     </p>
                   <div class="experience-card-stats">
                     <div class="experience-stat">
@@ -4005,8 +4005,8 @@
   </button>
 
   <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.91.1"></script>
-  <script defer src="../assets/js/gallery.min.js?v=2.91.1"></script>
+  <script defer src="../assets/js/main.min.js?v=2.92.0"></script>
+  <script defer src="../assets/js/gallery.min.js?v=2.92.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
