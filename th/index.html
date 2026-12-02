@@ -1810,20 +1810,24 @@
     .locale-bar { position: relative; z-index: 2; background: #FAFAFC; box-shadow: inset 0 -1px rgba(0, 0, 0, .04); }
     .locale-bar-content { position: relative; display: flex; align-items: center; gap: 16px; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 12px 66px 12px 22px; }
     .locale-bar-copy { flex: 1; margin: 0; font-size: 12px; line-height: 1.33337; letter-spacing: -.01em; color: var(--color-text); }
+    .locale-bar-actions { display: flex; align-items: center; gap: 12px; }
+    .locale-bar-select { min-height: 44px; padding: 0 36px 0 16px; border: 1px solid rgba(0, 0, 0, .16); border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236E6E73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; font: inherit; font-size: 14px; color: var(--color-text); -webkit-appearance: none; appearance: none; }
     .locale-bar-button { min-height: 44px; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
     .locale-bar-close { position: absolute; top: 50%; right: 12px; width: 44px; height: 44px; margin-top: -22px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--color-text-secondary); }
     @media (max-width: 833px) {
       .locale-bar-content { flex-wrap: wrap; padding: 16px 60px 16px 16px; }
       .locale-bar-copy { flex-basis: 100%; }
+      .locale-bar-actions { flex-basis: 100%; }
+      .locale-bar-select { flex: 1; }
       .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
     }
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.89.2" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.89.3" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.89.2" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.89.3" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2111,7 +2115,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.89.2" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.89.3" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2161,20 +2165,36 @@
   <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
   <script>
     (function () {
-      var thai = document.documentElement.lang === 'th';
-      var wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) { return l.toLowerCase().slice(0, 2); });
+      var page = document.documentElement.lang;
+      var reader = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      var target = document.querySelector('link[rel="alternate"][hreflang="' + reader + '"]');
       var closedUntil = 0;
       try { closedUntil = +localStorage.getItem('locale-bar-closed-until') || 0; } catch (e) {}
-      if ((thai ? wanted.indexOf('th') !== -1 : wanted[0] !== 'th') || Date.now() < closedUntil) return;
-      document.currentScript.insertAdjacentHTML('afterend', thai
-        ? '<div class="locale-bar" lang="en" role="region" aria-label="Language"><div class="locale-bar-content"><p class="locale-bar-copy">Choose another language to see this site in your language.</p><a class="button locale-bar-button" hreflang="en">English</a><button type="button" class="locale-bar-close" aria-label="Close language selector">×</button></div></div>'
-        : '<div class="locale-bar" lang="th" role="region" aria-label="ภาษา"><div class="locale-bar-content"><p class="locale-bar-copy">เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ</p><a class="button locale-bar-button" hreflang="th">ภาษาไทย</a><button type="button" class="locale-bar-close" aria-label="ปิดตัวเลือกภาษา">×</button></div></div>');
-      var shown = document.querySelector('.locale-bar');
-      var go = shown.querySelector('.locale-bar-button');
-      go.href = new URL(document.querySelector('link[rel="alternate"][hreflang="' + go.hreflang + '"]').href).pathname;
-      shown.querySelector('.locale-bar-close').addEventListener('click', function () {
+      if (reader === page || !target || Date.now() < closedUntil) return;
+      var words = {
+        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'ภาษา', go: 'ดำเนินการต่อ', close: 'ปิดตัวเลือกภาษา' },
+        en: { copy: 'Choose another language to see this site in your language.', label: 'Language', go: 'Continue', close: 'Close language selector' }
+      }[reader];
+      var names = { th: 'ไทย', en: 'English' };
+      document.currentScript.insertAdjacentHTML('afterend',
+        '<div class="locale-bar" lang="' + reader + '" role="region" aria-label="' + words.label + '"><div class="locale-bar-content">' +
+        '<p class="locale-bar-copy">' + words.copy + '</p>' +
+        '<div class="locale-bar-actions"><select class="locale-bar-select" aria-label="' + words.label + '"><option value="' + reader + '" lang="' + reader + '">' + names[reader] + '</option><option value="' + page + '" lang="' + page + '">' + names[page] + '</option></select>' +
+        '<a class="button locale-bar-button">' + words.go + '</a></div>' +
+        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '">×</button></div></div>');
+      var bar = document.querySelector('.locale-bar');
+      var select = bar.querySelector('.locale-bar-select');
+      var go = bar.querySelector('.locale-bar-button');
+      function point() {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + select.value + '"]');
+        go.href = new URL(link.href).pathname;
+        go.hreflang = select.value;
+      }
+      point();
+      select.addEventListener('change', point);
+      bar.querySelector('.locale-bar-close').addEventListener('click', function () {
         try { localStorage.setItem('locale-bar-closed-until', Date.now() + 30 * 864e5); } catch (e) {}
-        shown.remove();
+        bar.remove();
       });
     })();
   </script>
@@ -3984,7 +4004,7 @@
   </button>
 
   <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.89.2"></script>
+  <script defer src="../assets/js/main.min.js?v=2.89.3"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
