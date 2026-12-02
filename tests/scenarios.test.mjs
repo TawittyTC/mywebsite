@@ -378,7 +378,7 @@ test('section headings are a headline and a line of text, with nothing moving un
       };
     }));
     const at = opts.viewport ? '390px' : '1440px';
-    assert.deepEqual(heads.map((h) => h.id), ['resume', 'experience', 'skill', 'portfolio', 'certificates', 'services']);
+    assert.deepEqual(heads.map((h) => h.id), ['resume', 'experience', 'skill', 'portfolio', 'certificates', 'services', 'popular']);
     for (const h of heads) {
       assert.ok(['h2', 'h2,p'].includes(h.kids), `${at} #${h.id}: the heading holds ${h.kids}`);
       assert.equal(h.drawings, 0, `${at} #${h.id}: a drawing is back under the heading`);
@@ -389,7 +389,7 @@ test('section headings are a headline and a line of text, with nothing moving un
   }
 });
 
-test('the SCG timeline: node, connector and resting pulse on one axis, and the pulse no longer runs (v2.90.0)', async () => {
+test('the SCG timeline pulse rides the connector from the oldest entry to the newest', async () => {
   const { page } = await ctx.openPage();
   const card = '#experience [data-exp="scg"]';
   // the reveal observer arms the animation; scroll the card into view first
@@ -402,9 +402,13 @@ test('the SCG timeline: node, connector and resting pulse on one axis, and the p
   assert.equal(sparks.length, 2, 'expected a pulse element on each timeline entry');
   assert.deepEqual(sparks, ['block', 'none'], 'only the entry with a connector may show a pulse');
 
-  // the pulse rests since v2.90.0 (owner, after iPhone Air: nothing loops for attention)
-  const anim = await page.$eval(`${card} .experience-role-spark`, (el) => getComputedStyle(el, '::after').animationName);
-  assert.equal(anim, 'none', 'the timeline pulse still runs');
+  const orb = await page.$eval(`${card} .experience-role-spark`, (el) => {
+    const cs = getComputedStyle(el, '::after');
+    const track = el.getBoundingClientRect();
+    return { anim: cs.animationName, radius: cs.borderTopLeftRadius, trackH: track.height };
+  });
+  assert.notEqual(orb.anim, 'none', 'the timeline pulse is not animated');
+  assert.ok(parseFloat(orb.radius) >= 3, 'the pulse must be round');
 
   // node, connector and pulse must sit on one vertical axis — a half-pixel
   // of drift here is plainly visible against a 1.5px line
@@ -428,20 +432,55 @@ test('the SCG timeline: node, connector and resting pulse on one axis, and the p
   assert.ok(Math.abs(axis.orb - axis.dot) < 0.5,
     `pulse is off the node axis by ${(axis.orb - axis.dot).toFixed(2)}px`);
 
+  // sample a full cycle: where the orb actually goes, and what colour it is
+  const frames = [];
+  for (let i = 0; i < 14; i++) {
+    frames.push(await page.$eval(`${card} .experience-role-spark`, (el) => {
+      const cs = getComputedStyle(el, '::after');
+      return { y: el.getBoundingClientRect().top + parseFloat(cs.top),
+        rgb: (cs.backgroundColor.match(/\d+/g) || []).map(Number), op: parseFloat(cs.opacity) };
+    }));
+    await page.waitForTimeout(300);
+  }
+  const seen = frames.filter((f) => f.op > 0.6);
+  assert.ok(seen.length >= 4, 'expected to catch the pulse mid-travel');
+
+  // the two ends of the run are the two nodes themselves, not points near them
+  const dots = await page.$$eval(`${card} .experience-role`, (roles) => roles.map((r) => {
+    const cs = getComputedStyle(r, '::before');
+    return r.getBoundingClientRect().top + parseFloat(cs.top) + parseFloat(cs.height) / 2;
+  }));
+  const [newest, oldest] = dots;
+  const lowest = Math.max(...seen.map((f) => f.y));
+  const highest = Math.min(...seen.map((f) => f.y));
+  assert.ok(Math.abs(highest - newest) <= 3,
+    `pulse should finish on the current node (ended ${highest.toFixed(1)}, node at ${newest.toFixed(1)})`);
+  assert.ok(oldest - lowest <= 8,
+    `pulse should set out from the older node (started ${lowest.toFixed(1)}, node at ${oldest.toFixed(1)})`);
+
+  // and it changes colour on the way: grey at the bottom, link blue at the top
+  const low = seen.reduce((a, b) => (a.y > b.y ? a : b));
+  const high = seen.reduce((a, b) => (a.y < b.y ? a : b));
+  assert.ok(low.rgb[0] > 150, `pulse should leave the older node grey, got rgb(${low.rgb})`);
+  // sampled every 300ms, the top frame can land a hair before the last
+  // keyframe: within 3 of link blue on every channel is arriving as it
+  const blue = [18, 100, 206];
+  assert.ok(high.rgb.slice(0, 3).every((c, i) => Math.abs(c - blue[i]) <= 3),
+    `pulse should arrive as link blue, got rgb(${high.rgb})`);
   await page.close();
 });
 
 test('looping decorations rest off screen and carry on from the same spot', async () => {
   const { page } = await ctx.openPage();
-  // the light behind the business card (the Active pulse and the SCG spark rest since v2.90.0)
-  for (const sel of ['.business-card-scene']) {
+  // the "Active" pulse and the spark on the SCG timeline (the spark moves by its top: a layout each frame)
+  for (const sel of ['.experience-status-active', '#experience [data-exp="scg"] .experience-role-spark']) {
     const state = () => page.$eval(sel, (el) => el.getAnimations({ subtree: true })
       .filter((a) => a.effect.getTiming().iterations === Infinity)
       .map((a) => ({ s: a.playState, t: a.currentTime })));
     await page.$eval(sel, (el) => el.scrollIntoView({ block: 'center' }));
     await page.waitForFunction((sel) => document.querySelector(sel).getAnimations({ subtree: true })
       .some((a) => a.playState === 'running'), sel);
-    await page.evaluate(() => scrollTo(0, 0));   // the card sits at the foot of the page: rest it by going back to the top
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(500);
     const off = await state();
     assert.ok(off.length && off.every((a) => a.s === 'paused'), `${sel}: still looping off screen (${JSON.stringify(off)})`);

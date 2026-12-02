@@ -21,7 +21,8 @@ const pages = htmlPages().map((file) => ({
   html: readFileSync(file, 'utf8'),
   url: SITE + relative(ROOT, dirname(file)).split('\\').join('/').replace(/(.)$/, '$1/'),
 }));
-const subPages = pages.filter((page) => page.name !== 'index.html');
+const HOME_PAGES = new Set(['index.html', 'th/index.html']);
+const subPages = pages.filter((page) => !HOME_PAGES.has(page.name));
 
 function localFileFor(target, fromFile) {
   const path = target.split('#')[0].split('?')[0];
@@ -33,15 +34,44 @@ function localFileFor(target, fromFile) {
 function localReferences(html) {
   const attributes = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   const cssUrls = [...html.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map((match) => match[1]);
-  return [...attributes, ...cssUrls].filter((target) =>
+  const dataFiles = [...html.matchAll(/\bdata-[a-z-]+="([^"\s|,]+\.(?:avif|webp|png|jpe?g|svg|pdf|vcf))"/g)].map((match) => match[1]);
+  return [...attributes, ...cssUrls, ...dataFiles].filter((target) =>
     !/^(?:[a-z]+:|#|\/\/)/i.test(target) || target.startsWith(SITE));
 }
 
-test('every page except the English home stays under the page weight budget', () => {
+test('every page except the two home pages stays under the page weight budget', () => {
   for (const page of subPages) {
     const kb = statSync(page.file).size / 1024;
     assert.ok(kb <= PAGE_BUDGET_KB, `${page.name} is ${kb.toFixed(0)}KB (budget ${PAGE_BUDGET_KB}KB)`);
   }
+});
+
+function bodyOutline(html) {
+  const body = html.slice(html.indexOf('<body'));
+  return [...body.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi)].map(([, tag, attributes]) => {
+    const value = (name) => (attributes.match(new RegExp(`\\b${name}="([^"]*)"`)) || [])[1] || '';
+    return `${tag} #${value('id')} .${value('class')}`;
+  });
+}
+
+test('the Thai home page is the English home page in Thai, element for element', () => {
+  const english = bodyOutline(pages.find((page) => page.name === 'index.html').html);
+  const thai = bodyOutline(pages.find((page) => page.name === 'th/index.html').html);
+  const firstDifference = english.findIndex((element, index) => element !== thai[index]);
+  assert.equal(firstDifference === -1 && english.length === thai.length, true,
+    `first difference at element ${firstDifference}: English "${english[firstDifference]}", Thai "${thai[firstDifference]}" (${english.length} vs ${thai.length} elements)`);
+});
+
+function bodyNumbers(html) {
+  const text = html.slice(html.indexOf('<body')).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+  return (text.match(/\d[\d,.]*\d/g) || []).map((n) => (/^25\d\d$/.test(n) ? String(+n - 543) : n)).sort();
+}
+
+test('the Thai home page carries every figure of the English home page (years, counts, prices), so a change on one is made on both', () => {
+  const english = bodyNumbers(pages.find((page) => page.name === 'index.html').html);
+  const thai = bodyNumbers(pages.find((page) => page.name === 'th/index.html').html);
+  const onlyIn = (a, b) => { const rest = [...b]; return a.filter((n) => { const i = rest.indexOf(n); if (i === -1) return true; rest.splice(i, 1); return false; }); };
+  assert.deepEqual({ onlyEnglish: onlyIn(english, thai), onlyThai: onlyIn(thai, english) }, { onlyEnglish: [], onlyThai: [] });
 });
 
 test('every page has a title, a description and a canonical URL that is its own address', () => {
@@ -74,7 +104,7 @@ test('every page loads the shared assets at the same version as the home page', 
   const home = pages.find((page) => page.name === 'index.html').html;
   const version = home.match(/style\.min\.css\?v=([\d.]+)/)[1];
   for (const page of subPages) {
-    for (const [, asset, pageVersion] of page.html.matchAll(/((?:style|blog|main)\.min\.(?:css|js))\?v=([\d.]+)/g)) {
+    for (const [, asset, pageVersion] of page.html.matchAll(/((?:style|blog|main|gallery)\.min\.(?:css|js))\?v=([\d.]+)/g)) {
       assert.equal(pageVersion, version, `${page.name}: ${asset} at v${pageVersion}, home page at v${version}`);
     }
   }

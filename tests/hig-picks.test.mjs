@@ -641,9 +641,9 @@ test('content: the second scan of the Computer Repair Service certificate (No 10
   assert.equal(new Set(r.map((x) => x.label)).size, 32, 'two tiles have the same name');
   assert.equal(r.filter((x) => /Computer Repair Service/.test(x.label)).length, 1, 'the Computer Repair Service certificate is shown twice');
   assert.match(r[20].label, /Computer Repair Service/);
-  assert.equal(r[20].src, 'assets/img/certificate/thumb/img-21.avif');
+  assert.ok(r[20].src.endsWith('/assets/img/certificate/thumb/img-21.avif'), r[20].src);
   assert.match(r[23].label, /Introduction to JavaScript/);
-  assert.equal(r[23].src, 'assets/img/certificate/thumb/img-25.avif');
+  assert.ok(r[23].src.endsWith('/assets/img/certificate/thumb/img-25.avif'), r[23].src);
   // every tile's file is there; nothing asks for the removed one
   await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
   await page.$$eval('#certificate-grid img', async (imgs) => {
@@ -1199,8 +1199,7 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
           [...document.querySelectorAll('#footer .col-12 > div')].find((d) => d.textContent.trim() === 'Contact').getBoundingClientRect().left),
       };
     });
-    assert.deepEqual(r.icons, [[44, 44], [44, 44], [44, 44], [44, 44]], `${where}: the footer icons' hit areas`);
-    assert.deepEqual(r.pitch, [44, 44, 44], `${where}: the icons overlap or leave gaps`);
+    assert.deepEqual(r.icons, [[44, 44]], `${where}: the footer icon's hit area (LinkedIn only)`);
     assert.deepEqual(r.lines, [44, 44], `${where}: the contact lines' height`);
     assert.equal(r.glyph, 2, `${where}: the first icon moved off the text's edge`);
     await page.close();
@@ -1435,7 +1434,7 @@ test('writing > FAQ answers speak in the first person; the structured data says 
     }, text.toString());
     assert.equal(r.qa.length, 13);
     for (const [q, a] of r.qa) assert.doesNotMatch(a, /^(รับครับ |มีครับ |ใช่ครับ |Yes\. |Contact )?(ธนพล ชำนาญหาญ|Tanapol Chamnanhan)/, `${where}: "${q}" is answered in the third person`);
-    assert.match(r.qa[0][1], /^ผมเป็น Full-Stack Developer/);
+    assert.match(r.qa[0][1], /^I am a Full-Stack Developer/);
     assert.match(r.qa[5][1], /^Contact me via email/);
     assert.deepEqual(r.qa, faq.mainEntity.map((e) => [e.name, e.acceptedAnswer.text]), `${where}: the FAQPage data differs from the visible questions and answers`);
     assert.ok(r.tel.length >= 2 && r.tel.every((n) => n === 1), `${where}: a phone number wraps (${r.tel})`);
@@ -1648,16 +1647,24 @@ test('pointing devices > the hero graph does not react to the pointer, with or w
   }
 });
 
-test('motion > nothing bounces, blinks or loops for attention: the scroll hint, the typing caret, the card button, the Active dot and the timeline rest still (owner, v2.90.0, after iPhone Air)', async () => {
+test('motion > the three repeating hints stop at the end of a cycle about 10s after coming into view, and play again on return (hint-loops-finite, closest)', async () => {
   const { page, errors } = await open(MAC);
-  await page.waitForTimeout(3000);
-  const loops = await page.evaluate(() => ['.hero-scroll-indicator', '#hero .typed', '.experience-card-button', '.experience-status-active', '.experience-role-spark']
-    .flatMap((sel) => [...document.querySelectorAll(sel)].flatMap((el) => el.getAnimations({ subtree: true })
-      .filter((a) => a.effect.getTiming().iterations === Infinity).map((a) => sel + ' ' + (a.animationName || 'loop')))));
-  assert.deepEqual(loops, [], 'still looping: ' + loops.join(', '));
-  // no easing that overshoots and springs back
-  const pop = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--spring-pop').trim());
-  assert.doesNotMatch(pop, /1\.[0-9]/, 'an overshooting easing: ' + pop);
+  const endless = () => document.querySelector('.hero-scroll-indicator').getAnimations({ subtree: true })
+    .filter((a) => a.effect.getTiming().iterations === Infinity).length;
+  await page.waitForFunction(endless, null, { timeout: 5000 });   // loops as before while first in view
+  await page.waitForTimeout(10600);
+  assert.equal(await page.evaluate(endless), 0, 'the scroll hint still loops without end after 10s');
+  // the cycle under way is finished, not cut: it ends on a whole iteration
+  const its = await page.evaluate(() => document.querySelector('.hero-scroll-indicator')._capped.map((a) => a.effect.getTiming().iterations));
+  assert.ok(its.length > 0 && its.every((n) => Number.isInteger(n) && n >= 1), `capped at ${its}`);
+  // out of view and back: it plays again
+  await page.evaluate(() => scrollTo(0, 3000));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForFunction(endless, null, { timeout: 5000 });
+  // the other two hints are under the same cap
+  const src = readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8');
+  assert.match(src, /'\.hero-scroll-indicator, \.experience-status-active, \.experience-role-spark'/);
   assert.deepEqual(errors, []);
   await page.close();
 });
