@@ -1647,24 +1647,16 @@ test('pointing devices > the hero graph does not react to the pointer, with or w
   }
 });
 
-test('motion > the three repeating hints stop at the end of a cycle about 10s after coming into view, and play again on return (hint-loops-finite, closest)', async () => {
+test('motion > nothing bounces, blinks or loops for attention: the scroll hint, the typing caret, the card button, the Active dot and the timeline rest still (owner, v2.92.0, after iPhone Air)', async () => {
   const { page, errors } = await open(MAC);
-  const endless = () => document.querySelector('.hero-scroll-indicator').getAnimations({ subtree: true })
-    .filter((a) => a.effect.getTiming().iterations === Infinity).length;
-  await page.waitForFunction(endless, null, { timeout: 5000 });   // loops as before while first in view
-  await page.waitForTimeout(10600);
-  assert.equal(await page.evaluate(endless), 0, 'the scroll hint still loops without end after 10s');
-  // the cycle under way is finished, not cut: it ends on a whole iteration
-  const its = await page.evaluate(() => document.querySelector('.hero-scroll-indicator')._capped.map((a) => a.effect.getTiming().iterations));
-  assert.ok(its.length > 0 && its.every((n) => Number.isInteger(n) && n >= 1), `capped at ${its}`);
-  // out of view and back: it plays again
-  await page.evaluate(() => scrollTo(0, 3000));
-  await page.waitForTimeout(300);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForFunction(endless, null, { timeout: 5000 });
-  // the other two hints are under the same cap
-  const src = readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8');
-  assert.match(src, /'\.hero-scroll-indicator, \.experience-status-active, \.experience-role-spark'/);
+  await page.waitForTimeout(3000);
+  const loops = await page.evaluate(() => ['.hero-scroll-indicator', '#hero .typed', '.experience-card-button', '.experience-status-active', '.experience-role-spark']
+    .flatMap((sel) => [...document.querySelectorAll(sel)].flatMap((el) => el.getAnimations({ subtree: true })
+      .filter((a) => a.effect.getTiming().iterations === Infinity).map((a) => sel + ' ' + (a.animationName || 'loop')))));
+  assert.deepEqual(loops, [], 'still looping: ' + loops.join(', '));
+  // no easing that overshoots and springs back
+  const pop = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--spring-pop').trim());
+  assert.doesNotMatch(pop, /1\.[0-9]/, 'an overshooting easing: ' + pop);
   assert.deepEqual(errors, []);
   await page.close();
 });
