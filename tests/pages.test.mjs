@@ -64,7 +64,7 @@ test('the Thai home page is the English home page in Thai, element for element',
 
 function bodyNumbers(html) {
   const text = html.slice(html.indexOf('<body')).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
-  return (text.match(/\d[\d,.]*\d/g) || []).sort();
+  return (text.match(/\d[\d,.]*\d/g) || []).map((n) => (/^25\d\d$/.test(n) ? String(+n - 543) : n)).sort();
 }
 
 test('the Thai home page carries every figure of the English home page (years, counts, prices), so a change on one is made on both', () => {

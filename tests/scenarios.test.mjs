@@ -378,7 +378,7 @@ test('section headings are a headline and a line of text, with nothing moving un
       };
     }));
     const at = opts.viewport ? '390px' : '1440px';
-    assert.deepEqual(heads.map((h) => h.id), ['resume', 'experience', 'skill', 'portfolio', 'certificates', 'services']);
+    assert.deepEqual(heads.map((h) => h.id), ['resume', 'experience', 'skill', 'portfolio', 'certificates', 'services', 'popular']);
     for (const h of heads) {
       assert.ok(['h2', 'h2,p'].includes(h.kids), `${at} #${h.id}: the heading holds ${h.kids}`);
       assert.equal(h.drawings, 0, `${at} #${h.id}: a drawing is back under the heading`);

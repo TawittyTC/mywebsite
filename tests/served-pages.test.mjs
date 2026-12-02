@@ -107,8 +107,8 @@ for (const path of ['/', '/th/']) {
     const page = await context.newPage();
     await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
     await page.goto(base + path, { waitUntil: 'load' });
-    await page.locator('.highlights-gallery').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('.highlights-gallery img')].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: 5000 });
+    await page.locator('#portfolio .highlights-gallery').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('#portfolio .highlights-gallery img')].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: 5000 });
     await context.close();
   });
 }

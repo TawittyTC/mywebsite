@@ -3650,3 +3650,10 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
 #main-content #experience .tile[data-exp] .experience-role > .detail-copy,
 #main-content #experience .experience-clients-line { max-width: none; }
+
+/* Most-read articles (home, under the articles banner): the highlights gallery, a category drawing in place of a client logo */
+#main-content .gallery-item-icon svg { width: min(220px, 100%); height: auto; }
+@media (max-width: 1068px) { #main-content .gallery-item-icon svg { width: 160px; } }
+@media (max-width: 734px) { #main-content .gallery-item-icon svg { width: 120px; } }
+#main-content #popular { padding-top: 0; }
+#main-content #explore:has(+ #popular:not([hidden])) { padding-bottom: 32px; }
