@@ -101,3 +101,8 @@
   .locale-bar-select { flex: 1; }
   .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
 }
+
+/* Popular articles: the home page's highlights gallery, a category drawing in place of a client logo */
+#main-content .gallery-item-icon svg { width: min(220px, 100%); height: auto; }
+@media (max-width: 1068px) { #main-content .gallery-item-icon svg { width: 160px; } }
+@media (max-width: 734px) { #main-content .gallery-item-icon svg { width: 120px; } }

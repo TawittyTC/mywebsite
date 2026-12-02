@@ -104,7 +104,7 @@ test('every page loads the shared assets at the same version as the home page', 
   const home = pages.find((page) => page.name === 'index.html').html;
   const version = home.match(/style\.min\.css\?v=([\d.]+)/)[1];
   for (const page of subPages) {
-    for (const [, asset, pageVersion] of page.html.matchAll(/((?:style|blog|main)\.min\.(?:css|js))\?v=([\d.]+)/g)) {
+    for (const [, asset, pageVersion] of page.html.matchAll(/((?:style|blog|main|gallery)\.min\.(?:css|js))\?v=([\d.]+)/g)) {
       assert.equal(pageVersion, version, `${page.name}: ${asset} at v${pageVersion}, home page at v${version}`);
     }
   }
