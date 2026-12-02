@@ -3349,3 +3349,17 @@ document.addEventListener('click', function (e) {
   if (window.__still === true || !('IntersectionObserver' in window)) g.classList.add('is-inview');
   paint();
 })();
+
+(function () {
+  if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok/i.test(navigator.userAgent)) return;
+  function plain(root) {
+    root.querySelectorAll('a[href$=".vcf"]').forEach(function (a) { a.hidden = true; });
+    root.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function (a) {
+      a.removeAttribute('href');
+      a.style.cursor = 'text';
+      a.style.webkitUserSelect = a.style.userSelect = 'text';
+    });
+  }
+  plain(document);
+  document.querySelectorAll('template').forEach(function (t) { plain(t.content); });
+})();
