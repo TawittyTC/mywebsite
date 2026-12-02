@@ -3655,5 +3655,5 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .gallery-item-icon svg { width: min(220px, 100%); height: auto; }
 @media (max-width: 1068px) { #main-content .gallery-item-icon svg { width: 160px; } }
 @media (max-width: 734px) { #main-content .gallery-item-icon svg { width: 120px; } }
-#main-content #popular { padding-top: 0; }
-#main-content #explore:has(+ #popular:not([hidden])) { padding-bottom: 32px; }
+#main-content #popular:not([hidden]) { padding-bottom: 32px; }
+#main-content #popular:not([hidden]) + #explore { padding-top: 0; }
