@@ -16,36 +16,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/"/>
   </url>
-  <url>
-    <loc>https://tawittytc.github.io/mywebsite/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/"/>
-  </url>
-  <url>
-    <loc>https://tawittytc.github.io/mywebsite/th/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/"/>
-  </url>
-  <url>
-    <loc>https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/crm-call-center-vs-no-system/"/>
-  </url>
-  <url>
-    <loc>https://tawittytc.github.io/mywebsite/th/blog/crm-call-center-vs-no-system/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/crm-call-center-vs-no-system/"/>
-  </url>
 </urlset>
