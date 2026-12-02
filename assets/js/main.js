@@ -1171,6 +1171,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const size = (CERT_SIZES[i - 1] || "").split("x");
       imgElement.src = CERT_DIR + `thumb/img-${certFile(i)}.avif`;
       if (size.length === 2) {
+        imgElement.width = size[0];
+        imgElement.height = size[1];
         imgElement.setAttribute("data-full-w", size[0]);
         imgElement.setAttribute("data-full-h", size[1]);
       }
@@ -3345,7 +3347,11 @@ document.addEventListener('click', function (e) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; paint(); arm(); }, { threshold: 0.5 }).observe(g);
     // the floating controls grow in as soon as any of the gallery is on screen
-    new IntersectionObserver(function (en) { g.classList.toggle('is-inview', en[en.length - 1].isIntersecting); }, { threshold: 0 }).observe(g);
+    new IntersectionObserver(function (en) {
+      var inView = en[en.length - 1].isIntersecting;
+      g.classList.toggle('is-inview', inView);
+      if (inView) g.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    }, { threshold: 0 }).observe(g);
   }
   if (window.__still === true || !('IntersectionObserver' in window)) g.classList.add('is-inview');
   paint();

@@ -641,9 +641,9 @@ test('content: the second scan of the Computer Repair Service certificate (No 10
   assert.equal(new Set(r.map((x) => x.label)).size, 32, 'two tiles have the same name');
   assert.equal(r.filter((x) => /Computer Repair Service/.test(x.label)).length, 1, 'the Computer Repair Service certificate is shown twice');
   assert.match(r[20].label, /Computer Repair Service/);
-  assert.equal(r[20].src, 'assets/img/certificate/thumb/img-21.avif');
+  assert.ok(r[20].src.endsWith('/assets/img/certificate/thumb/img-21.avif'), r[20].src);
   assert.match(r[23].label, /Introduction to JavaScript/);
-  assert.equal(r[23].src, 'assets/img/certificate/thumb/img-25.avif');
+  assert.ok(r[23].src.endsWith('/assets/img/certificate/thumb/img-25.avif'), r[23].src);
   // every tile's file is there; nothing asks for the removed one
   await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
   await page.$$eval('#certificate-grid img', async (imgs) => {

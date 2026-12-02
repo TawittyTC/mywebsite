@@ -94,7 +94,9 @@ test('asset size budgets hold', () => {
   // 63KB after v2.83's longer class names
   // 65KB after v2.89.0: the Thai home page reads its button, toast and
   // filter wording from main.js in Thai (3 bytes a character)
-  budget('assets/js/main.min.js', 65);
+  // 66KB after v2.89.6: certificates resolve from main.min.js's own folder,
+  // contact links go plain inside in-app browsers, gallery pictures load on sight
+  budget('assets/js/main.min.js', 66);
   // 66KB minified (~13KB gzipped) after the v2.47 usability fixes and the
   // v2.48 surface system; 68KB after v2.71 (larger text, focus on whole
   // cards), with no unused class left to sweep. Sweep dead rules before
