@@ -111,7 +111,7 @@ for (const path of ['/', '/th/']) {
   });
 }
 
-test('the Projects row fetches the logos two screens ahead of the card in view, and none of them while the row is far below', async () => {
+test('the Projects row fetches the logos six screens ahead of the card in view, and none of them while the row is far below', async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
