@@ -3380,7 +3380,7 @@ document.addEventListener('click', function (e) {
         entry.target.loading = 'eager';
         ahead.unobserve(entry.target);
       });
-    }, { root: scroller, rootMargin: '0px 200% 0px 200%' });
+    }, { root: scroller, rootMargin: '0px 600% 0px 600%' });
     var near = new IntersectionObserver(function (entries) {
       if (!entries[entries.length - 1].isIntersecting) return;
       near.disconnect();
