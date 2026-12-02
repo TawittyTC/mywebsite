@@ -871,7 +871,7 @@
     }
 
     .experience-card-button.hint-loop {
-      animation: card-btn-hint 2s ease-in-out infinite
+      animation: none   /* still: Apple's controls never pulse for attention (v2.90.0) */
     }
 
     .experience-card-chips {
@@ -935,7 +935,7 @@
       height: 6px;
       background: #1264CE;
       border-radius: 50%;
-      animation: pulse-active 2s ease-in-out infinite;
+      animation: none;   /* a steady dot (v2.90.0) */
       flex-shrink: 0
     }
 
@@ -1137,7 +1137,7 @@
 
     /* starts only once the card has revealed itself */
     .tile.card-visible .experience-role-spark::after {
-      animation: exp-role-spark 4s cubic-bezier(.45, .05, .3, 1) infinite;
+      animation: none;   /* the timeline rests (v2.90.0) */
     }
 
     @keyframes exp-role-spark {
@@ -1814,10 +1814,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="assets/css/style.min.css?v=2.89.0" as="style"
+  <link rel="preload" href="assets/css/style.min.css?v=2.90.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="assets/css/style.min.css?v=2.89.0" rel="stylesheet">
+    <link href="assets/css/style.min.css?v=2.90.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2094,7 +2094,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="assets/js/main.min.js?v=2.89.0" as="script">
+  <link rel="preload" href="assets/js/main.min.js?v=2.90.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2367,7 +2367,7 @@
                       class="company-logo company-logo-large" loading="lazy" decoding="async" width="320" height="211">
                   </div>
                   <div class="fw-light detail-copy mt-3">Architected and shipped <span class="nowrap">tailor-made</span>
-                    enterprise CRM (customer relationship management) systems for <span class="js-client-count-text">33</span> clients across Thailand —
+                    <span class="copy-em">enterprise CRM</span> (customer relationship management) systems for <span class="copy-em"><span class="js-client-count-text">33</span> clients across Thailand</span> —
                     integrating Asterisk PBX telephony (AGI, AMI, Dialplan), <span class="nowrap">AI-powered</span> IVR (interactive voice response), Predictive
                     Dialers, <span class="nowrap">real-time</span> analytics dashboards, and <span class="nowrap">multi-channel</span> API integrations. Researched and
                     prototyped agentic AI systems — <span class="nowrap">multi-agent</span> orchestration (orchestrator + <span class="nowrap">sub-agents),</span> <span class="nowrap"><abbr title="large language model">LLM</abbr>-powered</span>
@@ -2428,7 +2428,7 @@
                     <div class="experience-role">
                       <span class="experience-role-spark" aria-hidden="true"></span>
                       <div class="experience-role-period detail-copy">December 2023 - March 2024 &middot; 4&nbsp;months</div>
-                      <p class="fw-light detail-copy">Delivered 4 production internal apps with the 'Center of
+                      <p class="fw-light detail-copy">Delivered <span class="copy-em">4 production internal apps</span> with the 'Center of
                         Excellence &amp; Data Driven' department — a smart reservation system, document reference
                         tracker, <span class="nowrap">area-based</span> job dispatch platform, and an event <span class="nowrap">e-commerce</span> store with inventory
                         management.</p>
@@ -2436,7 +2436,7 @@
                     <div class="experience-role">
                       <span class="experience-role-spark" aria-hidden="true"></span>
                       <div class="experience-role-period detail-copy">April 2023 - July 2023 &middot; 4&nbsp;months</div>
-                      <p class="fw-light detail-copy">Built 2 enterprise platforms used <span class="nowrap">group-wide</span> — a software
+                      <p class="fw-light detail-copy">Built <span class="copy-em">2 enterprise platforms used <span class="nowrap">group-wide</span></span> — a software
                         license procurement &amp; approval workflow and a <span class="nowrap">company-wide</span> IT asset tracking platform with
                         full lifecycle management.</p>
                     </div>
@@ -2489,7 +2489,7 @@
                       decoding="async" width="320" height="94">
                   </div>
                   <p class="fw-light detail-copy  mt-3">Provided <span class="nowrap">front-line</span> hardware diagnostics, repair, and technical
-                    support at one of Thailand's largest IT retail chains — servicing 5+ devices and 10+ customers daily
+                    support at <span class="copy-em">one of Thailand's largest IT retail chains</span> — servicing 5+ devices and 10+ customers daily
                     across laptops, desktops, and peripherals. Developed practical troubleshooting methodologies, parts
                     sourcing, OS reinstallation, and direct customer communication skills in a <span class="nowrap">fast-paced,</span> <span class="nowrap">high-volume</span>
                     retail environment.</p>
@@ -3941,7 +3941,7 @@
   </button>
 
   <!-- Main JS -->
-  <script defer src="assets/js/main.min.js?v=2.89.0"></script>
+  <script defer src="assets/js/main.min.js?v=2.90.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5259,7 +5259,7 @@
   </template>
 
 
-  <script defer src="assets/js/localeswitcher.min.js?v=2.89.0"></script>
+  <script defer src="assets/js/localeswitcher.min.js?v=2.90.0"></script>
 </body>
 
 </html>
