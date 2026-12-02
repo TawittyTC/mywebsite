@@ -3662,7 +3662,7 @@ body, #main-content { font-optical-sizing: auto; }
 
 /* off-scale sizes and line heights onto Apple's tokens */
 #main-content #experience .fw-light.mb-1 { font-size: calc(17rem / 17); }
-#main-content a.more, #main-content .more { line-height: 1.47059; }
+/* .more links keep their 1.65 line height: it makes their 44px tap height (v2.93.0 kept) */
 #main-content .chip { line-height: 1.33337; }
 
 /* Interaction, measured on Apple's pages:
@@ -3793,3 +3793,10 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 
 /* Thai is never tracked (re-stated after the article rules) */
 html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
+
+/* icons (v2.93.0): the figures in near-black like the other glyphs; the contact glyphs stay link blue (they are links) */
+#main-content .experience-figures svg.sf-icon { color: #1d1d1f; }
+#main-content .contact-tile svg.sf-icon { color: var(--color-link); }
+/* a held "+" darkens but never shrinks (Apple's controls don't) */
+#portfolio .rf-cards-scroller-item .card-more-button:active, #portfolio .rf-cards-scroller-item:active .card-more-button,
+#experience .tile[data-exp]:active .experience-card-button { transform: none !important; }

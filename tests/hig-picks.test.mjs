@@ -235,7 +235,8 @@ test('launching > loading: no white loader; the hero shows at once and nothing f
 });
 
 const MAC = { viewport: { width: 1440, height: 900 } };
-const GREY = 'rgb(110, 110, 115)', GREY_SMALL = 'rgb(81, 81, 84)', GREY_MORE = 'rgb(58, 58, 60)';
+// one grey at every size, #6E6E73, as on apple.com (owner, v2.93.0)
+const GREY = 'rgb(110, 110, 115)', GREY_SMALL = 'rgb(110, 110, 115)', GREY_MORE = 'rgb(58, 58, 60)';
 const BLUE = 'rgb(18, 100, 206)', BLUE_MORE = 'rgb(10, 77, 163)', BLUE_HOVER = 'rgb(15, 87, 181)', INK = 'rgb(29, 29, 31)';
 /** Computed colour of each selector's first match (hidden ones too: the sheets are in the page). */
 /** Wait until the hover transitions on a locator's element have run out. */
@@ -295,7 +296,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
   await page.close();
 });
 
-test('color > contrast: grey text at 14px and below on the page reaches 7:1; larger grey stays #6E6E73 (small-text-7-to-1)', async () => {
+test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
     eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
     stat: '.experience-stat-label', tagline: 'footer .col-md-4 .fw-light',
@@ -314,7 +315,7 @@ test('color > contrast: grey text at 14px and below on the page reaches 7:1; lar
     for (const [k, v] of Object.entries(c)) {
       assert.ok(v.size <= 14.5, `${where}: ${k} is ${v.size}px, not small text`);
       assert.equal(v.color, GREY_SMALL, `${where}: ${k} is ${v.color}`);
-      assert.ok(contrast(rgbOf(v.color), rgbOf(v.bg)) >= 7, `${where}: ${k} is ${contrast(rgbOf(v.color), rgbOf(v.bg)).toFixed(2)}:1 on ${v.bg}`);
+      assert.ok(contrast(rgbOf(v.color), rgbOf(v.bg)) >= 4.5, `${where}: ${k} is ${contrast(rgbOf(v.color), rgbOf(v.bg)).toFixed(2)}:1 on ${v.bg}`);
     }
     // on phones the Education and Achievement lines keep the darker grey the owner approved, also at
     // their 15px size (phone-body-17), so they are never lighter than the 13px dates under them
@@ -672,14 +673,15 @@ async function press(page, sel) {
   await page.waitForTimeout(450);
 }
 
-test('buttons > press state: a held "+" darkens and shrinks, its card gives way, links dim and rows tint (press-states)', async () => {
+test('buttons > press state: a held "+" darkens and stays its size, its card stays put, links dim and rows tint (press-states)', async () => {
   {
     const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
     await press(page, '#portfolio .rf-cards-scroller-item .card-more-button');
     const plus = await page.$eval('#portfolio .rf-cards-scroller-item .card-more-button', (b) => ({
       bg: getComputedStyle(b).backgroundColor, t: getComputedStyle(b).transform, card: getComputedStyle(b.closest('.rf-cards-scroller-item')).transform,
     }));
-    assert.deepEqual(plus, { bg: 'rgba(194, 194, 199, 0.655)', t: 'matrix(0.94, 0, 0, 0.94, 0, 0)', card: 'matrix(0.98, 0, 0, 0.98, 0, 0)' }, 'the held "+" looks like a hovered one');
+    // Apple's controls darken when held and never shrink; the card stays put (owner, v2.93.0)
+    assert.deepEqual(plus, { bg: 'rgba(194, 194, 199, 0.655)', t: 'none', card: 'none' }, 'the held "+" looks like a hovered one');
     await page.close();
   }
   {
@@ -843,42 +845,21 @@ test('icons > the round corner button shows what it does: a chevron where it ope
   await page.close();
 });
 
-test('icons > one line weight: the project drawings are drawn lighter and the service drawings heavier, to meet on screen (icon-stroke-match)', async () => {
-  const { page } = await open(MAC);
-  // rendered line = stroke-width x the drawing's scale on screen
-  const w = await page.evaluate(() => {
-    // the first drawing that is laid out (offsetWidth ignores the scroll reveal's scale)
-    const px = (sel) => {
-      const p = [...document.querySelectorAll(sel)].find((e) => e.ownerSVGElement.clientWidth > 0);
-      const svg = p.ownerSVGElement;
-      return parseFloat(getComputedStyle(p).strokeWidth) * svg.clientWidth / svg.viewBox.baseVal.width;
-    };
-    return {
-      svc: parseFloat(getComputedStyle(document.querySelector(".service-icon svg [stroke-width='5']")).strokeWidth),
-      work: [4, 5, 6].map((n) => { const el = document.querySelector(`.project-card-icon svg [stroke-width='${n}']`); return el ? parseFloat(getComputedStyle(el).strokeWidth) : null; }),
-      svcPx: px(".service-icon svg [stroke-width='5']"), workPx: px(".project-card-icon svg [stroke-width='5']"),
-    };
-  });
-  assert.equal(w.svc, 6.3);
-  assert.deepEqual(w.work.filter((x) => x !== null), [3.5, 4.4, 5.25].filter((_, i) => w.work[i] !== null));
-  assert.ok(Math.abs(w.svcPx - w.workPx) / w.workPx < 0.05, `on a Mac the service lines (${w.svcPx.toFixed(2)}px) and project lines (${w.workPx.toFixed(2)}px) differ`);
-  await page.close();
-  // the Skills marks (72px on phones, 202px on a Mac) meet the project lines too
-  for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
-    const { page: p } = await open(opts);
-    const k = await p.evaluate(() => {
-      const px = (sel) => {
-        const el = [...document.querySelectorAll(sel)].find((e) => e.ownerSVGElement.clientWidth > 0);
-        const svg = el.ownerSVGElement;
-        return parseFloat(getComputedStyle(el).strokeWidth) * svg.clientWidth / svg.viewBox.baseVal.width;
-      };
-      return { skill: px("#skill .skill-icon [stroke-width='5']"), work: px(".project-card-icon svg [stroke-width='5']") };
-    });
-    assert.ok(Math.abs(k.skill - k.work) / k.work < 0.1, `${where}: the skill lines (${k.skill.toFixed(2)}px) and project lines (${k.work.toFixed(2)}px) differ`);
-    await p.close();
+test('icons > one line weight: every skill, service and figure glyph is the SF-style set, 3 units on a 56 grid, round ends (icon-one-weight, v2.93.0)', async () => {
+  for (const opts of [MAC, PHONE]) {
+    const { page } = await open(opts);
+    const r = await page.evaluate(() => [...document.querySelectorAll('#skill .skill-icon, #services .service-icon svg, .experience-figures svg')].map((s) => ({
+      sf: s.classList.contains('sf-icon'), vb: s.getAttribute('viewBox'), cap: getComputedStyle(s).strokeLinecap,
+      w: parseFloat(getComputedStyle(s.querySelector('path, rect, circle, ellipse')).strokeWidth),
+    })));
+    assert.equal(r.length, 12 + 4 + 4);
+    for (const i of r) {
+      assert.ok(i.sf && i.vb === '0 0 56 56' && i.cap === 'round', `a glyph is not from the SF-style set: ${JSON.stringify(i)}`);
+      assert.ok(i.w === 3 || i.w === 3.8, `a glyph is drawn at ${i.w} units`);
+    }
+    await page.close();
   }
 });
-
 test('scroll views > a card row past its last card bounces on its own and never hands the swipe to the page (scroller-overscroll-contain)', async () => {
   const { page } = await open(PHONE);
   assert.deepEqual(await page.$$eval('#scroller, #skill-scroller', (els) => els.map((e) => getComputedStyle(e).overscrollBehaviorX)), ['contain', 'contain']);
@@ -928,40 +909,34 @@ test('motion > the project row nudges once as it comes into view and once more 6
   await p.close();
 });
 
-test('layout > the Skills cards are as tall as the Projects cards, words on top and the drawing at the foot, every card whole (q-skills-card)', async () => {
-  for (const [w, icon] of [[320, 72], [390, 72], [430, 72], [768, 172], [1440, 202]]) {
+test('layout > the Skills cards are Apple values cards: a 56px glyph at the top left, then eyebrow, title, description and tools; one height per row; every card whole (q-skills-card, v2.93.0)', async () => {
+  for (const w of [320, 390, 430, 768, 1440]) {
     const { page } = await open({ viewport: { width: w, height: 900 }, isMobile: w < 1024, hasTouch: w < 1024, reducedMotion: 'reduce' });
     await page.evaluate(() => document.fonts.ready);
     const r = await page.evaluate(() => {
-      const proj = document.querySelector('#portfolio .rf-cards-scroller-item').offsetHeight;
       const cards = [...document.querySelectorAll('#skill .rf-cards-scroller-item')].map((c) => {
         const q = (s) => c.querySelector(s).getBoundingClientRect(), cr = c.getBoundingClientRect();
-        const [tag, title, desc, tools, ic] = ['.skill-eyebrow', '.card-headline', '.skill-copy', '.skill-tool-list', '.skill-icon'].map(q);
+        const [ic, tag, title, desc, tools] = ['.skill-icon', '.skill-eyebrow', '.card-headline', '.skill-copy', '.skill-tool-list'].map(q);
         return {
           name: c.querySelector('.card-headline').textContent.trim(), h: c.offsetHeight, icon: [Math.round(ic.width), Math.round(ic.height)],
-          order: tag.bottom <= title.top + 0.5 && title.bottom <= desc.top + 0.5 && desc.bottom <= tools.top + 0.5 && tools.bottom <= ic.top + 0.5,
-          toolsUnder: Math.round(tools.top - desc.bottom), centred: Math.abs((ic.left + ic.right) / 2 - (cr.left + cr.right) / 2) < 1,
-          inside: [tag, title, desc, tools, ic].every((b) => b.left >= cr.left - 0.5 && b.right <= cr.right + 0.5 && b.bottom <= cr.bottom + 0.5),
+          order: ic.bottom <= tag.top + 0.5 && tag.bottom <= title.top + 0.5 && title.bottom <= desc.top + 0.5 && desc.bottom <= tools.top + 0.5,
+          left: Math.round(ic.left - tag.left),
+          inside: [ic, tag, title, desc, tools].every((b) => b.left >= cr.left - 0.5 && b.right <= cr.right + 0.5 && b.bottom <= cr.bottom + 0.5),
           cut: [...c.querySelectorAll('.skill-eyebrow, .card-headline, .skill-copy, .skill-tool-list li')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length,
         };
       });
-      return { proj, cards, sideways: document.documentElement.scrollWidth - innerWidth };
+      return { cards, sideways: document.documentElement.scrollWidth - innerWidth };
     });
     assert.equal(r.sideways, 0, `${w}px: the page scrolls sideways`);
     assert.equal(r.cards.length, 12);
+    assert.equal(new Set(r.cards.map((c) => c.h)).size, 1, `${w}px: the cards in the row differ in height (${r.cards.map((c) => c.h)})`);
     for (const c of r.cards) {
-      assert.equal(c.h, r.proj, `${w}px: ${c.name} is ${c.h}px tall, the project cards ${r.proj}px`);
-      assert.ok(c.order, `${w}px: ${c.name} is not eyebrow, title, description, tools, drawing from the top`);
-      assert.equal(c.toolsUnder, 0, `${w}px: ${c.name}'s tools are not right under its description`);
-      assert.deepEqual(c.icon, [icon, icon], `${w}px: ${c.name}'s drawing is not a ${icon}px square`);
-      assert.ok(c.centred && c.inside, `${w}px: ${c.name}'s parts are off centre or past the card's edge`);
+      assert.ok(c.order, `${w}px: ${c.name} is not glyph, eyebrow, title, description, tools from the top`);
+      assert.deepEqual(c.icon, [56, 56], `${w}px: ${c.name}'s glyph is not 56px`);
+      assert.equal(c.left, 0, `${w}px: ${c.name}'s glyph is not on the text's left edge`);
+      assert.ok(c.inside, `${w}px: ${c.name}'s parts pass the card's edge`);
       assert.equal(c.cut, 0, `${w}px: ${c.name} has cut text`);
     }
-    // a filter keeps the height (skill-filter-segmented, skill-filter-fade-in)
-    await page.$eval('#skill .skills-filter-button[data-filter="ai"]', (b) => b.click());
-    await page.waitForTimeout(400);
-    const hs = await page.$$eval('#skill .rf-cards-scroller-item', (cs) => cs.filter((c) => c.style.display !== 'none').map((c) => c.offsetHeight));
-    assert.ok(hs.length >= 1 && hs.every((h) => h === r.proj), `${w}px: filtered cards are ${hs.join(', ')}px tall`);
     await page.close();
   }
 });
@@ -1590,7 +1565,8 @@ test('layout > phones: an experience card gives its title the full width, and th
       assert.ok(c.toStory >= 24, `${where} card ${i}: only ${c.toStory}px between the logo and the story`);
     }
     // beside the logo these titles took 2, 3 and 3 lines on an iPhone
-    if (where === 'iPhone') assert.deepEqual(cards.map((c) => c.titleLines), [1, 2, 2]);
+    // at Apple's 21px card-headline size every title fits one line on an iPhone (v2.93.0)
+    if (where === 'iPhone') assert.deepEqual(cards.map((c) => c.titleLines), [1, 1, 1]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${where}: the page scrolls sideways`);
     await page.close();
   }

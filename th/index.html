@@ -1821,6 +1821,19 @@
       .locale-bar-select { flex: 1; }
       .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
     }
+  
+    /* v2.93.0: Apple's type for the hero, here too so nothing moves when style.css lands */
+    #hero .hero-headline, #hero .hero-headline-line { font-weight: 600; }
+    #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.007em; }
+    @media (max-width: 1068px) {
+      #main-content #hero .hero-headline-line { letter-spacing: -0.009em; }
+      #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.009em; }
+    }
+    @media (max-width: 734px) {
+      #main-content #hero .hero-headline-line { letter-spacing: -0.003em; }
+      #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.011em; }
+    }
+    html:lang(th) #main-content #hero * { letter-spacing: 0 !important; }
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
