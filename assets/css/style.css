@@ -3651,3 +3651,18 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
 #main-content #experience .tile[data-exp] .experience-role > .detail-copy,
 #main-content #experience .experience-clients-line { max-width: none; }
+
+/* Apple's locale switcher (apple.com/ac/localeswitcher): a strip above the
+   page, decided before the first paint so nothing shifts, offering the
+   other language to a reader whose browser prefers it; closing it hides it
+   for 30 days */
+.locale-bar { position: relative; z-index: 2; background: #FAFAFC; box-shadow: inset 0 -1px rgba(0, 0, 0, .04); }
+.locale-bar-content { position: relative; display: flex; align-items: center; gap: 16px; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 12px 66px 12px 22px; }
+.locale-bar-copy { flex: 1; margin: 0; font-size: 12px; line-height: 1.33337; letter-spacing: -.01em; color: var(--color-text); }
+.locale-bar-button { min-height: 44px; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
+.locale-bar-close { position: absolute; top: 50%; right: 12px; width: 44px; height: 44px; margin-top: -22px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--color-text-secondary); }
+@media (max-width: 833px) {
+  .locale-bar-content { flex-wrap: wrap; padding: 16px 60px 16px 16px; }
+  .locale-bar-copy { flex-basis: 100%; }
+  .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
+}

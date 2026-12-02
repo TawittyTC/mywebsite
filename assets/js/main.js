@@ -9,6 +9,7 @@
  * are kept behind `window.__still`, which no visitor sets: the tests set it
  * to measure a page that stands still.
  */
+function siteText(english, thai) { return document.documentElement.lang === 'th' ? thai : english; }
 (function () {
   "use strict";
 
@@ -372,7 +373,7 @@ var overlayHistory = (function () {
   lightbox.className = "cert-lightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "Certificate preview");
+  lightbox.setAttribute("aria-label", siteText("Certificate preview", "ดูใบรับรอง"));
   const lbImg = document.createElement("img");
   // the frame lets a wide screenshot be panned on a narrow phone
   const frame = document.createElement("div");
@@ -382,7 +383,7 @@ var overlayHistory = (function () {
   caption.className = "cert-lightbox-caption";
   const closeBtn = document.createElement("button");
   closeBtn.className = "cert-lightbox-close";
-  closeBtn.setAttribute("aria-label", "Close");
+  closeBtn.setAttribute("aria-label", siteText("Close", "ปิด"));
   closeBtn.innerHTML = "&#x2715;";
   lightbox.appendChild(frame);
   lightbox.appendChild(caption);
@@ -487,12 +488,12 @@ var overlayHistory = (function () {
     lightbox.classList.toggle("lb-pan", pan);
     if (pan) {
       frame.tabIndex = 0;
-      frame.setAttribute("aria-label", "Screenshot, scroll sideways");
+      frame.setAttribute("aria-label", siteText("Screenshot, scroll sideways", "ภาพหน้าจอ เลื่อนด้านข้างเพื่อดูต่อ"));
     } else {
       frame.removeAttribute("tabindex");
       frame.removeAttribute("aria-label");
     }
-    if (pan) caption.innerHTML = nwHtml((title ? title + " · " : "") + "Swipe to see the whole screen");
+    if (pan) caption.innerHTML = nwHtml((title ? title + " · " : "") + siteText("Swipe to see the whole screen", "ปัดเพื่อดูหน้าจอทั้งหมด"));
     if (pan) caption.hidden = false;
     // A tile that shows a small copy names the full picture's size: the
     // viewer opens on that copy, already at the final size, and the full
@@ -522,7 +523,7 @@ var overlayHistory = (function () {
       lbImg.src = src;
     }
     // one viewer serves certificates and project screenshots alike
-    lightbox.setAttribute("aria-label", label || "Certificate preview");
+    lightbox.setAttribute("aria-label", label || siteText("Certificate preview", "ดูใบรับรอง"));
     lightbox.classList.add("open");
     lightbox.style.display = "flex";
     document.body.style.overflow = "hidden";
@@ -591,12 +592,12 @@ var overlayHistory = (function () {
   lightbox.className = 'experience-sheet';
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
-  lightbox.setAttribute('aria-label', 'Experience details');
+  lightbox.setAttribute('aria-label', siteText('Experience details', 'รายละเอียดประสบการณ์'));
   const inner = document.createElement('div');
   inner.className = 'experience-sheet-content';
   const closeBtn = document.createElement('button');
   closeBtn.className = 'experience-sheet-close';
-  closeBtn.setAttribute('aria-label', 'Close');
+  closeBtn.setAttribute('aria-label', siteText('Close', 'ปิด'));
   closeBtn.innerHTML = '&#x2715;';
   // a sticky top bar: the close button, and once the big title has scrolled
   // out of the sheet a compact copy of it, so you always know where you are
@@ -790,7 +791,7 @@ var overlayHistory = (function () {
       lightbox.setAttribute('aria-labelledby', 'exp-lightbox-title');
       lightbox.removeAttribute('aria-label');
     } else {
-      lightbox.setAttribute('aria-label', 'Experience details');
+      lightbox.setAttribute('aria-label', siteText('Experience details', 'รายละเอียดประสบการณ์'));
       lightbox.removeAttribute('aria-labelledby');
     }
     // the compact title shows in the bar once the big one has left the sheet
@@ -901,7 +902,7 @@ var overlayHistory = (function () {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'more proj-back';
-    b.innerHTML = '<span class="icon-chevron" aria-hidden="true"></span>All Projects';
+    b.innerHTML = '<span class="icon-chevron" aria-hidden="true"></span>' + siteText('All Projects', 'ผลงานทั้งหมด');
     // screen readers hear which project they are in, not just the way back
     var nm = source && source.querySelector('.proj-name');
     if (nm) {
@@ -1183,7 +1184,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // a click anywhere on the tile, or Enter / Space on its button
       card.addEventListener("click", function () {
         // the viewer is named after the certificate it shows
-        window._certLightboxOpen(src, alt, card, title ? "Certificate: " + title : "Certificate preview");
+        window._certLightboxOpen(src, alt, card, title ? siteText("Certificate: ", "ใบรับรอง: ") + title : siteText("Certificate preview", "ดูใบรับรอง"));
       });
       wrapper.appendChild(imgElement);
       wrapper.appendChild(expandMark);
@@ -1523,7 +1524,7 @@ document.addEventListener('DOMContentLoaded', function () {
     status.className = 'visuallyhidden';
     status.setAttribute('role', 'status');
     group.parentNode.insertBefore(status, group.nextSibling);
-    var noun = root.id === 'skill' ? ['skill', 'skills'] : ['project', 'projects'];
+    var noun = root.id === 'skill' ? siteText(['skill', 'skills'], ['ทักษะ', 'ทักษะ']) : siteText(['project', 'projects'], ['ผลงาน', 'ผลงาน']);
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         btns.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
@@ -1543,7 +1544,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
         });
         var shown = Array.prototype.filter.call(items, function (it) { return it.style.display !== 'none'; }).length;
-        status.textContent = 'Showing ' + shown + ' ' + noun[shown === 1 ? 0 : 1] +
+        status.textContent = siteText('Showing ', 'แสดง ') + shown + ' ' + noun[shown === 1 ? 0 : 1] +
           (filter === 'all' ? '' : ': ' + btn.textContent.trim());
         if (scroller && scroller._cardScroller) scroller._cardScroller.reset();
       });
@@ -1626,9 +1627,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var months = now.getMonth() - start.getMonth();
   if (months < 0) { years--; months += 12; }
   var parts = [];
-  if (years > 0) parts.push(years + (years === 1 ? ' year' : ' years'));
-  if (months > 0) parts.push(months + (months === 1 ? ' month' : ' months'));
-  el.textContent = parts.join(' ') || '1 month';
+  if (years > 0) parts.push(years + siteText(years === 1 ? ' year' : ' years', ' ปี'));
+  if (months > 0) parts.push(months + siteText(months === 1 ? ' month' : ' months', ' เดือน'));
+  el.textContent = parts.join(' ') || siteText('1 month', '1 เดือน');
 })();
 
 
@@ -3229,8 +3230,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href');
-    if (/\.pdf$/i.test(href)) { show('Downloading the CV'); return; }
-    if (/\.vcf$/i.test(href)) { if (desk && desk.matches) show('Contact card downloaded'); return; }
+    if (/\.pdf$/i.test(href)) { show(siteText('Downloading the CV', 'กำลังดาวน์โหลด CV')); return; }
+    if (/\.vcf$/i.test(href)) { if (desk && desk.matches) show(siteText('Contact card downloaded', 'ดาวน์โหลดนามบัตรแล้ว')); return; }
     var m = /^(mailto|tel):([^?]+)/i.exec(href);
     if (!m || !desk || !desk.matches || !navigator.clipboard) return;
     var tel = m[1].toLowerCase() === 'tel';
@@ -3238,12 +3239,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var value = tel && /^\+?[\d\s-]{6,}$/.test(shown) ? shown : decodeURIComponent(m[2]);
     if (tel) e.preventDefault();
     navigator.clipboard.writeText(value).then(function () {
-      show((tel ? 'Phone number copied: ' : 'Email copied: ') + value);
+      show((tel ? siteText('Phone number copied: ', 'คัดลอกเบอร์โทรแล้ว: ') : siteText('Email copied: ', 'คัดลอกอีเมลแล้ว: ')) + value);
     }, function () {
       // the browser refused the copy: select the text so Command-C works
       var sel = window.getSelection && window.getSelection();
       if (sel) sel.selectAllChildren(a.querySelector('.contact-tile-copy') || a);
-      show(tel ? "Couldn't copy. The number is selected" : "Couldn't copy. The address is selected", true);
+      show(tel ? siteText("Couldn't copy. The number is selected", 'คัดลอกไม่ได้ เลือกเบอร์ไว้ให้แล้ว') : siteText("Couldn't copy. The address is selected", 'คัดลอกไม่ได้ เลือกอีเมลไว้ให้แล้ว'), true);
     });
   });
 })();
@@ -3307,7 +3308,7 @@ document.addEventListener('click', function (e) {
     // restart the active dot's fill
     g.classList.remove('is-playing'); void g.offsetWidth;
     g.classList.toggle('is-playing', playing && onScreen);
-    play.setAttribute('aria-label', playing ? 'Pause highlights' : 'Play highlights');
+    play.setAttribute('aria-label', playing ? siteText('Pause highlights', 'หยุดเล่นไฮไลต์') : siteText('Play highlights', 'เล่นไฮไลต์'));
   }
   function arm() {
     clearTimeout(timer);

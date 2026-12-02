@@ -92,7 +92,9 @@ test('asset size budgets hold', () => {
   // Back to top stepping aside, finite hint loops, dark constellation inks)
   // 63KB with the hero's opening (wave, transit line, gears of three sizes)
   // 63KB after v2.83's longer class names
-  budget('assets/js/main.min.js', 63);
+  // 65KB after v2.89.0: the Thai home page reads its button, toast and
+  // filter wording from main.js in Thai (3 bytes a character)
+  budget('assets/js/main.min.js', 65);
   // 66KB minified (~13KB gzipped) after the v2.47 usability fixes and the
   // v2.48 surface system; 68KB after v2.71 (larger text, focus on whole
   // cards), with no unused class left to sweep. Sweep dead rules before

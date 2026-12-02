@@ -21,7 +21,8 @@ const pages = htmlPages().map((file) => ({
   html: readFileSync(file, 'utf8'),
   url: SITE + relative(ROOT, dirname(file)).split('\\').join('/').replace(/(.)$/, '$1/'),
 }));
-const subPages = pages.filter((page) => page.name !== 'index.html');
+const HOME_PAGES = new Set(['index.html', 'th/index.html']);
+const subPages = pages.filter((page) => !HOME_PAGES.has(page.name));
 
 function localFileFor(target, fromFile) {
   const path = target.split('#')[0].split('?')[0];
@@ -37,11 +38,27 @@ function localReferences(html) {
     !/^(?:[a-z]+:|#|\/\/)/i.test(target) || target.startsWith(SITE));
 }
 
-test('every page except the English home stays under the page weight budget', () => {
+test('every page except the two home pages stays under the page weight budget', () => {
   for (const page of subPages) {
     const kb = statSync(page.file).size / 1024;
     assert.ok(kb <= PAGE_BUDGET_KB, `${page.name} is ${kb.toFixed(0)}KB (budget ${PAGE_BUDGET_KB}KB)`);
   }
+});
+
+function bodyOutline(html) {
+  const body = html.slice(html.indexOf('<body'));
+  return [...body.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi)].map(([, tag, attributes]) => {
+    const value = (name) => (attributes.match(new RegExp(`\\b${name}="([^"]*)"`)) || [])[1] || '';
+    return `${tag} #${value('id')} .${value('class')}`;
+  });
+}
+
+test('the Thai home page is the English home page in Thai, element for element', () => {
+  const english = bodyOutline(pages.find((page) => page.name === 'index.html').html);
+  const thai = bodyOutline(pages.find((page) => page.name === 'th/index.html').html);
+  const firstDifference = english.findIndex((element, index) => element !== thai[index]);
+  assert.equal(firstDifference === -1 && english.length === thai.length, true,
+    `first difference at element ${firstDifference}: English "${english[firstDifference]}", Thai "${thai[firstDifference]}" (${english.length} vs ${thai.length} elements)`);
 });
 
 test('every page has a title, a description and a canonical URL that is its own address', () => {
