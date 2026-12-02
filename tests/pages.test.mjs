@@ -34,7 +34,8 @@ function localFileFor(target, fromFile) {
 function localReferences(html) {
   const attributes = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   const cssUrls = [...html.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map((match) => match[1]);
-  return [...attributes, ...cssUrls].filter((target) =>
+  const dataFiles = [...html.matchAll(/\bdata-[a-z-]+="([^"\s|,]+\.(?:avif|webp|png|jpe?g|svg|pdf|vcf))"/g)].map((match) => match[1]);
+  return [...attributes, ...cssUrls, ...dataFiles].filter((target) =>
     !/^(?:[a-z]+:|#|\/\/)/i.test(target) || target.startsWith(SITE));
 }
 

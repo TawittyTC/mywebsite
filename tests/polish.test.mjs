@@ -260,7 +260,7 @@ test('the certificate grid draws small copies; the viewer opens at full size and
   });
   assert.equal(tiles.length, 32);
   tiles.forEach((t, i) => {
-    assert.equal(t.src, `assets/img/certificate/thumb/img-${file(i + 1)}.avif`, 'the grid must draw the small copy');
+    assert.ok(t.src.endsWith(`/assets/img/certificate/thumb/img-${file(i + 1)}.avif`), `the grid must draw the small copy (${t.src})`);
     assert.ok(t.w > 0 && t.w <= 840 && t.h <= 630, `small copy ${i + 1} is ${t.w}x${t.h}; it must fit 840x630`);
     assert.ok(t.fw > 0 && t.fh > 0, `certificate ${i + 1} does not name its original's size`);
     assert.ok(Math.abs(t.w / t.h - t.fw / t.fh) < 0.01, `small copy ${i + 1} has a different shape from its original`);
@@ -291,7 +291,7 @@ test('the certificate grid draws small copies; the viewer opens at full size and
       `certificate ${idx + 1} opened at ${opened.w}x${opened.h}, expected ${(t.fw * fit).toFixed(0)}x${(t.fh * fit).toFixed(0)}`);
     await page.waitForFunction((n) => {
       const im = document.querySelector('.cert-lightbox img');
-      return im.getAttribute('src') === `assets/img/certificate/img-${n}.avif` && im.complete && im.naturalWidth > 0;
+      return im.getAttribute('src').endsWith(`/assets/img/certificate/img-${n}.avif`) && im.complete && im.naturalWidth > 0;
     }, idx + 1);
     const settled = await read();
     assert.equal(settled.natural, t.fw, `the viewer should end on the original (${t.fw}px wide), got ${settled.natural}px`);
