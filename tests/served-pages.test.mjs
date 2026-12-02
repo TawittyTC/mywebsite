@@ -8,6 +8,7 @@ import { ROOT } from './helpers.mjs';
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const FACEBOOK_APP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22A3354 [FBAN/FBIOS;FBAV/480.0.0.0;FBBV/1;FBDV/iPhone15,2;FBMD/iPhone;FBSN/iOS;FBSV/18.0;FBSS/3;FBCR/;FBID/phone;FBLC/th_TH;FBOP/5]';
+const LINKEDIN_APP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [LinkedInApp]/9.30.1';
 const SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 
 let server, base, browser;
@@ -45,8 +46,8 @@ async function contactLinks(userAgent, path) {
 }
 
 for (const path of ['/', '/th/']) {
-  test(`inside the Facebook app ${path} shows email, phone and contact card as plain text, since the app answers those links with "Page not found"`, async () => {
-    const r = await contactLinks(FACEBOOK_APP, path);
+  for (const [app, userAgent] of [['Facebook', FACEBOOK_APP], ['LinkedIn', LINKEDIN_APP]]) test(`inside the ${app} app ${path} shows email, phone and contact card as plain text, since in-app browsers answer those links with "Page not found"`, async () => {
+    const r = await contactLinks(userAgent, path);
     assert.equal(r.tappable, 0, 'an email or phone link can still be tapped');
     assert.equal(r.contactCardShown, 0, 'Add to Contacts is still shown');
     assert.ok(r.addressStillReadable, 'the email address disappeared from the contact section');

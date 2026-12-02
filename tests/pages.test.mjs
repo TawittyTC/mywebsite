@@ -62,6 +62,18 @@ test('the Thai home page is the English home page in Thai, element for element',
     `first difference at element ${firstDifference}: English "${english[firstDifference]}", Thai "${thai[firstDifference]}" (${english.length} vs ${thai.length} elements)`);
 });
 
+function bodyNumbers(html) {
+  const text = html.slice(html.indexOf('<body')).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+  return (text.match(/\d[\d,.]*\d/g) || []).sort();
+}
+
+test('the Thai home page carries every figure of the English home page (years, counts, prices), so a change on one is made on both', () => {
+  const english = bodyNumbers(pages.find((page) => page.name === 'index.html').html);
+  const thai = bodyNumbers(pages.find((page) => page.name === 'th/index.html').html);
+  const onlyIn = (a, b) => { const rest = [...b]; return a.filter((n) => { const i = rest.indexOf(n); if (i === -1) return true; rest.splice(i, 1); return false; }); };
+  assert.deepEqual({ onlyEnglish: onlyIn(english, thai), onlyThai: onlyIn(thai, english) }, { onlyEnglish: [], onlyThai: [] });
+});
+
 test('every page has a title, a description and a canonical URL that is its own address', () => {
   for (const page of pages) {
     assert.match(page.html, /<title>[^<]{10,}<\/title>/, `${page.name}: title`);

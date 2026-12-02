@@ -1199,8 +1199,7 @@ test('layout > hit regions: on a Mac the footer icons and contact lines answer a
           [...document.querySelectorAll('#footer .col-12 > div')].find((d) => d.textContent.trim() === 'Contact').getBoundingClientRect().left),
       };
     });
-    assert.deepEqual(r.icons, [[44, 44], [44, 44], [44, 44], [44, 44]], `${where}: the footer icons' hit areas`);
-    assert.deepEqual(r.pitch, [44, 44, 44], `${where}: the icons overlap or leave gaps`);
+    assert.deepEqual(r.icons, [[44, 44]], `${where}: the footer icon's hit area (LinkedIn only)`);
     assert.deepEqual(r.lines, [44, 44], `${where}: the contact lines' height`);
     assert.equal(r.glyph, 2, `${where}: the first icon moved off the text's edge`);
     await page.close();

@@ -3358,7 +3358,7 @@ document.addEventListener('click', function (e) {
 })();
 
 (function () {
-  if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok/i.test(navigator.userAgent)) return;
+  if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok|LinkedInApp|Twitter/i.test(navigator.userAgent)) return;
   function plain(root) {
     root.querySelectorAll('a[href$=".vcf"]').forEach(function (a) { a.hidden = true; });
     root.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function (a) {

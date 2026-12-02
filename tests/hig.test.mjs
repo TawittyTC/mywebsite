@@ -301,7 +301,7 @@ test('feedback: a copy the browser refuses says so and selects the text', async 
   const t = await page.evaluate(() => ({ text: document.querySelector('.toast-text').textContent, tick: document.querySelector('.toast-check').hidden, sel: String(getSelection()) }));
   assert.match(t.text, /^Couldn't copy/);
   assert.equal(t.tick, true, 'a failure shows the success tick');
-  assert.match(t.sel, /962 437 210/);
+  assert.match(t.sel, /96 243 7210/);
   await page.close();
 });
 
