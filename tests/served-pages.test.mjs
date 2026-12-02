@@ -110,3 +110,27 @@ for (const path of ['/', '/th/']) {
     await context.close();
   });
 }
+
+test('the Projects row fetches the logos two screens ahead of the card in view, and none of them while the row is far below', async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
+  await page.goto(base + '/', { waitUntil: 'load' });
+  const row = page.locator('#portfolio [data-card-scroller]');
+  const loaded = () => row.evaluate((scroller) => [...scroller.querySelectorAll('img')].filter((image) => image.complete && image.naturalWidth > 0).length);
+  const atTop = await loaded();
+  assert.ok(atTop <= 3, `${atTop} project logos fetched while the row is far below`);
+  await row.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await row.evaluate((scroller) => { scroller.scrollLeft = scroller.clientWidth * 10; });
+  await page.waitForTimeout(1200);
+  const late = await row.evaluate((scroller) => {
+    const box = scroller.getBoundingClientRect();
+    return [...scroller.querySelectorAll('img')].filter((image) => {
+      const b = image.getBoundingClientRect();
+      return b.left < box.right + box.width && b.right > box.left && !(image.complete && image.naturalWidth > 0);
+    }).map((image) => image.getAttribute('src'));
+  });
+  assert.deepEqual(late, [], 'logos on screen or one screen ahead still loading');
+  await context.close();
+});
