@@ -1824,10 +1824,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.90.1" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.91.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.90.1" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.91.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2113,7 +2113,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.90.1" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.91.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -3866,6 +3866,22 @@
       </div>
     </section>
 
+    <section class="section blog-popular" id="popular" hidden>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header-headline">บทความที่คนอ่านมากที่สุด</h2>
+        </div>
+        <div class="highlights-gallery" aria-roledescription="carousel" aria-label="บทความที่คนอ่านมากที่สุด">
+          <ul class="highlights-gallery-items" id="popular-items">
+          </ul>
+          <div class="gallery-controls">
+            <div class="dotnav"></div>
+            <button type="button" class="play-pause-button" aria-label="หยุดเล่นไฮไลต์"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="icon-play" d="M5 3l8 5-8 5z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="section section-contact section-closing">
       <div class="container">
         <div class="closing-content">
@@ -3972,8 +3988,8 @@
   </button>
 
   <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.90.1"></script>
-  <script defer src="../assets/js/gallery.min.js?v=2.90.1"></script>
+  <script defer src="../assets/js/main.min.js?v=2.91.0"></script>
+  <script defer src="../assets/js/gallery.min.js?v=2.91.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 

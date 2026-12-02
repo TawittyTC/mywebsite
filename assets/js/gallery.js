@@ -4,9 +4,8 @@
  * fills as the time runs. A swipe, a dot or the pause button takes over;
  * "Read more" opens the same story as the card in the row below.
  */
-(function () {
-  var g = document.querySelector('.highlights-gallery');
-  if (!g || !g.querySelector('.gallery-item')) return;
+document.querySelectorAll('.highlights-gallery').forEach(function (g) {
+  if (!g.querySelector('.gallery-item')) return;
   var thai = document.documentElement.lang === 'th';
   var nav = g.querySelector('.dotnav');
   if (!nav.children.length) {
@@ -75,4 +74,4 @@
   }
   if (window.__still === true || !('IntersectionObserver' in window)) g.classList.add('is-inview');
   paint();
-})();
+});
