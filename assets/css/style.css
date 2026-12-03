@@ -3810,5 +3810,5 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 
 /* very narrow phones (under 348px): section headlines ease below 40px so a short blue line never breaks (v2.94.0) */
 @media (max-width: 734px) {
-  #main-content .section-header h2 { font-size: min(calc(40rem / 17), 11.5vw); }
+  #main-content #certificates .section-header h2 { font-size: min(calc(40rem / 17), 11.5vw); }
 }
