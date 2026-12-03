@@ -3812,3 +3812,7 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 @media (max-width: 734px) {
   #main-content #certificates .section-header h2 { font-size: min(calc(40rem / 17), 11.5vw); }
 }
+
+/* v2.96.0: the highlights keep the client's logo; the device picture waits inside the story "Read more" opens */
+.experience-client-figure { margin: 4px 0 20px; }
+.experience-client-figure img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
