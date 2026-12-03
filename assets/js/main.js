@@ -1034,8 +1034,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var inner = document.querySelector(".experience-sheet-content");
   if (!btn || !inner || !window._expLightboxNest) return;
   var cards = Array.prototype.slice.call(document.querySelectorAll("#scroller > .rf-cards-scroller-item"));
-  var count = btn.querySelector(".js-project-count");
-  if (count) count.textContent = cards.length;
+  document.querySelectorAll(".js-project-count").forEach(function (count) { count.textContent = cards.length; });
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML.replace(/"/g, "&quot;"); };
   var at = 0, from = null;
   function list() {
@@ -1527,6 +1526,14 @@ document.addEventListener('DOMContentLoaded', function () {
     status.className = 'visuallyhidden';
     status.setAttribute('role', 'status');
     group.parentNode.insertBefore(status, group.nextSibling);
+    btns.forEach(function (b) {
+      var count = b.querySelector('.skills-filter-count');
+      if (!count) return;
+      var filter = b.getAttribute('data-filter');
+      count.textContent = filter === 'all' ? items.length : Array.prototype.filter.call(items, function (item) {
+        return (item.getAttribute('data-tech') || '').split(/\s+/).indexOf(filter) !== -1;
+      }).length;
+    });
     var noun = root.id === 'skill' ? siteText(['skill', 'skills'], ['ทักษะ', 'ทักษะ']) : siteText(['project', 'projects'], ['ผลงาน', 'ผลงาน']);
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1548,7 +1555,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         var shown = Array.prototype.filter.call(items, function (it) { return it.style.display !== 'none'; }).length;
         status.textContent = siteText('Showing ', 'แสดง ') + shown + ' ' + noun[shown === 1 ? 0 : 1] +
-          (filter === 'all' ? '' : ': ' + btn.textContent.trim());
+          (filter === 'all' ? '' : ': ' + btn.firstChild.textContent.trim());
         if (scroller && scroller._cardScroller) scroller._cardScroller.reset();
       });
     });

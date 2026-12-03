@@ -2448,8 +2448,8 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 /* The four skill filters are one segmented control: equal segments in a
    grey track, the chosen one a white thumb. The wrapper centres the
    track, as the separate pills were centred. */
-#skill .skills-filter-wrapper { text-align: center; }
-#skill .skills-filter {
+#skill .skills-filter-wrapper, #portfolio .skills-filter-wrapper { text-align: center; }
+#skill .skills-filter, #portfolio .skills-filter {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -2459,14 +2459,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: #E8E8ED;
   vertical-align: top;
 }
-#skill .skills-filter-button {
+#skill .skills-filter-button, #portfolio .skills-filter-button {
   min-height: 44px;
   min-width: 96px;
   justify-content: center;
   background: transparent;
 }
-#skill .skills-filter-button.active,
-#skill .skills-filter-button[aria-pressed="true"] {
+#skill .skills-filter-button.active, #portfolio .skills-filter-button.active,
+#skill .skills-filter-button[aria-pressed="true"], #portfolio .skills-filter-button[aria-pressed="true"] {
   background: #fff;
   color: #1D1D1F;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
@@ -2474,12 +2474,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (hover: hover) {
   /* a pointed-at segment that is not the chosen one tints light grey: it
      never grows into its neighbours and never looks chosen */
-  #skill .skills-filter-button:hover { transform: none; }
-  #skill .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
+  #skill .skills-filter-button:hover, #portfolio .skills-filter-button:hover { transform: none; }
+  #skill .skills-filter-button:not(.active):hover, #portfolio .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
 }
 @media (max-width: 734px) {
-  #skill .skills-filter { grid-auto-columns: auto; }
-  #skill .skills-filter-button { min-width: 0; }
+  #skill .skills-filter, #portfolio .skills-filter { grid-auto-columns: auto; }
+  #skill .skills-filter-button, #portfolio .skills-filter-button { min-width: 0; }
 }
 @media (max-width: 374px) {
   #skill .skills-filter-button { min-width: 44px; padding-left: 10px; padding-right: 10px; }
@@ -3816,3 +3816,11 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* v2.96.0: the highlights keep the client's logo; the device picture waits inside the story "Read more" opens */
 .experience-client-figure { margin: 4px 0 20px; }
 .experience-client-figure img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+
+#portfolio .skills-filter-wrapper { margin-top: 56px; }
+#portfolio .skills-filter-button { white-space: nowrap; }
+#portfolio .skills-filter-count { margin-left: 4px; color: var(--color-text-secondary); font-weight: 400; }
+@media (max-width: 734px) {
+  #portfolio .skills-filter-wrapper { margin-top: 40px; text-align: left; }
+  #portfolio .skills-filter { width: max-content; }
+}

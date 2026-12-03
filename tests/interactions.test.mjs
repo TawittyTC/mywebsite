@@ -29,19 +29,30 @@ test('experience modal: opens from a card, filters by client, closes with Escape
   await page.close();
 });
 
-test('client work leads Projects, and every card shows without a filter row', async () => {
+test('client work leads Projects; every card shows until a kind is chosen, and each kind says how many it holds', async () => {
   const { page } = await ctx.openPage();
   const state = await page.evaluate(() => {
     const items = [...document.querySelectorAll('#portfolio .rf-cards-scroller-item')];
+    const chips = [...document.querySelectorAll('#portfolio .skills-filter-button')].map((b) => ({
+      filter: b.dataset.filter,
+      said: Number(b.querySelector('.skills-filter-count').textContent),
+      real: b.dataset.filter === 'all' ? items.length
+        : items.filter((i) => (i.dataset.tech || '').split(/\s+/).includes(b.dataset.filter)).length,
+    }));
     return {
-      filters: document.querySelectorAll('#portfolio .skills-filter-button').length,
+      chips,
+      untagged: items.filter((i) => !i.dataset.tech).length,
       hidden: items.filter((i) => getComputedStyle(i).display === 'none').length,
       firstIsWork: items[0].classList.contains('project-card'),
+      headerCount: document.querySelector('#portfolio .section-header-copy .js-project-count').textContent,
       total: items.length,
     };
   });
-  assert.equal(state.filters, 0, 'a filter row for a handful of projects only hides work');
-  assert.equal(state.hidden, 0, 'a project card is hidden');
+  assert.ok(state.chips.length > 1, 'the projects can be shown by kind');
+  for (const chip of state.chips) assert.equal(chip.said, chip.real, `${chip.filter} says ${chip.said}, holds ${chip.real}`);
+  assert.equal(state.untagged, 0, 'every project belongs to a kind');
+  assert.equal(state.hidden, 0, 'a project card is hidden before a kind is chosen');
+  assert.equal(state.headerCount, String(state.total), 'the heading counts every project');
   assert.ok(state.firstIsWork, 'real client work should come before the student projects');
   await page.close();
 });
