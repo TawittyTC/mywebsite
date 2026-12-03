@@ -13,4 +13,4 @@ npx --yes terser assets/js/gallery.js --compress --mangle --comments false -o as
 echo "built: assets/css/style.min.css ($(wc -c < assets/css/style.min.css) bytes), assets/js/main.min.js ($(wc -c < assets/js/main.min.js) bytes)"
 
 # Search engines read lastmod to decide when to recrawl; stamp it with every build.
-sed -i "s|<lastmod>[0-9-]*</lastmod>|<lastmod>$(date -u +%Y-%m-%d)</lastmod>|" sitemap.xml
+sed -i.bak "s|<lastmod>[0-9-]*</lastmod>|<lastmod>$(date -u +%Y-%m-%d)</lastmod>|" sitemap.xml && rm -f sitemap.xml.bak
