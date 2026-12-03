@@ -593,7 +593,7 @@ test('writing > titles: the section is "Projects", like Resume, Experience, Skil
   const { page } = await open(MAC);
   // Apple's headline (v2.82.0): the name, then its line in blue
   assert.equal(await page.$eval('#portfolio-title h2', (el) => el.firstChild.textContent.trim()), 'Projects.');
-  assert.equal(await page.$eval('#portfolio-title h2 .section-header-headline-highlight', (el) => el.textContent.trim()), 'Every project, highlights first.');
+  assert.equal(await page.$eval('#portfolio-title h2 .section-header-headline-highlight', (el) => el.textContent.trim()), 'Real systems. Real businesses.');   // owner's copy, v2.94.0
   assert.equal(await page.$eval('#portfolio', (el) => el.getAttribute('aria-labelledby')), 'portfolio-title');
   await page.close();
 });
@@ -616,7 +616,7 @@ test('writing > voice: the Contact headline speaks as the owner, "Build what\'s 
   }
 });
 
-test('writing > plain words: the Certificates headline reads "Certificates I\'ve earned.", its blue line whole on every screen (certificates-subtitle-plain)', async () => {
+test('writing > plain words: the Certificates headline reads "Certificates. 32 and counting.", its blue line whole on every screen (certificates-subtitle-plain, owner v2.94.0)', async () => {
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
     const r = await page.$eval('#certificates .section-header h2', (h) => {
@@ -625,7 +625,7 @@ test('writing > plain words: the Certificates headline reads "Certificates I\'ve
       range.selectNodeContents(line);
       return { t: h.textContent.replace(/\s+/g, ' ').trim(), lines: new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size };
     });
-    assert.deepEqual(r, { t: "Certificates I've earned.", lines: 1 }, where);
+    assert.deepEqual(r, { t: 'Certificates. 32 and counting.', lines: 1 }, where);
     await page.close();
   }
 });
@@ -1447,11 +1447,12 @@ test('writing > abbreviations are spelled out in the text or carry their full na
     assert.match(r.bio, /LLM \(large language model\) integration, voice AI \(speech recognition, text-to-speech, speech-to-speech\)/, `${where}: the bio`);
     assert.doesNotMatch(r.bio, /ASR|TTS/);
     assert.equal(r.tts, 1, `${where}: "text-to-speech" breaks at a hyphen`);
-    assert.match(r.card, /CRM \(customer relationship management\) systems/);
+    // CRM carries its full name in an abbr title since the owner's shorter line (v2.94.0)
+    assert.match(r.card, /Custom CRM for 33 enterprise clients across Thailand\./);
     assert.match(r.card, /IVR \(interactive voice response\)/);
     assert.doesNotMatch(r.card, /TTS\/ASR\/LLM/);
-    // 69, plus the 8 the project highlights repeat from their cards (v2.82.0)
-    assert.equal(r.page, 77, `${where}: abbreviations marked on the page`);
+    // 69, plus the 8 the project highlights repeat from their cards (v2.82.0), plus the CRM of the shorter Protollcall line (v2.94.0)
+    assert.equal(r.page, 78, `${where}: abbreviations marked on the page`);
     assert.equal(r.sheets, 88, 'abbreviations marked in the sheets');
     assert.equal(r.untitled, 0);
     assert.deepEqual(r.names, ['ASR=automatic speech recognition', 'CRM=customer relationship management', 'IVR=interactive voice response', 'LLM=large language model', 'TTS=text-to-speech']);

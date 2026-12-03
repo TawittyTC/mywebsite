@@ -31,7 +31,8 @@ test('the highlights keep playing when a finger scrolls the page across them; a 
   await page.$eval('.highlights-gallery', (e) => e.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(800);
   const cdp = await context.newCDPSession(page);
-  const mid = () => page.$eval('.highlights-gallery-items', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  // the middle of the part of the gallery that is on screen (a taller slide can push its own middle off the top)
+  const mid = () => page.$eval('.highlights-gallery-items', (e) => { const r = e.getBoundingClientRect(); const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight); return { x: r.left + r.width / 2, y: (top + bottom) / 2 }; });
 
   // the page scrolls up 240px with the finger starting on the gallery
   await touchDrag(page, cdp, await mid(), 0, -240);
