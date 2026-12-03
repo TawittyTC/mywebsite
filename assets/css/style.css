@@ -3651,7 +3651,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .copy-em { color: var(--color-text); }
 /* ===== Apple product-page type and interaction (v2.93.0), after iPhone Air, iPhone 18 Pro and AirPods Pro 3 ===== */
 
-/* Type: Inter 4 with optical sizes (the 'Inter' face now loads inter-opsz-latin.woff2), as SF Pro switches between Text and Display by size */
+/* Type: Inter 4 with optical sizes (the 'Inter' face now loads inter-latin-v295.woff2), as SF Pro switches between Text and Display by size */
 body, #main-content { font-optical-sizing: auto; }
 
 /* Apple's headlines are 600, never 700 */
