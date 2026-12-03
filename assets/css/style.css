@@ -3812,3 +3812,7 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 @media (max-width: 734px) {
   #main-content #certificates .section-header h2 { font-size: min(calc(40rem / 17), 11.5vw); }
 }
+
+/* v2.96.0: the client's logo sits above the eyebrow in each highlight, sized by eye so wide and square marks weigh the same */
+#main-content .caption-logo { display: block; width: auto; height: var(--logo-h, 36px); max-width: 180px; object-fit: contain; margin-bottom: 20px; }
+@media (max-width: 734px) { #main-content .caption-logo { height: calc(var(--logo-h, 36px) * 0.85); margin-bottom: 16px; } }
