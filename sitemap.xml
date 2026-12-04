@@ -33,6 +33,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/business-website-vs-social-page-only/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/business-website-vs-social-page-only/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/business-website-vs-social-page-only/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/business-website-vs-social-page-only/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/business-website-vs-social-page-only/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/business-website-vs-social-page-only/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/ai-voice-bot-vs-traditional-ivr/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
