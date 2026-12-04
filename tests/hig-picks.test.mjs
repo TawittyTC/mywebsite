@@ -298,7 +298,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 
 test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
-    eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
+    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
     stat: '.experience-stat-label', tagline: 'footer .col-md-4 .fw-light',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
@@ -312,6 +312,8 @@ test('color > contrast: grey text at every size is #6E6E73 as on apple.com and r
       }
       return [k, { color: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize), bg }];
     })), small);
+    // the hero network's labels keep their earlier, darker grey (owner v2.99.0)
+    assert.equal(await page.$eval('.hero-net-label', (l) => getComputedStyle(l).color), 'rgb(81, 81, 84)', `${where}: hero labels`);
     for (const [k, v] of Object.entries(c)) {
       assert.ok(v.size <= 14.5, `${where}: ${k} is ${v.size}px, not small text`);
       assert.equal(v.color, GREY_SMALL, `${where}: ${k} is ${v.color}`);
@@ -496,12 +498,13 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const meta = await sizes(page, '#resume p.detail-copy');
     const metaTexts = new Set(meta.map((x) => x.t));
     // the experience card stories read like the Skills card copy, 14/20 on phones (owner v2.98.0)
-    const storyTexts = new Set((await sizes(page, '#experience .exp-desc')).map((x) => x.t));
+    const storyTexts = new Set((await sizes(page, '#experience .exp-desc, #resume .profile-copy')).map((x) => x.t));
     for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : storyTexts.has(x.t) ? [14, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
-    for (const x of await sizes(page, '#services .faq details > p')) assert.equal(x.size, 15, `${where}: an FAQ answer is ${x.size}px`);
+    // the FAQ answers and service cards read like the Skills copy too, 14/20 on phones (owner v2.99.0)
+    for (const x of await sizes(page, '#services .faq details > p, #services .service-card > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
     assert.deepEqual(await page.$$eval('#experience .tile[data-exp] .experience-role > p.detail-copy',
       (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['3', '3']);
