@@ -3839,3 +3839,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #main-content #services .faq details > p,
   #main-content #resume .tile-profile p.fw-light.profile-copy { font-size: calc(14rem / 17 / var(--tier, 1)); line-height: 1.42859; letter-spacing: -0.016em; }
 }
+
+/* v2.99.0: the hero network's labels keep their earlier, darker grey (owner) */
+#hero .hero-net-label { color: #515154; }

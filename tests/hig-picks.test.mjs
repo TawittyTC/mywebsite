@@ -298,7 +298,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 
 test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
-    eyebrow: '#hero .hero-eyebrow', label: '.hero-net-label', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
+    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
     stat: '.experience-stat-label', tagline: 'footer .col-md-4 .fw-light',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
@@ -312,6 +312,8 @@ test('color > contrast: grey text at every size is #6E6E73 as on apple.com and r
       }
       return [k, { color: getComputedStyle(el).color, size: parseFloat(getComputedStyle(el).fontSize), bg }];
     })), small);
+    // the hero network's labels keep their earlier, darker grey (owner v2.99.0)
+    assert.equal(await page.$eval('.hero-net-label', (l) => getComputedStyle(l).color), 'rgb(81, 81, 84)', `${where}: hero labels`);
     for (const [k, v] of Object.entries(c)) {
       assert.ok(v.size <= 14.5, `${where}: ${k} is ${v.size}px, not small text`);
       assert.equal(v.color, GREY_SMALL, `${where}: ${k} is ${v.color}`);
