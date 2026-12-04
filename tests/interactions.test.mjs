@@ -29,7 +29,7 @@ test('experience modal: opens from a card, filters by client, closes with Escape
   await page.close();
 });
 
-test('client work leads Projects; every card shows until a kind is chosen, and the chips and heading carry no counts (owner v2.97.0)', async () => {
+test('client work leads Projects; every card shows until a kind is chosen, and the chips and heading carry no counts (owner v2.98.0)', async () => {
   const { page } = await ctx.openPage();
   const state = await page.evaluate(() => {
     const items = [...document.querySelectorAll('#portfolio .rf-cards-scroller-item')];
