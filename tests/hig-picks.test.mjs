@@ -343,7 +343,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
         const r = el.getBoundingClientRect();
         if (r.width < 2 || r.height < 2 || el.closest('.visuallyhidden')) continue;   // screen-reader text is not seen
         if (getComputedStyle(el).visibility !== 'visible' || getComputedStyle(el).color !== BLUE) continue;
-        out.add((el.closest('.typed') || el).className || el.tagName);
+        out.add((el.closest('.typed, .section-header-headline-highlight') || el).className || el.tagName);
       }
       return [...out].sort();
     }, BLUE);
