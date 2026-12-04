@@ -495,7 +495,9 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     // phones too; the Education and Achievement lines keep 15/20
     const meta = await sizes(page, '#resume p.detail-copy');
     const metaTexts = new Set(meta.map((x) => x.t));
-    for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // the experience card stories read like the Skills card copy, 14/20 on phones (owner v2.98.0)
+    const storyTexts = new Set((await sizes(page, '#experience .exp-desc')).map((x) => x.t));
+    for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : storyTexts.has(x.t) ? [14, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
