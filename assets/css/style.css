@@ -3824,3 +3824,8 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #portfolio .skills-filter-wrapper { margin-top: 40px; text-align: left; }
   #portfolio .skills-filter { width: max-content; }
 }
+
+/* v2.98.0: the Experience card stories read like the Skills card copy (owner): one grey, and 14/20 on phones */
+@media (max-width: 734px) {
+  #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(14rem / 17 / var(--tier, 1)); line-height: 1.42859; letter-spacing: -0.016em; }
+}
