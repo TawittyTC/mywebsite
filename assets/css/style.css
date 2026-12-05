@@ -3502,7 +3502,9 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .caption-link { margin-top: 24px; padding: 8px 0; border: 0; background: none; font-size: calc(17rem / 17); }
 #main-content .gallery-item-media { display: grid; place-items: center; }
 #main-content .gallery-item-media img { width: min(320px, 100%); height: auto; }
-#main-content .gallery-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+#main-content .gallery-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+#main-content .gallery-more { white-space: nowrap; }
+#main-content .gallery-more-icon { display: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 #main-content .dotnav { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 6px; border-radius: 22px; background: #E8E8ED; }
 #main-content .dotnav-item { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: width .4s cubic-bezier(.45, 0, .55, 1); }
 #main-content .dotnav-item span { position: absolute; left: 18px; right: 18px; top: 18px; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .42); overflow: hidden; }
@@ -3515,6 +3517,14 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .play-pause-button svg { width: 14px; height: 14px; fill: currentColor; }
 #main-content .highlights-gallery.is-playing .play-pause-button .icon-play,
 #main-content .highlights-gallery:not(.is-playing) .play-pause-button .icon-pause { display: none; }
+@media (max-width: 734px) {
+  #main-content .gallery-controls { margin-inline: -20px; }
+  #main-content .dotnav { padding: 0; }
+  #main-content .dotnav-item.is-on { width: 60px; }
+  #main-content .gallery-more { width: 44px; padding: 0; border-radius: 50%; }
+  #main-content .gallery-more-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #main-content .gallery-more-icon { display: block; }
+}
 @media (max-width: 1068px) {
   #main-content .gallery-item { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 48px 56px; }
   #main-content .gallery-item-media { order: -1; }

@@ -1,7 +1,7 @@
 /**
  * Project highlights (apple.com/environment's media-card gallery): one large
  * card at a time, moving on every 4s while it is on screen; the active dot
- * fills as the time runs. A swipe, a dot or the pause button takes over;
+ * fills as the time runs. A swipe, a dot or the pause button (where there is one) takes over;
  * "Read more" opens the same story as the card in the row below.
  */
 document.querySelectorAll('.highlights-gallery').forEach(function (g) {
@@ -30,7 +30,7 @@ document.querySelectorAll('.highlights-gallery').forEach(function (g) {
     // restart the active dot's fill
     g.classList.remove('is-playing'); void g.offsetWidth;
     g.classList.toggle('is-playing', playing && onScreen);
-    play.setAttribute('aria-label', playing ? (thai ? 'หยุดเล่นไฮไลต์' : 'Pause highlights') : (thai ? 'เล่นไฮไลต์' : 'Play highlights'));
+    if (play) play.setAttribute('aria-label', playing ? (thai ? 'หยุดเล่นไฮไลต์' : 'Pause highlights') : (thai ? 'เล่นไฮไลต์' : 'Play highlights'));
   }
   function arm() {
     clearTimeout(timer);
@@ -43,7 +43,7 @@ document.querySelectorAll('.highlights-gallery').forEach(function (g) {
     paint(); arm();
   }
   dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
-  play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
+  if (play) play.addEventListener('click', function () { playing = !playing; paint(); arm(); });
   // Only the pause button stops it. A finger that touches the gallery on
   // its way to scrolling the page must not (it used to, on phones); a swipe
   // through the cards just moves the clock to the card it lands on.
