@@ -1808,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // grown by 8px so the two read as separate, is probed at the four corners,
   // the centre and the middle of each side (30px apart, so nothing 30px or
   // larger slips between two probes); while one is under it, it steps aside.
-  var CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary, .dotnav-item, .play-pause-button';
+  var CONTROLS = '.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary, .dotnav-item, .play-pause-button, .gallery-more';
   function overControl() {
     // offsetLeft/Top give the fixed box without its hidden-state nudge
     var l = toTop.offsetLeft - 8, t = toTop.offsetTop - 8;

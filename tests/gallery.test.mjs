@@ -1,5 +1,5 @@
 // The project highlights gallery (apple.com's media-card gallery): it plays on
-// its own, and only its pause button stops it. A finger that touches it on the
+// its own and never stops: no pause button, See more sits in its place. A finger that touches it on the
 // way to scrolling the page used to stop it on phones (v2.82.0).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,7 +24,7 @@ async function touchDrag(page, cdp, from, dx, dy) {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
 
-test('the highlights keep playing when a finger scrolls the page across them; a swipe moves on, the pause button stops', async () => {
+test('the highlights keep playing when a finger scrolls the page across them; a swipe moves on, nothing stops them and See more leads to every project', async () => {
   const context = await ctx.browser.newContext({ ...devices['iPhone 13'] });
   const page = await context.newPage();
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'networkidle' });
@@ -48,10 +48,10 @@ test('the highlights keep playing when a finger scrolls the page across them; a 
   await page.waitForTimeout(4400);
   assert.equal((await state(page)).slide, 2, 'it did not move on 4s after the swipe');
 
-  // the pause button stops it
-  await page.click('.play-pause-button');
-  const at = (await state(page)).slide;
-  await page.waitForTimeout(4500);
-  assert.deepEqual(await state(page), { playing: false, slide: at }, 'the pause button did not stop it');
+  assert.equal(await page.locator('#portfolio .play-pause-button').count(), 0, 'the project highlights still have a pause button');
+  await page.click('#portfolio .gallery-more');
+  await page.waitForTimeout(1500);
+  const listTop = await page.$eval('#all-projects', (e) => e.getBoundingClientRect().top);
+  assert.ok(listTop >= 0 && listTop < 200, `See more did not bring every project into view (top ${listTop})`);
   await context.close();
 });
