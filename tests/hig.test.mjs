@@ -213,7 +213,8 @@ test('collections: one Tab stop per collection, and the arrow keys move inside i
   // the whole page: about 145 Tab stops before, now far fewer
   const all = await page.evaluate(() => [...document.querySelectorAll('a[href], button, [tabindex]')]
     .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && !el.closest('[inert]')).length);
-  assert.ok(all < 70, `${all} Tab stops`);
+  // (+1 in v2.101.0: the Services link to the web developer page)
+  assert.ok(all < 72, `${all} Tab stops`);
   await page.close();
 });
 
