@@ -1,0 +1,17 @@
+# Tanapol Chamnanhan (ธนพล ชำนาญหาญ)
+
+> Full-stack developer and software engineer in Bangkok, Thailand. Builds corporate websites, landing pages, e-commerce and web applications, plus CRM, POS, call center (Asterisk PBX, IVR) and AI agent systems for businesses in Bangkok and across Thailand. CRM work for 33 enterprise clients, including Kasikorn Carabao, Bangkok Hospital Chiang Mai and Thai VietJet Air. Free first consultation; scope, timeline and price agreed in writing before work starts.
+
+Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.com/in/tanapol-chamnanhan/
+
+## Services
+- [Web developer in Bangkok](https://tawittytc.github.io/mywebsite/web-developer-bangkok/): websites, CRM, POS and AI systems, how a project works, FAQ
+- [รับทำเว็บไซต์ กรุงเทพ](https://tawittytc.github.io/mywebsite/th/web-developer-bangkok/): the same page in Thai
+
+## Portfolio
+- [Home page (English)](https://tawittytc.github.io/mywebsite/): experience, client projects, skills, certificates, services and FAQ
+- [หน้าแรก (ไทย)](https://tawittytc.github.io/mywebsite/th/): the same in Thai
+
+## Articles
+- [Articles (English)](https://tawittytc.github.io/mywebsite/blog/): plain-language articles on websites, business systems and AI
+- [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
