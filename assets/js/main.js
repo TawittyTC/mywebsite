@@ -2774,8 +2774,14 @@ document.addEventListener('DOMContentLoaded', function () {
       pulses = pulses.filter(function (p) { return time - p.t0 < p.dur; });
     }
 
-    // connections (clearer than the classic treatment: alpha up to 0.3)
-    ctx.lineWidth = 1;
+    // connections (clearer than the classic treatment: alpha up to 0.3).
+    // A computer spreads the same nodes over a far larger field than a phone,
+    // so the links reach further and draw firmer there, keeping the web as
+    // dense and clear as on a phone (owner, v2.101.2)
+    var wide = !isMobile();
+    CONNECT = wide ? 200 : 130;
+    var LINK_A = wide ? 0.46 : 0.3;
+    ctx.lineWidth = wide ? 1.2 : 1;
     for (var a = 0; a < nodes.length; a++) {
       var na = nodes[a];
       if (na.f <= 0.02) continue;
@@ -2791,7 +2797,7 @@ document.addEventListener('DOMContentLoaded', function () {
           var d = Math.sqrt(d2);
           var lk = lineFade(ax, ay, bx, by);
           if (lk <= 0.02) continue;
-          ctx.strokeStyle = rgba(colorForX((ax + bx) / 2), (1 - d / CONNECT) * 0.3 * lf * lk * web);
+          ctx.strokeStyle = rgba(colorForX((ax + bx) / 2), (1 - d / CONNECT) * LINK_A * lf * lk * web);
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
         }
       }
