@@ -1414,10 +1414,10 @@ test('writing > FAQ answers speak in the first person; the structured data says 
         sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     }, text.toString());
-    assert.equal(r.qa.length, 13);
+    assert.equal(r.qa.length, 14);   // + "take freelance projects?" (owner v2.101.1)
     for (const [q, a] of r.qa) assert.doesNotMatch(a, /^(รับครับ |มีครับ |ใช่ครับ |Yes\. |Contact )?(ธนพล ชำนาญหาญ|Tanapol Chamnanhan)/, `${where}: "${q}" is answered in the third person`);
     assert.match(r.qa[0][1], /^I am a Full-Stack Developer/);
-    assert.match(r.qa[5][1], /^Contact me via email/);
+    assert.match(r.qa[6][1], /^Contact me via email/);
     assert.deepEqual(r.qa, faq.mainEntity.map((e) => [e.name, e.acceptedAnswer.text]), `${where}: the FAQPage data differs from the visible questions and answers`);
     assert.ok(r.tel.length >= 2 && r.tel.every((n) => n === 1), `${where}: a phone number wraps (${r.tel})`);
     assert.ok(r.name.length >= 2 && r.name.every(([t, n]) => t === 'tanapol-chamnanhan/' && n === 1), `${where}: the LinkedIn name breaks at its hyphen`);
@@ -1459,7 +1459,8 @@ test('writing > abbreviations are spelled out in the text or carry their full na
     assert.match(r.card, /IVR \(interactive voice response\)/);
     assert.doesNotMatch(r.card, /TTS\/ASR\/LLM/);
     // 69, plus the 8 the project highlights repeat from their cards (v2.82.0), plus the CRM of the shorter Protollcall line (v2.94.0)
-    assert.equal(r.page, 78, `${where}: abbreviations marked on the page`);
+    assert.equal(r.page, 79,   // + the CRM in the freelance FAQ answer (v2.101.1)
+    `${where}: abbreviations marked on the page`);
     assert.equal(r.sheets, 88, 'abbreviations marked in the sheets');
     assert.equal(r.untitled, 0);
     assert.deepEqual(r.names, ['ASR=automatic speech recognition', 'CRM=customer relationship management', 'IVR=interactive voice response', 'LLM=large language model', 'TTS=text-to-speech']);
