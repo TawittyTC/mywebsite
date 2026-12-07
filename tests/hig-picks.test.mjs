@@ -1417,7 +1417,7 @@ test('writing > FAQ answers speak in the first person; the structured data says 
     assert.equal(r.qa.length, 14);   // + "take freelance projects?" (owner v2.101.1)
     for (const [q, a] of r.qa) assert.doesNotMatch(a, /^(รับครับ |มีครับ |ใช่ครับ |Yes\. |Contact )?(ธนพล ชำนาญหาญ|Tanapol Chamnanhan)/, `${where}: "${q}" is answered in the third person`);
     assert.match(r.qa[0][1], /^I am a Full-Stack Developer/);
-    assert.match(r.qa[5][1], /^Contact me via email/);
+    assert.match(r.qa[6][1], /^Contact me via email/);
     assert.deepEqual(r.qa, faq.mainEntity.map((e) => [e.name, e.acceptedAnswer.text]), `${where}: the FAQPage data differs from the visible questions and answers`);
     assert.ok(r.tel.length >= 2 && r.tel.every((n) => n === 1), `${where}: a phone number wraps (${r.tel})`);
     assert.ok(r.name.length >= 2 && r.name.every(([t, n]) => t === 'tanapol-chamnanhan/' && n === 1), `${where}: the LinkedIn name breaks at its hyphen`);
