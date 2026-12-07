@@ -140,3 +140,21 @@ test('every hreflang alternate points at a page that exists', () => {
     }
   }
 });
+
+test('the client count on the web developer pages and llms.txt matches the Protollcall client list (owner v2.101.0)', () => {
+  const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const tmpl = home.slice(home.indexOf('<template id="exp-protollcall">'), home.indexOf('</template>', home.indexOf('<template id="exp-protollcall">')));
+  const clients = [...tmpl.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]).filter((v) => v !== 'all' && v !== 'general').length;
+  assert.ok(clients > 0, 'no clients found in the Protollcall picker');
+  const said = {
+    'web-developer-bangkok/index.html': [/(\d+) enterprise clients/g],
+    'th/web-developer-bangkok/index.html': [/ลูกค้าองค์กร (\d+) ราย/g],
+    'llms.txt': [/(\d+) enterprise clients/g],
+  };
+  for (const [file, patterns] of Object.entries(said)) {
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    const found = patterns.flatMap((p) => [...text.matchAll(p)].map((m) => Number(m[1])));
+    assert.ok(found.length > 0, `${file} no longer states the client count`);
+    for (const n of found) assert.equal(n, clients, `${file} says ${n} clients, the client list holds ${clients}`);
+  }
+});
