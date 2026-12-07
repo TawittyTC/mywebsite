@@ -3856,3 +3856,19 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* v2.101.0: a "learn more" link under the Services intro, as apple.com's section headers carry one */
 #main-content .section-header .section-header-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: calc(21rem / 17); line-height: 1.38105; letter-spacing: 0.011em; }
 @media (max-width: 734px) { #main-content .section-header .section-header-link { font-size: calc(17rem / 17); line-height: 1.47059; letter-spacing: -0.022em; } }
+
+/* v2.101.1: the highlights' More says its word with a down chevron at every size (owner) */
+#main-content .gallery-more { display: inline-flex; align-items: center; gap: 6px; }
+#main-content .gallery-more .gallery-more-icon { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 734px) {
+  #main-content .gallery-more { width: auto; padding: 0 16px; border-radius: 980px; }
+  #main-content .gallery-more-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+#main-content .gallery-controls .gallery-more { min-height: 44px; }
+@media (max-width: 360px) {
+  #main-content .gallery-controls { gap: 8px; }
+  #main-content .dotnav-item { width: 34px; }
+  #main-content .dotnav-item span { left: 13px; right: 13px; }
+  #main-content .dotnav-item.is-on { width: 48px; }
+  #main-content .gallery-controls .gallery-more { padding: 0 14px; }
+}

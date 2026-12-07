@@ -214,7 +214,7 @@ test('collections: one Tab stop per collection, and the arrow keys move inside i
   const all = await page.evaluate(() => [...document.querySelectorAll('a[href], button, [tabindex]')]
     .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && !el.closest('[inert]')).length);
   // (+1 in v2.101.0: the Services link to the web developer page)
-  assert.ok(all < 72, `${all} Tab stops`);
+  assert.ok(all < 74, `${all} Tab stops`);   // +2 in v2.101.1: the freelance FAQ answer's e-mail and phone links
   await page.close();
 });
 
