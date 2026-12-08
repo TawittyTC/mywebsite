@@ -7,8 +7,8 @@ Every website file is in your working copy of TawittyTC/mywebsite (branch `ai/se
 
 | # | What to do | File |
 |---|---|---|
-| 1 | Create the Thai article page | `th/blog/<slug>/index.html` (copy from `.github/seo/templates/blog/article-th.html`) |
-| 2 | Create the English article page (should be done as a pair) | `blog/<slug>/index.html` (copy from `.github/seo/templates/blog/article-en.html`) |
+| 1 | Create the Thai article page | `th/blog/<slug>/index.html` (copy from `.github/seo/templates/blog/article-th.html.template`) |
+| 2 | Create the English article page (should be done as a pair) | `blog/<slug>/index.html` (copy from `.github/seo/templates/blog/article-en.html.template`) |
 | 3 | Put the article card at the top of the list | `th/blog/index.html` and `blog/index.html` in `<ul id="blog-list">` |
 | 4 | Update the 5 most-read articles | home pages `th/index.html` and `index.html` in `<ul id="popular-items">` (above the banner `id="explore"`) |
 | 5 | Add the article URL to the sitemap | `sitemap.xml` |
