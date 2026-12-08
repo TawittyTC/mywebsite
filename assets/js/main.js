@@ -91,6 +91,10 @@ function siteText(english, thai) { return document.documentElement.lang === 'th'
       if (select(window.location.hash)) {
         scrollto(window.location.hash);
       }
+      // the link has done its job: take the #section off the address, so a
+      // refresh keeps the reader where they are instead of jumping back to it
+      // (owner, v2.101.3)
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
     }
   });
 
