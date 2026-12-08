@@ -15,3 +15,21 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 ## Articles
 - [Articles (English)](https://tawittytc.github.io/mywebsite/blog/): plain-language articles on websites, business systems and AI
 - [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
+
+### English
+- [AI Agent vs Basic Chatbot: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/ai-agent-vs-chatbot-for-business/): what an AI agent is, how it differs from a script-based chatbot, and which businesses should use one; example: an outbound AI voice agent for Genius Track
+- [Is the Business Open Today? How to Tell Customers Your Holiday Hours](https://tawittytc.github.io/mywebsite/blog/holiday-hours-customer-contact-checklist/): how a business can state its hours on its website and phone line
+- [Hiring a Developer for a Website or Business System: What to Prepare and Ask](https://tawittytc.github.io/mywebsite/blog/hiring-developer-website-system-checklist/): a checklist covering scope, timeline and price
+- [AI and Encryption Fears in the News: What a Business Should Check in Its Own Systems](https://tawittytc.github.io/mywebsite/blog/ai-encryption-business-security-checklist/): what to check in a website, CRM and call center system
+- [Business Website vs Social Media Page Only: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/business-website-vs-social-page-only/): search visibility, trust and handling inquiries
+- [AI Voice Bot vs Press-1 IVR: What Changes for a Business Phone Line](https://tawittytc.github.io/mywebsite/blog/ai-voice-bot-vs-traditional-ivr/): which one fits; example: Thai VietJet Air's Thai and English IVR
+- [CRM and Call Center System vs No System: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/): examples from Kasikorn Carabao and Bangkok Hospital
+
+### ภาษาไทย
+- [AI Agent ต่างจากแชทบอทธรรมดาอย่างไร ธุรกิจแบบไหนควรใช้](https://tawittytc.github.io/mywebsite/th/blog/ai-agent-vs-chatbot-for-business/): AI Agent คืออะไร ต่างจากแชทบอทแบบตอบตามสคริปต์อย่างไร พร้อมตัวอย่าง AI Voice Agent โทรออกของ Genius Track
+- [วันหยุดทีไรลูกค้าถามว่าเปิดไหม ธุรกิจบอกเวลาทำการอย่างไรให้ชัด](https://tawittytc.github.io/mywebsite/th/blog/holiday-hours-customer-contact-checklist/): เช็กลิสต์บอกเวลาทำการทั้งบนเว็บไซต์และสายโทรศัพท์
+- [จ้างทำเว็บไซต์หรือระบบธุรกิจ ต้องเตรียมอะไร และควรถามผู้พัฒนาอะไรบ้าง](https://tawittytc.github.io/mywebsite/th/blog/hiring-developer-website-system-checklist/): เรื่องขอบเขตงาน ระยะเวลา ราคา และการดูแลหลังส่งมอบ
+- [ข่าว AI กับการเข้ารหัส ธุรกิจควรเช็กความปลอดภัยของระบบอะไรบ้าง](https://tawittytc.github.io/mywebsite/th/blog/ai-encryption-business-security-checklist/): เว็บไซต์ CRM และ Call Center
+- [ธุรกิจที่มีเว็บไซต์ของตัวเองต่างจากมีแค่เพจโซเชียลอย่างไร](https://tawittytc.github.io/mywebsite/th/blog/business-website-vs-social-page-only/): การถูกค้นเจอบน Google ความน่าเชื่อถือ และการรับลูกค้า
+- [AI Voice Bot ต่างจาก IVR แบบกดเลขอย่างไร ธุรกิจแบบไหนควรใช้](https://tawittytc.github.io/mywebsite/th/blog/ai-voice-bot-vs-traditional-ivr/): ตัวอย่าง IVR สองภาษาของ Thai VietJet Air
+- [ธุรกิจที่มีระบบ CRM / Call Center ต่างจากไม่มีระบบอย่างไร](https://tawittytc.github.io/mywebsite/th/blog/crm-call-center-vs-no-system/): ตัวอย่างจาก Kasikorn Carabao และ Bangkok Hospital
