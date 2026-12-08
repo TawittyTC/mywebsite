@@ -2,7 +2,7 @@ name: Site tests
 
 on:
   push:
-    branches: ["**"]
+    branches: ["**", "!seo-trigger-*"]
   pull_request:
     branches: [master]
 
