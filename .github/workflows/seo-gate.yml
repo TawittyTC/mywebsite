@@ -59,6 +59,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
           SEO_STATE_DIR: ../seo-state-main
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           git config user.name "AI-SEO gate"
           git config user.email "actions@users.noreply.github.com"
