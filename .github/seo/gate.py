@@ -35,6 +35,13 @@ INDEX_NOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 INDEX_NOW_KEY = "0f7df95ac7756cc87e4e24046cc6d3b6"
 FAILURE_LINES = 40
 BANGKOK = timezone(timedelta(hours=7))
+TEMPLATE_DIRECTORY = ".github/seo/templates/blog"
+SCRIPT_BLOCK = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
+ASSET_QUERY = re.compile(r"\?v=[\d.]+")
+STRUCTURED_DATA = re.compile(r"application/ld\+json", re.I)
+RISKY_HTML = re.compile(r"<\s*(?:iframe|object|embed|form|base|frame)\b|<[^>]*\son[a-z]+\s*=|javascript\s*:|http-equiv\s*=\s*[\"']?refresh", re.I)
+RISKY_SCRIPT_SOURCE = re.compile(r"https?://|\beval\s*\(|\bnew\s+Function\b|document\.write|\bfetch\s*\(|XMLHttpRequest|sendBeacon|\bimport\s*\(|WebSocket", re.I)
+RISKY_STYLE_SOURCE = re.compile(r"@import|url\(\s*[\"']?\s*(?:https?:)?//", re.I)
 
 
 def run(*arguments, check=True, cwd=None, timeout=600):
@@ -101,6 +108,44 @@ def staged_changes():
 
 def forbidden(changes):
     return [path for path, mode in changes.items() if mode == SYMLINK_MODE or not allowed(path)]
+
+
+def script_blocks(html):
+    return {" ".join(ASSET_QUERY.sub("", f"{attributes} {body}").split()) for attributes, body in SCRIPT_BLOCK.findall(html)
+            if not STRUCTURED_DATA.search(attributes)}
+
+
+def known_script_blocks():
+    known = set()
+    paths = git("ls-files", "*.html", f"{TEMPLATE_DIRECTORY}/*").stdout.splitlines()
+    for path in paths:
+        known |= script_blocks(git("show", f"HEAD:{path}", check=False).stdout)
+    return known
+
+
+def added_lines(path):
+    diff = git("diff", "--cached", "-U0", "--", path).stdout.splitlines()
+    return [line[1:] for line in diff if line.startswith("+") and not line.startswith("+++")]
+
+
+def injected_code(changes):
+    known = None
+    found = []
+    for path in changes:
+        if path.endswith(".html") and Path(path).exists():
+            new = git("show", f":{path}").stdout
+            old = git("show", f"HEAD:{path}", check=False).stdout
+            if len(RISKY_HTML.findall(new)) > len(RISKY_HTML.findall(old)):
+                found.append(f"{path}: iframe/form/on*=/javascript: ใหม่")
+            if known is None:
+                known = known_script_blocks()
+            if script_blocks(new) - known:
+                found.append(f"{path}: <script> ที่ไม่มีในเว็บหรือ template")
+        elif path.endswith(".js") and any(RISKY_SCRIPT_SOURCE.search(line) for line in added_lines(path)):
+            found.append(f"{path}: JS เรียก URL ภายนอกหรือรันโค้ดแบบไดนามิก")
+        elif path.endswith(".css") and any(RISKY_STYLE_SOURCE.search(line) for line in added_lines(path)):
+            found.append(f"{path}: CSS โหลดไฟล์ภายนอก")
+    return found
 
 
 def oversized(paths):
@@ -238,6 +283,11 @@ def process(patch):
     blocked = forbidden(changes)
     if blocked:
         reject(name, f"แตะไฟล์ที่ห้าม {', '.join(blocked)}", summary, log_line)
+        finish(patch)
+        return
+    injected = injected_code(changes)
+    if injected:
+        reject(name, "มีโค้ดที่อาจอันตราย", summary, log_line, "\n".join(injected))
         finish(patch)
         return
     heavy = oversized(changes)
