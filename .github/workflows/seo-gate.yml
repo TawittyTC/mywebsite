@@ -1,0 +1,85 @@
+name: AI-SEO gate
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: seo-gate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Connect seo-state
+        env:
+          DEPLOY_KEY: ${{ secrets.SEO_STATE_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/seo_state
+          chmod 600 ~/.ssh/seo_state
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/seo_state -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
+
+      - name: Any work waiting?
+        id: waiting
+        run: |
+          git remote add state git@github.com:TawittyTC/seo-state.git
+          count=$(git ls-remote --heads state 'ai/seo-*' | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "AI-SEO branches waiting: $count"
+
+      - uses: actions/setup-node@v4
+        if: steps.waiting.outputs.count != '0'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: steps.waiting.outputs.count != '0'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Clone seo-state
+        if: steps.waiting.outputs.count != '0'
+        run: git clone --depth 20 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
+
+      - name: Run gate
+        if: steps.waiting.outputs.count != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          SEO_STATE_DIR: ../seo-state-main
+        run: |
+          git config user.name "AI-SEO gate"
+          git config user.email "actions@users.noreply.github.com"
+          python3 .github/seo/gate.py
+
+      - name: Save changelog
+        if: always() && steps.waiting.outputs.count != '0'
+        working-directory: ../seo-state-main
+        run: |
+          git add -A seo
+          git diff --cached --quiet && exit 0
+          git -c user.name="AI-SEO gate" -c user.email="actions@users.noreply.github.com" commit -qm "gate: $(date -u +%F' '%H:%M)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: Keep base/master in seo-state
+        if: always()
+        run: |
+          git fetch -q origin master
+          git push -q state origin/master:refs/heads/base/master

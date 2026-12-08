@@ -1,0 +1,56 @@
+name: AI-SEO data
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: seo-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Connect seo-state
+        env:
+          DEPLOY_KEY: ${{ secrets.SEO_STATE_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/seo_state
+          chmod 600 ~/.ssh/seo_state
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/seo_state -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
+          git clone --depth 5 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
+
+      - name: Install Search Console client
+        run: pip install --quiet google-api-python-client==2.203.0 google-auth==2.63.3
+
+      - name: Check site, Search Console, PageSpeed, Trends
+        env:
+          GSC_TOKEN_JSON: ${{ secrets.GSC_TOKEN_JSON }}
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          SEO_SNAPSHOT_DIR: ../seo-state-main/seo/data
+        run: |
+          mkdir -p ../seo-state-main/seo/trends
+          python3 .github/seo/check.py https://tawittytc.github.io/mywebsite/ > /dev/null
+          python3 .github/seo/trends.py > "../seo-state-main/seo/trends/$(date -u +%F).json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('search_console', d['search_console'].get('connected'), d['search_console'].get('error','')); print('pages', len(d['pages']))" "../seo-state-main/seo/data/$(date -u +%F).json"
+
+      - name: Save
+        working-directory: ../seo-state-main
+        run: |
+          git add -A seo
+          git diff --cached --quiet && exit 0
+          git -c user.name="AI-SEO data" -c user.email="actions@users.noreply.github.com" commit -qm "data: $(date -u +%F)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
