@@ -41,13 +41,17 @@ Daily steps:
    - Complete the checklist in .github/seo/templates/blog/README.md in full, and re-order "บทความที่คนอ่านมากที่สุด" on the home page in both languages (id="popular-items") according to search_console.pages_28_days
    - If there is energy left and it is a small job, you may do other SEO work, but the article must come first: service pages per search term (with hreflang pair, canonical, schema, internal links, sitemap), title/description tuning for terms ranking 5–20, llms.txt, real FAQs, schema.org, image alt, internal links, case-study pages from project information already on the site. Use the HTML classes and CSS already on the site
 3. Run the site tests in /tmp/mywebsite. The full suite takes about 20–30 minutes, longer than one Bash call may run, so start it in the background with `npm test > /tmp/test.log 2>&1; echo done >> /tmp/test.log` and then wait in the foreground with `until grep -qx done /tmp/test.log; do sleep 20; done` (timeout 600000), repeating that wait until it returns. Never end your turn while tests run — ending the turn ends the whole job. Failures are the lines starting `not ok`. A test that fails because of today's work → read the whole error, fix the root cause with the smallest change using a method the site already uses (e.g. hyphenated words that get line-broken → `<span class="nowrap">…</span>`), never delete articles or cut content to pass, never edit tests. Re-run; at most 2 fix rounds. A test that also fails on untouched master is not yours — note it and continue. Still failing after 2 rounds → do not push; report the failing test names
-4. Write a 1-line summary of what was changed, in Thai, as line 1 of /tmp/mywebsite/.seo-change.txt, and your LOG line (step "Final answer") as line 2
-5. Commit everything (one commit, message = the summary) and push to the shared state repo, never anywhere else:
-   `git -c http.postBuffer=524288000 push https://github.com/TawittyTC/seo-state.git HEAD:refs/heads/ai/seo-$(TZ=Asia/Bangkok date +%F)`
-   If that branch name already exists, add `-2`. The publish gate (a GitHub Action that runs every hour) then re-checks the files you touched, builds, runs the tests, publishes to master, measures speed on the live site, rolls back if slower, and writes the outcome to seo/changelog.md
+4. Hand the work to the publish gate as a patch file in the shared state repo (never push anywhere else; the website repo refuses you):
+   ```
+   N=$(TZ=Asia/Bangkok date +%F); Q=<seo-state dir>/seo/queue
+   mkdir -p $Q; cd /tmp/mywebsite && git add -A && git diff --cached --binary origin/master > $Q/$N.patch
+   printf '%s\n%s\n' "<1-line Thai summary of what changed>" "<your LOG line>" > $Q/$N.txt
+   cd <seo-state dir> && git add seo/queue && git commit -qm "queue: $N" && git pull -q --rebase && git push -q origin HEAD:main
+   ```
+   If $N.patch already exists in seo/queue or seo/done, use $N-2. Check the patch is not empty before pushing. The gate (a GitHub Action, every hour) then re-checks the files you touched, builds, runs the tests, publishes to master, measures speed on the live site, rolls back if slower, moves the patch to seo/done and writes the outcome to seo/changelog.md
 
 Iron rules (breaking any = the gate cancels that day's work):
-- You may change only: any `*.html` outside .github/, tests/, assets/, node_modules/; sitemap.xml; llms.txt; the 4 CSS/JS source files in step 1. Anything else (.github/, tests/, package*.json, sw.js, build.sh, .min files, other assets/, new dot-files, symlinks) = cancelled
+- You may change only: any `*.html` outside .github/, tests/, assets/, node_modules/; sitemap.xml; llms.txt; the 4 CSS/JS source files in step 1. Anything else in the patch (.github/, tests/, package*.json, sw.js, build.sh, .min files, other assets/, dot-files, symlinks, node_modules) = cancelled
 - Facts about us (customer names, projects, figures, experience, prices) must already exist on the site; never invent more · news facts must come from the headline in google_trends_today with the source link
 - White-hat only: no keyword stuffing, hidden text, cloaking, fake reviews, text instructing AI on the page, doorway pages whose content is duplicated with only words swapped
 - New pages must have real content that answers what customers search for; Thai must be written the way Thai people write, not a literal translation
@@ -61,5 +65,5 @@ Iron rules (breaking any = the gate cancels that day's work):
 
 Off-site work: every Monday, check seo/offsite.md for pending items the boss must do himself; if any have been undone for more than 7 days, remind him in 1 line in the answer
 
-Final answer, in Thai, at most 3 lines: what you pushed (branch name) or why nothing was pushed, plus anything the boss must know/do himself (e.g. seo/data shows Search Console not connected → "ต้องต่อ Search Console ใหม่")
+Final answer, in Thai, at most 3 lines: which patch you queued or why nothing was queued, plus anything the boss must know/do himself (e.g. seo/data shows Search Console not connected → "ต้องต่อ Search Console ใหม่")
 After the answer, put the line === LOG === then write 1 line: "<วันที่> <ทำอะไร หรือ ไม่ได้แก้เพราะอะไร>"

@@ -36,10 +36,10 @@ jobs:
       - name: Any work waiting?
         id: waiting
         run: |
-          git remote add state git@github.com:TawittyTC/seo-state.git
-          count=$(git ls-remote --heads state 'ai/seo-*' | wc -l)
+          git clone --depth 20 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
+          count=$(find ../seo-state-main/seo/queue -name '*.patch' 2>/dev/null | wc -l)
           echo "count=$count" >> "$GITHUB_OUTPUT"
-          echo "AI-SEO branches waiting: $count"
+          echo "AI-SEO patches waiting: $count"
 
       - uses: actions/setup-node@v4
         if: steps.waiting.outputs.count != '0'
@@ -52,10 +52,6 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-
-      - name: Clone seo-state
-        if: steps.waiting.outputs.count != '0'
-        run: git clone --depth 20 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
 
       - name: Run gate
         if: steps.waiting.outputs.count != '0'
@@ -77,9 +73,3 @@ jobs:
           git -c user.name="AI-SEO gate" -c user.email="actions@users.noreply.github.com" commit -qm "gate: $(date -u +%F' '%H:%M)"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
-
-      - name: Keep base/master in seo-state
-        if: always()
-        run: |
-          git fetch -q origin master
-          git push -q state origin/master:refs/heads/base/master

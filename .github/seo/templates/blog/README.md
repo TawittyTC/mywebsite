@@ -14,7 +14,7 @@ Every website file is in your working copy of TawittyTC/mywebsite (branch `ai/se
 | 5 | Add the article URL to the sitemap | `sitemap.xml` |
 | 6 | (First article in that language only) open the article index page for Google to index | `th/blog/index.html` / `blog/index.html` + `sitemap.xml` |
 | 6.5 | Add the article to `llms.txt` (the site summary file for AI) under `### English` and `### ภาษาไทย` as the top line, format `- [หัวข้อ](URL เต็ม): description ของหน้า` | `llms.txt` |
-| 7 | Summarize what was done in 1 line | `.seo-change.txt` at the repo root |
+| 7 | Summarize what was done in 1 line | `seo/queue/<date>.txt` in seo-state (step 4 of AI-SEO.md) |
 
 Never touch: any other part of the home pages `index.html` / `th/index.html` besides `<section id="popular">` (and both languages must be edited to have the same elements), `assets/`, `tests/`, `sw.js`, `build.sh`
 

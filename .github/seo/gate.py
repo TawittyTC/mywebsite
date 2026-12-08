@@ -16,8 +16,6 @@ from check import fetch, pagespeed_all
 SITE = "https://tawittytc.github.io/mywebsite/"
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "TawittyTC/mywebsite")
 STATE_DIR = Path(os.environ.get("SEO_STATE_DIR", "seo-state"))
-WORK_PREFIX = "ai/seo-"
-CHANGE_NOTE = ".seo-change.txt"
 ALLOWED_ROOT_FILES = ("sitemap.xml", "llms.txt")
 BLOCKED_DIRECTORIES = (".", "node_modules", "tests", "assets")
 SYMLINK_MODE = "120000"
@@ -67,22 +65,22 @@ def record(line, details=None):
         print(details)
 
 
-def pending_branches():
-    git("fetch", "state", f"+refs/heads/{WORK_PREFIX}*:refs/remotes/state/{WORK_PREFIX}*")
-    listed = git("for-each-ref", "--sort=committerdate", "--format=%(refname:short)", f"refs/remotes/state/{WORK_PREFIX}*").stdout
-    return [line.strip() for line in listed.splitlines() if line.strip()]
+def pending_patches():
+    return sorted((STATE_DIR / "seo" / "queue").glob("*.patch"))
 
 
-def changed_files(branch):
-    base = git("merge-base", "origin/master", branch).stdout.strip()
-    names = git("diff", "--name-only", base, branch).stdout.splitlines()
-    return base, [name for name in names if name]
-
-
-def change_note(branch):
-    shown = git("show", f"{branch}:{CHANGE_NOTE}", check=False)
-    lines = [line.strip() for line in shown.stdout.splitlines() if line.strip()] if shown.returncode == 0 else []
+def change_note(patch):
+    note = patch.with_suffix(".txt")
+    lines = [line.strip() for line in note.read_text().splitlines() if line.strip()] if note.exists() else []
     return (lines[0] if lines else "ปรับ SEO"), (lines[1] if len(lines) > 1 else "")
+
+
+def finish(patch):
+    done = STATE_DIR / "seo" / "done"
+    done.mkdir(parents=True, exist_ok=True)
+    for path in (patch, patch.with_suffix(".txt")):
+        if path.exists():
+            path.rename(done / path.name)
 
 
 def allowed(path):
@@ -92,22 +90,22 @@ def allowed(path):
     return path.endswith(".html") and not top.startswith(BLOCKED_DIRECTORIES)
 
 
-def forbidden(branch, files):
-    base = git("merge-base", "origin/master", branch).stdout.strip()
-    raw = git("diff", "--raw", "--no-renames", base, branch).stdout.splitlines()
-    symlinks = {line.split("\t", 1)[1] for line in raw if line.split()[1] == SYMLINK_MODE}
-    return [path for path in files if path in symlinks or not allowed(path)]
+def staged_changes():
+    raw = git("diff", "--cached", "--raw", "--no-renames").stdout.splitlines()
+    changes = {}
+    for line in raw:
+        fields, path = line.split("\t", 1)
+        changes[path] = fields.split()[1]
+    return changes
 
 
-def oversized(branch, files):
-    found = []
-    for path in files:
-        if not path.endswith(".html") or path in HOME_PAGES:
-            continue
-        size = git("cat-file", "-s", f"{branch}:{path}", check=False)
-        if size.returncode == 0 and int(size.stdout.strip()) > HTML_BUDGET_KB * 1024:
-            found.append(path)
-    return found
+def forbidden(changes):
+    return [path for path, mode in changes.items() if mode == SYMLINK_MODE or not allowed(path)]
+
+
+def oversized(paths):
+    return [path for path in paths if path.endswith(".html") and path not in HOME_PAGES
+            and Path(path).exists() and Path(path).stat().st_size > HTML_BUDGET_KB * 1024]
 
 
 def bump_asset_version():
@@ -217,41 +215,37 @@ def notify_index_now(urls):
         return str(error.reason)
 
 
-def drop_branch(branch):
-    git("push", "state", "--delete", branch.removeprefix("state/"), check=False)
+def reject(name, reason, summary, log_line, details=None):
+    git("reset", "-q", "--hard", "origin/master")
+    git("clean", "-q", "-fd")
+    record(f"{now_text()} {name} [ยกเลิก: {reason}] {summary} | {log_line}", details)
 
 
-def process(branch):
-    name = branch.removeprefix("state/")
-    summary, log_line = change_note(branch)
-    _, files = changed_files(branch)
-    site_files = [path for path in files if path != CHANGE_NOTE]
-    if not site_files:
-        record(f"{now_text()} {name} ไม่มีไฟล์เว็บเปลี่ยน · ข้าม | {log_line}")
-        drop_branch(branch)
-        return
-    blocked = forbidden(branch, site_files)
-    if blocked:
-        record(f"{now_text()} {name} [ยกเลิก: แตะไฟล์ที่ห้าม {', '.join(blocked)}] {summary} | {log_line}")
-        drop_branch(branch)
-        return
-    heavy = oversized(branch, site_files)
-    if heavy:
-        record(f"{now_text()} {name} [ยกเลิก: หน้าเกิน {HTML_BUDGET_KB} KB {', '.join(heavy)}] {summary} | {log_line}")
-        drop_branch(branch)
-        return
+def process(patch):
+    name = patch.stem
+    summary, log_line = change_note(patch)
     git("checkout", "-q", "-B", "gate", "origin/master")
-    merged = git("merge", "--squash", branch, check=False)
-    if merged.returncode != 0:
-        git("merge", "--abort", check=False)
-        git("reset", "-q", "--hard", "origin/master")
-        record(f"{now_text()} {name} [ยกเลิก: ชนกับงานที่ขึ้นเว็บไปก่อน] {summary} | {log_line}", merged.stdout[-1500:])
-        drop_branch(branch)
+    applied = git("apply", "--3way", "--whitespace=nowarn", str(patch.resolve()), check=False)
+    if applied.returncode != 0:
+        reject(name, "ชนกับงานที่ขึ้นเว็บไปก่อน หรือ patch เสีย", summary, log_line, (applied.stderr or applied.stdout)[-1500:])
+        finish(patch)
         return
-    git("rm", "-q", "--cached", "--ignore-unmatch", CHANGE_NOTE)
-    Path(CHANGE_NOTE).unlink(missing_ok=True)
-    staged = git("diff", "--cached", "--name-only").stdout.split()
-    if any(path.startswith(ASSET_PREFIXES) for path in staged):
+    changes = staged_changes()
+    if not changes:
+        reject(name, "ไม่มีไฟล์เว็บเปลี่ยน", summary, log_line)
+        finish(patch)
+        return
+    blocked = forbidden(changes)
+    if blocked:
+        reject(name, f"แตะไฟล์ที่ห้าม {', '.join(blocked)}", summary, log_line)
+        finish(patch)
+        return
+    heavy = oversized(changes)
+    if heavy:
+        reject(name, f"หน้าเกิน {HTML_BUDGET_KB} KB {', '.join(heavy)}", summary, log_line)
+        finish(patch)
+        return
+    if any(path.startswith(ASSET_PREFIXES) for path in changes):
         run("/bin/sh", "build.sh", timeout=600)
         bump_asset_version()
     git("add", "-A")
@@ -263,10 +257,8 @@ def process(branch):
         again, output = failed_tests(Path("."))
         new_failures &= again
     if new_failures:
-        git("reset", "-q", "--hard", "origin/master")
-        record(f"{now_text()} {name} [ยกเลิก: test ไม่ผ่าน {len(new_failures)} ข้อ] {summary} | {log_line}",
-               failure_report(new_failures, output))
-        drop_branch(branch)
+        reject(name, f"test ไม่ผ่าน {len(new_failures)} ข้อ", summary, log_line, failure_report(new_failures, output))
+        finish(patch)
         return
     pages = [path for path in staged if path.endswith(".html") and Path(path).exists()]
     existing_live = [live_url(path) for path in pages if git("cat-file", "-e", f"origin/master:{path}", check=False).returncode == 0]
@@ -277,11 +269,11 @@ def process(branch):
     if pushed.returncode != 0:
         print(f"{name}: master moved during the gate, retry next hour")
         return
+    finish(patch)
     sha = git("rev-parse", "--short", "HEAD").stdout.strip()
     build_status = request_pages_build()
     if not wait_until_live(pages):
         record(f"{now_text()} {sha} {summary} [ขึ้นแล้ว แต่ยังวัดความเร็วไม่ได้ (Pages build {build_status})] | {', '.join(staged)} | {log_line}")
-        drop_branch(branch)
         return
     after = pagespeed_all([live_url(path) for path in pages])
     problems = slow_pages(after, before)
@@ -295,22 +287,20 @@ def process(branch):
         details = "; ".join(f"{url} {text}" for url, text in problems.items())
         outcome = "ถอยแล้ว: หน้าช้าลง" if reverted else "หน้าช้าลง แต่ถอยอัตโนมัติไม่สำเร็จ ต้อง revert เอง"
         record(f"{now_text()} {sha} {summary} [{outcome}] | {', '.join(staged)} | {log_line}", details)
-        drop_branch(branch)
         return
     urls = [live_url(path) for path in pages] + ([SITE + "llms.txt"] if "llms.txt" in staged else [])
     index_now = notify_index_now(urls)
     measured = [score["performance"] for score in after.values() if "performance" in score]
     speed = f"ความเร็วต่ำสุด {min(measured)}/100" if measured else "วัดความเร็วไม่ได้"
     record(f"{now_text()} {sha} {summary} [ขึ้นเว็บแล้ว · {speed} · IndexNow {index_now}] | {', '.join(staged)} | {log_line}")
-    drop_branch(branch)
 
 
 def main():
-    branches = pending_branches()
-    if not branches:
+    patches = pending_patches()
+    if not patches:
         print("no AI-SEO work waiting")
         return
-    process(branches[0])
+    process(patches[0])
 
 
 if __name__ == "__main__":
