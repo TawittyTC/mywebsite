@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      retry:
+        default: "0"
   push:
     branches: [seo-trigger-gate]
 
@@ -14,6 +17,7 @@ concurrency:
 permissions:
   contents: write
   pages: write
+  actions: write
 
 jobs:
   gate:
@@ -76,3 +80,15 @@ jobs:
           git -c user.name="AI-SEO gate" -c user.email="actions@users.noreply.github.com" commit -qm "gate: $(date -u +%F' '%H:%M)"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
+
+      - name: Try again when the patch is still waiting
+        if: always() && steps.waiting.outputs.count != '0' && fromJSON(inputs.retry || '0') < 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.waiting.outputs.count }}
+          RETRY: ${{ inputs.retry || '0' }}
+        run: |
+          after=$(find ../seo-state-main/seo/queue -name '*.patch' 2>/dev/null | wc -l)
+          [ "$after" -lt "$BEFORE" ] && exit 0
+          sleep 300
+          gh workflow run seo-gate.yml -R "$GITHUB_REPOSITORY" --ref master -f retry=$((RETRY + 1))
