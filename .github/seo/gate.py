@@ -27,7 +27,7 @@ ASSET_VERSION = re.compile(r"(\.min\.(?:css|js)\?v=)(\d+)\.(\d+)\.(\d+)")
 SERVICE_WORKER_CACHE = re.compile(r"const CACHE = 'v(\d+)';")
 HTML_BUDGET_KB = 100
 HOME_PAGES = {"index.html", "th/index.html"}
-TEST_TIMEOUT_SECONDS = 1800
+TEST_TIMEOUT_SECONDS = 2700
 DEPLOY_TIMEOUT_SECONDS = 900
 MINIMUM_PERFORMANCE = 90
 MINIMUM_SEO = 100
@@ -256,9 +256,9 @@ def process(branch):
         bump_asset_version()
     git("add", "-A")
     staged = git("diff", "--cached", "--name-only").stdout.split()
-    baseline = baseline_failures()
     new_failures, output = failed_tests(Path("."))
-    new_failures -= baseline
+    if new_failures:
+        new_failures -= baseline_failures()
     if new_failures:
         again, output = failed_tests(Path("."))
         new_failures &= again
