@@ -20,6 +20,7 @@ STATE_DIR = Path(os.environ.get("SEO_STATE_DIR", "seo-state"))
 ALLOWED_ROOT_FILES = ("sitemap.xml", "llms.txt")
 BLOCKED_DIRECTORIES = (".", "node_modules", "tests", "assets")
 SYMLINK_MODE = "120000"
+DELETED_MODE = "000000"
 ASSET_PREFIXES = ("assets/css/", "assets/js/")
 ALLOWED_ASSET_SOURCES = ("assets/css/style.css", "assets/css/blog.css", "assets/js/main.js", "assets/js/gallery.js")
 ASSET_VERSION = re.compile(r"(\.min\.(?:css|js)\?v=)(\d+)\.(\d+)\.(\d+)")
@@ -300,6 +301,11 @@ def process(patch):
     blocked = forbidden(changes)
     if blocked:
         reject(name, f"แตะไฟล์ที่ห้าม {', '.join(blocked)}", summary, log_line)
+        finish(patch)
+        return
+    deleted = [path for path, mode in changes.items() if mode == DELETED_MODE]
+    if deleted:
+        reject(name, f"ลบไฟล์เว็บ {', '.join(deleted)}", summary, log_line)
         finish(patch)
         return
     injected = injected_code(changes)
