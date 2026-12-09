@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import time
+import traceback
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -37,6 +38,7 @@ FAILURE_LINES = 40
 FLAKY_ROUNDS = 3
 TEST_FILE = re.compile(r"tests/[\w.-]+\.test\.mjs")
 BANGKOK = timezone(timedelta(hours=7))
+GATE_IDENTITY = ("-c", "user.name=AI-SEO gate", "-c", "user.email=actions@users.noreply.github.com")
 TEMPLATE_DIRECTORY = ".github/seo/templates/blog"
 SCRIPT_BLOCK = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
 ASSET_QUERY = re.compile(r"\?v=[\d.]+")
@@ -328,8 +330,7 @@ def process(patch):
     pages = [path for path in staged if path.endswith(".html") and Path(path).exists()]
     existing_live = [live_url(path) for path in pages if git("cat-file", "-e", f"origin/master:{path}", check=False).returncode == 0]
     before = pagespeed_all(existing_live) if existing_live else {}
-    git("-c", "user.name=AI-SEO gate", "-c", "user.email=actions@users.noreply.github.com",
-        "commit", "-q", "-m", f"seo(auto): {summary}")
+    git(*GATE_IDENTITY, "commit", "-q", "-m", f"seo(auto): {summary}")
     pushed = git("push", "origin", "HEAD:master", check=False)
     if pushed.returncode != 0:
         print(f"{name}: master moved during the gate, retry next hour")
@@ -346,8 +347,10 @@ def process(patch):
         after.update(pagespeed_all(list(problems)))
         problems = slow_pages(after, before)
     if problems:
-        git("-c", "user.name=AI-SEO gate", "-c", "user.email=actions@users.noreply.github.com", "revert", "--no-edit", "HEAD")
-        reverted = git("push", "origin", "HEAD:master", check=False).returncode == 0
+        git(*GATE_IDENTITY, "revert", "--no-edit", "HEAD")
+        reverted = git("push", "origin", "HEAD:master", check=False).returncode == 0 or (
+            git(*GATE_IDENTITY, "pull", "-q", "--rebase", "origin", "master", check=False).returncode == 0
+            and git("push", "origin", "HEAD:master", check=False).returncode == 0)
         request_pages_build()
         details = "; ".join(f"{url} {text}" for url, text in problems.items())
         outcome = "ถอยแล้ว: หน้าช้าลง" if reverted else "หน้าช้าลง แต่ถอยอัตโนมัติไม่สำเร็จ ต้อง revert เอง"
@@ -365,7 +368,18 @@ def main():
     if not patches:
         print("no AI-SEO work waiting")
         return
-    process(patches[0])
+    patch = patches[0]
+    summary, log_line = change_note(patch)
+    try:
+        process(patch)
+    except Exception:
+        details = traceback.format_exc()[-1500:]
+        if patch.exists():
+            reject(patch.stem, "gate ล้มระหว่างตรวจ", summary, log_line, details)
+            finish(patch)
+        else:
+            record(f"{now_text()} {patch.stem} {summary} [ขึ้นเว็บแล้ว แต่ gate ล้มก่อนวัดความเร็ว] | {log_line}", details)
+        raise
 
 
 if __name__ == "__main__":
