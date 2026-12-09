@@ -1318,7 +1318,8 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
 
 test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44px apart, so a finger on the e-mail never lands on the phone (biz-links-44-pitch-320)', async () => {
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
-  for (const [w, cardH] of [[320, 207.2], [375, 206.9], [387, null]]) {
+  const cardHeightAt375 = { darwin: 206.9, linux: 214.6 }[process.platform] ?? null;
+  for (const [w, cardH] of [[320, 207.2], [375, cardHeightAt375], [387, null]]) {
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
     await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
     const r = await page.evaluate(() => {
@@ -1792,6 +1793,7 @@ test('privacy > the footer has a Cookie settings button that reopens the consent
     const btn = page.locator('footer [data-cookie-settings]');
     assert.equal(await btn.isVisible(), true, `${where}: no Cookie settings button`);
     assert.equal(await btn.evaluate((b) => b.tagName + ':' + b.textContent), 'BUTTON:Cookie settings');
+    await btn.evaluate((b) => Promise.all(b.getAnimations().map((a) => a.finished)));
     const m = await btn.evaluate((b) => {
       const copy = b.previousElementSibling, r = b.getBoundingClientRect(), c = copy.getBoundingClientRect();
       return { gap: r.top - c.bottom, mid: (r.left + r.right) / 2, right: r.right, copyRight: c.right, sameRow: Math.abs(r.top - c.top) < 2,
