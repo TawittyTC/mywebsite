@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import http.client
 import json
 import os
 import re
@@ -27,7 +28,7 @@ def fetch(url, timeout=10):
             status = response.status
     except urllib.error.HTTPError as error:
         body, status = "", error.code
-    except (urllib.error.URLError, TimeoutError) as error:
+    except (OSError, http.client.HTTPException) as error:
         return {"status": f"error {error}", "body": "", "ms": None}
     return {"status": status, "body": body, "ms": int((datetime.now() - started).total_seconds() * 1000)}
 
