@@ -78,8 +78,11 @@ jobs:
           git add -A seo
           git diff --cached --quiet && exit 0
           git -c user.name="AI-SEO gate" -c user.email="actions@users.noreply.github.com" commit -qm "gate: $(date -u +%F' '%H:%M)"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
 
       - name: Try again when the patch is still waiting
         if: always() && steps.waiting.outputs.count != '0' && fromJSON(inputs.retry || '0') < 3

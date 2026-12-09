@@ -47,7 +47,7 @@ Daily steps:
    N=$(TZ=Asia/Bangkok date +%F); Q=<seo-state dir>/seo/queue
    mkdir -p $Q; cd /tmp/mywebsite && git add -A && git diff --cached --binary origin/master > $Q/$N.patch
    printf '%s\n%s\n' "<1-line Thai summary of what changed>" "<your LOG line>" > $Q/$N.txt
-   cd <seo-state dir> && git add seo/queue && git commit -qm "queue: $N" && git pull -q --rebase && git push -q origin HEAD:main
+   cd <seo-state dir> && git add seo/queue && git commit -qm "queue: $N" && git pull -q --rebase origin main && git push -q origin HEAD:main
    ```
    If $N.patch already exists in seo/queue or seo/done, use $N-2. Check the patch is not empty before pushing. Right before creating the patch, run `node --test tests/pages.test.mjs tests/integrity.test.mjs` (seconds); any `not ok` there → fix it and run the whole suite again first. The gate (a GitHub Action, every hour) then re-checks the files you touched, builds, runs the tests, publishes to master, measures speed on the live site, rolls back if slower, moves the patch to seo/done and writes the outcome to seo/changelog.md
 
