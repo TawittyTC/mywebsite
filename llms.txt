@@ -17,6 +17,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
 
 ### English
+- [Custom-Built System vs Off-the-Shelf Software: Which Fits Your Business](https://tawittytc.github.io/mywebsite/blog/custom-system-vs-off-the-shelf-software/): how a custom-built business system differs from off-the-shelf software and which businesses should choose which; examples: CRM for Kasikorn Carabao and Bangkok Hospital Chiang Mai
 - [AI Agent vs Basic Chatbot: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/ai-agent-vs-chatbot-for-business/): what an AI agent is, how it differs from a script-based chatbot, and which businesses should use one; example: an outbound AI voice agent for Genius Track
 - [Is the Business Open Today? How to Tell Customers Your Holiday Hours](https://tawittytc.github.io/mywebsite/blog/holiday-hours-customer-contact-checklist/): how a business can state its hours on its website and phone line
 - [Hiring a Developer for a Website or Business System: What to Prepare and Ask](https://tawittytc.github.io/mywebsite/blog/hiring-developer-website-system-checklist/): a checklist covering scope, timeline and price
@@ -26,6 +27,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [CRM and Call Center System vs No System: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/): examples from Kasikorn Carabao and Bangkok Hospital
 
 ### ภาษาไทย
+- [ระบบที่พัฒนาเฉพาะธุรกิจ ต่างจากซอฟต์แวร์สำเร็จรูปอย่างไร เลือกแบบไหนดี](https://tawittytc.github.io/mywebsite/th/blog/custom-system-vs-off-the-shelf-software/): ระบบที่พัฒนาเฉพาะธุรกิจต่างจากซอฟต์แวร์สำเร็จรูปอย่างไร ธุรกิจแบบไหนควรเลือกแบบไหน พร้อมตัวอย่าง CRM ของ Kasikorn Carabao และ Bangkok Hospital Chiang Mai
 - [AI Agent ต่างจากแชทบอทธรรมดาอย่างไร ธุรกิจแบบไหนควรใช้](https://tawittytc.github.io/mywebsite/th/blog/ai-agent-vs-chatbot-for-business/): AI Agent คืออะไร ต่างจากแชทบอทแบบตอบตามสคริปต์อย่างไร พร้อมตัวอย่าง AI Voice Agent โทรออกของ Genius Track
 - [วันหยุดทีไรลูกค้าถามว่าเปิดไหม ธุรกิจบอกเวลาทำการอย่างไรให้ชัด](https://tawittytc.github.io/mywebsite/th/blog/holiday-hours-customer-contact-checklist/): เช็กลิสต์บอกเวลาทำการทั้งบนเว็บไซต์และสายโทรศัพท์
 - [จ้างทำเว็บไซต์หรือระบบธุรกิจ ต้องเตรียมอะไร และควรถามผู้พัฒนาอะไรบ้าง](https://tawittytc.github.io/mywebsite/th/blog/hiring-developer-website-system-checklist/): เรื่องขอบเขตงาน ระยะเวลา ราคา และการดูแลหลังส่งมอบ
