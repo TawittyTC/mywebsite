@@ -34,6 +34,8 @@ MEASUREMENT_NOISE = 5
 INDEX_NOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 INDEX_NOW_KEY = "0f7df95ac7756cc87e4e24046cc6d3b6"
 FAILURE_LINES = 40
+FLAKY_ROUNDS = 3
+TEST_FILE = re.compile(r"tests/[\w.-]+\.test\.mjs")
 BANGKOK = timezone(timedelta(hours=7))
 TEMPLATE_DIRECTORY = ".github/seo/templates/blog"
 SCRIPT_BLOCK = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
@@ -188,15 +190,26 @@ def failure_report(names, output):
     return "\n\n".join("\n".join(block) for block in blocks)
 
 
-def baseline_failures():
+def baseline_failures(test_files=None, rounds=1):
     baseline = Path("../baseline")
     git("worktree", "add", "--detach", str(baseline), "origin/master")
     (baseline / "node_modules").symlink_to(Path("node_modules").resolve())
     try:
-        return failed_tests(baseline)[0]
+        if test_files is None:
+            return failed_tests(baseline)[0]
+        failures = set()
+        for _ in range(rounds):
+            for test_file in test_files:
+                output = run("node", "--test", test_file, check=False, cwd=baseline, timeout=TEST_TIMEOUT_SECONDS).stdout
+                failures |= {re.sub(r"^not ok \d+ - ", "", line) for line in output.splitlines() if line.startswith("not ok")}
+        return failures
     finally:
         (baseline / "node_modules").unlink()
         git("worktree", "remove", "--force", str(baseline), check=False)
+
+
+def failing_test_files(names, output):
+    return sorted(set(TEST_FILE.findall(failure_report(names, output))))
 
 
 def live_url(path):
@@ -306,6 +319,8 @@ def process(patch):
     if new_failures:
         again, output = failed_tests(Path("."))
         new_failures &= again
+    if new_failures:
+        new_failures -= baseline_failures(failing_test_files(new_failures, output), rounds=FLAKY_ROUNDS)
     if new_failures:
         reject(name, f"test ไม่ผ่าน {len(new_failures)} ข้อ", summary, log_line, failure_report(new_failures, output))
         finish(patch)
