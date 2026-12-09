@@ -519,3 +519,26 @@ test('with Reduce Motion on, the chevron still glides to Resume (Reduce Motion i
   await page.waitForFunction((t) => Math.abs(scrollY - t) <= 2, resume - 60, { timeout: 5000 });
   await page.close();
 });
+
+test('the certificate viewer keeps its size while the original is still on its way to it, even when the original decoded first', async () => {
+  const { page } = await ctx.openPage({ serviceWorkers: 'block' });
+  await page.$eval('#certificate-grid', (el) => el.scrollIntoView());
+  await page.$$eval('#certificate-grid .cert-card img', async (imgs) => { imgs[0].loading = 'eager'; await imgs[0].decode(); });
+  await page.route('**/assets/img/certificate/img-1.avif', async (route) => {
+    await new Promise((r) => setTimeout(r, 700));
+    await route.continue();
+  });
+  await page.evaluate(() => {
+    const decode = Image.prototype.decode;
+    Image.prototype.decode = function () { return this.isConnected ? decode.call(this) : Promise.resolve(); };
+  });
+  await page.$$eval('#certificate-grid .cert-card', (cards) => { cards[0].scrollIntoView({ block: 'center' }); cards[0].click(); });
+  await page.waitForSelector('.cert-lightbox.open');
+  const sizes = new Set();
+  for (let k = 0; k < 12; k++) {
+    sizes.add(await page.$eval('.cert-lightbox img', (im) => `${im.offsetWidth}x${im.offsetHeight}`));
+    await page.waitForTimeout(80);
+  }
+  assert.deepEqual([...sizes], ['640x828'], `the picture changed size on its way to the original: ${[...sizes].join(' -> ')}`);
+  await page.close();
+});

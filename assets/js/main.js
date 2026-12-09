@@ -518,8 +518,10 @@ var overlayHistory = (function () {
       const full = new Image();
       const settle = function () {
         if (turn !== showing) return;   // closed, or another picture opened since
+        lbImg.addEventListener("load", function () {
+          if (turn === showing) lbImg.style.width = lbImg.style.height = "";
+        }, { once: true });
         lbImg.src = src;
-        lbImg.style.width = lbImg.style.height = "";
       };
       full.src = src;
       full.decode().then(settle, settle);
