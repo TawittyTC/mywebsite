@@ -57,3 +57,22 @@ test('the highlights keep playing when a finger scrolls the page across them; a 
   assert.ok(listTop >= 0 && listTop < 200, `See more did not bring every project into view (top ${listTop})`);
   await context.close();
 });
+
+test('a card never moves on while a finger rests on the gallery, and the clock restarts when it lifts', async () => {
+  const context = await ctx.browser.newContext({ ...devices['iPhone 13'] });
+  const page = await context.newPage();
+  await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'networkidle' });
+  await page.$eval('.highlights-gallery', (e) => e.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(3300);
+  const cdp = await context.newCDPSession(page);
+  const point = await page.$eval('.highlights-gallery-items', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: Math.max(r.top, 0) + 40 }; });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await page.waitForTimeout(1500);
+  assert.equal((await state(page)).slide, 0, 'the card moved on under a resting finger');
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(3000);
+  assert.equal((await state(page)).slide, 0, 'the clock did not restart when the finger lifted');
+  await page.waitForTimeout(1600);
+  assert.equal((await state(page)).slide, 1, 'it did not move on 4s after the finger lifted');
+  await context.close();
+});
