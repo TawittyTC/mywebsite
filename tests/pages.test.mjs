@@ -158,3 +158,41 @@ test('the client count on the web developer pages and llms.txt matches the Proto
     for (const n of found) assert.equal(n, clients, `${file} says ${n} clients, the client list holds ${clients}`);
   }
 });
+
+function visibleText(html) {
+  const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  return decode(html.slice(html.indexOf('<body')).replace(/<(script|style|svg|template)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '').replace(/​/g, '')).replace(/\s+/g, ' ');
+}
+
+test('every FAQPage question and answer is shown on its page word for word, so AI quotes what visitors read', () => {
+  for (const page of pages) {
+    const blocks = [...page.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const faqs = blocks.flatMap((block) => (block['@graph'] || [block])).filter((block) => block['@type'] === 'FAQPage');
+    if (!faqs.length) continue;
+    const shown = visibleText(page.html);
+    const flatten = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const missing = faqs.flatMap((faq) => faq.mainEntity).flatMap((entry) =>
+      [flatten(entry.name), flatten(entry.acceptedAnswer.text)].filter((text) => !shown.includes(text)));
+    assert.deepEqual(missing, [], `${page.name}: FAQPage text not shown on the page`);
+  }
+});
+
+test('the man-day rate is the same on the home pages, the web developer pages and llms.txt', () => {
+  const files = ['index.html', 'th/index.html', 'web-developer-bangkok/index.html', 'th/web-developer-bangkok/index.html', 'llms.txt'];
+  const rates = files.map((file) => {
+    const raw = readFileSync(join(ROOT, file), 'utf8');
+    const text = file.endsWith('.html') ? visibleText(raw) : raw;
+    return [file, [...new Set([...text.matchAll(/([\d,]+)\s*(?:บาท)?\s*(?:per|ต่อ)\s*man-day/g)].map((m) => m[1]))]];
+  });
+  for (const [file, found] of rates) assert.ok(found.length > 0, `${file} no longer states the man-day rate`);
+  const all = new Set(rates.flatMap(([, found]) => found));
+  assert.equal(all.size, 1, `man-day rates differ: ${JSON.stringify(Object.fromEntries(rates))}`);
+});
+
+test('llms.txt lists every article in both languages', () => {
+  const llms = readFileSync(join(ROOT, 'llms.txt'), 'utf8');
+  const articles = pages.filter((page) => /^(?:th\/)?blog\/[^/]+\/index\.html$/.test(page.name));
+  assert.ok(articles.length > 0);
+  const missing = articles.filter((page) => !llms.includes(page.url)).map((page) => page.name);
+  assert.deepEqual(missing, [], 'articles missing from llms.txt');
+});
