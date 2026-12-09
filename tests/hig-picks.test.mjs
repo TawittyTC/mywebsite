@@ -1793,7 +1793,7 @@ test('privacy > the footer has a Cookie settings button that reopens the consent
     const btn = page.locator('footer [data-cookie-settings]');
     assert.equal(await btn.isVisible(), true, `${where}: no Cookie settings button`);
     assert.equal(await btn.evaluate((b) => b.tagName + ':' + b.textContent), 'BUTTON:Cookie settings');
-    await btn.evaluate((b) => Promise.all(b.getAnimations().map((a) => a.finished)));
+    await btn.evaluate((b) => Promise.all(b.getAnimations().filter((a) => a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished)));
     const m = await btn.evaluate((b) => {
       const copy = b.previousElementSibling, r = b.getBoundingClientRect(), c = copy.getBoundingClientRect();
       return { gap: r.top - c.bottom, mid: (r.left + r.right) / 2, right: r.right, copyRight: c.right, sameRow: Math.abs(r.top - c.top) < 2,

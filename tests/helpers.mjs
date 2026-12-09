@@ -59,12 +59,23 @@ export function stillWhenReduced(browser) {
   const raw = browser.newPage.bind(browser);
   browser.newPage = async (opts = {}) => {
     const { keepMotion, ...o } = opts;
-    const page = await raw(o);
-    await (await page.context().newCDPSession(page)).send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: o.reducedTransparency || 'no-preference' }] });
+    const page = await pinTransparency(await raw(o), o.reducedTransparency);
     if (o.reducedMotion === 'reduce' && !keepMotion) await page.addInitScript(STILL, STILL_CSS);
     return page;
   };
+  const rawContext = browser.newContext.bind(browser);
+  browser.newContext = async (opts = {}) => {
+    const context = await rawContext(opts);
+    const rawPage = context.newPage.bind(context);
+    context.newPage = async () => pinTransparency(await rawPage(), opts.reducedTransparency);
+    return context;
+  };
   return browser;
+}
+
+async function pinTransparency(page, value) {
+  await (await page.context().newCDPSession(page)).send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: value || 'no-preference' }] });
+  return page;
 }
 
 export async function createContext() {
