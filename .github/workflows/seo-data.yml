@@ -2,7 +2,7 @@ name: AI-SEO data
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "11 1 * * *"
   workflow_dispatch:
   push:
     branches: [seo-trigger-data]
@@ -34,7 +34,7 @@ jobs:
           echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/seo_state -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
 
       - name: Clone seo-state
-        run: git clone --depth 5 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
+        run: git clone --depth 30 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
 
       - name: Install Search Console client
         run: pip install --quiet google-api-python-client==2.203.0 google-auth==2.63.3
@@ -61,3 +61,8 @@ jobs:
             sleep 15
           done
           exit 1
+
+      - name: Alert when part of AI-SEO went quiet
+        env:
+          SEO_STATE_DIR: ../seo-state-main
+        run: python3 .github/seo/watchdog.py
