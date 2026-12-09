@@ -48,6 +48,9 @@ document.querySelectorAll('.highlights-gallery').forEach(function (g) {
   // its way to scrolling the page must not (it used to, on phones); a swipe
   // through the cards just moves the clock to the card it lands on.
   var settle = 0;
+  track.addEventListener('touchstart', function () { clearTimeout(timer); }, { passive: true });
+  track.addEventListener('touchend', arm, { passive: true });
+  track.addEventListener('touchcancel', arm, { passive: true });
   track.addEventListener('scroll', function () {
     clearTimeout(settle);
     settle = setTimeout(function () {

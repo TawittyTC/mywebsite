@@ -3,6 +3,7 @@
   "private": true,
   "description": "Personal portfolio site — static HTML/CSS/JS",
   "scripts": {
+    "pretest": "playwright install chromium",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "build": "./build.sh"
   },
