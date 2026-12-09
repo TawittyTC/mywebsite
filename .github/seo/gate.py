@@ -99,7 +99,8 @@ def allowed(path):
     if path in ALLOWED_ROOT_FILES or path in ALLOWED_ASSET_SOURCES:
         return True
     top = path.split("/", 1)[0]
-    return path.endswith(".html") and not top.startswith(BLOCKED_DIRECTORIES)
+    hidden_by_jekyll = any(part.startswith("_") for part in path.split("/"))
+    return path.endswith(".html") and not top.startswith(BLOCKED_DIRECTORIES) and not hidden_by_jekyll
 
 
 def staged_changes():
