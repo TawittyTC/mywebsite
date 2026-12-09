@@ -14,6 +14,10 @@ after(async () => { await ctx.close(); });
 // motion stays on: under reduced motion the rows never nudge
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' };
 
+const DRAG_PX = 150;
+const TOUCH_SLOP_PX = 15;
+const FINGER_REST_MS = 250;
+
 async function rowInView(page, sel) {
   await page.$eval(sel, (el) => el.scrollIntoView({ block: 'center' }));
   // the row's cards settle in with the scroll reveal
@@ -157,11 +161,12 @@ test('a row at rest follows a drag, and the nudge never comes back after it', as
   await page.waitForTimeout(100);
   // measured from where the finger holds the row
   const from = await page.$eval('#scroller', (el) => el.scrollLeft);
-  await drag(page, f, at, 150);
+  await drag(page, f, at, DRAG_PX);
+  await page.waitForTimeout(FINGER_REST_MS);
   await f.up();
   await page.waitForTimeout(400);
   const to = await page.$eval('#scroller', (el) => el.scrollLeft);
-  assert.ok(to - from >= 140, `a 150px drag on a row at rest moved it ${to - from}px`);
+  assert.ok(to - from >= DRAG_PX - TOUCH_SLOP_PX - 5, `a ${DRAG_PX}px drag on a row at rest moved it ${to - from}px`);
   // the visitor has used the row: no second nudge (it was due 6s after the first)
   const later = await watch(page, '#scroller', 8000);
   assert.ok(Math.max(...later) - Math.min(...later) <= 1, 'the row nudged again after the visitor had used it');

@@ -7,6 +7,7 @@ import { devices } from 'playwright';
 import { createContext } from './helpers.mjs';
 
 let ctx;
+const FINGER_REST_MS = 250;
 before(async () => { ctx = await createContext(); });
 after(async () => { await ctx?.close(); });
 
@@ -21,6 +22,7 @@ async function touchDrag(page, cdp, from, dx, dy) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + dx * k / 10, y: from.y + dy * k / 10 }] });
     await page.waitForTimeout(16);
   }
+  await page.waitForTimeout(FINGER_REST_MS);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
 

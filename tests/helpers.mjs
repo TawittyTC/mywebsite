@@ -60,6 +60,7 @@ export function stillWhenReduced(browser) {
   browser.newPage = async (opts = {}) => {
     const { keepMotion, ...o } = opts;
     const page = await raw(o);
+    await (await page.context().newCDPSession(page)).send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: o.reducedTransparency || 'no-preference' }] });
     if (o.reducedMotion === 'reduce' && !keepMotion) await page.addInitScript(STILL, STILL_CSS);
     return page;
   };
