@@ -47,6 +47,10 @@ ASSET_QUERY = re.compile(r"\?v=[\d.]+")
 STRUCTURED_DATA = re.compile(r"application/ld\+json", re.I)
 RISKY_HTML = re.compile(r"<\s*(?:iframe|object|embed|form|base|frame)\b|<[^>]*\son[a-z]+\s*=|javascript\s*:|http-equiv\s*=\s*[\"']?refresh", re.I)
 RISKY_SCRIPT_SOURCE = re.compile(r"https?://|\beval\s*\(|\bnew\s+Function\b|document\.write|\bfetch\s*\(|XMLHttpRequest|sendBeacon|\bimport\s*\(|WebSocket", re.I)
+META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
+CANONICAL_TAG = re.compile(r"<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>", re.I)
+HREF = re.compile(r"\bhref\s*=\s*[\"']([^\"']+)", re.I)
+SITEMAP_LOCATION = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
 RISKY_STYLE_SOURCE = re.compile(r"@import|url\(\s*[\"']?\s*(?:https?:)?//", re.I)
 
 
@@ -152,6 +156,35 @@ def injected_code(changes):
             found.append(f"{path}: JS เรียก URL ภายนอกหรือรันโค้ดแบบไดนามิก")
         elif path.endswith(".css") and any(RISKY_STYLE_SOURCE.search(line) for line in added_lines(path)):
             found.append(f"{path}: CSS โหลดไฟล์ภายนอก")
+    return found
+
+
+def hidden_from_search(html):
+    return any(re.search(r"name\s*=\s*[\"']robots", tag, re.I) and "noindex" in tag.lower() for tag in META_TAG.findall(html))
+
+
+def canonical_target(html):
+    tag = CANONICAL_TAG.search(html)
+    href = HREF.search(tag.group(0)) if tag else None
+    return href.group(1) if href else None
+
+
+def search_breakage(changes):
+    found = []
+    for path in changes:
+        if path.endswith(".html") and Path(path).exists():
+            new = git("show", f":{path}").stdout
+            old = git("show", f"HEAD:{path}", check=False).stdout
+            if old and hidden_from_search(new) and not hidden_from_search(old):
+                found.append(f"{path}: ใส่ noindex หน้านี้จะหายจาก Google")
+            target = canonical_target(new)
+            if target and target != live_url(path):
+                found.append(f"{path}: canonical ชี้ไป {target} แทน {live_url(path)}")
+    if "sitemap.xml" in changes:
+        before = set(SITEMAP_LOCATION.findall(git("show", "HEAD:sitemap.xml").stdout))
+        after = set(SITEMAP_LOCATION.findall(git("show", ":sitemap.xml").stdout))
+        if before - after:
+            found.append(f"sitemap.xml: ตัด URL ออก {', '.join(sorted(before - after))}")
     return found
 
 
@@ -306,6 +339,11 @@ def process(patch):
     deleted = [path for path, mode in changes.items() if mode == DELETED_MODE]
     if deleted:
         reject(name, f"ลบไฟล์เว็บ {', '.join(deleted)}", summary, log_line)
+        finish(patch)
+        return
+    breakage = search_breakage(changes)
+    if breakage:
+        reject(name, "ทำให้หน้าหายจาก Google", summary, log_line, "\n".join(breakage))
         finish(patch)
         return
     injected = injected_code(changes)
