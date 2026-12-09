@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: read
+  pages: read
 
 jobs:
   collect:
@@ -34,7 +35,7 @@ jobs:
           echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/seo_state -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
 
       - name: Clone seo-state
-        run: git clone --depth 30 --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
+        run: git clone --branch main git@github.com:TawittyTC/seo-state.git ../seo-state-main
 
       - name: Install Search Console client
         run: pip install --quiet google-api-python-client==2.203.0 google-auth==2.63.3
@@ -64,5 +65,6 @@ jobs:
 
       - name: Alert when part of AI-SEO went quiet
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SEO_STATE_DIR: ../seo-state-main
         run: python3 .github/seo/watchdog.py

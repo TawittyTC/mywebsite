@@ -36,6 +36,7 @@ INDEX_NOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 INDEX_NOW_KEY = "0f7df95ac7756cc87e4e24046cc6d3b6"
 FAILURE_LINES = 40
 FLAKY_ROUNDS = 3
+MAXIMUM_ATTEMPTS = 3
 TEST_FILE = re.compile(r"tests/[\w.-]+\.test\.mjs")
 BANGKOK = timezone(timedelta(hours=7))
 GATE_IDENTITY = ("-c", "user.name=AI-SEO gate", "-c", "user.email=actions@users.noreply.github.com")
@@ -89,7 +90,7 @@ def change_note(patch):
 def finish(patch):
     done = STATE_DIR / "seo" / "done"
     done.mkdir(parents=True, exist_ok=True)
-    for path in (patch, patch.with_suffix(".txt")):
+    for path in (patch, patch.with_suffix(".txt"), patch.with_suffix(".attempts")):
         if path.exists():
             path.rename(done / path.name)
 
@@ -313,7 +314,7 @@ def process(patch):
     if any(path.startswith(ASSET_PREFIXES) for path in changes):
         run("/bin/sh", "build.sh", timeout=600)
         bump_asset_version()
-    git("add", "-A")
+    git("add", "-u")
     staged = git("diff", "--cached", "--name-only").stdout.split()
     new_failures, output = failed_tests(Path("."))
     if new_failures:
@@ -370,6 +371,13 @@ def main():
         return
     patch = patches[0]
     summary, log_line = change_note(patch)
+    attempts = patch.with_suffix(".attempts")
+    attempt = int(attempts.read_text() or 0) + 1 if attempts.exists() else 1
+    if attempt > MAXIMUM_ATTEMPTS:
+        reject(patch.stem, f"gate ลอง {MAXIMUM_ATTEMPTS} รอบแล้วไม่จบ (หมดเวลา หรือ master ขยับระหว่างตรวจ)", summary, log_line)
+        finish(patch)
+        return
+    attempts.write_text(str(attempt))
     try:
         process(patch)
     except Exception:
