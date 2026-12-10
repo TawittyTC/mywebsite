@@ -47,12 +47,31 @@ async function contactLinks(userAgent, path) {
 }
 
 for (const path of ['/', '/th/']) {
-  for (const [app, userAgent] of [['Facebook', FACEBOOK_APP], ['LinkedIn', LINKEDIN_APP]]) test(`inside the ${app} app ${path} shows email, phone and contact card as plain text, since in-app browsers answer those links with "Page not found"`, async () => {
+  for (const [app, userAgent] of [['Facebook', FACEBOOK_APP], ['LinkedIn', LINKEDIN_APP]]) test(`inside the ${app} app ${path} an email or phone button opens the contact sheet (those apps answer mailto and tel with "Page not found"), and Add to Contacts is hidden (owner v2.103.0)`, async () => {
     const r = await contactLinks(userAgent, path);
-    assert.equal(r.tappable, 0, 'an email or phone link can still be tapped');
+    assert.ok(r.tappable >= 10, `only ${r.tappable} email/phone links: the buttons must stay tappable`);
     assert.equal(r.contactCardShown, 0, 'Add to Contacts is still shown');
-    assert.equal(r.iconsShown, 0, 'an email or phone icon is still shown, and it can do nothing there');
     assert.ok(r.addressStillReadable, 'the email address disappeared from the contact section');
+    const context = await browser.newContext({ userAgent, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.route(/googletagmanager|cookiebot/, (route) => route.abort());
+    await page.goto(base + path, { waitUntil: 'load' });
+    const button = page.locator('#contact a.button[href^="mailto:"]').first();
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await page.waitForSelector('.contact-sheet:not([hidden])');
+    const sheet = await page.evaluate(() => ({
+      url: location.pathname,
+      values: [...document.querySelectorAll('.contact-sheet-value')].map((v) => v.textContent),
+      copies: document.querySelectorAll('.contact-sheet-copy').length,
+      note: !!document.querySelector('.contact-sheet-note'),
+    }));
+    assert.equal(sheet.url, path, 'the tap left the page');
+    assert.ok(sheet.values.some((v) => /\S+@\S+\.\w+/.test(v)), 'the sheet shows no email address');
+    assert.ok(sheet.values.some((v) => /^\+?[\d\s-]{9,}$/.test(v)), 'the sheet shows no phone number');
+    assert.equal(sheet.copies, 2, 'the address and number each need a Copy button');
+    assert.ok(sheet.note, 'the sheet does not say how to open the page in the phone browser');
+    await context.close();
   });
 
   test(`in Safari ${path} keeps every email, phone and contact card link`, async () => {
