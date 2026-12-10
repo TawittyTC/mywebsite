@@ -3312,13 +3312,9 @@ document.addEventListener('click', function (e) {
 (function () {
   if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok|LinkedInApp|Twitter/i.test(navigator.userAgent)) return;
   function plain(root) {
+    // Add to Contacts answers "Page not found" there; email and phone links
+    // stay, and contact.js opens its contact sheet for them (v2.103.0)
     root.querySelectorAll('a[href$=".vcf"]').forEach(function (a) { a.hidden = true; });
-    root.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function (a) {
-      if (!a.textContent.trim()) a.hidden = true;
-      a.removeAttribute('href');
-      a.style.cursor = 'text';
-      a.style.webkitUserSelect = a.style.userSelect = 'text';
-    });
   }
   plain(document);
   document.querySelectorAll('template').forEach(function (t) { plain(t.content); });

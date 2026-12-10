@@ -96,6 +96,7 @@ test('asset size budgets hold', () => {
   // filter wording from main.js in Thai (3 bytes a character)
   // 66KB after v2.89.6: certificates resolve from main.min.js's own folder,
   // contact links go plain inside in-app browsers, gallery pictures load on sight
+  // (v2.103.0: the in-app link stripping moved to contact.js, which every page loads)
   budget('assets/js/main.min.js', 66);
   // 66KB minified (~13KB gzipped) after the v2.47 usability fixes and the
   // v2.48 surface system; 68KB after v2.71 (larger text, focus on whole

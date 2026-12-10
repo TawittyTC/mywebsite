@@ -3872,3 +3872,23 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #main-content .dotnav-item.is-on { width: 48px; }
   #main-content .gallery-controls .gallery-more { padding: 0 14px; }
 }
+
+/* v2.103.0: contact sheet (contact.js), for browsers that cannot open email or the phone */
+.contact-sheet { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-end; justify-content: center; }
+.contact-sheet[hidden] { display: none; }
+.contact-sheet-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity .2s ease; }
+.contact-sheet-panel { position: relative; width: 100%; max-width: 480px; margin: 0 12px calc(12px + env(safe-area-inset-bottom)); padding: 20px 20px 16px; border-radius: 22px; background: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, .2); color: #1d1d1f; font-size: calc(17rem / 17); transform: translateY(24px); opacity: 0; transition: transform .22s cubic-bezier(0, 0, .5, 1), opacity .22s ease; }
+.contact-sheet.is-open .contact-sheet-scrim { opacity: 1; }
+.contact-sheet.is-open .contact-sheet-panel { transform: none; opacity: 1; }
+.contact-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.contact-sheet-title { margin: 0; font-size: calc(21rem / 17); font-weight: 600; letter-spacing: .011em; }
+.contact-sheet-close { width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; border-radius: 50%; background: none; color: #6e6e73; font-size: 28px; line-height: 1; }
+.contact-sheet-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid #e8e8ed; }
+.contact-sheet-text { flex: 1 1 180px; min-width: 0; }
+.contact-sheet-label { color: #6e6e73; font-size: calc(14rem / 17); }
+.contact-sheet-value { font-weight: 600; overflow-wrap: normal; word-break: normal; -webkit-user-select: text; user-select: text; }
+.contact-sheet-copy, .contact-sheet-call { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 980px; background: #1264ce; color: #fff; font: inherit; font-size: calc(15rem / 17); text-decoration: none; }
+.contact-sheet-copy.is-copied { background: #1a7f37; }
+.contact-sheet-call { background: #e8e8ed; color: #1264ce; }
+.contact-sheet-linkedin { display: flex; align-items: center; min-height: 44px; padding-top: 4px; border-top: 1px solid #e8e8ed; color: #1264ce; text-decoration: none; }
+.contact-sheet-note { margin: 8px 0 0; color: #6e6e73; font-size: calc(14rem / 17); line-height: 1.42859; }
