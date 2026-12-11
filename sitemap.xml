@@ -113,6 +113,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/business-website-vs-social-page-only/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/auto-ivr-payment-reminder-calls/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/auto-ivr-payment-reminder-calls/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/auto-ivr-payment-reminder-calls/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/auto-ivr-payment-reminder-calls/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/auto-ivr-payment-reminder-calls/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/auto-ivr-payment-reminder-calls/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/pos-system-features-checklist/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
