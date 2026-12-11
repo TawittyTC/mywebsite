@@ -47,4 +47,7 @@ jobs:
           exit 1
 
       - name: Run site tests
-        run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/3 tests/*.test.mjs
+        # A test file that hangs fails after 10 minutes with its name (a whole
+        # shard takes about 7 today), and one that leaves something open
+        # can't hold the job until the 30-minute limit.
+        run: node --test --test-concurrency=1 --test-timeout=600000 --test-force-exit --test-shard=${{ matrix.shard }}/3 tests/*.test.mjs
