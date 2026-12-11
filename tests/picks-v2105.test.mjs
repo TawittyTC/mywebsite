@@ -71,26 +71,16 @@ test('global nav on phones: logo, language and a menu button that opens the full
   await page.close();
 });
 
-test('How a project runs: four steps in an ordered list before Services, in EN and TH', async () => {
+test('How a project runs is gone (owner, v2.109.0): its facts stay in the FAQ answers and the FAQPage data, in EN and TH', async () => {
   for (const path of ['/index.html', '/th/index.html']) {
     const { page } = await open(path);
-    const r = await page.evaluate(() => {
-      const sec = document.getElementById('process');
-      return {
-        next: sec.nextElementSibling.id,
-        steps: sec.querySelectorAll('ol.process-steps > li').length,
-        titles: [...sec.querySelectorAll('.process-step-title')].map((h) => h.textContent.trim()),
-        first: getComputedStyle(sec.querySelector('.process-step-number')).backgroundColor,
-      };
-    });
-    assert.equal(r.next, 'services', path);
-    assert.equal(r.steps, 4, path);
-    assert.ok(r.titles.every(Boolean), path);
-    assert.equal(r.first, 'rgb(18, 100, 206)', path);
+    assert.equal(await page.$('#process'), null, path);
+    assert.equal(await page.evaluate(() => document.getElementById('certificates').nextElementSibling.id), 'services', path);
     await page.close();
   }
+  const src = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  for (const fact of ['free of charge', 'scope, timeline and price', 'documentation at handover', 'after handover']) assert.ok(src.includes(fact), fact);
 });
-
 test('FAQ topics filter the list; all 14 questions stay in the page and in the FAQPage data', async () => {
   const src = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const ld = JSON.parse([...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('FAQPage')));
