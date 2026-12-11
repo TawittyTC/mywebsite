@@ -111,27 +111,60 @@
       var closedUntil = Infinity;
       try { closedUntil = +localStorage.getItem('locale-bar-closed-until') || 0; } catch (e) {}
       if (reader === page || !target || Date.now() < closedUntil) return;
+      // Apple's locale switcher (v2.107.0): a custom list with a check, Continue in black, a thin close cross
       var words = {
-        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'ภาษา', go: 'ดำเนินการต่อ', close: 'ปิดตัวเลือกภาษา' },
-        en: { copy: 'Choose another language to see this site in your language.', label: 'Language', go: 'Continue', close: 'Close language selector' }
+        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'เลือกภาษา', go: 'ต่อไป', close: 'ปิดตัวเลือกภาษา' },
+        en: { copy: 'Choose another language to see this site in your language.', label: 'Choose a language', go: 'Continue', close: 'Close language selector' }
       }[reader];
       var names = { th: 'ไทย', en: 'English' };
+      var check = '<span class="locale-bar-check" aria-hidden="true">✓</span>';
+      function option(l, on) { return '<li class="locale-bar-option" role="option" tabindex="-1" data-lang="' + l + '" lang="' + l + '" aria-selected="' + on + '">' + check + '<span class="locale-bar-name">' + names[l] + '</span></li>'; }
       document.currentScript.insertAdjacentHTML('afterend',
-        '<div class="locale-bar" lang="' + reader + '" role="region" aria-label="' + words.label + '"><div class="locale-bar-content">' +
+        '<aside class="locale-bar" lang="' + reader + '" aria-label="' + words.label + '"><div class="locale-bar-content">' +
         '<p class="locale-bar-copy">' + words.copy + '</p>' +
-        '<div class="locale-bar-actions"><select class="locale-bar-select" aria-label="' + words.label + '"><option value="' + reader + '" lang="' + reader + '">' + names[reader] + '</option><option value="' + page + '" lang="' + page + '">' + names[page] + '</option></select>' +
-        '<a class="button locale-bar-button">' + words.go + '</a></div>' +
-        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '">×</button></div></div>');
+        '<div class="locale-bar-actions"><div class="locale-bar-dropdown">' +
+        '<button type="button" class="locale-bar-select" aria-haspopup="listbox" aria-expanded="false" aria-label="' + words.label + '">' + check + '<span class="locale-bar-name"></span>' +
+        '<svg class="locale-bar-chevron" viewBox="0 0 15 9" aria-hidden="true" focusable="false"><path d="M1 1.5l6.5 6 6.5-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<ul class="locale-bar-options" role="listbox" aria-label="' + words.label + '" hidden>' + option(reader, true) + option(page, false) + '</ul></div>' +
+        '<a class="locale-bar-button">' + words.go + '</a></div>' +
+        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div></aside>');
       var bar = document.querySelector('.locale-bar');
-      var select = bar.querySelector('.locale-bar-select');
+      var box = bar.querySelector('.locale-bar-dropdown');
+      var sel = bar.querySelector('.locale-bar-select');
+      var list = bar.querySelector('.locale-bar-options');
       var go = bar.querySelector('.locale-bar-button');
-      function point() {
-        var link = document.querySelector('link[rel="alternate"][hreflang="' + select.value + '"]');
+      var chosen = reader;
+      function pick(l) {
+        chosen = l;
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
         go.href = new URL(link.href).pathname;
-        go.hreflang = select.value;
+        go.hreflang = l;
+        sel.querySelector('.locale-bar-name').textContent = names[l];
+        sel.lang = l;
+        list.querySelectorAll('[role="option"]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-lang') === l)); });
       }
-      point();
-      select.addEventListener('change', point);
+      function open(on) {
+        list.hidden = !on;
+        box.classList.toggle('is-open', on);
+        sel.setAttribute('aria-expanded', String(on));
+        if (on) list.querySelector('[aria-selected="true"]').focus();
+      }
+      pick(reader);
+      sel.addEventListener('click', function () { open(list.hidden); });
+      list.addEventListener('click', function (e) {
+        var o = e.target.closest('[role="option"]');
+        if (!o) return;
+        pick(o.getAttribute('data-lang'));
+        open(false);
+        sel.focus();
+      });
+      list.addEventListener('keydown', function (e) {
+        var os = [].slice.call(list.querySelectorAll('[role="option"]')), i = os.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : os.length - 1)) % os.length].focus(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+        if (e.key === 'Escape') { open(false); sel.focus(); }
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
       bar.querySelector('.locale-bar-close').addEventListener('click', function () {
         try { localStorage.setItem('locale-bar-closed-until', Date.now() + 30 * 864e5); } catch (e) {}
         bar.remove();
@@ -141,10 +174,26 @@
 
   <header class="site-bar">
     <nav class="site-bar-inner" aria-label="Main">
-      <a class="site-bar-brand" href="../../">Tanapol Chamnanhan</a>
-      <div class="site-bar-links"><a href="../../#services">Services</a><a href="../../#portfolio">Work</a><a href="../">Articles</a><a href="../../#contact">Contact</a><a href="../../th/blog/custom-system-vs-off-the-shelf-software/" hreflang="th" lang="th">ภาษาไทย</a></div>
+      <a class="site-bar-brand" href="../../" aria-label="Tanapol Chamnanhan"><svg viewBox="22 48 136 84" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M38 114.4L142 88.4" stroke-opacity=".45"/><path d="M38 114.4L83.5 65.6L142 88.4"/></g><g fill="currentColor"><circle cx="38" cy="114.4" r="13"/><circle cx="83.5" cy="65.6" r="15"/><circle cx="142" cy="88.4" r="13"/></g></svg></a>
+      <ul class="site-bar-links" id="site-bar-links"><li><a href="../../#services">Services</a></li><li><a href="../../#portfolio">Work</a></li><li><a href="../">Articles</a></li><li><a href="../../#contact">Contact</a></li></ul>
+      <a class="site-bar-lang" href="../../th/blog/custom-system-vs-off-the-shelf-software/" hreflang="th" lang="th" aria-label="ภาษาไทย"><svg viewBox="0 0 17 17" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8.5" cy="8.5" r="7.4"/><ellipse cx="8.5" cy="8.5" rx="3.2" ry="7.4"/><path d="M1.3 6.2h14.4M1.3 10.8h14.4"/></g></svg></a>
+      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="Menu" data-close="Close menu"><span></span><span></span></button>
     </nav>
   </header>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling, btn = bar.querySelector('.site-bar-menu'), menu = btn.getAttribute('aria-label');
+      function set(open) {
+        bar.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('site-menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? btn.getAttribute('data-close') : menu);
+      }
+      btn.addEventListener('click', function () { set(!bar.classList.contains('is-open')); });
+      bar.addEventListener('click', function (e) { if (e.target.closest('.site-bar-links a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); btn.focus(); } });
+    })();
+  </script>
 
   <main id="main-content">
     <article class="article">

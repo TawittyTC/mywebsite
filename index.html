@@ -1810,22 +1810,77 @@
     @media (max-width: 359px) {
       #hero h1.hero-headline { font-size: min(calc(40rem / 17), 12.5vw) }
     }
-      /* Apple's locale switcher: styled here, before style.css arrives, so the strip has its final height at first paint */
-    .locale-bar { position: relative; z-index: 2; background: #FAFAFC; box-shadow: inset 0 -1px rgba(0, 0, 0, .04); }
-    .locale-bar-content { position: relative; display: flex; align-items: center; gap: 16px; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 12px 66px 12px 22px; }
-    .locale-bar-copy { flex: 1; margin: 0; font-size: 12px; line-height: 1.33337; letter-spacing: -.01em; color: var(--color-text); }
-    .locale-bar-actions { display: flex; align-items: center; gap: 12px; }
-    .locale-bar-select { min-height: 44px; padding: 0 36px 0 16px; border: 1px solid rgba(0, 0, 0, .16); border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236E6E73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; font: inherit; font-size: 14px; color: var(--color-text); -webkit-appearance: none; appearance: none; }
-    .locale-bar-button { min-height: 44px; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
-    .locale-bar-close { position: absolute; top: 50%; right: 12px; width: 44px; height: 44px; margin-top: -22px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--color-text-secondary); }
+    /* Apple's locale switcher (v2.107.0, owner: "exactly as apple.com"): measured on apple.com/th/ */
+    .locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); }
+    .locale-bar-content { position: relative; display: flex; align-items: center; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 0 22px; }
+    .locale-bar-copy { flex: 1; max-width: 470px; margin: 0; padding-right: 20px; font-size: 12px; line-height: 16px; letter-spacing: -.01em; color: rgba(0, 0, 0, .8); }
+    .locale-bar-actions { display: flex; align-items: center; margin-left: auto; }
+    .locale-bar-dropdown { position: relative; width: 349px; }
+    .locale-bar-select, .locale-bar-option { display: flex; align-items: center; box-sizing: border-box; width: 100%; height: 42px; margin: 0; padding: 0 14px; font: inherit; font-size: 17px; line-height: 36px; letter-spacing: -.022em; color: rgba(0, 0, 0, .8); text-align: left; cursor: pointer; }
+    .locale-bar-select { border: 3px solid rgba(0, 0, 0, .04); border-radius: 11px; background: #fafafc; background-clip: padding-box; transition: background-color .24s cubic-bezier(.4, 0, .6, 1), border-color .24s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-check { flex: none; width: 29px; font-size: 24px; font-weight: 300; line-height: 36px; visibility: hidden; }
+    [aria-selected="true"] > .locale-bar-check, .locale-bar-select > .locale-bar-check { visibility: visible; }
+    .locale-bar-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .locale-bar-chevron { flex: none; width: 12px; height: 7px; margin-left: 8px; transition: transform .24s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-dropdown.is-open .locale-bar-chevron { transform: rotate(180deg); }
+    .locale-bar-options { position: absolute; z-index: 2; top: 0; left: 0; right: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 3px solid #fff; border-radius: 11px; background: #fff; box-shadow: 0 0 0 3px #0071e3; }
+    .locale-bar-options[hidden] { display: none; }
+    .locale-bar-option { border: 0; background: #f0f0f2; }
+    .locale-bar-option:first-child { border-radius: 8px 8px 0 0; }
+    .locale-bar-option:last-child { border-radius: 0 0 8px 8px; }
+    .locale-bar-option[aria-selected="true"], .locale-bar-option:hover, .locale-bar-option:focus { background: #fafafc; outline: 0; }
+    .locale-bar-button { display: inline-flex; align-items: center; margin-left: 13px; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px; background: #1d1d1f; color: #fff; font-size: 14px; line-height: 18px; letter-spacing: -.016em; white-space: nowrap; text-decoration: none; }
+    .locale-bar-button:hover { background: #333336; color: #fff; }
+    .locale-bar-close { position: relative; flex: none; width: 18px; height: 18px; margin: 12px -2px 12px 14px; padding: 0; border: 0; background: none; color: rgba(0, 0, 0, .8); cursor: pointer; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-close::after { content: ""; position: absolute; inset: -13px; }
+    .locale-bar-close:hover { color: #000; }
+    .locale-bar-close svg { display: block; width: 18px; height: 18px; }
     @media (max-width: 833px) {
-      .locale-bar-content { flex-wrap: wrap; padding: 16px 60px 16px 16px; }
-      .locale-bar-copy { flex-basis: 100%; }
-      .locale-bar-actions { flex-basis: 100%; }
-      .locale-bar-select { flex: 1; }
-      .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
+      .locale-bar-content { display: block; min-height: 0; padding: 16px; }
+      .locale-bar-copy { max-width: none; padding-right: 42px; }
+      .locale-bar-actions { margin: 14.5px 0 0 -2px; }
+      .locale-bar-dropdown { flex: 1; width: auto; }
+      .locale-bar-close { position: absolute; top: 17px; right: 14px; margin: 0; }
     }
-  
+    /* Apple's global nav (v2.107.0, owner): 44px on a Mac, 48px with a full-screen menu on a phone, measured on apple.com */
+    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(250, 250, 252, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); transition: background .24s cubic-bezier(.28, .11, .32, 1); }
+    .site-bar-inner { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; max-width: 1024px; height: 44px; margin: 0 auto; padding: 0 14px; }
+    .site-bar-brand, .site-bar-lang { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .site-bar-brand svg { display: block; width: 24px; height: 15px; }
+    .site-bar-lang svg { display: block; width: 15px; height: 15px; }
+    .site-bar-links { display: contents; margin: 0; padding: 0; list-style: none; }
+    .site-bar-links a { display: flex; align-items: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); font-size: 12px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .site-bar-links a:hover, .site-bar-links a[aria-current="page"], .site-bar-brand:hover, .site-bar-lang:hover { color: #000; }
+    .site-bar-menu { display: none; }
+    @media (prefers-reduced-transparency: reduce) {
+      .site-bar { background: #fafafc; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    @media (max-width: 833px) {
+      .site-bar-inner { height: 48px; padding: 0; }
+      .site-bar-brand { height: 48px; margin-right: auto; padding: 0 16px; }
+      .site-bar-lang { width: 48px; height: 48px; padding: 0; }
+      .site-bar-lang svg { width: 17px; height: 17px; }
+      .site-bar-menu { position: relative; display: block; width: 48px; height: 48px; margin-right: 4px; padding: 0; border: 0; background: none; color: rgba(0, 0, 0, .8); cursor: pointer; }
+      .site-bar-menu span { position: absolute; left: 15px; width: 18px; height: 1.2px; border-radius: 1px; background: currentColor; transition: transform .32s cubic-bezier(.4, 0, .6, 1); }
+      .site-bar-menu span:first-child { top: 20px; }
+      .site-bar-menu span:last-child { top: 27px; }
+      .site-bar.is-open { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; background: #fafafc; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .site-bar.is-open .site-bar-menu span:first-child { transform: translateY(3.5px) rotate(45deg); }
+      .site-bar.is-open .site-bar-menu span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+      .site-bar-links { position: fixed; top: 48px; left: 0; right: 0; bottom: 0; display: block; padding: 0; overflow-y: auto; background: #fafafc; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .32s cubic-bezier(.4, 0, .6, 1), visibility 0s linear .32s; }
+      .site-bar.is-open .site-bar-links { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+      .site-bar-links a { height: auto; padding: 10.5px 48px; color: #333336; font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: .007em; opacity: 0; transform: translateY(-4px); transition: opacity .32s cubic-bezier(.4, 0, .6, 1), transform .32s cubic-bezier(.4, 0, .6, 1); }
+      .site-bar.is-open .site-bar-links a { opacity: 1; transform: none; }
+      .site-bar.is-open li:nth-child(1) a { transition-delay: .1s; }
+      .site-bar.is-open li:nth-child(2) a { transition-delay: .12s; }
+      .site-bar.is-open li:nth-child(3) a { transition-delay: .14s; }
+      .site-bar.is-open li:nth-child(4) a { transition-delay: .16s; }
+      .site-bar.is-open li:nth-child(5) a { transition-delay: .18s; }
+      html.site-menu-open { overflow: hidden; }
+    }
+    /* on the home page the bar scrolls away, as on apple.com product pages; the local nav below it sticks */
+    .site-bar-home { position: relative; }
+
     /* v2.93.0: Apple's type for the hero, here too so nothing moves when style.css lands */
     #hero .hero-headline, #hero .hero-headline-line { font-weight: 600; }
     #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.007em; }
@@ -2238,31 +2293,88 @@
       var closedUntil = Infinity;
       try { closedUntil = +localStorage.getItem('locale-bar-closed-until') || 0; } catch (e) {}
       if (reader === page || !target || Date.now() < closedUntil) return;
+      // Apple's locale switcher (v2.107.0): a custom list with a check, Continue in black, a thin close cross
       var words = {
-        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'ภาษา', go: 'ดำเนินการต่อ', close: 'ปิดตัวเลือกภาษา' },
-        en: { copy: 'Choose another language to see this site in your language.', label: 'Language', go: 'Continue', close: 'Close language selector' }
+        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'เลือกภาษา', go: 'ต่อไป', close: 'ปิดตัวเลือกภาษา' },
+        en: { copy: 'Choose another language to see this site in your language.', label: 'Choose a language', go: 'Continue', close: 'Close language selector' }
       }[reader];
       var names = { th: 'ไทย', en: 'English' };
+      var check = '<span class="locale-bar-check" aria-hidden="true">✓</span>';
+      function option(l, on) { return '<li class="locale-bar-option" role="option" tabindex="-1" data-lang="' + l + '" lang="' + l + '" aria-selected="' + on + '">' + check + '<span class="locale-bar-name">' + names[l] + '</span></li>'; }
       document.currentScript.insertAdjacentHTML('afterend',
-        '<div class="locale-bar" lang="' + reader + '" role="region" aria-label="' + words.label + '"><div class="locale-bar-content">' +
+        '<aside class="locale-bar" lang="' + reader + '" aria-label="' + words.label + '"><div class="locale-bar-content">' +
         '<p class="locale-bar-copy">' + words.copy + '</p>' +
-        '<div class="locale-bar-actions"><select class="locale-bar-select" aria-label="' + words.label + '"><option value="' + reader + '" lang="' + reader + '">' + names[reader] + '</option><option value="' + page + '" lang="' + page + '">' + names[page] + '</option></select>' +
-        '<a class="button locale-bar-button">' + words.go + '</a></div>' +
-        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '">×</button></div></div>');
+        '<div class="locale-bar-actions"><div class="locale-bar-dropdown">' +
+        '<button type="button" class="locale-bar-select" aria-haspopup="listbox" aria-expanded="false" aria-label="' + words.label + '">' + check + '<span class="locale-bar-name"></span>' +
+        '<svg class="locale-bar-chevron" viewBox="0 0 15 9" aria-hidden="true" focusable="false"><path d="M1 1.5l6.5 6 6.5-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<ul class="locale-bar-options" role="listbox" aria-label="' + words.label + '" hidden>' + option(reader, true) + option(page, false) + '</ul></div>' +
+        '<a class="locale-bar-button">' + words.go + '</a></div>' +
+        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div></aside>');
       var bar = document.querySelector('.locale-bar');
-      var select = bar.querySelector('.locale-bar-select');
+      var box = bar.querySelector('.locale-bar-dropdown');
+      var sel = bar.querySelector('.locale-bar-select');
+      var list = bar.querySelector('.locale-bar-options');
       var go = bar.querySelector('.locale-bar-button');
-      function point() {
-        var link = document.querySelector('link[rel="alternate"][hreflang="' + select.value + '"]');
+      var chosen = reader;
+      function pick(l) {
+        chosen = l;
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
         go.href = new URL(link.href).pathname;
-        go.hreflang = select.value;
+        go.hreflang = l;
+        sel.querySelector('.locale-bar-name').textContent = names[l];
+        sel.lang = l;
+        list.querySelectorAll('[role="option"]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-lang') === l)); });
       }
-      point();
-      select.addEventListener('change', point);
+      function open(on) {
+        list.hidden = !on;
+        box.classList.toggle('is-open', on);
+        sel.setAttribute('aria-expanded', String(on));
+        if (on) list.querySelector('[aria-selected="true"]').focus();
+      }
+      pick(reader);
+      sel.addEventListener('click', function () { open(list.hidden); });
+      list.addEventListener('click', function (e) {
+        var o = e.target.closest('[role="option"]');
+        if (!o) return;
+        pick(o.getAttribute('data-lang'));
+        open(false);
+        sel.focus();
+      });
+      list.addEventListener('keydown', function (e) {
+        var os = [].slice.call(list.querySelectorAll('[role="option"]')), i = os.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : os.length - 1)) % os.length].focus(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+        if (e.key === 'Escape') { open(false); sel.focus(); }
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
       bar.querySelector('.locale-bar-close').addEventListener('click', function () {
         try { localStorage.setItem('locale-bar-closed-until', Date.now() + 30 * 864e5); } catch (e) {}
         bar.remove();
       });
+    })();
+  </script>
+
+  <!-- ======= Global nav (v2.107.0, Apple) ======= -->
+  <header class="site-bar site-bar-home">
+    <nav class="site-bar-inner" aria-label="Main">
+      <a class="site-bar-brand" href="./" aria-label="Tanapol Chamnanhan"><svg viewBox="22 48 136 84" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M38 114.4L142 88.4" stroke-opacity=".45"/><path d="M38 114.4L83.5 65.6L142 88.4"/></g><g fill="currentColor"><circle cx="38" cy="114.4" r="13"/><circle cx="83.5" cy="65.6" r="15"/><circle cx="142" cy="88.4" r="13"/></g></svg></a>
+      <ul class="site-bar-links" id="site-bar-links"><li><a href="#services">Services</a></li><li><a href="#portfolio">Work</a></li><li><a href="blog/">Articles</a></li><li><a href="#contact">Contact</a></li></ul>
+      <a class="site-bar-lang" href="th/" hreflang="th" lang="th" aria-label="ภาษาไทย"><svg viewBox="0 0 17 17" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8.5" cy="8.5" r="7.4"/><ellipse cx="8.5" cy="8.5" rx="3.2" ry="7.4"/><path d="M1.3 6.2h14.4M1.3 10.8h14.4"/></g></svg></a>
+      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="Menu" data-close="Close menu"><span></span><span></span></button>
+    </nav>
+  </header>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling, btn = bar.querySelector('.site-bar-menu'), menu = btn.getAttribute('aria-label');
+      function set(open) {
+        bar.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('site-menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? btn.getAttribute('data-close') : menu);
+      }
+      btn.addEventListener('click', function () { set(!bar.classList.contains('is-open')); });
+      bar.addEventListener('click', function (e) { if (e.target.closest('.site-bar-links a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); btn.focus(); } });
     })();
   </script>
 
