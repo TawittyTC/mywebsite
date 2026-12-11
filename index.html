@@ -1838,13 +1838,50 @@
       #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.011em; }
     }
     html:lang(th) #main-content #hero * { letter-spacing: 0 !important; }
+
+    /* ── Local nav (v2.105.0, owner pick nav A): apple.com's sticky product bar.
+       It overlaps the empty top of the hero (margin-bottom pulls the page back
+       up under it), so the first screen keeps its size and nothing shifts. ── */
+    .local-nav { position: sticky; top: 0; z-index: 900; height: 52px; margin-bottom: -52px; background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16); color: #1d1d1f }
+    .local-nav-content { position: relative; display: flex; align-items: center; gap: 24px; max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px }
+    .local-nav-title { margin-right: auto; color: #1d1d1f; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: .011em; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+    .local-nav-links { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none }
+    .local-nav-links a { display: flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 12px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap }
+    .local-nav-links a:hover, .local-nav-title:hover { color: #1264ce }
+    .local-nav-cta { position: relative; padding: 4px 11px; border-radius: 980px; background: #1264ce; color: #fff; font-size: 12px; line-height: 16px; text-decoration: none; white-space: nowrap }
+    .local-nav-cta::after { content: ""; position: absolute; inset: -14px -4px }
+    .local-nav-cta:hover { background: #0f56b3; color: #fff }
+    .local-nav-toggle { display: none }
+    main > section { scroll-margin-top: 52px }
+    @media (prefers-reduced-transparency: reduce) {
+      .local-nav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
+    }
+    @media (max-width: 734px) {
+      .local-nav { height: 44px; margin-bottom: -44px }
+      .local-nav-content { gap: 8px; padding: 0 16px }
+      .local-nav-title { font-size: 17px; line-height: 44px }
+      .local-nav-cta { order: 1 }
+      .local-nav-toggle { order: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: #1d1d1f }
+      .local-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg) }
+      .local-nav-links { display: none; position: absolute; top: 44px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 4px 16px 12px; background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16), 0 12px 24px rgba(0, 0, 0, .06) }
+      .local-nav.is-open .local-nav-links { display: flex }
+      .local-nav-links li + li { border-top: 1px solid #e8e8ed }
+      .local-nav-links a { min-height: 48px; font-size: 17px; letter-spacing: -.022em }
+      main > section { scroll-margin-top: 44px }
+    }
+    @media (max-width: 349px) {
+      .local-nav-title { font-size: 15px }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .local-nav-toggle svg { transition: transform .3s cubic-bezier(.25, .1, .25, 1) }
+    }
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="assets/css/style.min.css?v=2.104.0" as="style"
+  <link rel="preload" href="assets/css/style.min.css?v=2.105.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="assets/css/style.min.css?v=2.104.0" rel="stylesheet">
+    <link href="assets/css/style.min.css?v=2.105.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2137,7 +2174,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="assets/js/main.min.js?v=2.104.0" as="script">
+  <link rel="preload" href="assets/js/main.min.js?v=2.105.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2220,6 +2257,22 @@
       });
     })();
   </script>
+
+  <!-- ======= Local nav (v2.105.0) ======= -->
+  <nav class="local-nav" aria-label="On this page">
+    <div class="local-nav-content">
+      <a class="local-nav-title scrollto" href="#hero">Tanapol Chamnanhan</a>
+      <button type="button" class="local-nav-toggle" aria-expanded="false" aria-controls="local-nav-links" aria-label="Sections"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4.25l4 4 4-4"/></svg></button>
+      <ul class="local-nav-links" id="local-nav-links">
+        <li><a class="scrollto" href="#resume">Resume</a></li>
+        <li><a class="scrollto" href="#experience">Experience</a></li>
+        <li><a class="scrollto" href="#portfolio">Projects</a></li>
+        <li><a class="scrollto" href="#services">Services</a></li>
+        <li><a class="scrollto" href="#popular">Articles</a></li>
+      </ul>
+      <a class="local-nav-cta scrollto" href="#contact">Contact</a>
+    </div>
+  </nav>
 
   <main id="main-content">
 
@@ -2349,7 +2402,8 @@
 
             <div class="row">
               <div class="col-md-12">
-                <div class="tile">
+                <div class="tile tile-iconed">
+                  <div class="tile-icon"><svg viewBox="0 0 56 56" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M28 12 4 23l24 11 24-11z"/><path d="M14 28v10c0 4 6 7 14 7s14-3 14-7V28"/><path d="M52 23v12"/></svg></div>
                   <div class="experience-roles" style="margin-top:0">
                     <div class="experience-role">
                       <h4 class="experience-role-headline">Computer Engineering</h4>
@@ -2369,7 +2423,8 @@
             <h3 class="section-subheader">Achievement</h3>
             <div class="row">
               <div class="col-md-12">
-                <div class="tile">
+                <div class="tile tile-iconed">
+                  <div class="tile-icon"><svg viewBox="0 0 56 56" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="28" cy="22" r="13"/><path d="M21 33l-4 15 11-6 11 6-4-15"/></svg></div>
                   <div class="experience-roles" style="margin-top:0">
                     <div class="experience-role">
                       <h4 class="experience-role-headline">Professional Qualification — Software &amp; Applications System Tester, Level 4</h4>
@@ -2613,11 +2668,11 @@
         </div>
 
         <div class="skills-filter-wrapper">
-          <div class="skills-filter">
-            <button class="skills-filter-button active" data-filter="all">All</button>
-            <button class="skills-filter-button" data-filter="web">Web</button>
-            <button class="skills-filter-button" data-filter="ai">AI</button>
-            <button class="skills-filter-button" data-filter="eng">Engineering</button>
+          <div class="skills-filter" role="group" aria-label="Show skills by kind">
+            <button class="skills-filter-button active" data-filter="all"><svg class="skills-filter-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>All</button>
+            <button class="skills-filter-button" data-filter="web"><svg class="skills-filter-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M1.5 6h13"/></svg>Web</button>
+            <button class="skills-filter-button" data-filter="ai"><svg class="skills-filter-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.5c.6 3.4 1.6 4.4 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.6 4.4-1.6 5-5z"/></svg>AI</button>
+            <button class="skills-filter-button" data-filter="eng"><svg class="skills-filter-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Engineering</button>
           </div>
         </div>
 
@@ -2755,7 +2810,7 @@
     <section id="portfolio" class="section section-portfolio background-alt mb-5" aria-labelledby="portfolio-title">
       <div class="container mb-5" data-aos="fade-up">
         <div class="section-header" id="portfolio-title" tabindex="-1">
-          <h2 class="section-header-headline">Projects. <span class="section-header-headline-highlight">Real systems. Real businesses.</span></h2>
+          <h2 class="section-header-headline">Projects. <span class="section-header-headline-highlight"><span class="nowrap">Real systems.</span> <span class="nowrap">Real businesses.</span></span></h2>
         </div>
 
         <!-- Highlights: Apple's media-card gallery (plays on its own, 4s a slide) -->
@@ -3656,6 +3711,37 @@
     </section>
 
     <!-- ======= Services & FAQ ======= -->
+    <!-- ======= Process Section (v2.105.0) ======= -->
+    <section class="section section-process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header-headline" id="process-title">How a project runs.</h2>
+        </div>
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">1</span>
+            <h3 class="process-step-title">The first talk is free.</h3>
+            <p class="process-step-copy">We go through what you need before anything is agreed.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">2</span>
+            <h3 class="process-step-title">Price agreed up front.</h3>
+            <p class="process-step-copy">Scope, timeline and price in writing before work begins.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">3</span>
+            <h3 class="process-step-title">Built end to end.</h3>
+            <p class="process-step-copy">From the database design to the live system, with documentation at handover.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">4</span>
+            <h3 class="process-step-title">Support after handover.</h3>
+            <p class="process-step-copy">Fixes and new features, on terms set with the scope.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="section section-services" id="services">
       <div class="container">
         <div class="section-header">
@@ -3709,60 +3795,67 @@
 
         <div class="faq">
           <h3>Frequently asked questions</h3>
+          <div class="faq-tabs" role="group" aria-label="Show questions by topic" hidden>
+            <button type="button" class="faq-tab" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="faq-tab" data-cat="about" aria-pressed="false">About me</button>
+            <button type="button" class="faq-tab" data-cat="price" aria-pressed="false">Price and process</button>
+            <button type="button" class="faq-tab" data-cat="web" aria-pressed="false">Websites and systems</button>
+            <button type="button" class="faq-tab" data-cat="ai" aria-pressed="false">AI</button>
+          </div>
           <div class="faq-list is-short" id="faq-list">
-            <details>
+            <details data-cat="about">
               <summary>Who is Tanapol Chamnanhan?</summary>
               <p>I am a <span class="nowrap">Full-Stack</span> Developer and Software Engineer in Bangkok, with more than 2 years building <abbr title="customer relationship management">CRM</abbr> systems, web applications and AI systems for 33 leading organizations in Thailand.</p>
             </details>
-            <details>
+            <details data-cat="web">
               <summary>Does Tanapol Chamnanhan build websites in Bangkok?</summary>
               <p>Yes. I build every kind of website: corporate websites, landing pages, <span class="nowrap">e-commerce</span> and web applications, for clients in Bangkok and across Thailand. Contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a></p>
             </details>
-            <details>
+            <details data-cat="web">
               <summary><span>How do I get a <abbr title="customer relationship management">CRM</abbr> system built in Bangkok?</span></summary>
               <p>I build custom <abbr title="customer relationship management">CRM</abbr> systems for organizations, with real experience building <abbr title="customer relationship management">CRM</abbr> for 33 leading companies, including Bangkok Hospital Chiang Mai, Kasikorn Carabao and Thai VietJet Air. Contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a> or <a href="tel:+66962437210"><span class="nowrap">+66 96 243 7210</span></a></p>
             </details>
-            <details>
+            <details data-cat="web">
               <summary>Do you build POS (point of sale) systems in Bangkok?</summary>
               <p>Yes. I build complete custom POS systems: the point of sale, stock control, sales reports and integration with your other systems, at a fair price. Free consultation at <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a></p>
             </details>
-            <details>
+            <details data-cat="about">
               <summary>Does Tanapol Chamnanhan take freelance projects?</summary>
               <p>Yes. I take freelance and contract projects for businesses: websites, <abbr title="customer relationship management">CRM</abbr>, POS and AI systems, in Bangkok and across Thailand. The first consultation is free. Contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a> or call <a href="tel:+66962437210">+66 96 243 7210</a></p>
             </details>
-            <details>
+            <details data-cat="about">
               <summary>Is Tanapol Chamnanhan open to new roles?</summary>
               <p>Yes. I am open to Software Engineer, <span class="nowrap">Full-Stack</span> Developer, Web Developer and Programmer roles in Bangkok or remote. HR can reach me at <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a> or on LinkedIn: <a href="https://www.linkedin.com/in/tanapol-chamnanhan/">linkedin.com/in/<wbr><span class="nowrap">tanapol-chamnanhan/</span></a></p>
             </details>
-            <details>
+            <details data-cat="about">
               <summary>How to hire Tanapol Chamnanhan (ธนพล ชำนาญหาญ) as Software Engineer or Web Developer?</summary>
               <p>Contact me via email <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a> or LinkedIn <a href="https://www.linkedin.com/in/tanapol-chamnanhan/">linkedin.com/in/<wbr><span class="nowrap">tanapol-chamnanhan/</span></a>. <span class="nowrap">Bangkok-based</span> <span class="nowrap">Full-Stack</span> Developer open to <span class="nowrap">full-time,</span> contract, and freelance opportunities in Software Engineering, Web Development, <abbr title="customer relationship management">CRM</abbr>/POS system development.</p>
             </details>
-            <details>
+            <details data-cat="price">
               <summary>How much does a website cost?</summary>
               <p>The price depends on the scope of the work. My rate starts at <span class="nowrap">฿8,000</span> per man-day. The first consultation is free. Contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a> or call <a href="tel:+66962437210"><span class="nowrap">+66 96 243 7210</span></a> for a quote.</p>
             </details>
-            <details>
+            <details data-cat="price">
               <summary>How does a project work?</summary>
               <p>We start by talking through what you need, free of charge. I then set out the scope, timeline and price for you to agree before work begins, and build everything from the database design to the live system, with user documentation at handover.</p>
             </details>
-            <details>
+            <details data-cat="price">
               <summary>How long does it take?</summary>
               <p>It depends on the scope. Once we have talked through the details, I give you a clear timeline before any work starts.</p>
             </details>
-            <details>
+            <details data-cat="price">
               <summary>Do you support the system after handover?</summary>
               <p>Yes. I can look after the system after handover, fixing problems and adding new features. The support terms are agreed when we set the scope.</p>
             </details>
-            <details>
+            <details data-cat="ai">
               <summary>Does Tanapol Chamnanhan build AI agents and AI systems for businesses?</summary>
               <p>Yes. I build AI agents and complete AI systems for businesses: agentic AI <span class="nowrap">(multi-agent</span> orchestration, <span class="nowrap">sub-agents),</span> <abbr title="large language model">LLM</abbr> Integration (GPT, Gemini, Claude), Voice AI (<abbr title="automatic speech recognition">ASR</abbr>, <abbr title="text-to-speech">TTS</abbr>, realtime <span class="nowrap">speech-to-speech),</span> AI chatbots and AI <abbr title="interactive voice response">IVR</abbr> for contact centers. Contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a></p>
             </details>
-            <details>
+            <details data-cat="ai">
               <summary>Does Tanapol Chamnanhan build AI agents and voice AI systems?</summary>
               <p>Yes. I design and build agentic AI systems (orchestrator + <span class="nowrap">sub-agent</span> architectures, <span class="nowrap">multi-agent</span> orchestration), <abbr title="large language model">LLM</abbr> integrations (GPT, Gemini, Claude), and voice AI pipelines (<abbr title="automatic speech recognition">ASR</abbr>, <abbr title="text-to-speech">TTS</abbr>, realtime <span class="nowrap">speech-to-speech)</span> for business automation and contact centers. Based in Bangkok, Thailand — contact <a href="mailto:tanapol.ch@rmutsvmail.com">tanapol.ch@<wbr>rmutsvmail.com</a></p>
             </details>
-            <details>
+            <details data-cat="web">
               <summary><span>What technologies does Tanapol Chamnanhan use for <abbr title="customer relationship management">CRM</abbr> and POS development?</span></summary>
               <p>I build <abbr title="customer relationship management">CRM</abbr> and POS systems using PHP, Python, JavaScript, MySQL, React, RESTful APIs, and integrations with LINE Messaging API, Telegram Bot, Payment Gateways, and Asterisk PBX for call center functionality. Based in Bangkok, Thailand.</p>
             </details>
@@ -3780,7 +3873,7 @@
         <div class="section-header">
           <h2 class="section-header-headline">Articles. <span class="section-header-headline-highlight"><span class="nowrap">Worth the read.</span></span></h2>
         </div>
-        <div class="highlights-gallery" aria-roledescription="carousel" aria-label="Most-read articles">
+        <div class="popular-articles">
           <ul class="highlights-gallery-items" id="popular-items">
             <li class="gallery-item" aria-roledescription="slide" aria-label="1 of 5">
               <div class="caption-container">
@@ -3861,10 +3954,7 @@
               </svg></div>
             </li>
 </ul>
-          <div class="gallery-controls">
-            <div class="dotnav"></div>
-            <a class="button gallery-more" href="blog/"><span class="gallery-more-text">More<span class="visuallyhidden"> articles</span></span><svg class="gallery-more-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></a>
-          </div>
+          <p class="popular-all"><a class="more" href="blog/">All articles<span class="icon-chevron" aria-hidden="true"></span></a></p>
         </div>
       </div>
     </section>
@@ -3952,8 +4042,8 @@
 
 
   <!-- Main JS -->
-  <script defer src="assets/js/main.min.js?v=2.104.0"></script>
-  <script defer src="assets/js/gallery.min.js?v=2.104.0"></script>
+  <script defer src="assets/js/main.min.js?v=2.105.0"></script>
+  <script defer src="assets/js/gallery.min.js?v=2.105.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5276,7 +5366,7 @@
   </template>
 
 
-  <script defer src="assets/js/contact.min.js?v=2.104.0"></script>
+  <script defer src="assets/js/contact.min.js?v=2.105.0"></script>
 </body>
 
 </html>

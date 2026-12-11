@@ -199,7 +199,8 @@ test('launching > loading: no white loader; the hero shows at once and nothing f
           const t = performance.now();
           const foot = document.querySelector('footer');
           if (foot && !window.__styledAt && getComputedStyle(foot).animationName === 'none') window.__styledAt = t;
-          for (const el of document.querySelectorAll('body > :not(main):not(script):not(template):not(style):not(link):not(.skip-link), main > section:not(#hero), footer')) {
+          // (the local nav, v2.105.0, is first-screen chrome and is styled inline)
+          for (const el of document.querySelectorAll('body > :not(main):not(script):not(template):not(style):not(link):not(.skip-link):not(.local-nav), main > section:not(#hero), footer')) {
             const cs = getComputedStyle(el), r = el.getBoundingClientRect();
             if (cs.display === 'none' || cs.visibility !== 'visible' || +cs.opacity < 0.02) continue;
             if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= innerHeight) continue;
@@ -345,8 +346,9 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       }
       return [...out].sort();
     }, BLUE);
-    // the second line of a section headline is blue too, as Apple sets one phrase in its colour (owner, v2.82.0)
-    assert.deepEqual(blue, ['section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    // a headline's last phrase is blue, as PRODUCT(RED) sets one phrase in its colour (owner, v2.105.0);
+    // the process step numbers are blue, as in the owner's pick (values D)
+    assert.deepEqual(blue, ['process-step-number', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
@@ -703,26 +705,30 @@ test('buttons > press state: a held "+" darkens and stays its size, its card sta
   await page.close();
 });
 
-test('controls > segmented control: the four skill filters are one grey track; the chosen segment is a white thumb with dark text; all fit at 320px (skill-filter-segmented)', async () => {
+test('controls > tabs: the four skill filters are text tabs with an icon each on a hairline; the chosen one is black and underlined; all fit at 320px (skill-filter-tabs, v2.105.0 picks B + D)', async () => {
   {
-    const { page } = await open(MAC);
+    const { page } = await open({ ...MAC, reducedMotion: 'reduce' });   // read at rest, not mid-transition
+    await page.waitForTimeout(300);
     const s = await page.evaluate(() => {
-      const track = document.querySelector('#skill .skills-filter');
-      const segs = [...track.querySelectorAll('.skills-filter-button')].map((b) => ({ w: Math.round(b.getBoundingClientRect().width * 10) / 10, bg: getComputedStyle(b).backgroundColor, c: getComputedStyle(b).color }));
-      const t = track.getBoundingClientRect();
-      return { track: getComputedStyle(track).backgroundColor, centred: Math.abs((t.left + t.right) / 2 - innerWidth / 2) < 2, segs };
+      const row = document.querySelector('#skill .skills-filter');
+      const tabs = [...row.querySelectorAll('.skills-filter-button')].map((b) => ({ bg: getComputedStyle(b).backgroundColor, c: getComputedStyle(b).color, size: getComputedStyle(b).fontSize, line: getComputedStyle(b).boxShadow, icon: b.firstElementChild?.classList.contains('skills-filter-icon') }));
+      const t = row.getBoundingClientRect();
+      return { track: getComputedStyle(row).backgroundColor, hair: getComputedStyle(row).boxShadow, centred: Math.abs((t.left + t.right) / 2 - innerWidth / 2) < 2, tabs, group: row.getAttribute('role') };
     });
-    assert.equal(s.track, 'rgb(232, 232, 237)');
-    assert.ok(s.centred, 'the track is not centred');
-    assert.equal(new Set(s.segs.map((x) => x.w)).size, 1, `the Mac segments differ in width: ${s.segs.map((x) => x.w).join(', ')}`);
-    assert.deepEqual([s.segs[0].bg, s.segs[0].c], ['rgb(255, 255, 255)', INK], 'the chosen segment is not a white thumb with dark text');
-    assert.deepEqual(s.segs.slice(1).map((x) => x.bg), Array(3).fill('rgba(0, 0, 0, 0)'));
-    // choosing Web moves the thumb; nothing is blue
+    assert.equal(s.track, 'rgba(0, 0, 0, 0)', 'no grey track');
+    assert.match(s.hair, /rgb\(210, 210, 215\).*-1px/, 'a hairline under the row');
+    assert.ok(s.centred, 'the row is not centred');
+    assert.equal(s.group, 'group');
+    assert.ok(s.tabs.every((x) => x.icon), 'every tab has its icon before the label');
+    assert.ok(s.tabs.every((x) => x.size === '17px' && x.bg === 'rgba(0, 0, 0, 0)'));
+    assert.equal(s.tabs[0].c, INK);
+    assert.match(s.tabs[0].line, /-2px/, 'the chosen tab is underlined');
+    assert.ok(s.tabs.slice(1).every((x) => x.c === 'rgb(110, 110, 115)'), 'the others are grey');
     await page.$eval('#skill .skills-filter-button[data-filter="web"]', (b) => b.click());
     await page.waitForTimeout(400);
-    const after = await page.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, b.getAttribute('aria-pressed')]));
-    assert.deepEqual(after[1], ['rgb(255, 255, 255)', 'true']);
-    assert.equal(after[0][0], 'rgba(0, 0, 0, 0)');
+    const after = await page.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [getComputedStyle(b).color, b.getAttribute('aria-pressed')]));
+    assert.deepEqual(after[1], [INK, 'true']);
+    assert.deepEqual(after[0], ['rgb(110, 110, 115)', 'false']);
     await page.close();
   }
   const { page } = await open(SMALL);
@@ -734,23 +740,22 @@ test('controls > segmented control: the four skill filters are one grey track; t
   assert.equal(r.wrap, 0, 'the filter row scrolls sideways at 320px');
   assert.equal(r.page, 0);
   for (const s of r.segs) {
-    assert.ok(s.l >= 0 && s.r <= 320, 'a segment runs off a 320px screen');
-    assert.ok(s.w >= 44 && s.h >= 44, `a segment is ${s.w}x${s.h}, under 44pt`);
-    assert.ok(!s.clip, 'a segment label is cut');
+    assert.ok(s.l >= 0 && s.r <= 320, 'a tab runs off a 320px screen');
+    assert.ok(s.w >= 44 && s.h >= 44, `a tab is ${s.w}x${s.h}, under 44pt`);
+    assert.ok(!s.clip, 'a tab label is cut');
   }
   await page.close();
-  // Windows High Contrast: the chosen segment is filled with the system Highlight, unlike the others
+  // Windows High Contrast: the chosen tab still differs from the others
   {
     const { page: fc } = await open({ ...MAC, forcedColors: 'active' });
-    const bgs = await fc.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor]));
-    const on = bgs.find((x) => x[0] === 'true')[1];
-    assert.ok(bgs.filter((x) => x[0] !== 'true').every((x) => x[1] !== on), `forced colours: the chosen segment looks like the others (${on})`);
-    assert.notEqual(on, 'rgb(255, 255, 255)', 'forced colours: the chosen segment kept the white thumb');
+    const st = await fc.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor + getComputedStyle(b).borderBottomWidth + getComputedStyle(b).borderBottomStyle]));
+    const on = st.find((x) => x[0] === 'true')[1];
+    assert.ok(st.filter((x) => x[0] !== 'true').every((x) => x[1] !== on), `forced colours: the chosen tab looks like the others (${on})`);
     await fc.close();
   }
 });
 
-test('controls > hover: a pointed-at skill segment tints light grey, never blue and never larger (filter-hover-tint, as the segmented control)', async () => {
+test('controls > hover: a pointed-at skill tab turns black, never blue, never tinted and never larger (filter-hover-tint, v2.105.0 tabs)', async () => {
   const { page } = await open(MAC);
   const web = page.locator('#skill .skills-filter-button[data-filter="web"]');
   await web.scrollIntoViewIfNeeded();
@@ -758,9 +763,7 @@ test('controls > hover: a pointed-at skill segment tints light grey, never blue 
   await page.waitForTimeout(500);
   await settle(web);
   const s = await page.$$eval('#skill .skills-filter-button', (bs) => bs.map((b) => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color, getComputedStyle(b).transform]));
-  assert.deepEqual(s[1], ['rgba(0, 0, 0, 0.04)', INK, 'none'], `the hovered segment is ${s[1].join(' / ')}`);
-  assert.equal(s[0][0], 'rgb(255, 255, 255)', 'the chosen segment changed while another was hovered');
-  assert.equal(s.filter((x) => x[0] === BLUE).length, 0, 'a segment is blue');
+  assert.deepEqual(s[1], ['rgba(0, 0, 0, 0)', INK, 'none'], `the hovered tab is ${s[1].join(' / ')}`);
   await page.close();
 });
 
@@ -1133,11 +1136,12 @@ test('layout > the footer is Apple\'s short form: name › tagline over a hairli
 
 test('layout > compact height: a phone held sideways gets the phone spacing; other screens keep theirs (landscape-compact-height-spacing)', async () => {
   // One padding for every section (v2.85.0 rhythm): Resume, Experience, Skills, Certificates, Services, Contact
-  const PHONE_PADS = ['96px'];
+  // v2.105.0: every value 1.5x its earlier size (owner: Apple-style air)
+  const PHONE_PADS = ['144px'];
   for (const [where, opts, pad, title] of [
-    ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '40px'],
-    ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '40px'],
-    ['iPhone', PHONE, PHONE_PADS, '40px'], ['iPad', IPAD, ['128px'], '56px'], ['Mac', MAC, ['160px'], '64px'],
+    ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '60px'],
+    ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '60px'],
+    ['iPhone', PHONE, PHONE_PADS, '60px'], ['iPad', IPAD, ['192px'], '84px'], ['Mac', MAC, ['240px'], '96px'],
   ]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({
