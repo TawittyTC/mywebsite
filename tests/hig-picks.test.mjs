@@ -208,7 +208,7 @@ test('launching > loading: no white loader; the hero shows at once and nothing f
           const foot = document.querySelector('footer');
           if (foot && !window.__styledAt && getComputedStyle(foot).animationName === 'none') window.__styledAt = t;
           // (the local nav, v2.105.0, is first-screen chrome and is styled inline)
-          for (const el of document.querySelectorAll('body > :not(main):not(script):not(template):not(style):not(link):not(.skip-link):not(.local-nav), main > section:not(#hero), footer')) {
+          for (const el of document.querySelectorAll('body > :not(main):not(script):not(template):not(style):not(link):not(.skip-link):not(.site-bar), main > section:not(#hero), footer')) {
             const cs = getComputedStyle(el), r = el.getBoundingClientRect();
             if (cs.display === 'none' || cs.visibility !== 'visible' || +cs.opacity < 0.02) continue;
             if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= innerHeight) continue;

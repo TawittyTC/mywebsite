@@ -3359,38 +3359,6 @@ document.addEventListener('click', function (e) {
 })();
 
 /**
- * v2.105.0 (owner picks round 3)
- * Local nav: on phones the section links fold under a menu button (a plain
- * disclosure); a link, Escape or a tap elsewhere folds them again.
- */
-(function () {
-  var nav = document.querySelector('.local-nav');
-  if (!nav) return;
-  var btn = nav.querySelector('.local-nav-toggle');
-  function set(open) {
-    nav.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-  }
-  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
-  });
-  // v2.106.0: as on apple.com, the section in the middle of the screen is
-  // the current one (full opacity, a 1px line); others clear it.
-  var links = nav.querySelectorAll('.local-nav-links a');
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.setAttribute('aria-current', a.hash === '#' + e.target.id); });
-    });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
-})();
-
-/**
  * FAQ topics: "All" keeps the five-and-Show-all list; a topic shows all of
  * its questions. Questions are only hidden, never removed (search engines and
  * AI assistants still read all 14, and the FAQPage data is untouched).
@@ -3420,37 +3388,3 @@ document.querySelectorAll('#popular-items > li').forEach(function (li) {
   li.removeAttribute('aria-roledescription');
   li.removeAttribute('aria-label');
 });
-
-/**
- * v2.107.0 (owner): "How a project runs": the blue disc slides from step to
- * step as the page scrolls (down the line on phones, across it on wide
- * screens), resting on each step and gliding to the next; the number under
- * it turns white.
- */
-(function () {
-  var ol = document.querySelector('.process-steps');
-  if (!ol) return;
-  var nums = ol.querySelectorAll('.process-step-number'), dot = document.createElement('span'), q;
-  dot.className = 'process-dot';
-  ol.insertBefore(dot, ol.firstChild);   // first, so the last step stays :last-child (no line after it)
-  ol.classList.add('is-live');
-  function f() {
-    q = 0;
-    var r = ol.getBoundingClientRect(), h = innerHeight;
-    var c = [].map.call(nums, function (n) { var b = n.getBoundingClientRect(); return [b.left - r.left, b.top - r.top]; });
-    var a = c[0], z = c[c.length - 1], v = z[1] > a[1];
-    var t = v ? (h / 2 - r.top - a[1] - 28) / (z[1] - a[1]) : (h * .8 - r.top) / (h * .4);
-    t = t < 0 ? 0 : t > 1 ? 1 : t;
-    // it rests on each step, then glides to the next (eased), never half-way for long
-    var u = t * (nums.length - 1), k = Math.min(Math.floor(u), nums.length - 2), e = (u - k - .3) / .4;
-    e = e < 0 ? 0 : e > 1 ? 1 : e;
-    t = (k + e * e * (3 - 2 * e)) / (nums.length - 1);
-    var x = a[0] + (z[0] - a[0]) * t, y = a[1] + (z[1] - a[1]) * t;
-    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    c.forEach(function (p, i) { nums[i].classList.toggle('is-on', Math.abs(p[0] - x) + Math.abs(p[1] - y) < 28); });
-  }
-  function s() { q = q || requestAnimationFrame(f); }
-  addEventListener('scroll', s, { passive: true });
-  addEventListener('resize', s);
-  f();
-})();
