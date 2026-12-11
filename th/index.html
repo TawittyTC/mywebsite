@@ -1840,7 +1840,7 @@
     }
     /* Apple's global nav (v2.107.0, owner: "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
        the menu grows to the full screen over .32s, the links slide 8px down and fade in from .2s, 20ms apart, and the two bars fold into a cross (Apple's own SVG) */
-    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(242, 242, 245, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); }
+    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); }
     .site-bar-inner { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; max-width: 1024px; height: 44px; margin: 0 auto; padding: 0 14px; }
     .site-bar-brand, .site-bar-lang { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
     .site-bar-brand svg { display: block; width: 23px; height: 44px; }
@@ -1850,7 +1850,7 @@
     .site-bar-links a:hover, .site-bar-links a[aria-current="page"], .site-bar-brand:hover, .site-bar-lang:hover { color: #000; }
     .site-bar-menu { display: none; }
     @media (prefers-reduced-transparency: reduce) {
-      .site-bar { background: #fafafc; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .site-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
     @media (max-width: 833px) {
       .site-bar-inner { height: 48px; padding: 0; }
@@ -1863,7 +1863,7 @@
       .site-bar-menu:hover { opacity: 1; }
       .site-bar-menu svg { display: block; width: 18px; height: 18px; }
       .site-bar.is-open { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-      .site-bar-links { position: fixed; top: 0; left: 0; right: 0; display: block; height: 48px; padding: 47px 0 0; overflow: hidden; background: rgba(242, 242, 245, .8); visibility: hidden; transition: height .32s cubic-bezier(.4, 0, .6, 1) .12s, background .32s cubic-bezier(.4, 0, .6, 1) .12s, visibility 0s linear .44s; }
+      .site-bar-links { position: fixed; top: 0; left: 0; right: 0; display: block; height: 48px; padding: 47px 0 0; overflow: hidden; background: rgba(255, 255, 255, .8); visibility: hidden; transition: height .32s cubic-bezier(.4, 0, .6, 1) .12s, background .32s cubic-bezier(.4, 0, .6, 1) .12s, visibility 0s linear .44s; }
       .site-bar.is-open .site-bar-links { height: 100vh; height: 100dvh; overflow-y: auto; background: #fafafc; visibility: visible; transition: height .32s cubic-bezier(.4, 0, .6, 1), background .32s cubic-bezier(.4, 0, .6, 1), visibility 0s; }
       .site-bar-links a { height: auto; padding: 10.5px 48px; color: #333336; font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: .007em; opacity: 0; transform: translateY(-8px); transition: opacity .16s cubic-bezier(.4, 0, .6, 1), transform .16s cubic-bezier(.4, 0, .6, 1), color .32s cubic-bezier(.4, 0, .6, 1); }
       .site-bar-links a:hover { color: #000; }
