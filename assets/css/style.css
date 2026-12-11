@@ -213,7 +213,6 @@ section {
    Contact column right; at its old width all three columns move left
    together, by the same 13px as the name */
 @media (min-width: 768px) {
-  #footer .row { margin-right: 12px; }
 }
 
 
@@ -225,10 +224,8 @@ section {
 }
 
 /* Margin utility classes */
-.mt-2  { margin-top: 0.5rem; }
 .mt-3  { margin-top: 0.75rem; }
 .mt-4  { margin-top: 1rem; }
-.mt-5  { margin-top: 1.25rem; }
 
 .mb-1  { margin-bottom: 0.25rem; }
 .mb-5  { margin-bottom: 1.25rem; }
@@ -287,8 +284,6 @@ section {
   font-size: 0.9412rem;
 }
 
-ul.fw-light li { margin-bottom: 10px; line-height: 1.7; }
-ul.fw-light li:last-child { margin-bottom: 0; }
 
 html {
   font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -422,7 +417,6 @@ button {
   border-radius: var(--r-card);
   /* no resting shadow here: the horizontal scroller clips overflow and
      would smear it — a hairline border separates the white card instead */
-  box-shadow: none;
   background-color: #fff;
   border: 1px solid rgba(0, 0, 0, .07);
   padding: 0;
@@ -779,7 +773,6 @@ button {
 #certificates.bg-light { background-color: #F5F5F7 !important; }
 
 #experience .tile { background: #fff; }
-#certificates .tile { background: #fff; color: var(--color-text); }
 /* Eyebrow + stacked editorial name over the constellation.
    Three quiet elements only: who / the name / what he builds. */
 #hero .hero-eyebrow {
@@ -925,20 +918,14 @@ button {
 /* Skill cards override */
 #skill .rf-cards-scroller-item {
   width: 340px;
-  min-height: 450px;
   padding: 48px;
   /* grey card on the white #skill band (60/30 alternation) */
   background-color: #F5F5F7;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   text-align: center;
 }
 #skill .rf-cards-scroller-item .skill-icon {
-  width: 170px;
-  height: 170px;
   object-fit: contain;
-  display: block;
   margin-bottom: 16px;
 }
 #skill .rf-cards-scroller-item .card-headline {
@@ -1028,10 +1015,6 @@ button {
   position: relative;
   aspect-ratio: 1.586; /* real credit-card proportions */
   border-radius: var(--r-card-sm);
-  background: linear-gradient(135deg, #ffffff 0%, #f1f3f7 52%, #e4e9f0 100%);
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  box-shadow: 0 30px 60px rgba(29, 29, 31, 0.16), 0 4px 12px rgba(29, 29, 31, 0.08);
-  transform-style: preserve-3d;
   will-change: transform;
   display: flex;
   flex-direction: column;
@@ -1319,18 +1302,16 @@ select:focus-visible {
 }
 .social-nav .social-nav-icon { width: 22px; height: 22px; }
 /* WCAG 2.5.8: keep every tap target at least 24×24px */
-.social-nav a,
-.social-nav-footer a {
+.social-nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: calc(28rem / 17 / var(--tier));
   min-height: calc(28rem / 17 / var(--tier));
 }
-.footer-contact-link { display: inline-block; padding: 5px 0; }
+.footer-contact-link { display: inline-block; }
 .business-card-contacts a { display: inline-block; padding: 4px 0; }
 /* icon sizes follow the reader's text size, like the words around them */
-.social-nav-footer .social-nav-icon { width: calc(24rem / 17 / var(--tier)); height: calc(24rem / 17 / var(--tier)); }
 
 /* ── Mobile: iOS input zoom fix (font-size ≥ 16px prevents auto-zoom) ── */
 @media (max-width: 768px) {
@@ -1364,7 +1345,6 @@ select:focus-visible {
   /* Skill card: tighter on mobile */
   #skill .rf-cards-scroller-item {
     width: 260px;
-    min-height: 360px;
     padding: 24px;
   }
 }
@@ -1496,7 +1476,6 @@ button,
 
 /* pressing anything acknowledges the press itself, not the release */
 .social-nav a:active,
-.social-nav-footer a:active,
 .footer-contact-link:active,
 .business-card-contacts a:active,
 .contact-tile:active {
@@ -1505,13 +1484,11 @@ button,
 
 /* icons carry the accent, the same as every other icon on the page — a mark that
    only turns blue on hover never turns blue at all on a touch screen */
-.social-nav a,
-.social-nav-footer a {
+.social-nav a {
   color: var(--color-link);
 }
 
-.social-nav a:hover,
-.social-nav-footer a:hover {
+.social-nav a:hover {
   color: var(--color-link-hover);
 }
 
@@ -1532,7 +1509,6 @@ a.contact-tile:hover .contact-tile-copy { color: var(--color-link); }
 
 /* the footer rule came from Bootstrap's default palette — same line, a
    different grey from every other divider on the page */
-#footer .border-top { border-top-color: rgba(0, 0, 0, 0.07) !important; }
 
 /*--------------------------------------------------------------
 # Touch targets
@@ -1540,8 +1516,7 @@ a.contact-tile:hover .contact-tile-copy { color: var(--color-link); }
   its size: a centred hit-slop where there is room around it, and 44-pitch
   spacing on touch screens where neighbours sit closer than that.
 --------------------------------------------------------------*/
-.social-nav,
-.social-nav-footer {
+.social-nav {
   display: flex;
   flex-direction: row;
   gap: 12px;
@@ -1604,14 +1579,6 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 /* The footer's icons and contact lines answer a 44 square with a mouse
    too, not only on touch screens: the icon pitch goes from 40 to 44px and
    the glyphs stay where they were */
-.social-nav-footer {
-  gap: 0;
-  margin: 8px 0 -8px -8px;
-}
-.social-nav-footer a {
-  min-width: 44px;
-  min-height: 44px;
-}
 /* stacked lines: hit-slop would only overlap the neighbour, so the pitch grows */
 .footer-contact-link { padding: 10.5px 0; }
 
@@ -1779,10 +1746,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 /* the skill's mark, top left, as on Apple's values cards */
 #skill .rf-cards-scroller-item .skill-icon {
   display: block;
-  flex-shrink: 0;
-  width: 88px;
-  height: 88px;
-  margin: -8px 0 28px -10px;   /* the drawing keeps its own margin inside the box */
+  flex-shrink: 0;   /* the drawing keeps its own margin inside the box */
 }
 /* the picture: whole, at the foot of the card, never cut by its edge */
 #portfolio .project-media {
@@ -1839,7 +1803,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #portfolio .rf-cards-scroller-item { min-height: 460px; padding-bottom: 84px; }
   #portfolio .rf-cards-scroller-item h3,
   #skill .rf-cards-scroller-item .card-headline { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
-  #skill .rf-cards-scroller-item .skill-icon { width: 80px; height: 80px; margin-bottom: 24px; }
+  #skill .rf-cards-scroller-item .skill-icon { margin-bottom: 24px; }
 }
 /* iPhone: the measured card, about 10% larger */
 @media (max-width: 734px) {
@@ -1860,7 +1824,6 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   #skill .rf-cards-scroller-item .card-headline { font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; margin-bottom: 12px; }
   #portfolio .rf-cards-scroller-item p.fw-light,
   #skill .rf-cards-scroller-item .skill-copy { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
-  #skill .rf-cards-scroller-item .skill-icon { width: 72px; height: 72px; margin: -6px 0 20px -8px; }
   #portfolio .project-media { padding-top: 24px; }
   .card-more-button { right: 21px; bottom: 21px; }
 }
@@ -1926,16 +1889,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   and the tools the skill is made of at the foot of the card — the place
   a project card keeps its screenshot, so the two rows read as one set
 --------------------------------------------------------------*/
-#skill .rf-cards-scroller-item .skill-icon {
-  width: 72px;
-  height: 72px;
-  margin: 0 0 24px;
-  padding: 8px;
-  border-radius: 20px;
-}
 #skill .skill-eyebrow {
-  order: 2;
-  margin: 0 0 8px;
   color: var(--color-text-secondary);   /* a label, not a link: blue is kept for what can be tapped */
   font-size: calc(17rem / 17 / var(--tier));
   font-weight: 600;
@@ -1943,12 +1897,9 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   letter-spacing: -0.022em;
 }
 #skill .skill-tool-list {
-  order: 3;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: auto 0 0;
-  padding: 24px 0 0;
   list-style: none;
 }
 #skill .skill-tool-list li {
@@ -1962,13 +1913,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   white-space: nowrap;
 }
 @media (max-width: 1068px) {
-  #skill .rf-cards-scroller-item .skill-icon { width: 64px; height: 64px; border-radius: 18px; }
 }
 @media (max-width: 734px) {
-  #skill .rf-cards-scroller-item .skill-icon { width: 56px; height: 56px; padding: 6px; margin: 0 0 20px; border-radius: 16px; }
   /* 14px here, so the label takes the darker small-text grey */
   #skill .skill-eyebrow { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.28577; letter-spacing: -0.016em; color: var(--color-text-secondary-small); }
-  #skill .skill-tool-list { gap: 6px; padding-top: 20px; }
+  #skill .skill-tool-list { gap: 6px; }
   #skill .skill-tool-list li { padding: 5px 12px; font-size: calc(12rem / 17 / var(--tier)); line-height: 1.33337; letter-spacing: -0.01em; }
 }
 @media (prefers-contrast: more) {
@@ -1983,43 +1932,28 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   and a skill card is as tall as a project card at every size
   (500 / 460px, and 392-430px on phones).
 --------------------------------------------------------------*/
-#skill .rf-cards-scroller-item { min-height: 500px; }
 #skill .skill-eyebrow { order: 1; margin: 0 0 8px; }
 #skill .rf-cards-scroller-item .card-headline { order: 2; }
 #skill .rf-cards-scroller-item .skill-copy { order: 3; }
 #skill .skill-tool-list { order: 4; margin: 0; padding: 20px 0 0; }
 #skill .rf-cards-scroller-item .skill-icon {
-  order: 5;
   flex: none;
-  align-self: center;
-  width: 202px;
-  height: 202px;
   aspect-ratio: auto;
   /* margin-top auto takes the slack; the drawing keeps its own white
      space inside the square, so the square reaches into the padding */
-  margin: auto 0 -16px;
   padding: 0;
   border-radius: 0;
 }
 /* the marks are drawn larger than the project drawings, so their lines are
    a step lighter to meet them on screen; each keeps its 4/5/6 steps */
-#skill .skill-icon [stroke-width='4'] { stroke-width: 3.6; }
-#skill .skill-icon [stroke-width='5'] { stroke-width: 4.5; }
-#skill .skill-icon [stroke-width='6'] { stroke-width: 5.4; }
 @media (max-width: 1068px) {
-  #skill .rf-cards-scroller-item { min-height: 460px; }
-  #skill .rf-cards-scroller-item .skill-icon { width: 172px; height: 172px; margin: auto 0 -14px; }
 }
 @media (max-width: 734px) {
   /* the project card's phone height, which grows a little less than its width */
   #skill .rf-cards-scroller-item { aspect-ratio: auto; min-height: clamp(392px, calc(228px + 40.3vw), 430px); }
   #skill .skill-tool-list { padding-top: 16px; }
-  #skill .rf-cards-scroller-item .skill-icon { width: 72px; height: 72px; margin: auto 0 -10px; }
   /* drawn this small, the skill marks take heavier lines to meet the
      project drawings on screen (7.7 = 3.26px x 170 / 72), keeping 4/5/6 */
-  #skill .skill-icon [stroke-width='4'] { stroke-width: 6.2; }
-  #skill .skill-icon [stroke-width='5'] { stroke-width: 7.7; }
-  #skill .skill-icon [stroke-width='6'] { stroke-width: 9.25; }
 }
 
 
@@ -2056,22 +1990,16 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 }
 /* the drawing's own space at the top of the card, on the card's grey */
 #services .service-icon {
-  display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 3 / 1;
-  margin: -16px -16px 28px;
 }
 /* the drawing fills about 72% of its space's height at every step */
 #services .service-icon svg {
   display: block;
-  width: 24%;
-  height: auto;
   aspect-ratio: 1;
 }
 /* one stroke weight for every line drawing: the services are drawn smaller
    than the skill marks, so their lines are set heavier to match */
-.service-icon svg [stroke-width='5'] { stroke-width: 6.3; }
 #services .service-card h3 {
   margin: 0 0 14px;
   padding: 0;
@@ -2229,8 +2157,6 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (max-width: 1068px) {
   #services .service-grid { gap: 26px; }
   #services .service-card { padding: 32px; }
-  #services .service-icon { aspect-ratio: 5 / 2; margin: -12px -12px 24px; }
-  #services .service-icon svg { width: 29%; }
   #services .service-card h3 { font-size: calc(24rem / 17 / var(--tier)); line-height: 1.16667; letter-spacing: .009em; }
   #services .service-more { padding-top: 28px; padding-bottom: 28px; }
   #services .faq { margin-top: 100px; }
@@ -2248,8 +2174,6 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (max-width: 734px) {
   #services .service-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   #services .service-card { padding: 28px; }
-  #services .service-icon { aspect-ratio: 8 / 3; margin: -8px -8px 20px; }
-  #services .service-icon svg { width: 27%; }
   #services .service-card h3 { margin-bottom: 12px; font-size: calc(21rem / 17 / var(--tier)); line-height: 1.19048; letter-spacing: .011em; }
   #services .service-card p { font-size: calc(14rem / 17 / var(--tier)); line-height: 1.42859; letter-spacing: -0.016em; }
   #services .service-more { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
@@ -2398,26 +2322,11 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   .section-header { padding-bottom: 56px; }
 }
 
-/* Skills filter on phones: the track is as wide as its four segments,
-   centred (the segmented control below sets the rest; all four fit from
-   320px up) */
-@media (max-width: 768px) {
-  #skill .skills-filter {
-    width: max-content;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-@media (max-width: 480px) {
-  #skill .skills-filter { gap: 6px; }
-  #skill .skills-filter-button { min-width: 58px; justify-content: center; padding-left: 16px; padding-right: 16px; }
-}
-
-/* The four skill filters are one segmented control: equal segments in a
+/* The project filters are one segmented control: equal segments in a
    grey track, the chosen one a white thumb. The wrapper centres the
    track, as the separate pills were centred. */
-#skill .skills-filter-wrapper, #portfolio .skills-filter-wrapper { text-align: center; }
-#skill .skills-filter, #portfolio .skills-filter {
+#portfolio .skills-filter-wrapper { text-align: center; }
+#portfolio .skills-filter {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -2427,14 +2336,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: #E8E8ED;
   vertical-align: top;
 }
-#skill .skills-filter-button, #portfolio .skills-filter-button {
+#portfolio .skills-filter-button {
   min-height: 44px;
   min-width: 96px;
   justify-content: center;
   background: transparent;
 }
-#skill .skills-filter-button.active, #portfolio .skills-filter-button.active,
-#skill .skills-filter-button[aria-pressed="true"], #portfolio .skills-filter-button[aria-pressed="true"] {
+#portfolio .skills-filter-button.active,
+#portfolio .skills-filter-button[aria-pressed="true"] {
   background: #fff;
   color: #1D1D1F;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
@@ -2442,36 +2351,17 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (hover: hover) {
   /* a pointed-at segment that is not the chosen one tints light grey: it
      never grows into its neighbours and never looks chosen */
-  #skill .skills-filter-button:hover, #portfolio .skills-filter-button:hover { transform: none; }
-  #skill .skills-filter-button:not(.active):hover, #portfolio .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
+  #portfolio .skills-filter-button:hover { transform: none; }
+  #portfolio .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
 }
 @media (max-width: 734px) {
-  #skill .skills-filter, #portfolio .skills-filter { grid-auto-columns: auto; }
-  #skill .skills-filter-button, #portfolio .skills-filter-button { min-width: 0; }
-}
-@media (max-width: 374px) {
-  #skill .skills-filter-button { min-width: 44px; padding-left: 10px; padding-right: 10px; }
-}
-/* Increase Contrast: a darker track and an edge round the chosen segment */
-@media (prefers-contrast: more) {
-  #skill .skills-filter { background: #D2D2D7; }
-  #skill .skills-filter-button.active,
-  #skill .skills-filter-button[aria-pressed="true"] { box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+  #portfolio .skills-filter { grid-auto-columns: auto; }
+  #portfolio .skills-filter-button { min-width: 0; }
 }
 
 /* Recruiters never opened "Read more", so the client names were never
    seen: six of them sit under the current job's numbers */
-.experience-clients-line {
-  margin: 20px 0 0;
-  font-size: 0.8235rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary-small);
-  text-wrap: pretty;
-}
-.experience-clients-more { color: var(--color-link); white-space: nowrap; }
-@media (max-width: 768px) {
-  .experience-clients-line { font-size: 0.7647rem; }
-}
+
 
 /* Projects, the apple.com gallery card: eyebrow, headline and one
    line on top, the project's own line drawing large at the foot on every
@@ -2535,9 +2425,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   display: flex;
   align-items: center;
   gap: 14px;
-  width: 100%;
   min-height: 64px;
-  padding: 10px 0;
   text-align: left;
 }
 .proj-well {
@@ -3313,7 +3201,6 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .profile-copy,
 #main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
 #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
-#main-content .experience-clients-line,
 #main-content .section-header p,
 #main-content .closing-copy { max-width: 640px; }
 #main-content .section-header p,
@@ -3340,7 +3227,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content .section-header { padding-bottom: 56px; }
   #main-content .section-resume .section-subheader { font-size: calc(32rem / 17); }
   #main-content #resume .tile-profile .h2,
-  #main-content #experience h3.h2 { font-size: calc(28rem / 17); line-height: 1.14; }
+  #main-content #experience h3.h2 { font-size: calc(28rem / 17); }
   #main-content #portfolio .rf-cards-scroller-item h3,
   #main-content #skill .rf-cards-scroller-item .card-headline,
   #main-content #services .service-card h3 { font-size: calc(24rem / 17); line-height: 1.17; }
@@ -3362,7 +3249,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content .section-header { padding-bottom: 40px; }
   #main-content .section-resume .section-subheader { font-size: calc(28rem / 17); }
   #main-content #resume .tile-profile .h2,
-  #main-content #experience h3.h2 { font-size: calc(24rem / 17); line-height: 1.17; }
+  #main-content #experience h3.h2 { font-size: calc(24rem / 17); }
   #main-content #portfolio .rf-cards-scroller-item h3,
   #main-content #skill .rf-cards-scroller-item .card-headline,
   #main-content #services .service-card h3 { font-size: calc(21rem / 17); line-height: 1.19; }
@@ -3383,7 +3270,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 /* Apple's section headline: one sentence, its second half in the brand
    blue (as "ความตั้งใจดีๆ" in red on apple.com/th/red); the intro under a
    headline is Semibold so it holds its own under the large type */
-#main-content .section-header h2 .section-header-headline-highlight { display: block; color: var(--color-link); }
+#main-content .section-header h2 .section-header-headline-highlight { display: block; }
 #main-content .section-header p { font-weight: 600; color: var(--color-text); }
 #main-content #services .section-header p { font-weight: 400; color: var(--color-text-secondary); }
 
@@ -3458,16 +3345,11 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .dotnav-item.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, .56); transform: scaleX(1); transform-origin: left; }
 #main-content .highlights-gallery.is-playing .dotnav-item.is-on span::after { animation: hl-fill 4s linear both; }
 @keyframes hl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-#main-content .play-pause-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E8E8ED; color: rgba(0, 0, 0, .56); }
-#main-content .play-pause-button svg { width: 14px; height: 14px; fill: currentColor; }
-#main-content .highlights-gallery.is-playing .play-pause-button .icon-play,
-#main-content .highlights-gallery:not(.is-playing) .play-pause-button .icon-pause { display: none; }
 @media (max-width: 734px) {
   #main-content .gallery-controls { margin-inline: -20px; }
   #main-content .dotnav { padding: 0; }
   #main-content .dotnav-item.is-on { width: 60px; }
-  #main-content .gallery-more { width: 44px; padding: 0; border-radius: 50%; }
-  #main-content .gallery-more-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #main-content .gallery-more-text { white-space: nowrap; }
   #main-content .gallery-more-icon { display: block; }
 }
 @media (max-width: 1068px) {
@@ -3534,15 +3416,13 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   transition: opacity .5s cubic-bezier(.45, 0, .55, 1), transform .5s cubic-bezier(.45, 0, .55, 1);
 }
 #main-content .highlights-gallery.is-inview .gallery-controls { opacity: 1; transform: none; }
-#main-content .dotnav,
-#main-content .play-pause-button {
+#main-content .dotnav {
   background: rgba(232, 232, 237, .72);
   -webkit-backdrop-filter: saturate(1.8) blur(20px);
   backdrop-filter: saturate(1.8) blur(20px);
 }
 @media (prefers-reduced-transparency: reduce) {
-  #main-content .dotnav,
-  #main-content .play-pause-button { background: #E8E8ED; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #main-content .dotnav { background: #E8E8ED; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* Each role's dates lead its lines in black, as the Education headlines do;
    what the role was stays grey under them (the owner: the dates and the
@@ -3572,8 +3452,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 /* off-scale sizes -> Apple scale (12 / 14 / 17) */
 #main-content .experience-role-headline { font-size: calc(17rem / 17); line-height: 1.29; margin-bottom: 4px; }
 @media (min-width: 735px) {
-  #main-content .detail-copy, #main-content .experience-duration, #main-content .experience-stat-label,
-  #main-content .experience-clients-line { font-size: calc(14rem / 17); line-height: 1.43; } }
+  #main-content .detail-copy, #main-content .experience-duration, #main-content .experience-stat-label { font-size: calc(14rem / 17); line-height: 1.43; } }
 #main-content .chip { font-size: calc(12rem / 17); }
 #main-content .experience-status-active { font-size: calc(12rem / 17); }
 #main-content .skills-filter-button { font-size: calc(14rem / 17); font-weight: 400; }
@@ -3584,26 +3463,20 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .button { font-weight: 400; }
 
 /* one grey system: #6E6E73 for large text, its 7:1 twin for 14px and below (both darken under Increase Contrast) */
-#main-content .contact-tile-eyebrow, #main-content .experience-duration, #main-content .experience-stat-label,
-#main-content .experience-clients-line { color: var(--color-text-secondary-small); }
+#main-content .contact-tile-eyebrow, #main-content .experience-duration, #main-content .experience-stat-label { color: var(--color-text-secondary-small); }
 #main-content .closing-copy, #main-content .project-eyebrow { color: var(--color-text-secondary); }
 #main-content .stat-suffix { font-size: calc(14rem / 17); }
 
 /* Experience cards (v2.86.0): the words use the card's full width, so the right side is not left empty */
 #main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
 #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
-#main-content #experience .tile[data-exp] .experience-role > .detail-copy,
-#main-content #experience .experience-clients-line { max-width: none; }
+#main-content #experience .tile[data-exp] .experience-role > .detail-copy { max-width: none; }
 
 /* Most-read articles (home, under the articles banner): the highlights gallery, a category drawing in place of a client logo */
-#main-content .gallery-item-icon svg { width: min(220px, 100%); height: auto; }
-@media (max-width: 1068px) { #main-content .gallery-item-icon svg { width: 160px; } }
-@media (max-width: 734px) { #main-content .gallery-item-icon svg { width: 120px; } }
 #main-content #popular:not([hidden]) { padding-bottom: 32px; }
 #main-content #popular:not([hidden]) + #explore { padding-top: 0; }
 
 /* Apple's paragraph voice (v2.92.0): grey copy, the facts that matter in black */
-#main-content .copy-em { color: var(--color-text); }
 /* ===== Apple product-page type and interaction (v2.93.0), after iPhone Air, iPhone 18 Pro and AirPods Pro 3 ===== */
 
 /* Type: Inter 4 with optical sizes (the 'Inter' face now loads inter-latin-v295.woff2), as SF Pro switches between Text and Display by size */
@@ -3710,7 +3583,6 @@ body, #main-content { font-optical-sizing: auto; }
 
 
 /* Thai is never tracked, as on apple.com/th (Thai marks sit on their letters) */
-html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
 
 /* ===== Icons (v2.93.0): one original set drawn to SF Symbols' rules, placed as on Apple's values cards ===== */
 /* SF-style icons: one weight everywhere (3 units on a 56 grid, about SF Regular), round ends */
@@ -3738,11 +3610,9 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* tracking for the article galleries and banner (v2.93.0) */
 #main-content #popular .caption-copy { letter-spacing: 0.011em; }
 @media (max-width: 1068px) {
-  #main-content #popular .caption-headline { letter-spacing: 0.004em; }
   #main-content #popular .caption-copy { letter-spacing: 0.012em; }
 }
 @media (max-width: 734px) {
-  #main-content #popular .caption-headline { letter-spacing: 0.009em; }
   #main-content #explore .skills-banner-headline { letter-spacing: 0.011em; }
 }
 
@@ -3756,12 +3626,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #portfolio .rf-cards-scroller-item .card-more-button:active, #portfolio .rf-cards-scroller-item:active .card-more-button,
 #experience .tile[data-exp]:active .experience-card-button { transform: none !important; }
 
-/* Highlights (v2.94.0): each slide shows its system on a MacBook and an iPhone, drawn with sample data */
-#main-content .gallery-item-media.gallery-item-device { display: flex; align-items: center; justify-content: center; }
-#main-content .gallery-item-media.gallery-item-device img { width: 100%; max-width: 538px; height: auto; aspect-ratio: 1076 / 640; object-fit: contain; }
-@media (max-width: 734px) {
-  #main-content .gallery-item-media.gallery-item-device { height: auto; }
-}
 
 /* very narrow phones (under 348px): section headlines ease below 40px so a short blue line never breaks (v2.94.0) */
 @media (max-width: 734px) {
@@ -3867,4 +3731,101 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
      44px finger; on wider screens the extra width pushed them under the
      copyright (iPad) */
   #footer .site-footer-links a, #footer .site-footer-links button { min-width: 44px; justify-content: center; }
+}
+
+/* ===== v2.105.0 (owner picks round 3) =====
+   The local nav (pick A) is first-screen CSS, so it lives in each home page's inline <style>. */
+
+/* Headlines: as PRODUCT(RED) sets them (owner, v2.105.0): no box, the last phrase in the brand
+   colour, at the same 80/84px size, -1.2px tracking and 600 weight; the phrase before it stays black */
+#main-content .section-header-headline-highlight > .nowrap:last-child { color: #1264CE; }
+
+/* Resume (pick D): Education and Achievement lead with a tinted icon tile */
+#main-content #resume .tile-iconed { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px; align-items: start; }
+#resume .tile-icon { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 18px; background: #EEF4FC; color: #1264CE; }
+@media (max-width: 734px) {
+  #main-content #resume .tile-iconed { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #resume .tile-icon { width: 88px; height: 88px; }
+  #resume .tile-icon svg { width: 44px; height: 44px; }
+}
+
+/* Skills (picks B + D): text tabs on a hairline, each with a small icon; the chosen one black and underlined */
+#skill .skills-filter-wrapper { text-align: center; }
+#skill .skills-filter { display: inline-flex; gap: 32px; padding: 0; background: none; box-shadow: inset 0 -1px #D2D2D7; vertical-align: top; }
+#main-content #skill .skills-filter-button { gap: 6px; min-width: 44px; justify-content: center; padding: 10px 0; background: none; box-shadow: inset 0 -2px transparent; color: #6E6E73; font-size: calc(17rem / 17); }
+#main-content #skill .skills-filter-button:hover, #main-content #skill .skills-filter-button.active { color: #1D1D1F; }
+#main-content #skill .skills-filter-button.active { box-shadow: inset 0 -2px #1D1D1F; }
+.skills-filter-icon { flex: none; }
+@media (max-width: 734px) {
+  #skill .skills-filter { gap: 20px; }
+  #main-content #skill .skills-filter-button { font-size: calc(15rem / 17); }
+}
+@media (max-width: 374px) { #skill .skills-filter { gap: 10px; } }
+@media (forced-colors: active) {
+  #skill .skills-filter-button { border: 0; }
+  #skill .skills-filter-button.active { border-bottom: 2px solid CanvasText; }
+}
+
+/* How a project runs (pick D): four numbered steps joined by a line, the first filled */
+#main-content #process { padding: var(--rh-section) 0 0; }
+.process-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }
+.process-step { position: relative; padding: 0 16px; text-align: center; }
+.process-step:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: calc(50% + 28px); width: calc(100% - 56px); height: 2px; background: #D2D2D7; }
+.process-step-number { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; border: 2px solid #1264CE; border-radius: 50%; background: #fff; color: #1264CE; font-size: calc(21rem / 17); font-weight: 600; }
+.process-step:first-child .process-step-number { background: #1264CE; color: #fff; }
+#main-content .process-step-title { margin: 20px 0 6px; font-size: calc(21rem / 17); font-weight: 600; line-height: 1.19; }
+.process-step-copy { margin: 0; color: var(--color-text-secondary); font-size: calc(17rem / 17); line-height: 1.47; }
+@media (max-width: 734px) {
+  .process-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 440px; }
+  .process-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; padding: 0; text-align: left; }
+  .process-step:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 24px); }
+  .process-step-number { grid-row: span 2; margin: 0; }
+  #main-content .process-step-title { margin: 14px 0 4px; }
+}
+
+/* FAQ (pick C): topic pills over the list; a topic shows all of its questions, every answer stays in the page */
+.faq-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
+.faq-tabs[hidden] { display: none; }
+.faq-tab { min-height: 36px; padding: 8px 16px; border: 0; border-radius: 980px; background: #F5F5F7; color: #1D1D1F; font-size: calc(14rem / 17); line-height: 1.43; }
+.faq-tab[aria-pressed="true"] { background: #1D1D1F; color: #fff; }
+@media (hover: hover) { .faq-tab[aria-pressed="false"]:hover { background: #E8E8ED; } }
+#services .faq-list details.faq-off { display: none; }
+#services .faq-list.is-filtered details { border-top: 0; }
+#services .faq-list.is-filtered details:not(.faq-off) ~ details:not(.faq-off) { border-top: 1px solid #D2D2D7; }
+@media (max-width: 734px) {
+  .faq-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -20px 20px; padding: 0 20px; scrollbar-width: none; }
+  .faq-tabs::-webkit-scrollbar { display: none; }
+  .faq-tab { flex: none; min-height: 44px; }
+}
+
+/* Articles on the home page (pick D): the most-read one large, the next two stacked beside it */
+#main-content #popular .highlights-gallery-items { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; overflow: visible; }
+#main-content #popular .gallery-item { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 24px; overflow: hidden; }
+#main-content #popular .gallery-item:first-child { grid-row: span 2; padding: 0; }
+#main-content #popular .gallery-item:nth-child(n+4) { display: none; }
+#main-content #popular .gallery-item-media { order: -1; height: 110px; }
+#main-content #popular .gallery-item-icon svg { width: 80px; height: 80px; }
+#main-content #popular .gallery-item:first-child .gallery-item-media { flex: 1 0 300px; background: #EEF4FC; }
+#main-content #popular .gallery-item:first-child svg { width: 150px; height: 150px; }
+#main-content #popular .gallery-item:first-child .caption-container { padding: 28px 32px 32px; }
+#main-content #popular .caption-eyebrow { color: #6E6E73; font-size: calc(12rem / 17); letter-spacing: .02em; text-transform: uppercase; }
+#main-content #popular .caption-headline { margin: 6px 0 0; font-size: calc(17rem / 17); line-height: 1.24; letter-spacing: -.022em; }
+#main-content #popular .gallery-item:first-child .caption-headline { font-size: calc(28rem / 17); line-height: 1.14; letter-spacing: .007em; }
+#main-content #popular .caption-copy { display: none; }
+#main-content #popular .gallery-item:first-child .caption-copy { display: block; margin-top: 10px; font-size: calc(17rem / 17); }
+#main-content #popular .caption-link { margin-top: 4px; padding: 0; font-size: calc(14rem / 17); }
+#main-content #popular .caption-link::after { content: ""; position: absolute; inset: 0; }
+@media (hover: hover) { #main-content #popular .gallery-item:hover .caption-headline { color: #1264CE; } }
+.popular-all { margin: 40px 0 0; text-align: center; font-size: calc(17rem / 17); }
+.popular-all a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 734px) {
+  #main-content #popular .highlights-gallery-items { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #main-content #popular .gallery-item:first-child { grid-row: auto; }
+  #main-content #popular .gallery-item:first-child .gallery-item-media { flex-basis: 200px; }
+  #main-content #popular .gallery-item:first-child svg { width: 110px; height: 110px; }
+  #main-content #popular .gallery-item:first-child .caption-container { padding: 24px; }
+  #main-content #popular .gallery-item:first-child .caption-headline { font-size: calc(24rem / 17); }
+  #main-content #popular .gallery-item:not(:first-child) { flex-direction: row; align-items: center; gap: 16px; padding: 16px 20px; }
+  #main-content #popular .gallery-item:not(:first-child) .gallery-item-media { flex: none; width: 64px; height: 64px; }
+  #main-content #popular .gallery-item:not(:first-child) svg { width: 56px; height: 56px; }
 }
