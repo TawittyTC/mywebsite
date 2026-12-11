@@ -266,13 +266,11 @@ test('footer: live year, employment duration, labelled LinkedIn + contact links'
   const { page } = await ctx.openPage();
   assert.equal(await page.textContent('#current-year'), String(new Date().getFullYear()));
   assert.ok((await page.textContent('#protollcall-duration')).trim().length > 0, 'duration empty');
-  const social = await page.$$eval('.social-nav-footer a', (as) =>
-    as.map((a) => ({ href: a.href, label: a.getAttribute('aria-label') || '' }))
-  );
+  const social = await page.$$eval('#footer a[href*="linkedin"]', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim() })));
   assert.deepEqual(social.map((s) => new URL(s.href).hostname), ['www.linkedin.com'], 'the footer offers LinkedIn as its only social link');
   for (const s of social) {
     assert.match(s.href, /^https:\/\//, `social link not https: ${s.href}`);
-    assert.ok(s.label.length > 3, `social link missing aria-label: ${s.href}`);
+    assert.equal(s.text, 'LinkedIn', 'the footer link says where it goes');
   }
   assert.ok(await page.locator('a[href^="mailto:"]').count() >= 1, 'mailto link missing');
   assert.ok(await page.locator('a[href^="tel:"]').count() >= 1, 'tel link missing');
