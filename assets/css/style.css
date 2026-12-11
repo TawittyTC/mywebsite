@@ -3733,9 +3733,9 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* ===== v2.105.0 (owner picks round 3) =====
    The local nav (pick A) is first-screen CSS, so it lives in each home page's inline <style>. */
 
-/* Headlines (pick A): the first line black, the last phrase white on a blue highlighter */
-#main-content .section-header-headline-highlight > .nowrap:last-child { padding: 0 .16em; border-radius: .12em; background: #1264CE; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@media (max-width: 374px) { #main-content .section-header-headline-highlight > .nowrap:last-child { white-space: normal; } }
+/* Headlines: as PRODUCT(RED) sets them (owner, v2.105.0): no box, the last phrase in the brand
+   colour, at the same 80/84px size, -1.2px tracking and 600 weight; the phrase before it stays black */
+#main-content .section-header-headline-highlight > .nowrap:last-child { color: #1264CE; }
 
 /* Resume (pick D): Education and Achievement lead with a tinted icon tile */
 #main-content #resume .tile-iconed { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px; align-items: start; }

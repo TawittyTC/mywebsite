@@ -346,9 +346,9 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       }
       return [...out].sort();
     }, BLUE);
-    // v2.105.0: a headline's last phrase is white on a blue highlighter (no longer blue text);
+    // a headline's last phrase is blue, as PRODUCT(RED) sets one phrase in its colour (owner, v2.105.0);
     // the process step numbers are blue, as in the owner's pick (values D)
-    assert.deepEqual(blue, ['process-step-number', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    assert.deepEqual(blue, ['process-step-number', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
