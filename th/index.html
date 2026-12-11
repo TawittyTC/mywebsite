@@ -1806,22 +1806,80 @@
     @media (max-width: 359px) {
       #hero h1.hero-headline { font-size: min(calc(40rem / 17), 12.5vw) }
     }
-      /* Apple's locale switcher: styled here, before style.css arrives, so the strip has its final height at first paint */
-    .locale-bar { position: relative; z-index: 2; background: #FAFAFC; box-shadow: inset 0 -1px rgba(0, 0, 0, .04); }
-    .locale-bar-content { position: relative; display: flex; align-items: center; gap: 16px; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 12px 66px 12px 22px; }
-    .locale-bar-copy { flex: 1; margin: 0; font-size: 12px; line-height: 1.33337; letter-spacing: -.01em; color: var(--color-text); }
-    .locale-bar-actions { display: flex; align-items: center; gap: 12px; }
-    .locale-bar-select { min-height: 44px; padding: 0 36px 0 16px; border: 1px solid rgba(0, 0, 0, .16); border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236E6E73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; font: inherit; font-size: 14px; color: var(--color-text); -webkit-appearance: none; appearance: none; }
-    .locale-bar-button { min-height: 44px; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
-    .locale-bar-close { position: absolute; top: 50%; right: 12px; width: 44px; height: 44px; margin-top: -22px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--color-text-secondary); }
+    /* Apple's locale switcher (v2.107.0, owner: "exactly as apple.com"): measured on apple.com/th/ */
+    .locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); }
+    .locale-bar-content { position: relative; display: flex; align-items: center; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 0 22px; }
+    .locale-bar-copy { flex: 1; max-width: 470px; margin: 0; padding-right: 20px; font-size: 12px; line-height: 16px; letter-spacing: -.01em; color: rgba(0, 0, 0, .8); }
+    .locale-bar-actions { display: flex; align-items: center; margin-left: auto; }
+    .locale-bar-dropdown { position: relative; width: 349px; }
+    .locale-bar-select, .locale-bar-option { display: flex; align-items: center; box-sizing: border-box; width: 100%; height: 42px; margin: 0; padding: 0 14px; font: inherit; font-size: 17px; line-height: 36px; letter-spacing: -.022em; color: rgba(0, 0, 0, .8); text-align: left; cursor: pointer; }
+    .locale-bar-select { border: 3px solid transparent; border-radius: 11px; background: #fafafc; background-clip: padding-box; transition: background-color .24s cubic-bezier(.4, 0, .6, 1), border-color .24s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-check { flex: none; width: 29px; font-size: 24px; font-weight: 300; line-height: 36px; visibility: hidden; }
+    [aria-selected="true"] > .locale-bar-check, .locale-bar-select > .locale-bar-check { visibility: visible; }
+    .locale-bar-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .locale-bar-chevron { flex: none; width: 12px; height: 7px; margin-left: 8px; transition: transform .24s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-dropdown.is-open .locale-bar-chevron { transform: rotate(180deg); }
+    .locale-bar-options { position: absolute; z-index: 2; top: 0; left: 0; right: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 3px solid #fff; border-radius: 11px; background: #fff; box-shadow: 0 0 0 3px #0071e3; }
+    .locale-bar-options[hidden] { display: none; }
+    .locale-bar-option { border: 0; background: #f0f0f2; }
+    .locale-bar-option:first-child { border-radius: 8px 8px 0 0; }
+    .locale-bar-option:last-child { border-radius: 0 0 8px 8px; }
+    .locale-bar-option[aria-selected="true"], .locale-bar-option:hover, .locale-bar-option:focus { background: #fafafc; outline: 0; }
+    .locale-bar-button { display: inline-flex; align-items: center; margin-left: 13px; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px; background: #1d1d1f; color: #fff; font-size: 14px; line-height: 18px; letter-spacing: -.016em; white-space: nowrap; text-decoration: none; }
+    .locale-bar-button:hover { background: #333336; color: #fff; }
+    .locale-bar-close { position: relative; flex: none; width: 18px; height: 18px; margin: 12px -2px 12px 14px; padding: 0; border: 0; background: none; color: rgba(0, 0, 0, .8); cursor: pointer; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .locale-bar-close::after { content: ""; position: absolute; inset: -13px; }
+    .locale-bar-close:hover { color: #000; }
+    .locale-bar-close svg { display: block; width: 18px; height: 18px; }
     @media (max-width: 833px) {
-      .locale-bar-content { flex-wrap: wrap; padding: 16px 60px 16px 16px; }
-      .locale-bar-copy { flex-basis: 100%; }
-      .locale-bar-actions { flex-basis: 100%; }
-      .locale-bar-select { flex: 1; }
-      .locale-bar-close { top: 6px; right: 6px; margin-top: 0; }
+      .locale-bar-content { display: block; min-height: 0; padding: 16px; }
+      .locale-bar-copy { max-width: none; padding-right: 42px; }
+      .locale-bar-actions { margin: 14.5px 0 0 -2px; }
+      .locale-bar-dropdown { flex: 1; width: auto; }
+      .locale-bar-close { position: absolute; top: 17px; right: 14px; margin: 0; }
     }
-  
+    /* Apple's global nav (v2.107.0, owner: "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
+       the menu grows to the full screen over .4s, the links slide 8px down and fade in from .22s, 20ms apart, and the two bars fold into a cross (Apple's own SVG) */
+    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); }
+    .site-bar-inner { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; max-width: 1024px; height: 44px; margin: 0 auto; padding: 0 14px; }
+    .site-bar-brand, .site-bar-lang { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .site-bar-brand svg { display: block; width: 23px; height: 44px; }
+    .site-bar-lang svg { display: block; width: 15px; height: 44px; }
+    .site-bar-links { display: contents; margin: 0; padding: 0; list-style: none; }
+    .site-bar-links a { display: flex; align-items: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); font-size: 12px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
+    .site-bar-links a:hover, .site-bar-links a[aria-current="page"], .site-bar-brand:hover, .site-bar-lang:hover { color: #000; }
+    .site-bar-menu { display: none; }
+    @media (prefers-reduced-transparency: reduce) {
+      .site-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    @media (max-width: 833px) {
+      .site-bar-inner { height: 48px; padding: 0; }
+      .site-bar-brand { height: 48px; margin-right: auto; padding: 0 16px; }
+      .site-bar-brand svg, .site-bar-lang svg { height: 48px; }
+      .site-bar-lang { width: 48px; height: 48px; padding: 0; }
+      .site-bar-brand, .site-bar-lang { transition: color .32s cubic-bezier(.4, 0, .6, 1), opacity .24s cubic-bezier(.4, 0, .6, 1), visibility .24s step-start; }
+      .site-bar.is-open .site-bar-brand, .site-bar.is-open .site-bar-lang { opacity: 0; visibility: hidden; transition: opacity .24s cubic-bezier(.4, 0, .6, 1), visibility .24s step-end; }
+      .site-bar-menu { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #000; opacity: .8; cursor: pointer; transition: opacity .32s cubic-bezier(.4, 0, .6, 1), color .32s cubic-bezier(.4, 0, .6, 1); -webkit-tap-highlight-color: transparent; }
+      .site-bar-menu:hover { opacity: 1; }
+      .site-bar-menu svg { display: block; width: 18px; height: 18px; }
+      .site-bar.is-open { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .site-bar-links { position: fixed; top: 0; left: 0; right: 0; display: block; height: 48px; padding: 47px 0 0; overflow: hidden; background: rgba(255, 255, 255, .8); visibility: hidden; transition: height .4s cubic-bezier(.4, 0, .6, 1) .12s, background .4s cubic-bezier(.4, 0, .6, 1) .12s, visibility 0s linear .52s; }
+      .site-bar.is-open .site-bar-links { height: 100vh; height: 100dvh; overflow-y: auto; background: #fafafc; visibility: visible; transition: height .4s cubic-bezier(.4, 0, .6, 1), background .4s cubic-bezier(.4, 0, .6, 1), visibility 0s; }
+      .site-bar-links a { height: auto; padding: 10.5px 48px; color: #333336; font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: .007em; opacity: 0; transform: translateY(-8px); transition: opacity .16s cubic-bezier(.4, 0, .6, 1), transform .16s cubic-bezier(.4, 0, .6, 1), color .32s cubic-bezier(.4, 0, .6, 1); }
+      .site-bar-links a:hover { color: #000; }
+      .site-bar.is-open .site-bar-links a { opacity: 1; transform: none; transition-duration: .24s; }
+      .site-bar.is-open li:nth-child(1) a { transition-delay: .22s, .22s, 0s; }
+      .site-bar.is-open li:nth-child(2) a { transition-delay: .24s, .24s, 0s; }
+      .site-bar.is-open li:nth-child(3) a { transition-delay: .26s, .26s, 0s; }
+      .site-bar.is-open li:nth-child(4) a { transition-delay: .28s, .28s, 0s; }
+      .site-bar.is-open li:nth-child(5) a { transition-delay: .3s, .3s, 0s; }
+      .site-bar.is-open li:nth-child(6) a { transition-delay: .32s, .32s, 0s; }
+      html.site-menu-open { overflow: hidden; }
+    }
+    /* on the home page the bar overlaps the empty top of the hero, so the first screen keeps its size */
+    .site-bar-home { margin-bottom: -44px; }
+    @media (max-width: 833px) { .site-bar-home { margin-bottom: -48px; } }
+
     /* v2.93.0: Apple's type for the hero, here too so nothing moves when style.css lands */
     #hero .hero-headline, #hero .hero-headline-line { font-weight: 600; }
     #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.007em; }
@@ -1835,57 +1893,16 @@
     }
     html:lang(th) #main-content #hero * { letter-spacing: 0 !important; }
 
-    /* ── Local nav (v2.106.0, owner): copied from apple.com's product local nav
-       (measured on the MacBook Air page): 52px bar, 21px title, 12px links at
-       .8 opacity, current section at full opacity with a 1px line; on phones
-       a 48px bar whose menu slides open (.32s) and fades its rows in (.4s).
-       It overlaps the empty top of the hero, so nothing shifts. ── */
-    .local-nav { position: sticky; top: 0; z-index: 900; height: 52px; margin-bottom: -52px; background: rgba(250, 250, 252, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16); color: #000 }
-    .local-nav-content { position: relative; display: flex; align-items: center; gap: 24px; max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px }
-    .local-nav-title { margin-right: auto; padding: 12px 0; color: #000; font-size: 21px; font-weight: 600; line-height: 24px; letter-spacing: .011em; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis }
-    .local-nav-title:hover { color: #000 }
-    .local-nav-links { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none }
-    .local-nav-links a { position: relative; display: flex; align-items: center; min-height: 44px; color: #000; font-size: 12px; line-height: 22px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; opacity: .8 }
-    .local-nav-links a:hover, .local-nav-links a[aria-current="true"] { color: #000; opacity: 1 }
-    .local-nav-links a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #000 }
-    .local-nav-toggle { display: none }
-    main > section { scroll-margin-top: 52px }
-    @media (prefers-reduced-transparency: reduce) {
-      .local-nav { background: #fafafc; -webkit-backdrop-filter: none; backdrop-filter: none }
-    }
-    @media (max-width: 734px) {
-      .local-nav { height: 48px; margin-bottom: -48px }
-      .local-nav-content { gap: 8px; padding: 0 16px }
-      .local-nav-title { font-size: 19px; letter-spacing: .012em }
-      .local-nav-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: #000 }
-      .local-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg) }
-      .local-nav.is-open { background: #fafafc; box-shadow: none }
-      .local-nav-links { position: absolute; top: 48px; left: 0; right: 0; flex-direction: column; gap: 0; max-height: 0; padding: 0 16px; overflow: hidden; visibility: hidden; background: #fafafc }
-      .local-nav.is-open .local-nav-links { max-height: 240px; padding: 10px 16px 24px; visibility: visible; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16) }
-      .local-nav-links li { padding-left: 16px }
-      .local-nav-links a { min-height: 34px; font-size: 14px; line-height: 20px; letter-spacing: -.016em; opacity: 0; transform: translateY(-4px) }
-      .local-nav.is-open .local-nav-links a { opacity: .8; transform: none }
-      .local-nav.is-open .local-nav-links a[aria-current="true"] { opacity: 1 }
-      .local-nav-links a[aria-current="true"]::after { left: -16px; right: auto; top: 11px; bottom: auto; width: 1px; height: 12px }
-      main > section { scroll-margin-top: 48px }
-    }
-    @media (max-width: 349px) {
-      .local-nav-title { font-size: 17px }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .local-nav { transition: background .24s cubic-bezier(.28, .11, .32, 1) }
-      .local-nav-title { transition: color .24s cubic-bezier(.28, .11, .32, 1) }
-      .local-nav-toggle svg { transition: transform .32s cubic-bezier(.4, 0, .6, 1) }
-      .local-nav-links, .local-nav-links a { transition: max-height .32s cubic-bezier(.4, 0, .6, 1), padding .32s cubic-bezier(.4, 0, .6, 1), visibility 0s linear .32s, transform .4s cubic-bezier(.4, 0, .6, 1), opacity .4s }
-      .local-nav.is-open .local-nav-links { transition-delay: 0s }
-    }
+    /* v2.107.0 (owner): one bar only. The global nav sticks and overlaps the empty top of the hero, as the local nav did */
+    main > section { scroll-margin-top: 44px }
+    @media (max-width: 833px) { main > section { scroll-margin-top: 48px } }
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.106.0" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.107.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.106.0" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.107.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2179,7 +2196,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.106.0" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.107.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2235,27 +2252,60 @@
       var closedUntil = Infinity;
       try { closedUntil = +localStorage.getItem('locale-bar-closed-until') || 0; } catch (e) {}
       if (reader === page || !target || Date.now() < closedUntil) return;
+      // Apple's locale switcher (v2.107.0): a custom list with a check, Continue in black, a thin close cross
       var words = {
-        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'ภาษา', go: 'ดำเนินการต่อ', close: 'ปิดตัวเลือกภาษา' },
-        en: { copy: 'Choose another language to see this site in your language.', label: 'Language', go: 'Continue', close: 'Close language selector' }
+        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'เลือกภาษา', go: 'ต่อไป', close: 'ปิดตัวเลือกภาษา' },
+        en: { copy: 'Choose another language to see this site in your language.', label: 'Choose a language', go: 'Continue', close: 'Close language selector' }
       }[reader];
       var names = { th: 'ไทย', en: 'English' };
+      var check = '<span class="locale-bar-check" aria-hidden="true">✓</span>';
+      function option(l, on) { return '<li class="locale-bar-option" role="option" tabindex="-1" data-lang="' + l + '" lang="' + l + '" aria-selected="' + on + '">' + check + '<span class="locale-bar-name">' + names[l] + '</span></li>'; }
       document.currentScript.insertAdjacentHTML('afterend',
-        '<div class="locale-bar" lang="' + reader + '" role="region" aria-label="' + words.label + '"><div class="locale-bar-content">' +
+        '<aside class="locale-bar" lang="' + reader + '" aria-label="' + words.label + '"><div class="locale-bar-content">' +
         '<p class="locale-bar-copy">' + words.copy + '</p>' +
-        '<div class="locale-bar-actions"><select class="locale-bar-select" aria-label="' + words.label + '"><option value="' + reader + '" lang="' + reader + '">' + names[reader] + '</option><option value="' + page + '" lang="' + page + '">' + names[page] + '</option></select>' +
-        '<a class="button locale-bar-button">' + words.go + '</a></div>' +
-        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '">×</button></div></div>');
+        '<div class="locale-bar-actions"><div class="locale-bar-dropdown">' +
+        '<button type="button" class="locale-bar-select" aria-haspopup="listbox" aria-expanded="false" aria-label="' + words.label + '">' + check + '<span class="locale-bar-name"></span>' +
+        '<svg class="locale-bar-chevron" viewBox="0 0 15 9" aria-hidden="true" focusable="false"><path d="M1 1.5l6.5 6 6.5-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<ul class="locale-bar-options" role="listbox" aria-label="' + words.label + '" hidden>' + option(reader, true) + option(page, false) + '</ul></div>' +
+        '<a class="locale-bar-button">' + words.go + '</a></div>' +
+        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div></aside>');
       var bar = document.querySelector('.locale-bar');
-      var select = bar.querySelector('.locale-bar-select');
+      var box = bar.querySelector('.locale-bar-dropdown');
+      var sel = bar.querySelector('.locale-bar-select');
+      var list = bar.querySelector('.locale-bar-options');
       var go = bar.querySelector('.locale-bar-button');
-      function point() {
-        var link = document.querySelector('link[rel="alternate"][hreflang="' + select.value + '"]');
+      var chosen = reader;
+      function pick(l) {
+        chosen = l;
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
         go.href = new URL(link.href).pathname;
-        go.hreflang = select.value;
+        go.hreflang = l;
+        sel.querySelector('.locale-bar-name').textContent = names[l];
+        sel.lang = l;
+        list.querySelectorAll('[role="option"]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-lang') === l)); });
       }
-      point();
-      select.addEventListener('change', point);
+      function open(on) {
+        list.hidden = !on;
+        box.classList.toggle('is-open', on);
+        sel.setAttribute('aria-expanded', String(on));
+        if (on) list.querySelector('[aria-selected="true"]').focus();
+      }
+      pick(reader);
+      sel.addEventListener('click', function () { open(list.hidden); });
+      list.addEventListener('click', function (e) {
+        var o = e.target.closest('[role="option"]');
+        if (!o) return;
+        pick(o.getAttribute('data-lang'));
+        open(false);
+        sel.focus();
+      });
+      list.addEventListener('keydown', function (e) {
+        var os = [].slice.call(list.querySelectorAll('[role="option"]')), i = os.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : os.length - 1)) % os.length].focus(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+        if (e.key === 'Escape') { open(false); sel.focus(); }
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
       bar.querySelector('.locale-bar-close').addEventListener('click', function () {
         try { localStorage.setItem('locale-bar-closed-until', Date.now() + 30 * 864e5); } catch (e) {}
         bar.remove();
@@ -2263,20 +2313,32 @@
     })();
   </script>
 
-  <!-- ======= Local nav (v2.105.0) ======= -->
-  <nav class="local-nav" aria-label="ในหน้านี้">
-    <div class="local-nav-content">
-      <a class="local-nav-title scrollto" href="#hero">Tanapol Chamnanhan</a>
-      <button type="button" class="local-nav-toggle" aria-expanded="false" aria-controls="local-nav-links" aria-label="หัวข้อ"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4.25l4 4 4-4"/></svg></button>
-      <ul class="local-nav-links" id="local-nav-links">
-        <li><a class="scrollto" href="#resume">ประวัติ</a></li>
-        <li><a class="scrollto" href="#experience">ประสบการณ์</a></li>
-        <li><a class="scrollto" href="#portfolio">ผลงาน</a></li>
-        <li><a class="scrollto" href="#services">บริการ</a></li>
-        <li><a class="scrollto" href="#popular">บทความ</a></li>
-      </ul>
-    </div>
-  </nav>
+  <!-- ======= Global nav (v2.107.0, Apple) ======= -->
+  <header class="site-bar site-bar-home">
+    <nav class="site-bar-inner" aria-label="เมนูหลัก">
+      <a class="site-bar-brand scrollto" href="#hero" aria-label="ธนพล ชำนาญหาญ"><svg viewBox="0 0 23 44" aria-hidden="true" focusable="false"><path d="M3.2 27.4 L11 19.2 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 27.4 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="3.2" cy="27.4" r="2.2" fill="currentColor"/><circle cx="11" cy="19.2" r="2.6" fill="currentColor"/><circle cx="20.4" cy="23.1" r="2.2" fill="currentColor"/></svg></a>
+      <ul class="site-bar-links" id="site-bar-links"><li><a class="scrollto" href="#resume">ประวัติ</a></li><li><a class="scrollto" href="#experience">ประสบการณ์</a></li><li><a class="scrollto" href="#portfolio">ผลงาน</a></li><li><a class="scrollto" href="#services">บริการ</a></li><li><a class="scrollto" href="#popular">บทความ</a></li><li><a class="scrollto" href="#contact">ติดต่อ</a></li></ul>
+      <a class="site-bar-lang" href="../" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 15 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="7.5" cy="22" r="6.7"/><path d="M7.5 15.3c-1.9 1.8-2.9 4.1-2.9 6.7s1 4.9 2.9 6.7c1.9-1.8 2.9-4.1 2.9-6.7s-1-4.9-2.9-6.7zM.8 22h13.4M1.7 18.6h11.6M1.7 25.4h11.6"/></g></svg></a>
+      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="เมนู" data-close="ปิดเมนู"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"/></polyline><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"/></polyline></svg></button>
+    </nav>
+  </header>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling, btn = bar.querySelector('.site-bar-menu'), menu = btn.getAttribute('aria-label');
+      function set(open) {
+        if (open === bar.classList.contains('is-open')) return;
+        bar.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('site-menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? btn.getAttribute('data-close') : menu);
+        btn.querySelectorAll(open ? 'animate[data-open]' : 'animate[data-close]').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
+      }
+      btn.addEventListener('click', function () { set(!bar.classList.contains('is-open')); });
+      bar.addEventListener('click', function (e) { if (e.target.closest('.site-bar-links a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); btn.focus(); } });
+      addEventListener('resize', function () { if (innerWidth > 833) set(false); });
+    })();
+  </script>
 
   <main id="main-content">
 
@@ -4034,8 +4096,8 @@
 
 
   <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.106.0"></script>
-  <script defer src="../assets/js/gallery.min.js?v=2.106.0"></script>
+  <script defer src="../assets/js/main.min.js?v=2.107.0"></script>
+  <script defer src="../assets/js/gallery.min.js?v=2.107.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5245,7 +5307,7 @@
   </template>
 
 
-  <script defer src="../assets/js/contact.min.js?v=2.106.0"></script>
+  <script defer src="../assets/js/contact.min.js?v=2.107.0"></script>
 </body>
 
 </html>

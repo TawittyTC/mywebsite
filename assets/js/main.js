@@ -3359,38 +3359,6 @@ document.addEventListener('click', function (e) {
 })();
 
 /**
- * v2.105.0 (owner picks round 3)
- * Local nav: on phones the section links fold under a menu button (a plain
- * disclosure); a link, Escape or a tap elsewhere folds them again.
- */
-(function () {
-  var nav = document.querySelector('.local-nav');
-  if (!nav) return;
-  var btn = nav.querySelector('.local-nav-toggle');
-  function set(open) {
-    nav.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-  }
-  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
-  });
-  // v2.106.0: as on apple.com, the section in the middle of the screen is
-  // the current one (full opacity, a 1px line); others clear it.
-  var links = nav.querySelectorAll('.local-nav-links a');
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.setAttribute('aria-current', a.hash === '#' + e.target.id); });
-    });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
-})();
-
-/**
  * FAQ topics: "All" keeps the five-and-Show-all list; a topic shows all of
  * its questions. Questions are only hidden, never removed (search engines and
  * AI assistants still read all 14, and the FAQPage data is untouched).
