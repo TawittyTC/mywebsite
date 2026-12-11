@@ -3862,6 +3862,7 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #footer .site-footer-lead a { color: #424245; text-decoration: none; }
 #footer .site-footer-lead a:hover { color: #424245; text-decoration: underline; }
 #footer .site-footer-links button { margin-top: 0; }
+#footer .site-footer-links a, #footer .site-footer-links button { min-width: 44px; justify-content: center; }
 #footer .site-footer-chevron { margin: 0 9px; color: #86868b; }
 #footer .site-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 4px; }
 #footer .site-footer-copy { margin: 0; padding: 7px 0; }
