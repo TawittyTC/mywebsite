@@ -3845,16 +3845,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #main-content #services .faq-more { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 44px; margin: 20px auto 0; padding: 0 12px; border: 0; background: none; font-size: calc(17rem / 17); }
 #main-content #services .faq-list:not(.is-short) + .faq-more { display: none; }
 
-/* Resume profile: centred, with a round portrait on top (pick B) */
-#main-content #resume .tile-profile { display: flex; flex-direction: column; align-items: center; text-align: center; }
-#main-content #resume .tile-profile-media { flex: none; width: auto; margin: 0 auto 24px; }
-#main-content #resume .tile-profile-media img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
-#main-content #resume .tile-profile-content { max-width: 640px; margin: 0 auto; }
-#main-content #resume .tile-profile .profile-copy { margin-left: auto; margin-right: auto; }
-#main-content #resume .tile-profile .experience-card-chips,
-#main-content #resume .tile-profile .social-nav { justify-content: center; }
-#main-content #resume .tile-profile-content > div[style] { justify-content: center; }
-
 /* Footer: Apple's short form (pick C) */
 #footer.site-footer { margin: 0; padding: 0; background: #f5f5f7; color: #6e6e73; font-size: calc(12rem / 17); line-height: 1.33337; letter-spacing: -0.01em; }
 #footer.site-footer .container { padding-top: 17px; padding-bottom: 21px; }
