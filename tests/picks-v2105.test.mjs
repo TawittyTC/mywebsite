@@ -80,7 +80,7 @@ test('How a project runs: four steps in an ordered list before Services, in EN a
         next: sec.nextElementSibling.id,
         steps: sec.querySelectorAll('ol.process-steps > li').length,
         titles: [...sec.querySelectorAll('.process-step-title')].map((h) => h.textContent.trim()),
-        first: getComputedStyle(sec.querySelector('.process-dot')).backgroundColor,
+        first: getComputedStyle(sec.querySelector('.process-step-number')).backgroundColor,
       };
     });
     assert.equal(r.next, 'services', path);
@@ -159,30 +159,6 @@ test('articles page: every tile in the source appears exactly once, in five styl
     assert.equal(r.b, Math.min(3, Math.max(0, hrefs.length - 3)));
     assert.ok(r.groups.length >= 2, path);
     assert.equal(r.sw, 1440);
-    await page.close();
-  }
-});
-
-test('How a project runs: the blue disc slides from step 1 to step 4 as the page scrolls, on a phone and a Mac (v2.107.0)', async () => {
-  for (const vp of [PHONE, undefined]) {
-    const { page } = await open('/index.html', vp);
-    const at = async (y) => {
-      await page.evaluate((v) => scrollTo(0, v), y);
-      await page.waitForTimeout(500);
-      return page.evaluate(() => {
-        const d = document.querySelector('.process-dot').getBoundingClientRect();
-        const on = [...document.querySelectorAll('.process-step-number')].map((n, i) => n.classList.contains('is-on') ? i + 1 : 0).filter(Boolean);
-        return { x: Math.round(d.left), y: Math.round(d.top), on, white: getComputedStyle(document.querySelector('.process-step-number.is-on') || document.body).color };
-      });
-    };
-    const top = await page.evaluate(() => document.querySelector('.process-steps').getBoundingClientRect().top + scrollY);
-    const h = await page.evaluate(() => innerHeight);
-    const a = await at(top - h + 80);
-    const z = await at(vp ? top + 600 : top - 100);
-    assert.deepEqual(a.on, [1], `the disc starts on step 1 (${JSON.stringify(a)})`);
-    assert.deepEqual(z.on, [4], `the disc ends on step 4 (${JSON.stringify(z)})`);
-    assert.equal(a.white, 'rgb(255, 255, 255)', 'the number under the disc is white');
-    assert.ok(vp ? z.y !== a.y : z.x > a.x, 'the disc moved');
     await page.close();
   }
 });

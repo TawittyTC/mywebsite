@@ -3778,10 +3778,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 .process-step:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: calc(50% + 28px); width: calc(100% - 56px); height: 2px; background: #D2D2D7; }
 .process-step-number { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; border: 2px solid #1264CE; border-radius: 50%; background: #fff; color: #1264CE; font-size: calc(21rem / 17); font-weight: 600; }
 .process-step:first-child .process-step-number { background: #1264CE; color: #fff; }
-.process-steps { position: relative; }
-.process-steps.is-live .process-step-number { position: relative; z-index: 1; background: none; color: #1264CE; transition: color .3s; }
-.process-steps.is-live .process-step-number.is-on { color: #fff; }
-.process-dot { position: absolute; top: 0; left: 0; width: 56px; height: 56px; border-radius: 50%; background: #1264CE; pointer-events: none; transition: transform .2s cubic-bezier(.25, .1, .25, 1); }
 #main-content .process-step-title { margin: 20px 0 6px; font-size: calc(21rem / 17); font-weight: 600; line-height: 1.19; }
 .process-step-copy { margin: 0; color: var(--color-text-secondary); font-size: calc(17rem / 17); line-height: 1.47; }
 @media (max-width: 734px) {

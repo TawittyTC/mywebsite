@@ -3388,37 +3388,3 @@ document.querySelectorAll('#popular-items > li').forEach(function (li) {
   li.removeAttribute('aria-roledescription');
   li.removeAttribute('aria-label');
 });
-
-/**
- * v2.107.0 (owner): "How a project runs": the blue disc slides from step to
- * step as the page scrolls (down the line on phones, across it on wide
- * screens), resting on each step and gliding to the next; the number under
- * it turns white.
- */
-(function () {
-  var ol = document.querySelector('.process-steps');
-  if (!ol) return;
-  var nums = ol.querySelectorAll('.process-step-number'), dot = document.createElement('span'), q;
-  dot.className = 'process-dot';
-  ol.insertBefore(dot, ol.firstChild);   // first, so the last step stays :last-child (no line after it)
-  ol.classList.add('is-live');
-  function f() {
-    q = 0;
-    var r = ol.getBoundingClientRect(), h = innerHeight;
-    var c = [].map.call(nums, function (n) { var b = n.getBoundingClientRect(); return [b.left - r.left, b.top - r.top]; });
-    var a = c[0], z = c[c.length - 1], v = z[1] > a[1];
-    var t = v ? (h / 2 - r.top - a[1] - 28) / (z[1] - a[1]) : (h * .8 - r.top) / (h * .4);
-    t = t < 0 ? 0 : t > 1 ? 1 : t;
-    // it rests on each step, then glides to the next (eased), never half-way for long
-    var u = t * (nums.length - 1), k = Math.min(Math.floor(u), nums.length - 2), e = (u - k - .3) / .4;
-    e = e < 0 ? 0 : e > 1 ? 1 : e;
-    t = (k + e * e * (3 - 2 * e)) / (nums.length - 1);
-    var x = a[0] + (z[0] - a[0]) * t, y = a[1] + (z[1] - a[1]) * t;
-    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    c.forEach(function (p, i) { nums[i].classList.toggle('is-on', Math.abs(p[0] - x) + Math.abs(p[1] - y) < 28); });
-  }
-  function s() { q = q || requestAnimationFrame(f); }
-  addEventListener('scroll', s, { passive: true });
-  addEventListener('resize', s);
-  f();
-})();
