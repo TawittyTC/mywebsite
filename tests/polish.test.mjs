@@ -373,11 +373,6 @@ test('a focused control keeps its own shape, and one without a shape gets the 6p
   assert.notEqual(pill.rest, '0px');
   assert.equal(pill.focused, pill.rest, `the "All projects" pill changes shape while focused (${pill.rest} -> ${pill.focused})`);
   await page.close();
-  // Back to top is only on touch screens now (mac-back-to-top-hidden): an iPad with a keyboard
-  const pad = await ctx.openPage({ viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-  await pad.page.keyboard.press('Tab');
-  await check([['#back-to-top', null]], 'iPad:', pad.page);
-  await pad.page.close();
 });
 
 test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {

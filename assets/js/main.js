@@ -3338,3 +3338,22 @@ document.addEventListener('click', function (e) {
     near.observe(scroller);
   });
 })();
+
+/**
+ * FAQ: five questions show, "Show all" opens the rest (v2.104.0). Every
+ * question stays in the page, so search engines and AI assistants read them all.
+ */
+(function () {
+  document.querySelectorAll('.faq-more').forEach(function (btn) {
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!list) return;
+    btn.addEventListener('click', function () {
+      list.classList.remove('is-short');
+      btn.setAttribute('aria-expanded', 'true');
+      // keyboard focus goes to the first question that just appeared
+      var next = list.querySelectorAll('details')[5];
+      var s = next && next.querySelector('summary');
+      if (s) s.focus({ preventScroll: true });
+    });
+  });
+})();

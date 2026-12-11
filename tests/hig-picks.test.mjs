@@ -258,8 +258,6 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     typed: '#hero .typed',                      // the typed role word, still blue (blue-for-interactive-only, closest)
     more: '#hero a.more',
     cv: '#resume a.profile-experience-link[download]',  // an inline colour in the page
-    footMail: 'footer .footer-contact-link',    // another inline colour
-    footName: '.footer-copy-link',
     duration: '.experience-duration',                  // small grey (small-text-7-to-1) follows to the same dark grey
     statLabel: '.experience-stat-label',
     ctaSub: '.closing-copy',
@@ -270,12 +268,12 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     d.clientAside = await clientAside(def.page);
     await def.page.close();
     for (const k of ['role', 'clientAside']) assert.equal(d[k], GREY, `${where}: ${k} changed in the default look`);
-    for (const k of ['typed', 'more', 'cv', 'footMail', 'footName']) assert.equal(d[k], BLUE, `${where}: ${k} changed in the default look`);
+    for (const k of ['typed', 'more', 'cv']) assert.equal(d[k], BLUE, `${where}: ${k} changed in the default look`);
     assert.equal(d.ctaSub, 'rgb(110, 110, 115)', `${where}: the contact subline left the one grey (#6E6E73, v2.85.0)`);
     const { page } = await open({ ...opts, contrast: 'more' });
     const c = await colours(page, sels);
     for (const k of ['role', 'duration', 'statLabel', 'ctaSub']) assert.equal(c[k], GREY_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
-    for (const k of ['typed', 'more', 'cv', 'footMail', 'footName']) assert.equal(c[k], BLUE_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
+    for (const k of ['typed', 'more', 'cv']) assert.equal(c[k], BLUE_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
     // the pill follows the same tokens, resting and under the pointer
     assert.equal(await page.$eval('#hero .button', (b) => getComputedStyle(b).backgroundColor), BLUE_MORE);
     if (where === 'Mac') {
@@ -299,7 +297,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
     eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
-    stat: '.experience-stat-label', tagline: 'footer .col-md-4 .fw-light',
+    stat: '.experience-stat-label',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
@@ -383,7 +381,7 @@ test('color > hover: a pointed-at link or button goes darker, not lighter (link-
   await pill.hover();
   await settle(pill);
   assert.equal(await pill.evaluate((b) => getComputedStyle(b).backgroundColor), BLUE_HOVER);
-  await page.$eval('#services .faq a[href*="linkedin"]', (a) => { a.closest('details').open = true; });
+  await page.$eval('#services .faq a[href*="linkedin"]', (a) => { a.closest('.faq-list').classList.remove('is-short'); a.closest('details').open = true; });
   const faq = page.locator('#services .faq a[href*="linkedin"]').first();
   await faq.scrollIntoViewIfNeeded();
   assert.equal(await faq.evaluate((a) => getComputedStyle(a).color), BLUE, 'the resting link blue changed');
@@ -392,13 +390,8 @@ test('color > hover: a pointed-at link or button goes darker, not lighter (link-
   const c = await faq.evaluate((a) => getComputedStyle(a).color);
   assert.equal(c, BLUE_HOVER);
   assert.ok(contrast(rgbOf(c), [245, 245, 247]) >= 4.5, `the hovered FAQ link is ${contrast(rgbOf(c), [245, 245, 247]).toFixed(2)}:1`);
-  const icon = page.locator('.social-nav-footer a').first();
-  await icon.scrollIntoViewIfNeeded();
-  await icon.hover();
-  await settle(icon);
-  assert.equal(await icon.evaluate((a) => getComputedStyle(a).color), BLUE_HOVER, 'a hovered footer icon');
   // the Resume links, the footer e-mail and phone and "See all 58 projects" darken too (no inline colour holds them)
-  for (const sel of ['#resume a.profile-experience-link', 'footer .footer-contact-link', '[data-proj-all]']) {
+  for (const sel of ['#resume a.profile-experience-link', '[data-proj-all]']) {
     const l = page.locator(sel).first();
     await l.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
@@ -454,24 +447,17 @@ test('accessibility > focus: every keyboard ring is the system ring, in each con
   await ph.page.close();
 });
 
-test('color > not by colour alone: the name in the copyright line is underlined at rest (footer-link-underline)', async () => {
+test('color > the footer links are Apple\'s quiet grey, not blue, and underline under the pointer (site-footer-links-grey, v2.104.0)', async () => {
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
-    const r = await page.$eval('a.footer-copy-link', (a) => {
-      const cs = getComputedStyle(a);
-      return { line: cs.textDecorationLine, thick: cs.textDecorationThickness, off: parseFloat(cs.textUnderlineOffset) / parseFloat(cs.fontSize), color: cs.color };
-    });
-    assert.equal(r.line, 'underline', `${where}: no underline at rest`);
-    assert.equal(r.thick, '1px', `${where}: underline thickness`);
-    assert.ok(Math.abs(r.off - 0.2) < 0.01, `${where}: underline offset is ${r.off.toFixed(3)}em`);
-    assert.equal(r.color, BLUE, `${where}: the name changed colour`);
+    const r = await page.$$eval('#footer a', (as) => as.map((a) => getComputedStyle(a).color));
+    r.forEach((c) => assert.equal(c, 'rgb(66, 66, 69)', `${where}: a footer link is ${c}`));
     if (where === 'Mac') {
-      // under the pointer it behaves like the site's other links: darker, without the line
-      const a = page.locator('a.footer-copy-link');
+      const a = page.locator('#footer a.footer-copy-link');
       await a.scrollIntoViewIfNeeded();
       await a.hover();
       await settle(a);
-      assert.deepEqual(await a.evaluate((el) => [getComputedStyle(el).textDecorationLine, getComputedStyle(el).color]), ['none', BLUE_HOVER]);
+      assert.equal(await a.evaluate((el) => getComputedStyle(el).textDecorationLine), 'underline');
     }
     await page.close();
   }
@@ -1067,24 +1053,6 @@ test('motion > no hint wave is left in the sheet once the chips are gone (chip-h
   await page.close();
 });
 
-test('layout > on a Mac nothing floats on the window\'s bottom edge: Back to top is for touch screens only (mac-back-to-top-hidden)', async () => {
-  const { page } = await open(MAC);
-  await page.evaluate(() => scrollTo(0, 6000));
-  await page.waitForTimeout(400);
-  assert.equal(await page.$eval('#back-to-top', (b) => getComputedStyle(b).display), 'none', 'Mac: Back to top is drawn');
-  await page.close();
-  // an iPhone keeps it: it comes out as the page moves back up
-  const ph = await open(PHONE);
-  await ph.page.evaluate(() => scrollTo(0, 6000));
-  await ph.page.waitForTimeout(100);
-  for (let y = 5960; y >= 5800; y -= 40) {
-    await ph.page.evaluate((to) => new Promise((done) => { scrollTo(0, to); requestAnimationFrame(() => requestAnimationFrame(done)); }), y);
-  }
-  await ph.page.waitForFunction(() => document.getElementById('back-to-top').classList.contains('visible'));
-  assert.notEqual(await ph.page.$eval('#back-to-top', (b) => getComputedStyle(b).display), 'none', 'iPhone: Back to top is gone');
-  await ph.page.close();
-});
-
 test('feedback > on a Mac the confirmation drops in at the top centre, 24px down; phones keep it 28px above the bottom (mac-toast-top)', async () => {
   for (const [where, opts, want] of [['Mac', MAC, { top: 24 }], ['iPhone', PHONE, { bottom: 28 }]]) {
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });
@@ -1133,57 +1101,32 @@ test('feedback > a confirmation stays 5s; a pointer on it holds it, and it goes 
   await page.close();
 });
 
-test('layout > the footer starts on the same left edge as every section and its own separator; phones keep the copyright centred (footer-aligned)', async () => {
-  for (const [where, opts, centred] of [['small phone', SMALL, true], ['iPhone', PHONE, true], ['iPad', IPAD, true], ['Mac', MAC, false]]) {
+test('layout > the footer is Apple\'s short form: name › tagline over a hairline, then the copyright and a row of links, on the sections\' left edge (site-footer-short, v2.104.0)', async () => {
+  for (const [where, opts, stacked] of [['small phone', SMALL, true], ['iPhone', PHONE, true], ['iPad', IPAD, false], ['Mac', MAC, false]]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => {
       const f = document.getElementById('footer');
       const sec = document.querySelector('#contact .container');
       const edge = sec.getBoundingClientRect().left + parseFloat(getComputedStyle(sec).paddingLeft);
-      const copy = f.querySelector('.border-top .text-body-secondary');
+      const lead = f.querySelector('.site-footer-lead'), copy = f.querySelector('.site-footer-copy'), links = f.querySelector('.site-footer-links');
       return {
-        edge: Math.round(edge), name: Math.round(f.querySelector('.col-12 > div').getBoundingClientRect().left),
-        sep: Math.round(f.querySelector('.border-top').getBoundingClientRect().left),
-        copy: Math.round(copy.getBoundingClientRect().left), align: getComputedStyle(copy.parentNode).textAlign,
+        edge: Math.round(edge), lead: Math.round(lead.getBoundingClientRect().left), copy: Math.round(copy.getBoundingClientRect().left),
+        rule: getComputedStyle(lead).borderBottomWidth, bg: getComputedStyle(f).backgroundColor,
+        linksBelow: links.getBoundingClientRect().top >= copy.getBoundingClientRect().bottom - 1,
+        hits: [...links.querySelectorAll('a')].map((a) => Math.round(a.getBoundingClientRect().height)),
+        text: f.textContent.replace(/\s+/g, ' '),
         sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
-    assert.equal(r.name, r.edge, `${where}: the footer name starts at ${r.name}, the sections at ${r.edge}`);
-    assert.equal(r.sep, r.edge, `${where}: the separator starts at ${r.sep}`);
-    if (centred) assert.equal(r.align, 'center', `${where}: the copyright is no longer centred`);
-    else assert.equal(r.copy, r.edge, `${where}: the copyright starts at ${r.copy}`);
+    assert.equal(r.lead, r.edge, `${where}: the footer starts at ${r.lead}, the sections at ${r.edge}`);
+    assert.equal(r.copy, r.edge, `${where}: the copyright starts at ${r.copy}`);
+    assert.equal(r.rule, '1px');
+    assert.equal(r.bg, 'rgb(245, 245, 247)');
+    assert.equal(r.linksBelow, stacked, `${where}: the links ${stacked ? 'share the copyright row' : 'dropped under the copyright'}`);
+    r.hits.forEach((h) => assert.ok(h >= 44, `${where}: a footer link answers only ${h}px`));
+    assert.match(r.text, /Copyright © \d{4} Tanapol Chamnanhan/);
+    assert.match(r.text, /Email.*\+66 96 243 7210.*LinkedIn.*ภาษาไทย/);
     assert.equal(r.sideways, 0, `${where}: the page scrolls sideways`);
-    // the Contact heading starts on its own column's edge, as the name does on the first
-    // (the columns follow the page's width: 87.5% of the window since v2.82.0)
-    if (!centred || where === 'iPad') {
-      const c = await page.evaluate(() => {
-        const h = [...document.querySelectorAll('#footer *')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Contact');
-        const col = h.closest('[class*="col-"]');
-        return { h: h.getBoundingClientRect().left, col: col.getBoundingClientRect().left + parseFloat(getComputedStyle(col).paddingLeft) };
-      });
-      assert.ok(Math.abs(c.h - c.col) <= 1, `${where}: the footer Contact heading starts at ${c.h}, its column at ${c.col}`);
-    }
-    await page.close();
-  }
-});
-
-test('layout > hit regions: on a Mac the footer icons and contact lines answer a 44px square, as on phones (footer-hit-regions-mac)', async () => {
-  for (const [where, opts] of [['Mac', MAC], ['iPhone', PHONE]]) {
-    const { page } = await open(opts);
-    const r = await page.evaluate(() => {
-      const icons = [...document.querySelectorAll('.social-nav-footer a')].map((a) => a.getBoundingClientRect());
-      return {
-        icons: icons.map((q) => [Math.round(q.width), Math.round(q.height)]),
-        pitch: icons.slice(1).map((q, i) => Math.round(q.left - icons[i].left)),
-        lines: [...document.querySelectorAll('.footer-contact-link')].map((a) => Math.round(a.getBoundingClientRect().height)),
-        // the first glyph stays on the text's edge (2px in, as the icon draws it)
-        glyph: Math.round(document.querySelector('.social-nav-footer svg').getBoundingClientRect().left -
-          [...document.querySelectorAll('#footer .col-12 > div')].find((d) => d.textContent.trim() === 'Contact').getBoundingClientRect().left),
-      };
-    });
-    assert.deepEqual(r.icons, [[44, 44]], `${where}: the footer icon's hit area (LinkedIn only)`);
-    assert.deepEqual(r.lines, [44, 44], `${where}: the contact lines' height`);
-    assert.equal(r.glyph, 2, `${where}: the first icon moved off the text's edge`);
     await page.close();
   }
 });
@@ -1405,6 +1348,7 @@ test('writing > FAQ answers speak in the first person; the structured data says 
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });
     const r = await page.evaluate((textSrc) => {
       const text = eval('(' + textSrc + ')');
+      document.getElementById('faq-list').classList.remove('is-short');
       document.querySelectorAll('#services .faq details').forEach((d) => { d.open = true; });
       const lines = (el) => new Set([...el.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size;
       return {
@@ -1650,7 +1594,7 @@ test('motion > nothing bounces, blinks or loops for attention: the scroll hint, 
 test('pointing devices > the arrow on buttons and on cards that open a sheet, the hand only on links, zoom-in on pictures that open full size (cursor-semantics)', async () => {
   const { page } = await open(MAC);
   const cur = (sel) => page.$eval(sel, (el) => getComputedStyle(el).cursor);
-  for (const sel of ['.skills-filter-button', '#back-to-top', '#services .faq summary', '#experience .tile[data-exp]', '#experience .experience-card-cta',
+  for (const sel of ['.skills-filter-button', '#services .faq summary', '#experience .tile[data-exp]', '#experience .experience-card-cta',
     '#portfolio .project-card', '#portfolio .project-card .card-more-button', '.project-all-button', '.paddlenav-arrow:not(:disabled)',
     '.cert-lightbox-close', '.experience-sheet-close', '[data-cookie-settings]']) {
     assert.equal(await cur(sel), 'default', `${sel} shows the hand`);
@@ -1709,80 +1653,6 @@ test('focus > a tap or click opens the sheet and the viewer without a ring on th
   await page.close();
 });
 
-test('layout > Back to top steps aside while it would cover another control, and comes back once clear (back-to-top-clear-of-controls)', async () => {
-  const { page, errors } = await open(PHONE);
-  const at = (sel, dy) => page.evaluate(([s, d]) => {
-    const r = document.querySelector(s).getBoundingClientRect();
-    return Math.round(r.top + scrollY + d);
-  }, [sel, dy]);
-  const state = () => page.evaluate(() => {
-    const b = document.getElementById('back-to-top');
-    const x = b.offsetLeft + b.offsetWidth / 2, y = b.offsetTop + b.offsetHeight / 2;
-    return { visible: b.classList.contains('visible'),
-      control: document.elementsFromPoint(x, y).some((el) => el !== b && el.matches('.paddlenav-arrow, .card-more-button, .experience-card-cta, .cert-expand-btn, #services .faq summary')) };
-  });
-  // a question lies under the button's place: it stays away
-  const q = await at('#services .faq details:nth-of-type(3) summary', 0);
-  await scrollUpTo(page, q - 844 + 60);
-  let s = await state();
-  assert.equal(s.control, true, 'the test did not put a question under the button');
-  assert.equal(s.visible, false, 'Back to top sits on a question');
-  // plain text under it (the Contact headline at the bottom of the screen): it shows as before
-  const c = await at('#contact h2, #contact .cta-title, #contact h1', 0);
-  await scrollUpTo(page, c - 844 + 80);
-  s = await state();
-  assert.equal(s.control, false);
-  assert.equal(s.visible, true, 'Back to top did not come back once clear');
-  assert.deepEqual(errors, []);
-  await page.close();
-});
-
-test('feedback > on a touch screen the confirmation sits 12px above Back to top while it shows, and glides down when it leaves; a Mac keeps it at the top (toast-above-back-to-top)', async () => {
-  for (const [where, opts] of [['320px phone', SMALL], ['iPhone', PHONE]]) {
-    const { page } = await open(opts);
-    const y = await page.evaluate(() => document.querySelector('#contact').getBoundingClientRect().top + scrollY);
-    await scrollUpTo(page, y);
-    await page.evaluate(() => {
-      const a = [...document.querySelectorAll('#contact a')].find((x) => /Download CV/.test(x.textContent));
-      a.addEventListener('click', (e) => e.preventDefault());
-      a.click();
-    });
-    await page.waitForSelector('.toast.is-shown');
-    await page.waitForTimeout(450);
-    const box = () => page.evaluate(() => {
-      const t = document.querySelector('.toast').getBoundingClientRect(), b = document.getElementById('back-to-top');
-      return { bottom: t.bottom, left: t.left, right: t.right, top: b.getBoundingClientRect().top, visible: b.classList.contains('visible'), ih: innerHeight,
-        glides: getComputedStyle(document.querySelector('.toast')).transitionProperty };
-    });
-    const up = await box();
-    assert.equal(up.visible, true, `${where}: Back to top was not showing`);
-    assert.equal(Math.round(up.top - up.bottom), 12, `${where}: the toast is not 12px above Back to top`);
-    assert.match(up.glides, /bottom/, `${where}: the toast jumps rather than glides`);
-    // the button leaves 2s after the scrolling stops; the toast (5s) settles 28px above the bottom
-    await page.waitForFunction(() => !document.getElementById('back-to-top').classList.contains('visible'), null, { timeout: 4000 });
-    await page.waitForTimeout(500);
-    const down = await box();
-    assert.equal(Math.round(down.ih - down.bottom), 28, `${where}: the toast did not return to its place`);
-    await page.close();
-  }
-  // a Mac: Back to top is never drawn, so the toast is not lifted or stretched
-  const { page } = await open(MAC);
-  await page.evaluate(() => scrollTo(0, 3000));
-  await page.waitForTimeout(300);
-  await page.evaluate(() => {
-    document.getElementById('back-to-top').classList.add('visible');
-    const a = [...document.querySelectorAll('a')].find((x) => /Download CV/.test(x.textContent));
-    a.addEventListener('click', (e) => e.preventDefault());
-    a.click();
-  });
-  await page.waitForSelector('.toast.is-shown');
-  await page.waitForTimeout(450);
-  const t = await page.evaluate(() => { const r = document.querySelector('.toast').getBoundingClientRect(); return { top: Math.round(r.top), h: r.height }; });
-  assert.equal(t.top, 24);
-  assert.ok(t.h < 60, `the toast is ${t.h}px tall`);
-  await page.close();
-});
-
 test('privacy > the footer has a Cookie settings button that reopens the consent choice; it is left out when the consent script is missing (cookie-settings-link)', async () => {
   // no consent script (a blocker, no network): no button
   const { page: bare } = await open(PHONE);
@@ -1795,22 +1665,15 @@ test('privacy > the footer has a Cookie settings button that reopens the consent
     assert.equal(await btn.evaluate((b) => b.tagName + ':' + b.textContent), 'BUTTON:Cookie settings');
     await btn.evaluate((b) => Promise.all(b.getAnimations().filter((a) => a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished)));
     const m = await btn.evaluate((b) => {
-      const copy = b.previousElementSibling, r = b.getBoundingClientRect(), c = copy.getBoundingClientRect();
-      return { gap: r.top - c.bottom, mid: (r.left + r.right) / 2, right: r.right, copyRight: c.right, sameRow: Math.abs(r.top - c.top) < 2,
-        color: getComputedStyle(b).color, link: getComputedStyle(document.querySelector('#contact a.more')).color,
-        ruleRight: document.querySelector('#footer .border-top').getBoundingClientRect().right,
+      const r = b.getBoundingClientRect(), last = b.closest('li').previousElementSibling.querySelector('a').getBoundingClientRect();
+      return { sameRow: Math.abs(r.top - last.top) < 2, h: r.height, color: getComputedStyle(b).color,
+        link: getComputedStyle(b.closest('li').previousElementSibling.querySelector('a')).color,
         vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth };
     });
-    assert.equal(m.color, m.link, `${where}: not the link blue`);
+    // the last link in the footer's row, drawn as its neighbours are
+    assert.equal(m.color, m.link, `${where}: not drawn like the other footer links`);
+    assert.ok(m.h >= 44, `${where}: answers only ${m.h}px`);
     assert.equal(m.sw, m.vw, `${where}: the page scrolls sideways`);
-    if (where === 'Mac') {
-      assert.equal(m.sameRow, true, 'Mac: not on the copyright row');
-      assert.ok(m.right > m.copyRight + 200 && m.right <= m.ruleRight, 'Mac: not at the trailing end of the row');
-    } else {
-      // under the copyright, centred, a small gap so it is not a third copyright line
-      assert.ok(m.gap >= 6 && m.gap <= 8.5, `${where}: ${m.gap}px under the copyright`);
-      assert.ok(Math.abs(m.mid - m.vw / 2) <= 1, `${where}: not centred`);
-    }
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await btn.click();
     assert.equal(await page.evaluate(() => window.__renewed), 1, `${where}: the consent dialog was not reopened`);
@@ -1822,15 +1685,12 @@ test('layout > the page runs edge to edge on a phone held sideways, and the floa
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /<meta content="width=device-width, initial-scale=1\.0, viewport-fit=cover" name="viewport">/);
   const css = readFileSync(join(ROOT, 'assets/css/style.css'), 'utf8');
-  assert.match(css, /#back-to-top \{\s*bottom: calc\(22px \+ env\(safe-area-inset-bottom, 0px\)\);\s*right: calc\(22px \+ env\(safe-area-inset-right, 0px\)\);/);
   assert.match(css, /\.cert-lightbox-close \{[^}]*top: calc\(20px \+ env\(safe-area-inset-top, 0px\)\);\s*right: calc\(24px \+ env\(safe-area-inset-right, 0px\)\);/);
   // with no insets (portrait in a browser without a notch) nothing moves
   const { page } = await open(PHONE);
   const pos = await page.evaluate(() => {
-    const b = getComputedStyle(document.getElementById('back-to-top'));
-    return { right: b.right, bottom: b.bottom, sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+    return { sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
   });
-  assert.deepEqual([pos.right, pos.bottom], ['22px', '22px']);
   assert.equal(pos.sw, pos.vw);
   await page.close();
 });

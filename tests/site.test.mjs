@@ -275,19 +275,10 @@ test('hero stays clean: no navbar, no CTA buttons; name lines carry the ink trea
   await page.close();
 });
 
-test('back-to-top appears after scrolling and returns to top', async () => {
-  // a touch screen: on a Mac there is no Back to top (mac-back-to-top-hidden)
+test('no Back to top button: the owner removed it (v2.104.0)', async () => {
   const { page } = await openPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  assert.ok(!(await page.$eval('#back-to-top', (b) => b.classList.contains('visible'))), 'hidden at top');
-  // there it comes out as the visitor scrolls back up
-  await page.evaluate(() => window.scrollTo(0, 2200));
-  await page.waitForTimeout(100);
-  for (let y = 2160; y >= 2000; y -= 40) {
-    await page.evaluate((to) => new Promise((done) => { window.scrollTo(0, to); requestAnimationFrame(() => requestAnimationFrame(done)); }), y);
-  }
-  await page.waitForFunction(() => document.getElementById('back-to-top').classList.contains('visible'));
-  await page.click('#back-to-top');
-  await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5000 });
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  assert.equal(await page.$('#back-to-top'), null);
   await page.close();
 });
 

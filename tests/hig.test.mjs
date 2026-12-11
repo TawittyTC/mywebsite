@@ -77,7 +77,7 @@ test('typography > Dynamic Type: card, chip and FAQ text and the social icons gr
       const w = (s) => document.querySelector(s).getBoundingClientRect().width;
       return {
         skill: fs('#skill .skill-copy'), faqQ: fs('#services .faq summary'), faqA: fs('#services .faq details > p'),
-        chip: fs('#skill .skill-tool-list li'), footerIcon: w('.social-nav-footer .social-nav-icon'),
+        chip: fs('#skill .skill-tool-list li'),
         profileIcon: w('.tile-profile .social-nav .social-nav-icon'),
       };
     });
@@ -86,7 +86,7 @@ test('typography > Dynamic Type: card, chip and FAQ text and the social icons gr
   };
   const one = await sizes(16), two = await sizes(32);
   assert.deepEqual([one.skill, one.faqQ, one.faqA, one.chip], [17, 19, 17, 14], `default sizes moved: ${JSON.stringify(one)}`);
-  assert.deepEqual([one.footerIcon, one.profileIcon], [24, 20], 'default icon sizes moved');
+  assert.deepEqual([one.profileIcon], [20], 'default icon sizes moved');
   for (const k of Object.keys(one)) {
     assert.ok(Math.abs(two[k] - one[k] * 2) < 0.6, `${k} is ${two[k]}px at 200% text, expected ${one[k] * 2}px`);
   }
@@ -138,7 +138,7 @@ test('modality: the page behind an open sheet or the full-screen viewer is inert
   await page.close();
 });
 
-test('keyboards: "View projects" and Back to top move keyboard focus along with the page', async () => {
+test('keyboards: "View projects" moves keyboard focus along with the page', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   await page.focus('#hero .button.scrollto');
   await page.keyboard.press('Enter');
@@ -150,19 +150,6 @@ test('keyboards: "View projects" and Back to top move keyboard focus along with 
 
   await page.close();
 
-  // Back to top is on touch screens only (mac-back-to-top-hidden): an iPad with a keyboard,
-  // where it comes out as the page moves back up
-  const { page: pad } = await ctx.openPage({ viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-  await pad.evaluate(() => scrollTo(0, 6000));
-  await pad.waitForTimeout(100);
-  for (let y = 5960; y >= 5800; y -= 40) {
-    await pad.evaluate((to) => new Promise((done) => { scrollTo(0, to); requestAnimationFrame(() => requestAnimationFrame(done)); }), y);
-  }
-  await pad.waitForFunction(() => document.getElementById('back-to-top').classList.contains('visible'));
-  await pad.click('#back-to-top');
-  assert.equal(await pad.evaluate(() => document.activeElement.classList.contains('hero-headline')), true,
-    'focus stayed on Back to top');
-  await pad.close();
 });
 
 test('images > alt text: each certificate is named by what is printed on it', async () => {
@@ -271,20 +258,6 @@ test('focus: a paddle that turns off at the end of its row hands focus to the ot
   await page.close();
 });
 
-test('pointing devices: on an iPad with a trackpad, Back to top comes back when the pointer reaches its corner', async () => {
-  const { page } = await ctx.openPage({ viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
-  await page.evaluate(() => scrollTo(0, 6000));
-  await page.waitForTimeout(200);
-  await page.evaluate(() => scrollTo(0, 5000));
-  await page.waitForTimeout(2800);
-  assert.equal(await page.$eval('#back-to-top', (b) => b.classList.contains('visible')), false, 'expected it to have left');
-  const r = await page.$eval('#back-to-top', (b) => { const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; });
-  await page.mouse.move(r.x, r.y);
-  await page.waitForTimeout(100);
-  assert.equal(await page.$eval('#back-to-top', (b) => b.classList.contains('visible')), true);
-  await page.close();
-});
-
 test('voiceover: a filter says what it left on screen', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   await page.click('#skill .skills-filter-button[data-filter="ai"]');
@@ -306,11 +279,10 @@ test('feedback: a copy the browser refuses says so and selects the text', async 
   await page.close();
 });
 
-test('materials: Reduce Transparency makes Back to top and "All projects" opaque; contrast themes keep the pill edge', async () => {
+test('materials: contrast themes keep the pill edge', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
-  assert.equal(await page.$eval('#back-to-top', (b) => getComputedStyle(b).backdropFilter), 'none');
   await page.close();
   const forced = await ctx.openPage({ forcedColors: 'active' });
   assert.equal(await forced.page.$eval('#hero .button', (b) => getComputedStyle(b).borderTopWidth), '1px');
