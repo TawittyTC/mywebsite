@@ -2322,11 +2322,26 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   .section-header { padding-bottom: 56px; }
 }
 
-/* The project filters are one segmented control: equal segments in a
+/* Skills filter on phones: the track is as wide as its four segments,
+   centred (the segmented control below sets the rest; all four fit from
+   320px up) */
+@media (max-width: 768px) {
+  #skill .skills-filter {
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 480px) {
+  #skill .skills-filter { gap: 6px; }
+  #skill .skills-filter-button { min-width: 58px; justify-content: center; padding-left: 16px; padding-right: 16px; }
+}
+
+/* The four skill filters are one segmented control: equal segments in a
    grey track, the chosen one a white thumb. The wrapper centres the
    track, as the separate pills were centred. */
-#portfolio .skills-filter-wrapper { text-align: center; }
-#portfolio .skills-filter {
+#skill .skills-filter-wrapper, #portfolio .skills-filter-wrapper { text-align: center; }
+#skill .skills-filter, #portfolio .skills-filter {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -2336,14 +2351,14 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
   background: #E8E8ED;
   vertical-align: top;
 }
-#portfolio .skills-filter-button {
+#skill .skills-filter-button, #portfolio .skills-filter-button {
   min-height: 44px;
   min-width: 96px;
   justify-content: center;
   background: transparent;
 }
-#portfolio .skills-filter-button.active,
-#portfolio .skills-filter-button[aria-pressed="true"] {
+#skill .skills-filter-button.active, #portfolio .skills-filter-button.active,
+#skill .skills-filter-button[aria-pressed="true"], #portfolio .skills-filter-button[aria-pressed="true"] {
   background: #fff;
   color: #1D1D1F;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
@@ -2351,12 +2366,21 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 @media (hover: hover) {
   /* a pointed-at segment that is not the chosen one tints light grey: it
      never grows into its neighbours and never looks chosen */
-  #portfolio .skills-filter-button:hover { transform: none; }
-  #portfolio .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
+  #skill .skills-filter-button:hover, #portfolio .skills-filter-button:hover { transform: none; }
+  #skill .skills-filter-button:not(.active):hover, #portfolio .skills-filter-button:not(.active):hover { background: rgba(0, 0, 0, .04); }
 }
 @media (max-width: 734px) {
-  #portfolio .skills-filter { grid-auto-columns: auto; }
-  #portfolio .skills-filter-button { min-width: 0; }
+  #skill .skills-filter, #portfolio .skills-filter { grid-auto-columns: auto; }
+  #skill .skills-filter-button, #portfolio .skills-filter-button { min-width: 0; }
+}
+@media (max-width: 374px) {
+  #skill .skills-filter-button { min-width: 44px; padding-left: 10px; padding-right: 10px; }
+}
+/* Increase Contrast: a darker track and an edge round the chosen segment */
+@media (prefers-contrast: more) {
+  #skill .skills-filter { background: #D2D2D7; }
+  #skill .skills-filter-button.active,
+  #skill .skills-filter-button[aria-pressed="true"] { box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
 }
 
 /* Recruiters never opened "Read more", so the client names were never
@@ -3748,23 +3772,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #main-content #resume .tile-iconed { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   #resume .tile-icon { width: 88px; height: 88px; }
   #resume .tile-icon svg { width: 44px; height: 44px; }
-}
-
-/* Skills (picks B + D): text tabs on a hairline, each with a small icon; the chosen one black and underlined */
-#skill .skills-filter-wrapper { text-align: center; }
-#skill .skills-filter { display: inline-flex; gap: 32px; padding: 0; background: none; box-shadow: inset 0 -1px #D2D2D7; vertical-align: top; }
-#main-content #skill .skills-filter-button { gap: 6px; min-width: 44px; justify-content: center; padding: 10px 0; background: none; box-shadow: inset 0 -2px transparent; color: #6E6E73; font-size: calc(17rem / 17); }
-#main-content #skill .skills-filter-button:hover, #main-content #skill .skills-filter-button.active { color: #1D1D1F; }
-#main-content #skill .skills-filter-button.active { box-shadow: inset 0 -2px #1D1D1F; }
-.skills-filter-icon { flex: none; }
-@media (max-width: 734px) {
-  #skill .skills-filter { gap: 20px; }
-  #main-content #skill .skills-filter-button { font-size: calc(15rem / 17); }
-}
-@media (max-width: 374px) { #skill .skills-filter { gap: 10px; } }
-@media (forced-colors: active) {
-  #skill .skills-filter-button { border: 0; }
-  #skill .skills-filter-button.active { border-bottom: 2px solid CanvasText; }
 }
 
 /* How a project runs (pick D): four numbered steps joined by a line, the first filled */
