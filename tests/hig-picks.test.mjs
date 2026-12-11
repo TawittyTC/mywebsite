@@ -1348,6 +1348,7 @@ test('writing > FAQ answers speak in the first person; the structured data says 
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });
     const r = await page.evaluate((textSrc) => {
       const text = eval('(' + textSrc + ')');
+      document.getElementById('faq-list').classList.remove('is-short');
       document.querySelectorAll('#services .faq details').forEach((d) => { d.open = true; });
       const lines = (el) => new Set([...el.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size;
       return {

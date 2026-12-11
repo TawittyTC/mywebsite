@@ -698,8 +698,7 @@ button {
 .cert-expand-btn,
 .cert-lightbox-close,
 .experience-sheet-close,
-.paddlenav-arrow,
-#back-to-top {
+.paddlenav-arrow{
   transition: transform 0.4s var(--spring-pop), background 0.2s ease, color 0.2s ease, box-shadow 0.3s var(--ease-swift), opacity 0.3s ease;
 }
 
@@ -713,9 +712,7 @@ button {
   .paddlenav-arrow:not(:disabled):hover {
     transform: translateY(-50%) scale(1.1);
   }
-  #back-to-top.visible:hover {
-    transform: scale(1.1);
-  }
+  
 }
 .skills-filter-button:active,
 .cert-expand-btn:active,
@@ -728,10 +725,7 @@ button {
   transform: translateY(-50%) scale(0.94);
   transition-duration: 0.08s;
 }
-#back-to-top.visible:active {
-  transform: scale(0.92);
-  transition-duration: 0.08s;
-}
+
 
 /* Mobile: whole-card tap feedback */
 @media (max-width: 768px) {
@@ -1388,35 +1382,9 @@ select:focus-visible {
 /*--------------------------------------------------------------
 # Back to top
 --------------------------------------------------------------*/
-#back-to-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 900;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text);
-  background: rgba(251, 251, 253, 0.85);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
-  cursor: default;
-  opacity: 0;
-  transform: translateY(8px);
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.4s var(--spring-pop);
-}
-#back-to-top.visible {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-#back-to-top:hover { color: var(--color-link); }
+
+
+
 
 /*--------------------------------------------------------------
 # Scroll reveals
@@ -2784,17 +2752,12 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 
 /* back-to-top clears the iPhone home indicator, and the sensor housing of
    a phone held sideways (the page now runs edge to edge: viewport-fit=cover) */
-#back-to-top {
-  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  right: calc(22px + env(safe-area-inset-right, 0px));
-}
+
 
 /* On a Mac the window's bottom edge is no place for a control (and the
    button sat on card text there). Home, Fn-Left or Cmd-Up reach the top;
    iPhone and iPad keep the button. */
-@media (hover: hover) and (pointer: fine) {
-  #back-to-top { display: none; }
-}
+
 
 /* Small phones: a one-word stat label ("Customizations") is wider than a
    third of the card, so each cell takes at least its label's width. Below
@@ -2882,7 +2845,7 @@ button.footer-copy-link:hover { color: var(--color-link-hover); }
 
 /* back-to-top hides while you scroll down on a phone, but a keyboard or
    switch user who reaches it always sees it */
-#back-to-top:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+
 
 /*--------------------------------------------------------------
 # One surface system, the apple.com way (v2.48). The page now
@@ -3104,25 +3067,10 @@ p.detail-copy,
 }
 
 /* the ring fills as the page is read: the end is always in sight */
-#back-to-top { --p: 0; }
-#back-to-top .back-to-top-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-  pointer-events: none;
-}
-#back-to-top .back-to-top-ring circle {
-  fill: none;
-  stroke: var(--color-link);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--p) * 100);
-  opacity: .9;
-}
-@media (forced-colors: active) { #back-to-top .back-to-top-ring circle { stroke: CanvasText; } }
+
+
+
+
 
 /* closing CTA: the pill and its companion link on one row, Apple's size */
 .closing-cta-links {
@@ -3201,9 +3149,7 @@ p.detail-copy,
    above it (22 + 44 + 12) instead of over its left edge on a narrow phone,
    and glides back down when the button leaves (2 s after scrolling stops).
    Not on a Mac: Back to top is never drawn there and the toast is at the top */
-@media (hover: none) {
-  body:has(#back-to-top.visible) .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
-}
+
 /* On a Mac the bottom of the window is often below the screen edge, so
    the confirmation drops in near the top there; phones and tablets keep
    it at the bottom */
@@ -3294,10 +3240,9 @@ p.detail-copy,
 /* Reduce Transparency: Back to top and "All projects" turn opaque too
    (after their base rules, so this wins) */
 @media (prefers-reduced-transparency: reduce) {
-  #back-to-top { background: #fbfbfd; }
+  
   .proj-back { background: #E8E8ED; }
-  #back-to-top,
-  .proj-back {
+    .proj-back {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -3687,7 +3632,7 @@ body, #main-content { font-optical-sizing: auto; }
 }
 .button:active, .paddlenav-arrow:active, .rf-cards-scroller .paddlenav-arrow:not(:disabled):active,
 .experience-sheet-close:active, .cert-lightbox-close:active, .contact-tile:active, .skills-filter-button:active,
-.cert-expand-btn:active, #back-to-top.visible:active { transform: none !important; }
+.cert-expand-btn:active{ transform: none !important; }
 .button:active { background-color: var(--color-link-hover); }
 #portfolio .rf-cards-scroller-item, #experience .tile[data-exp], #certificates .cert-card {
   transition: transform .3s var(--ease-card), box-shadow .3s var(--ease-card);
