@@ -157,24 +157,27 @@
 
   <header class="site-bar">
     <nav class="site-bar-inner" aria-label="Main">
-      <a class="site-bar-brand" href="../" aria-label="Tanapol Chamnanhan"><svg viewBox="22 48 136 84" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M38 114.4L142 88.4" stroke-opacity=".45"/><path d="M38 114.4L83.5 65.6L142 88.4"/></g><g fill="currentColor"><circle cx="38" cy="114.4" r="13"/><circle cx="83.5" cy="65.6" r="15"/><circle cx="142" cy="88.4" r="13"/></g></svg></a>
+      <a class="site-bar-brand" href="../" aria-label="Tanapol Chamnanhan"><svg viewBox="0 0 23 44" aria-hidden="true" focusable="false"><path d="M3.2 27.4 L11 19.2 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 27.4 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="3.2" cy="27.4" r="2.2" fill="currentColor"/><circle cx="11" cy="19.2" r="2.6" fill="currentColor"/><circle cx="20.4" cy="23.1" r="2.2" fill="currentColor"/></svg></a>
       <ul class="site-bar-links" id="site-bar-links"><li><a href="../#services">Services</a></li><li><a href="../#portfolio">Work</a></li><li><a href="./" aria-current="page">Articles</a></li><li><a href="../#contact">Contact</a></li></ul>
-      <a class="site-bar-lang" href="../th/blog/" hreflang="th" lang="th" aria-label="ภาษาไทย"><svg viewBox="0 0 17 17" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8.5" cy="8.5" r="7.4"/><ellipse cx="8.5" cy="8.5" rx="3.2" ry="7.4"/><path d="M1.3 6.2h14.4M1.3 10.8h14.4"/></g></svg></a>
-      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="Menu" data-close="Close menu"><span></span><span></span></button>
+      <a class="site-bar-lang" href="../th/blog/" hreflang="th" lang="th" aria-label="ภาษาไทย"><svg viewBox="0 0 15 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="7.5" cy="22" r="6.7"/><path d="M7.5 15.3c-1.9 1.8-2.9 4.1-2.9 6.7s1 4.9 2.9 6.7c1.9-1.8 2.9-4.1 2.9-6.7s-1-4.9-2.9-6.7zM.8 22h13.4M1.7 18.6h11.6M1.7 25.4h11.6"/></g></svg></a>
+      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="Menu" data-close="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"/></polyline><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"/></polyline></svg></button>
     </nav>
   </header>
   <script>
     (function () {
       var bar = document.currentScript.previousElementSibling, btn = bar.querySelector('.site-bar-menu'), menu = btn.getAttribute('aria-label');
       function set(open) {
+        if (open === bar.classList.contains('is-open')) return;
         bar.classList.toggle('is-open', open);
         document.documentElement.classList.toggle('site-menu-open', open);
         btn.setAttribute('aria-expanded', String(open));
         btn.setAttribute('aria-label', open ? btn.getAttribute('data-close') : menu);
+        btn.querySelectorAll(open ? 'animate[data-open]' : 'animate[data-close]').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
       }
       btn.addEventListener('click', function () { set(!bar.classList.contains('is-open')); });
       bar.addEventListener('click', function (e) { if (e.target.closest('.site-bar-links a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); btn.focus(); } });
+      addEventListener('resize', function () { if (innerWidth > 833) set(false); });
     })();
   </script>
 
