@@ -3892,3 +3892,38 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 .contact-sheet-call { background: #e8e8ed; color: #1264ce; }
 .contact-sheet-linkedin { display: flex; align-items: center; min-height: 44px; padding-top: 4px; border-top: 1px solid #e8e8ed; color: #1264ce; text-decoration: none; }
 .contact-sheet-note { margin: 8px 0 0; color: #6e6e73; font-size: calc(14rem / 17); line-height: 1.42859; }
+
+/* v2.104.0 (owner picks): ---------------------------------------------- */
+/* FAQ: five questions show, "Show all" opens the rest. All of them stay in
+   the page, so search engines and AI assistants still read every answer. */
+#services .faq-list.is-short details:nth-of-type(n+6) { display: none; }
+#main-content #services .faq-more { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 44px; margin: 20px auto 0; padding: 0 12px; border: 0; background: none; font-size: calc(17rem / 17); }
+#main-content #services .faq-list:not(.is-short) + .faq-more { display: none; }
+
+/* Resume profile: centred, with a round portrait on top (pick B) */
+#main-content #resume .tile-profile { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#main-content #resume .tile-profile-media { flex: none; width: auto; margin: 0 auto 24px; }
+#main-content #resume .tile-profile-media img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+#main-content #resume .tile-profile-content { max-width: 640px; margin: 0 auto; }
+#main-content #resume .tile-profile .profile-copy { margin-left: auto; margin-right: auto; }
+#main-content #resume .tile-profile .experience-card-chips,
+#main-content #resume .tile-profile .social-nav { justify-content: center; }
+#main-content #resume .tile-profile-content > div[style] { justify-content: center; }
+
+/* Footer: Apple's short form (pick C) */
+#footer.site-footer { margin: 0; padding: 0; background: #f5f5f7; color: #6e6e73; font-size: calc(12rem / 17); line-height: 1.33337; letter-spacing: -0.01em; }
+#footer.site-footer .container { padding-top: 17px; padding-bottom: 21px; }
+#footer .site-footer-lead { margin: 0; padding-bottom: 11px; border-bottom: 1px solid #d2d2d7; }
+#footer .site-footer-lead a { color: #424245; text-decoration: none; }
+#footer .site-footer-chevron { margin: 0 9px; color: #86868b; }
+#footer .site-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 4px; }
+#footer .site-footer-copy { margin: 0; padding: 7px 0; }
+#footer .site-footer-links { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+#footer .site-footer-links li { display: flex; align-items: center; }
+#footer .site-footer-links li + li::before { content: ""; width: 1px; height: 12px; margin: 0 9px; background: #d2d2d7; }
+#footer .site-footer-links li:last-child:has(button[hidden])::before { display: none; }
+#footer .site-footer-links a, #footer .site-footer-links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #424245; font: inherit; text-decoration: none; }
+#footer .site-footer-links a:hover, #footer .site-footer-links button:hover { text-decoration: underline; }
+@media (max-width: 734px) {
+  #footer .site-footer-legal { flex-direction: column; align-items: flex-start; }
+}
