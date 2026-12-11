@@ -3771,23 +3771,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #resume .tile-icon svg { width: 44px; height: 44px; }
 }
 
-/* How a project runs (pick D): four numbered steps joined by a line, the first filled */
-#main-content #process { padding: var(--rh-section) 0 0; }
-.process-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }
-.process-step { position: relative; padding: 0 16px; text-align: center; }
-.process-step:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: calc(50% + 28px); width: calc(100% - 56px); height: 2px; background: #D2D2D7; }
-.process-step-number { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; border: 2px solid #1264CE; border-radius: 50%; background: #fff; color: #1264CE; font-size: calc(21rem / 17); font-weight: 600; }
-.process-step:first-child .process-step-number { background: #1264CE; color: #fff; }
-#main-content .process-step-title { margin: 20px 0 6px; font-size: calc(21rem / 17); font-weight: 600; line-height: 1.19; }
-.process-step-copy { margin: 0; color: var(--color-text-secondary); font-size: calc(17rem / 17); line-height: 1.47; }
-@media (max-width: 734px) {
-  .process-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 440px; }
-  .process-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; padding: 0; text-align: left; }
-  .process-step:not(:last-child)::after { top: 56px; left: 27px; width: 2px; height: calc(100% - 24px); }
-  .process-step-number { grid-row: span 2; margin: 0; }
-  #main-content .process-step-title { margin: 14px 0 4px; }
-}
-
 /* FAQ (pick C): topic pills over the list; a topic shows all of its questions, every answer stays in the page */
 .faq-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
 .faq-tabs[hidden] { display: none; }
@@ -3836,7 +3819,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 }
 
 /* v2.105.0: Apple-style air (owner), 1.5x: cards, gaps and the sections that pair up */
-#main-content #process { padding-top: var(--rh-section); }
 #main-content #popular { padding-top: var(--rh-far); padding-bottom: 48px; }
 #main-content #explore { padding-bottom: var(--rh-far); }
 #main-content #resume .tile:not(.contact-tiles), #main-content #experience .tile, #main-content .service-card { padding: var(--rh-card) var(--rh-cx); }
