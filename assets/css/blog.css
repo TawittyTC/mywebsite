@@ -1,9 +1,9 @@
-/* Apple's global nav (v2.107.0, owner: "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
+/* Apple's global nav (v2.107.0, owner; v2.108.0: Apple's system font, SF Pro on Apple devices, Inter elsewhere): "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
    the menu grows to the full screen over .4s, the links slide 8px down and fade in from .22s, 20ms apart, and the two bars fold into a cross (Apple's own SVG) */
-.site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); }
+.site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif; }
 .site-bar-inner { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; max-width: 1024px; height: 44px; margin: 0 auto; padding: 0 14px; }
 .site-bar-brand, .site-bar-lang { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
-.site-bar-brand svg { display: block; width: 23px; height: 44px; }
+.site-bar-brand svg { display: block; width: 18px; height: 44px; }
 .site-bar-lang svg { display: block; width: 15px; height: 44px; }
 .site-bar-links { display: contents; margin: 0; padding: 0; list-style: none; }
 .site-bar-links a { display: flex; align-items: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); font-size: 12px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
@@ -97,7 +97,7 @@
 }
 
 /* Apple's locale switcher (v2.107.0, owner: "exactly as apple.com"): measured on apple.com/th/ */
-.locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); }
+.locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif; }
 .locale-bar-content { position: relative; display: flex; align-items: center; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 0 22px; }
 .locale-bar-copy { flex: 1; max-width: 470px; margin: 0; padding-right: 20px; font-size: 12px; line-height: 16px; letter-spacing: -.01em; color: rgba(0, 0, 0, .8); }
 .locale-bar-actions { display: flex; align-items: center; margin-left: auto; }

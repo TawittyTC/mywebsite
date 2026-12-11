@@ -1811,7 +1811,7 @@
       #hero h1.hero-headline { font-size: min(calc(40rem / 17), 12.5vw) }
     }
     /* Apple's locale switcher (v2.107.0, owner: "exactly as apple.com"): measured on apple.com/th/ */
-    .locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); }
+    .locale-bar { position: relative; z-index: 960; background: #f0f0f2; color: rgba(0, 0, 0, .8); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif; }
     .locale-bar-content { position: relative; display: flex; align-items: center; box-sizing: border-box; max-width: 1024px; min-height: 70px; margin: 0 auto; padding: 0 22px; }
     .locale-bar-copy { flex: 1; max-width: 470px; margin: 0; padding-right: 20px; font-size: 12px; line-height: 16px; letter-spacing: -.01em; color: rgba(0, 0, 0, .8); }
     .locale-bar-actions { display: flex; align-items: center; margin-left: auto; }
@@ -1842,12 +1842,12 @@
       .locale-bar-dropdown { flex: 1; width: auto; }
       .locale-bar-close { position: absolute; top: 17px; right: 14px; margin: 0; }
     }
-    /* Apple's global nav (v2.107.0, owner: "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
+    /* Apple's global nav (v2.107.0, owner; v2.108.0: Apple's system font, SF Pro on Apple devices, Inter elsewhere): "icons and animation exactly as apple.com"): 44px on a Mac; on a phone 48px,
        the menu grows to the full screen over .4s, the links slide 8px down and fade in from .22s, 20ms apart, and the two bars fold into a cross (Apple's own SVG) */
-    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); }
+    .site-bar { position: sticky; top: 0; z-index: 950; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); color: rgba(0, 0, 0, .8); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif; }
     .site-bar-inner { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; max-width: 1024px; height: 44px; margin: 0 auto; padding: 0 14px; }
     .site-bar-brand, .site-bar-lang { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
-    .site-bar-brand svg { display: block; width: 23px; height: 44px; }
+    .site-bar-brand svg { display: block; width: 18px; height: 44px; }
     .site-bar-lang svg { display: block; width: 15px; height: 44px; }
     .site-bar-links { display: contents; margin: 0; padding: 0; list-style: none; }
     .site-bar-links a { display: flex; align-items: center; height: 44px; padding: 0 8px; color: rgba(0, 0, 0, .8); font-size: 12px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
@@ -1903,10 +1903,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="assets/css/style.min.css?v=2.107.0" as="style"
+  <link rel="preload" href="assets/css/style.min.css?v=2.108.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="assets/css/style.min.css?v=2.107.0" rel="stylesheet">
+    <link href="assets/css/style.min.css?v=2.108.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2199,7 +2199,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="assets/js/main.min.js?v=2.107.0" as="script">
+  <link rel="preload" href="assets/js/main.min.js?v=2.108.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -2319,7 +2319,7 @@
   <!-- ======= Global nav (v2.107.0, Apple) ======= -->
   <header class="site-bar site-bar-home">
     <nav class="site-bar-inner" aria-label="Main">
-      <a class="site-bar-brand scrollto" href="#hero" aria-label="Tanapol Chamnanhan"><svg viewBox="0 0 23 44" aria-hidden="true" focusable="false"><path d="M3.2 27.4 L11 19.2 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 27.4 L20.4 23.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="3.2" cy="27.4" r="2.2" fill="currentColor"/><circle cx="11" cy="19.2" r="2.6" fill="currentColor"/><circle cx="20.4" cy="23.1" r="2.2" fill="currentColor"/></svg></a>
+      <a class="site-bar-brand scrollto" href="#hero" aria-label="Tanapol Chamnanhan"><svg viewBox="0 0 18 44" aria-hidden="true" focusable="false"><path d="M3 27.2L8.6 17.6L15 23.4L3 27.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="27.2" r="2.7" fill="currentColor"/><circle cx="8.6" cy="17.6" r="3.1" fill="currentColor"/><circle cx="15" cy="23.4" r="2.7" fill="currentColor"/></svg></a>
       <ul class="site-bar-links" id="site-bar-links"><li><a class="scrollto" href="#resume">Resume</a></li><li><a class="scrollto" href="#experience">Experience</a></li><li><a class="scrollto" href="#portfolio">Projects</a></li><li><a class="scrollto" href="#services">Services</a></li><li><a class="scrollto" href="#popular">Articles</a></li><li><a class="scrollto" href="#contact">Contact</a></li></ul>
       <a class="site-bar-lang" href="th/" hreflang="th" lang="th" aria-label="ภาษาไทย"><svg viewBox="0 0 15 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="7.5" cy="22" r="6.7"/><path d="M7.5 15.3c-1.9 1.8-2.9 4.1-2.9 6.7s1 4.9 2.9 6.7c1.9-1.8 2.9-4.1 2.9-6.7s-1-4.9-2.9-6.7zM.8 22h13.4M1.7 18.6h11.6M1.7 25.4h11.6"/></g></svg></a>
       <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="Menu" data-close="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"/></polyline><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"/></polyline></svg></button>
@@ -3780,37 +3780,6 @@
     </section>
 
     <!-- ======= Services & FAQ ======= -->
-    <!-- ======= Process Section (v2.105.0) ======= -->
-    <section class="section section-process" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-header-headline" id="process-title">How a project runs.</h2>
-        </div>
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">1</span>
-            <h3 class="process-step-title">The first talk is free.</h3>
-            <p class="process-step-copy">We go through what you need before anything is agreed.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">2</span>
-            <h3 class="process-step-title">Price agreed up front.</h3>
-            <p class="process-step-copy">Scope, timeline and price in writing before work begins.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">3</span>
-            <h3 class="process-step-title">Built end to end.</h3>
-            <p class="process-step-copy">From the database design to the live system, with documentation at handover.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">4</span>
-            <h3 class="process-step-title">Support after handover.</h3>
-            <p class="process-step-copy">Fixes and new features, on terms set with the scope.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <section class="section section-services" id="services">
       <div class="container">
         <div class="section-header">
@@ -4111,8 +4080,8 @@
 
 
   <!-- Main JS -->
-  <script defer src="assets/js/main.min.js?v=2.107.0"></script>
-  <script defer src="assets/js/gallery.min.js?v=2.107.0"></script>
+  <script defer src="assets/js/main.min.js?v=2.108.0"></script>
+  <script defer src="assets/js/gallery.min.js?v=2.108.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5435,7 +5404,7 @@
   </template>
 
 
-  <script defer src="assets/js/contact.min.js?v=2.107.0"></script>
+  <script defer src="assets/js/contact.min.js?v=2.108.0"></script>
 </body>
 
 </html>
