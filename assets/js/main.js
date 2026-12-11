@@ -1561,7 +1561,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         var shown = Array.prototype.filter.call(items, function (it) { return it.style.display !== 'none'; }).length;
         status.textContent = siteText('Showing ', 'แสดง ') + shown + ' ' + noun[shown === 1 ? 0 : 1] +
-          (filter === 'all' ? '' : ': ' + btn.firstChild.textContent.trim());
+          (filter === 'all' ? '' : ': ' + [].filter.call(btn.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })[0].nodeValue.trim());
         if (scroller && scroller._cardScroller) scroller._cardScroller.reset();
       });
     });
@@ -3357,3 +3357,55 @@ document.addEventListener('click', function (e) {
     });
   });
 })();
+
+/**
+ * v2.105.0 (owner picks round 3)
+ * Local nav: on phones the section links fold under a menu button (a plain
+ * disclosure); a link, Escape or a tap elsewhere folds them again.
+ */
+(function () {
+  var nav = document.querySelector('.local-nav');
+  if (!nav) return;
+  var btn = nav.querySelector('.local-nav-toggle');
+  function set(open) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+  });
+})();
+
+/**
+ * FAQ topics: "All" keeps the five-and-Show-all list; a topic shows all of
+ * its questions. Questions are only hidden, never removed (search engines and
+ * AI assistants still read all 14, and the FAQPage data is untouched).
+ */
+(function () {
+  var box = document.querySelector('.faq-tabs');
+  var list = document.getElementById('faq-list');
+  if (!box || !list) return;
+  var tabs = box.querySelectorAll('.faq-tab');
+  var more = document.querySelector('.faq-more');
+  box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var tab = e.target.closest('.faq-tab');
+    if (!tab) return;
+    var cat = tab.getAttribute('data-cat'), all = cat === 'all';
+    tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); });
+    list.querySelectorAll('details').forEach(function (d) {
+      d.classList.toggle('faq-off', !all && d.getAttribute('data-cat') !== cat);
+    });
+    list.classList.toggle('is-filtered', !all);
+    list.classList.toggle('is-short', all && !(more && more.getAttribute('aria-expanded') === 'true'));
+  });
+})();
+
+// The most-read articles are a list now, not a carousel: no "slide 1 of 5"
+document.querySelectorAll('#popular-items > li').forEach(function (li) {
+  li.removeAttribute('aria-roledescription');
+  li.removeAttribute('aria-label');
+});
