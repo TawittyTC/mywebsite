@@ -3430,10 +3430,10 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #experience .experience-role-period { color: var(--color-text); }
 
 /* ===== Rhythm (Apple scale) ===== */
-:root { --rh-section: 240px; --rh-header: 96px; --rh-sub: 48px; --rh-group: 144px; --rh-card: 54px; --rh-gap: 42px; --rh-far: 330px; --rh-item: calc(28rem / 17); }
-@media (max-width: 1068px) { :root { --rh-section: 192px; --rh-header: 84px; --rh-sub: 42px; --rh-group: 120px; --rh-card: 48px; --rh-gap: 39px; --rh-item: calc(24rem / 17); } }
-@media (max-width: 734px)  { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
-@media (max-height: 500px) { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
+:root { --rh-section: 240px; --rh-header: 96px; --rh-sub: 48px; --rh-group: 144px; --rh-card: 54px; --rh-cx: 54px; --rh-gap: 42px; --rh-far: 330px; --rh-item: calc(28rem / 17); }
+@media (max-width: 1068px) { :root { --rh-section: 192px; --rh-header: 84px; --rh-sub: 42px; --rh-group: 120px; --rh-card: 48px; --rh-cx: 48px; --rh-gap: 39px; --rh-item: calc(24rem / 17); } }
+@media (max-width: 734px)  { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-cx: 28px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
+@media (max-height: 500px) { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-cx: 28px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
 /* (v2.105.0: every value above is 1.5x its earlier size, owner: Apple-style air) */
 
 /* one padding for every section, so every gap between sections is the same */
@@ -3835,10 +3835,9 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #main-content #process { padding-top: var(--rh-section); }
 #main-content #popular { padding-top: var(--rh-far); padding-bottom: 48px; }
 #main-content #explore { padding-bottom: var(--rh-far); }
-#main-content #resume .tile:not(.contact-tiles), #main-content #experience .tile, #main-content .service-card { padding: var(--rh-card); }
+#main-content #resume .tile:not(.contact-tiles), #main-content #experience .tile, #main-content .service-card { padding: var(--rh-card) var(--rh-cx); }
 #main-content #experience .tile { padding-bottom: calc(var(--rh-card) + 78px); margin-bottom: var(--rh-gap); }
-#main-content .faq-list { padding-inline: var(--rh-card); }
-#main-content .skills-banner { padding: calc(var(--rh-card) * 1.5) var(--rh-card); }
+#main-content .skills-banner { padding: calc(var(--rh-card) * 1.5) var(--rh-cx); }
 #main-content .service-grid { gap: var(--rh-gap); }
 #main-content .experience-figures { gap: var(--rh-gap); margin-bottom: calc(var(--rh-card) * 2.4); }
 #main-content #services .faq { margin-top: calc(var(--rh-gap) * 4); }
