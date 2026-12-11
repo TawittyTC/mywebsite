@@ -33,6 +33,7 @@
   .site-bar.is-open li:nth-child(3) a { transition-delay: .24s, .24s, 0s; }
   .site-bar.is-open li:nth-child(4) a { transition-delay: .26s, .26s, 0s; }
   .site-bar.is-open li:nth-child(5) a { transition-delay: .28s, .28s, 0s; }
+  .site-bar.is-open li:nth-child(6) a { transition-delay: .3s, .3s, 0s; }
   html.site-menu-open { overflow: hidden; }
 }
 

@@ -21,51 +21,53 @@ async function open(path, opts = {}) {
   return { page, errors };
 }
 
-test('local nav: every link reaches its section, and the bar does not cover the section heading (EN and TH)', async () => {
+test('one bar, as apple.com: the global nav links reach every section and do not cover its heading (EN and TH, v2.107.0)', async () => {
   for (const path of ['/index.html', '/th/index.html']) {
     const { page, errors } = await open(path);
-    const links = await page.$$eval('.local-nav-links a', (as) => as.map((a) => a.getAttribute('href')));
-    assert.deepEqual(links, ['#resume', '#experience', '#portfolio', '#services', '#popular'], path);
-    assert.equal(await page.$('.local-nav-cta'), null, `${path}: no Contact button in the bar`);
-    const bar = await page.$eval('.local-nav', (n) => n.getBoundingClientRect().height);
-    assert.equal(bar, 52, `${path}: the bar is ${bar}px`);
+    assert.equal(await page.$('.local-nav'), null, `${path}: a second bar is back`);
+    assert.equal(await page.$$eval('header, nav.site-bar-inner', (n) => n.length), 2, `${path}: one header with one nav`);
+    const links = await page.$$eval('.site-bar-links a', (as) => as.map((a) => a.getAttribute('href')));
+    assert.deepEqual(links, ['#resume', '#experience', '#portfolio', '#services', '#popular', '#contact'], path);
+    assert.equal(await page.$eval('.site-bar', (n) => n.getBoundingClientRect().height), 44, path);
     for (const href of links) {
-      await page.click(`.local-nav-links a[href="${href}"]`);
-      await page.waitForTimeout(250);
+      await page.click(`.site-bar-links a[href="${href}"]`);
+      await page.waitForTimeout(900);
       const r = await page.evaluate((h) => {
-        const nav = document.querySelector('.local-nav').getBoundingClientRect();
+        const nav = document.querySelector('.site-bar').getBoundingClientRect();
         const sec = document.querySelector(h).getBoundingClientRect();
-        return { navBottom: nav.bottom, navTop: nav.top, secTop: sec.top, secBottom: sec.bottom };
+        return { navBottom: nav.bottom, navTop: nav.top, secTop: sec.top };
       }, href);
       assert.equal(r.navTop, 0, `${path} ${href}: the bar stays at the top`);
-      assert.ok(r.secTop <= r.navBottom + 20 && r.secBottom > r.navBottom + 100, `${path} ${href}: section at ${r.secTop}`);
+      assert.ok(r.secTop >= r.navBottom - 1 && r.secTop < 200, `${path} ${href}: section at ${r.secTop}`);
     }
     assert.deepEqual(errors, []);
     await page.close();
   }
 });
 
-test('local nav on phones: name and a menu button that opens and closes the links', async () => {
+test('global nav on phones: logo, language and a menu button that opens the full-screen menu and closes it (v2.107.0)', async () => {
   const { page } = await open('/index.html', PHONE);
   const r = await page.evaluate(() => ({
-    h: document.querySelector('.local-nav').getBoundingClientRect().height,
-    links: getComputedStyle(document.querySelector('.local-nav-links')).visibility,
-    btn: document.querySelector('.local-nav-toggle').getBoundingClientRect().height,
+    h: document.querySelector('.site-bar').getBoundingClientRect().height,
+    links: getComputedStyle(document.querySelector('.site-bar-links')).visibility,
+    btn: document.querySelector('.site-bar-menu').getBoundingClientRect().height,
     sw: document.documentElement.scrollWidth,
   }));
   assert.equal(r.h, 48);
   assert.equal(r.links, 'hidden');
   assert.ok(r.btn >= 44);
   assert.equal(r.sw, 390);
-  await page.click('.local-nav-toggle');
-  assert.equal(await page.getAttribute('.local-nav-toggle', 'aria-expanded'), 'true');
-  await page.waitForTimeout(500);
-  assert.ok(await page.isVisible('.local-nav-links a[href="#services"]'));
+  await page.click('.site-bar-menu');
+  assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'true');
+  await page.waitForTimeout(700);
+  assert.ok(await page.isVisible('.site-bar-links a[href="#services"]'));
+  assert.equal(await page.evaluate(() => Math.round(document.querySelector('.site-bar-links').getBoundingClientRect().height)), 844, 'the menu fills the screen');
   await page.keyboard.press('Escape');
-  assert.equal(await page.getAttribute('.local-nav-toggle', 'aria-expanded'), 'false');
-  await page.click('.local-nav-toggle');
-  await page.click('.local-nav-links a[href="#services"]');
-  assert.equal(await page.getAttribute('.local-nav-toggle', 'aria-expanded'), 'false');
+  assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'false');
+  await page.click('.site-bar-menu');
+  await page.waitForTimeout(700);
+  await page.click('.site-bar-links a[href="#services"]');
+  assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'false');
   await page.close();
 });
 
@@ -159,15 +161,6 @@ test('articles page: every tile in the source appears exactly once, in five styl
     assert.equal(r.sw, 1440);
     await page.close();
   }
-});
-
-test('local nav marks the section in view, as apple.com does', async () => {
-  const { page } = await open('/index.html');
-  await page.evaluate(() => document.querySelector('#services').scrollIntoView());
-  await page.waitForTimeout(400);
-  const cur = await page.$$eval('.local-nav-links a[aria-current="true"]', (as) => as.map((a) => a.getAttribute('href')));
-  assert.deepEqual(cur, ['#services']);
-  await page.close();
 });
 
 test('How a project runs: the blue disc slides from step 1 to step 4 as the page scrolls, on a phone and a Mac (v2.107.0)', async () => {
