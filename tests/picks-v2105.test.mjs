@@ -26,7 +26,7 @@ test('local nav: every link reaches its section, and the bar does not cover the 
     const { page, errors } = await open(path);
     const links = await page.$$eval('.local-nav-links a', (as) => as.map((a) => a.getAttribute('href')));
     assert.deepEqual(links, ['#resume', '#experience', '#portfolio', '#services', '#popular'], path);
-    assert.equal(await page.$eval('.local-nav-cta', (a) => a.getAttribute('href')), '#contact');
+    assert.equal(await page.$('.local-nav-cta'), null, `${path}: no Contact button in the bar`);
     const bar = await page.$eval('.local-nav', (n) => n.getBoundingClientRect().height);
     assert.equal(bar, 52, `${path}: the bar is ${bar}px`);
     for (const href of links) {
@@ -45,20 +45,21 @@ test('local nav: every link reaches its section, and the bar does not cover the 
   }
 });
 
-test('local nav on phones: name, Contact and a menu button that opens and closes the links', async () => {
+test('local nav on phones: name and a menu button that opens and closes the links', async () => {
   const { page } = await open('/index.html', PHONE);
   const r = await page.evaluate(() => ({
     h: document.querySelector('.local-nav').getBoundingClientRect().height,
-    links: getComputedStyle(document.querySelector('.local-nav-links')).display,
+    links: getComputedStyle(document.querySelector('.local-nav-links')).visibility,
     btn: document.querySelector('.local-nav-toggle').getBoundingClientRect().height,
     sw: document.documentElement.scrollWidth,
   }));
-  assert.equal(r.h, 44);
-  assert.equal(r.links, 'none');
+  assert.equal(r.h, 48);
+  assert.equal(r.links, 'hidden');
   assert.ok(r.btn >= 44);
   assert.equal(r.sw, 390);
   await page.click('.local-nav-toggle');
   assert.equal(await page.getAttribute('.local-nav-toggle', 'aria-expanded'), 'true');
+  await page.waitForTimeout(500);
   assert.ok(await page.isVisible('.local-nav-links a[href="#services"]'));
   await page.keyboard.press('Escape');
   assert.equal(await page.getAttribute('.local-nav-toggle', 'aria-expanded'), 'false');
@@ -158,4 +159,13 @@ test('articles page: every tile in the source appears exactly once, in five styl
     assert.equal(r.sw, 1440);
     await page.close();
   }
+});
+
+test('local nav marks the section in view, as apple.com does', async () => {
+  const { page } = await open('/index.html');
+  await page.evaluate(() => document.querySelector('#services').scrollIntoView());
+  await page.waitForTimeout(400);
+  const cur = await page.$$eval('.local-nav-links a[aria-current="true"]', (as) => as.map((a) => a.getAttribute('href')));
+  assert.deepEqual(cur, ['#services']);
+  await page.close();
 });

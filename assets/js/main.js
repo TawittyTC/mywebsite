@@ -3377,6 +3377,17 @@ document.addEventListener('click', function (e) {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
   });
+  // v2.106.0: as on apple.com, the section in the middle of the screen is
+  // the current one (full opacity, a 1px line); others clear it.
+  var links = nav.querySelectorAll('.local-nav-links a');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.setAttribute('aria-current', a.hash === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
 })();
 
 /**

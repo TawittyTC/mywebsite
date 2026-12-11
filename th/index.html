@@ -1835,41 +1835,49 @@
     }
     html:lang(th) #main-content #hero * { letter-spacing: 0 !important; }
 
-    /* ── Local nav (v2.105.0, owner pick nav A): apple.com's sticky product bar.
-       It overlaps the empty top of the hero (margin-bottom pulls the page back
-       up under it), so the first screen keeps its size and nothing shifts. ── */
-    .local-nav { position: sticky; top: 0; z-index: 900; height: 52px; margin-bottom: -52px; background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16); color: #1d1d1f }
+    /* ── Local nav (v2.106.0, owner): copied from apple.com's product local nav
+       (measured on the MacBook Air page): 52px bar, 21px title, 12px links at
+       .8 opacity, current section at full opacity with a 1px line; on phones
+       a 48px bar whose menu slides open (.32s) and fades its rows in (.4s).
+       It overlaps the empty top of the hero, so nothing shifts. ── */
+    .local-nav { position: sticky; top: 0; z-index: 900; height: 52px; margin-bottom: -52px; background: rgba(250, 250, 252, .8); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16); color: #000 }
     .local-nav-content { position: relative; display: flex; align-items: center; gap: 24px; max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px }
-    .local-nav-title { margin-right: auto; color: #1d1d1f; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: .011em; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+    .local-nav-title { margin-right: auto; color: #000; font-size: 21px; font-weight: 600; line-height: 24px; letter-spacing: .011em; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+    .local-nav-title:hover { color: #000 }
     .local-nav-links { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none }
-    .local-nav-links a { display: flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 12px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap }
-    .local-nav-links a:hover, .local-nav-title:hover { color: #1264ce }
-    .local-nav-cta { position: relative; padding: 4px 11px; border-radius: 980px; background: #1264ce; color: #fff; font-size: 12px; line-height: 16px; text-decoration: none; white-space: nowrap }
-    .local-nav-cta::after { content: ""; position: absolute; inset: -14px -4px }
-    .local-nav-cta:hover { background: #0f56b3; color: #fff }
+    .local-nav-links a { position: relative; display: flex; align-items: center; min-height: 44px; color: #000; font-size: 12px; line-height: 22px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; opacity: .8 }
+    .local-nav-links a:hover, .local-nav-links a[aria-current="true"] { color: #000; opacity: 1 }
+    .local-nav-links a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #000 }
     .local-nav-toggle { display: none }
     main > section { scroll-margin-top: 52px }
     @media (prefers-reduced-transparency: reduce) {
-      .local-nav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
+      .local-nav { background: #fafafc; -webkit-backdrop-filter: none; backdrop-filter: none }
     }
     @media (max-width: 734px) {
-      .local-nav { height: 44px; margin-bottom: -44px }
+      .local-nav { height: 48px; margin-bottom: -48px }
       .local-nav-content { gap: 8px; padding: 0 16px }
-      .local-nav-title { font-size: 17px; line-height: 44px }
-      .local-nav-cta { order: 1 }
-      .local-nav-toggle { order: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: #1d1d1f }
+      .local-nav-title { font-size: 19px; letter-spacing: .012em }
+      .local-nav-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: #000 }
       .local-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg) }
-      .local-nav-links { display: none; position: absolute; top: 44px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 4px 16px 12px; background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16), 0 12px 24px rgba(0, 0, 0, .06) }
-      .local-nav.is-open .local-nav-links { display: flex }
-      .local-nav-links li + li { border-top: 1px solid #e8e8ed }
-      .local-nav-links a { min-height: 48px; font-size: 17px; letter-spacing: -.022em }
-      main > section { scroll-margin-top: 44px }
+      .local-nav.is-open { background: #fafafc; box-shadow: none }
+      .local-nav-links { position: absolute; top: 48px; left: 0; right: 0; flex-direction: column; gap: 0; max-height: 0; padding: 0 16px; overflow: hidden; visibility: hidden; background: #fafafc }
+      .local-nav.is-open .local-nav-links { max-height: 240px; padding: 10px 16px 24px; visibility: visible; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16) }
+      .local-nav-links li { padding-left: 16px }
+      .local-nav-links a { min-height: 34px; font-size: 14px; line-height: 20px; letter-spacing: -.016em; opacity: 0; transform: translateY(-4px) }
+      .local-nav.is-open .local-nav-links a { opacity: .8; transform: none }
+      .local-nav.is-open .local-nav-links a[aria-current="true"] { opacity: 1 }
+      .local-nav-links a[aria-current="true"]::after { left: -16px; right: auto; top: 11px; bottom: auto; width: 1px; height: 12px }
+      main > section { scroll-margin-top: 48px }
     }
     @media (max-width: 349px) {
-      .local-nav-title { font-size: 15px }
+      .local-nav-title { font-size: 17px }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .local-nav-toggle svg { transition: transform .3s cubic-bezier(.25, .1, .25, 1) }
+      .local-nav { transition: background .24s cubic-bezier(.28, .11, .32, 1) }
+      .local-nav-title { transition: color .24s cubic-bezier(.28, .11, .32, 1) }
+      .local-nav-toggle svg { transition: transform .32s cubic-bezier(.4, 0, .6, 1) }
+      .local-nav-links, .local-nav-links a { transition: max-height .32s cubic-bezier(.4, 0, .6, 1), padding .32s cubic-bezier(.4, 0, .6, 1), visibility 0s linear .32s, transform .4s cubic-bezier(.4, 0, .6, 1), opacity .4s }
+      .local-nav.is-open .local-nav-links { transition-delay: 0s }
     }
   </style>
 
@@ -2267,7 +2275,6 @@
         <li><a class="scrollto" href="#services">บริการ</a></li>
         <li><a class="scrollto" href="#popular">บทความ</a></li>
       </ul>
-      <a class="local-nav-cta scrollto" href="#contact">ติดต่อ</a>
     </div>
   </nav>
 
