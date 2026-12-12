@@ -17,6 +17,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
 
 ### English
+- [What Numbers Should a Call Center Track? A KPI and Dashboard Checklist](https://tawittytc.github.io/mywebsite/blog/call-center-dashboard-kpi-checklist/): which numbers a call center should track (answered and abandoned calls, wait time, SLA) and what a dashboard needs; example: Artelia Cornerstone
 - [What Is an Automatic Payment Reminder Call System? Which Businesses Should Use One](https://tawittytc.github.io/mywebsite/blog/auto-ivr-payment-reminder-calls/): what an automatic payment reminder call system (Auto IVR Outbound) is, how it differs from staff calling by hand, and which businesses should use one; example: TSR Living Solution
 - [What Should a POS System for a Shop Include? A Checklist Before You Choose or Build](https://tawittytc.github.io/mywebsite/blog/pos-system-features-checklist/): what a POS system for a shop should include (point of sale, stock control, sales reports, links to other systems) and what to prepare before choosing or building one
 - [Custom-Built System vs Off-the-Shelf Software: Which Fits Your Business](https://tawittytc.github.io/mywebsite/blog/custom-system-vs-off-the-shelf-software/): how a custom-built business system differs from off-the-shelf software and which businesses should choose which; examples: CRM for Kasikorn Carabao and Bangkok Hospital Chiang Mai
@@ -29,6 +30,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [CRM and Call Center System vs No System: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/): examples from Kasikorn Carabao and Bangkok Hospital
 
 ### ภาษาไทย
+- [Call Center ควรดูตัวเลขอะไรบ้าง เช็กลิสต์ KPI และแดชบอร์ดสำหรับธุรกิจ](https://tawittytc.github.io/mywebsite/th/blog/call-center-dashboard-kpi-checklist/): ตัวเลขที่ Call Center ควรติดตาม (สายที่รับ สายที่ลูกค้าวางก่อน เวลารอ SLA) และแดชบอร์ดที่ต้องมี พร้อมตัวอย่างของ Artelia Cornerstone
 - [ระบบโทรเตือนชำระเงินอัตโนมัติคืออะไร ธุรกิจแบบไหนควรใช้](https://tawittytc.github.io/mywebsite/th/blog/auto-ivr-payment-reminder-calls/): ระบบโทรเตือนชำระเงินอัตโนมัติ (Auto IVR Outbound) คืออะไร ต่างจากให้พนักงานโทรเองอย่างไร พร้อมตัวอย่างงานจริงของ TSR Living Solution
 - [ระบบ POS สำหรับร้านค้า ต้องมีอะไรบ้าง เช็กลิสต์ก่อนเลือกหรือจ้างทำ](https://tawittytc.github.io/mywebsite/th/blog/pos-system-features-checklist/): ระบบ POS สำหรับร้านค้าควรมีอะไรบ้าง ตั้งแต่จุดขาย สต็อกสินค้า รายงานยอดขาย ไปจนถึงการเชื่อมกับระบบอื่น เช็กลิสต์ก่อนเลือกหรือจ้างพัฒนา
 - [ระบบที่พัฒนาเฉพาะธุรกิจ ต่างจากซอฟต์แวร์สำเร็จรูปอย่างไร เลือกแบบไหนดี](https://tawittytc.github.io/mywebsite/th/blog/custom-system-vs-off-the-shelf-software/): ระบบที่พัฒนาเฉพาะธุรกิจต่างจากซอฟต์แวร์สำเร็จรูปอย่างไร ธุรกิจแบบไหนควรเลือกแบบไหน พร้อมตัวอย่าง CRM ของ Kasikorn Carabao และ Bangkok Hospital Chiang Mai
