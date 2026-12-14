@@ -17,6 +17,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
 
 ### English
+- [Business Website, Landing Page or Web Application: What Is the Difference and Which One Do You Need?](https://tawittytc.github.io/mywebsite/blog/website-vs-landing-page-vs-web-application/): how a corporate website, landing page, e-commerce store and web application differ and how to choose; example: internal apps delivered at The Siam Cement Group
 - [Team Working from Home During PM2.5 Smog? How to Keep Answering Customers](https://tawittytc.github.io/mywebsite/blog/wfh-customer-service-continuity-checklist/): what a business should prepare so its team keeps answering calls and customers during work from home (call forwarding, CRM, IVR, queue dashboard); examples: Thai VietJet Air, Artelia Cornerstone
 - [How Do You Move Customer Data from Excel to a CRM Without Stopping Work?](https://tawittytc.github.io/mywebsite/blog/excel-to-crm-migration-steps/): steps to move customer data from Excel into a CRM (clean the data, import, run both side by side, retire the sheet); example: Happy Products
 - [What Numbers Should a Call Center Track? A KPI and Dashboard Checklist](https://tawittytc.github.io/mywebsite/blog/call-center-dashboard-kpi-checklist/): which numbers a call center should track (answered and abandoned calls, wait time, SLA) and what a dashboard needs; example: Artelia Cornerstone
@@ -32,6 +33,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [CRM and Call Center System vs No System: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/): examples from Kasikorn Carabao and Bangkok Hospital
 
 ### ภาษาไทย
+- [เว็บไซต์ธุรกิจ Landing Page และ Web Application ต่างกันอย่างไร เลือกแบบไหนดี](https://tawittytc.github.io/mywebsite/th/blog/website-vs-landing-page-vs-web-application/): ความต่างของ Corporate Website, Landing Page, E-Commerce และ Web Application และวิธีเลือกให้ตรงกับงานธุรกิจ ตัวอย่าง: แอปภายในที่ส่งมอบที่ The Siam Cement Group
 - [เมื่อ กทม. ขอให้ WFH ช่วงฝุ่น PM2.5 ธุรกิจจะรับสายและดูแลลูกค้าต่อได้อย่างไร](https://tawittytc.github.io/mywebsite/th/blog/wfh-customer-service-continuity-checklist/): สิ่งที่ธุรกิจควรเตรียมให้ทีมรับสายและตอบลูกค้าต่อได้ช่วง WFH (โอนสาย CRM IVR แดชบอร์ดคิวสาย) ตัวอย่าง: Thai VietJet Air, Artelia Cornerstone
 - [ย้ายข้อมูลลูกค้าจาก Excel เข้าระบบ CRM อย่างไร ให้ทีมทำงานต่อได้ไม่สะดุด](https://tawittytc.github.io/mywebsite/th/blog/excel-to-crm-migration-steps/): ขั้นตอนย้ายข้อมูลลูกค้าจาก Excel เข้าระบบ CRM (ทำความสะอาดข้อมูล นำเข้า ใช้คู่กันช่วงทดลอง แล้วเลิกใช้ชีท) ตัวอย่าง: Happy Products
 - [Call Center ควรดูตัวเลขอะไรบ้าง เช็กลิสต์ KPI และแดชบอร์ดสำหรับธุรกิจ](https://tawittytc.github.io/mywebsite/th/blog/call-center-dashboard-kpi-checklist/): ตัวเลขที่ Call Center ควรติดตาม (สายที่รับ สายที่ลูกค้าวางก่อน เวลารอ SLA) และแดชบอร์ดที่ต้องมี พร้อมตัวอย่างของ Artelia Cornerstone

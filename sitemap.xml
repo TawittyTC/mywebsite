@@ -256,4 +256,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/wfh-customer-service-continuity-checklist/"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/wfh-customer-service-continuity-checklist/"/>
   </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/website-vs-landing-page-vs-web-application/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/website-vs-landing-page-vs-web-application/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/website-vs-landing-page-vs-web-application/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/website-vs-landing-page-vs-web-application/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/website-vs-landing-page-vs-web-application/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/website-vs-landing-page-vs-web-application/"/>
+  </url>
 </urlset>
