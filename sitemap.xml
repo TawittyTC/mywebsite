@@ -240,4 +240,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/excel-to-crm-migration-steps/"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/excel-to-crm-migration-steps/"/>
   </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/wfh-customer-service-continuity-checklist/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/wfh-customer-service-continuity-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/wfh-customer-service-continuity-checklist/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/wfh-customer-service-continuity-checklist/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/wfh-customer-service-continuity-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/wfh-customer-service-continuity-checklist/"/>
+  </url>
 </urlset>
