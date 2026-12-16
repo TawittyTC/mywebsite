@@ -1,3 +1,7 @@
+:root { --font: 'TC Thai', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+/* Apple's WebKit (Safari, and every browser on iPhone and iPad) gets the system font, which is SF Pro, as on apple.com;
+   other browsers keep Inter, so nothing depends on what a system calls its UI font */
+@supports (font: -apple-system-body) { :root { --font: 'TC Thai', -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; } }
 /*--------------------------------------------------------------
 # Design Tokens
 --------------------------------------------------------------*/
@@ -54,7 +58,7 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
+  font-family: var(--font, 'TC Thai', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif);
   font-size: 1rem;
   font-weight: 400;
   color: var(--color-text);
@@ -286,7 +290,7 @@ section {
 
 
 html {
-  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
+  font-family: var(--font, 'TC Thai', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif);
   /* 17px when the browser default is 16px — and it grows when the reader
      has asked for larger text, which a fixed px root would simply ignore */
   font-size: 106.25%;
@@ -300,7 +304,7 @@ html {
 
 body:lang(th) {
   /* one type on every device (owner, v2.92.0): Inter for Latin, Noto Sans Thai for Thai */
-  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
+  font-family: var(--font, 'TC Thai', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif);
   line-height: 1.6;
 }
 
@@ -3828,10 +3832,13 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
    (Apple's h2 on iPhone and MacBook Air pages), sub-headlines 40px. Words kept on one line take the sentence's tracking. */
 /* line height and tracking for each size, as Apple sets them: 17px 1.47 / -0.022em, 14px 1.43 / -0.016em, 12px 1.33 / -0.01em */
 body { line-height: 1.47059; }
-#main-content .more, #main-content .caption-eyebrow, #main-content .skill-eyebrow { line-height: 1.47059; }
+#main-content .caption-eyebrow, #main-content .skill-eyebrow { line-height: 1.47059; }
+/* .more links and the business card keep 1.65: it gives the links their 44px tap height and the card's lines their 44px pitch */
+#main-content .more, #main-content #business-card { line-height: 1.65; }
 #main-content .button, #main-content .skills-banner-button { letter-spacing: -0.022em; }
-#main-content .skills-filter-button, #main-content .faq-tab, #main-content .contact-tile-eyebrow, #main-content #popular .more,
+#main-content .skills-filter-button, #main-content .faq-tab, #main-content .contact-tile-eyebrow,
 #main-content .experience-role-period, #main-content .stat-suffix { line-height: 1.42859; letter-spacing: -0.016em; }
+#main-content #popular .more { letter-spacing: -0.016em; }
 #main-content .gallery-more-text { font-size: calc(14rem / 17); line-height: 1.42859; letter-spacing: -0.016em; }
 #main-content .fw-light.detail-copy, #main-content #experience .fw-light:not(.mb-1) { letter-spacing: -0.016em; }
 #main-content .experience-status-active, #main-content .chip { letter-spacing: -0.01em; }
