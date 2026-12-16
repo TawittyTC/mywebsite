@@ -30,6 +30,14 @@ async function open(opts, seed) {
   }, seed);
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'load' });
   await page.waitForFunction(styled, null, { timeout: 8000 });
+  // Controls first paint in the browser's own look and ease into the
+  // site's for 0.2s once the stylesheet lands; on a slow runner a test
+  // could read a colour halfway (the skill thumb at rgb(250, 250, 250)).
+  // Measure once those first transitions have finished.
+  await page.evaluate(() => Promise.race([
+    Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),
+    new Promise((done) => setTimeout(done, 2000)),
+  ]));
   return { page, errors };
 }
 
