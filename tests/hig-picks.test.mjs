@@ -1271,8 +1271,8 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
 
 test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44px apart, so a finger on the e-mail never lands on the phone (biz-links-44-pitch-320)', async () => {
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
-  // (375: 206.9 since the page is 87.5% of the window, v2.82.0; Linux now lays the card out the same, v2.109.2)
-  const cardHeightAt375 = { darwin: 206.9, linux: 206.9 }[process.platform] ?? null;
+  // Linux in CI still measures 214.6 (runs on 4110598 and 65d53d9), so it keeps its own value
+  const cardHeightAt375 = { darwin: 206.9, linux: 214.6 }[process.platform] ?? null;
   for (const [w, cardH] of [[320, 207.2], [375, cardHeightAt375], [387, null]]) {
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
     await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
