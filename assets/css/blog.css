@@ -236,3 +236,8 @@
 
 /* v2.110.0: Apple tracking for 14px */
 .blog-tile-date, .article-meta { line-height: 1.42859; letter-spacing: -0.016em; }
+
+/* v2.111.0 (owner pick 3B): category labels in normal letters and the brand blue, as Apple's "New" labels */
+.blog-tile-category { text-transform: none; font-size: calc(17rem / 17); font-weight: 400; letter-spacing: -0.022em; color: #1264CE; }
+.blog-tile-date { text-transform: none; }
+.blog-b .blog-tile-category { color: rgba(255, 255, 255, .86); }

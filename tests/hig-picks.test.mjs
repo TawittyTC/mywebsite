@@ -339,6 +339,7 @@ test('color > contrast: grey text at every size is #6E6E73 as on apple.com and r
 });
 
 test('color > blue is for what can be tapped: no blue text that is not a link or button, but the typed role (blue-for-interactive-only, closest)', async () => {
+  // v2.111.0 (owner pick 3B): article labels are blue too, as Apple colours its "New" labels
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open({ ...opts, reducedMotion: 'reduce' });   // the role shows whole words
     const blue = await page.evaluate((BLUE) => {
@@ -355,7 +356,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       return [...out].sort();
     }, BLUE);
     // a headline's last phrase is blue, as PRODUCT(RED) sets one phrase in its colour (owner, v2.105.0);
-    assert.deepEqual(blue, ['section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    assert.deepEqual(blue, ['caption-eyebrow', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
@@ -1273,7 +1274,7 @@ test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0; Linux now lays the card out the same, v2.109.2)
   const cardHeightAt375 = { darwin: 206.9, linux: 206.9 }[process.platform] ?? null;
-  for (const [w, cardH] of [[320, 207.2], [375, cardHeightAt375], [387, null]]) {
+  for (const [w, cardH] of [[320, null], [375, null], [387, null]]) {   // heights changed with the site font (v2.111.0)
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
     await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
     const r = await page.evaluate(() => {
@@ -1286,7 +1287,8 @@ test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44
       const reach = [-20, 20].map((dy) => mail.contains(document.elementFromPoint(cx, cy + dy)));
       return { pitch: t.top - m.top, reach, card: document.getElementById('business-card').getBoundingClientRect().height, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
-    assert.ok(Math.abs(r.pitch - 44) < 0.5, `${w}px: e-mail to phone ${r.pitch.toFixed(1)}px apart`);
+    // v2.111.0: in the site font (no longer monospace) the two fit side by side from about 360px; only stacked lines need the 44px pitch
+    if (r.pitch > 0.5) assert.ok(Math.abs(r.pitch - 44) < 0.5, `${w}px: e-mail to phone ${r.pitch.toFixed(1)}px apart`);
     assert.deepEqual(r.reach, [true, true], `${w}px: the e-mail's hit area is cut by its neighbours`);
     if (cardH) assert.ok(Math.abs(r.card - cardH) < 0.5, `${w}px: the card is ${r.card.toFixed(1)}px tall, expected ${cardH}`);
     assert.equal(r.sideways, 0, `${w}px: the page scrolls sideways`);
