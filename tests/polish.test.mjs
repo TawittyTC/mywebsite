@@ -211,8 +211,9 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
 
 test('the self-hosted fonts draw weight 700, not 600 again', async () => {
   const css = readFileSync(join(ROOT, 'assets/fonts/fonts.css'), 'utf8');
-  for (const [name, text] of [['index.html', html], ['fonts.css', css]]) {
-    assert.equal((text.match(/font-weight: 400 700;/g) || []).length, 3, `${name}: all three @font-face rules must reach 700`);
+  // index.html has a fourth face since v2.110.0: 'TC Thai', Thai letters only, ahead of the system font
+  for (const [name, text, n] of [['index.html', html, 4], ['fonts.css', css, 3]]) {
+    assert.equal((text.match(/font-weight: 400 700;/g) || []).length, n, `${name}: all ${n} @font-face rules must reach 700`);
     assert.doesNotMatch(text, /font-weight: 400 600;/, `${name}: a 400-600 range draws every 700 headline at 600`);
   }
   const { page } = await ctx.openPage();
