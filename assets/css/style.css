@@ -1032,10 +1032,9 @@ button {
   align-items: center;
 }
 .business-card-logo {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.7647rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.02em;
   color: var(--color-text-secondary);
 }
 .business-card-name {
@@ -1059,7 +1058,6 @@ button {
   flex-wrap: wrap;
 }
 .business-card-contacts a {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.7059rem;
   color: var(--color-text-secondary);
 }
@@ -1215,12 +1213,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--color-text); }
 /* ── Typography Scale: Apple HIG Responsive Headings ── */
 /* Desktop >1068px: 56px / 700 / -0.01em / 1.06 */
 /* Tablet 735–1068px: 44px */
-@media (max-width: 1068px) {
-  .section-header h2 { font-size: 2.5882rem; letter-spacing: -0.004em; line-height: 1.12; }
-}
 /* Mobile <735px: 34px */
 @media (max-width: 735px) {
-  .section-header h2 { font-size: 2rem; letter-spacing: 0; line-height: 1.16; }
   .section-header p { font-size: 1rem; }
   section { padding: 128px 0; }
   .section-header { padding-bottom: 56px; }
@@ -3846,3 +3840,12 @@ body { line-height: 1.47059; }
 @media (max-width: 734px) { #main-content dd, #main-content .skills-banner-copy { letter-spacing: -0.016em; } }
 #main-content #services .faq-list p, #main-content #services .faq-list dd { letter-spacing: -0.022em; }
 html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
+
+/* v2.111.0 (owner picks): small labels as Apple writes its "New" labels, normal letters in the brand blue (pick 3B);
+   service card text as Apple's tiles: larger, semibold grey, one key phrase in near-black (pick 2A) */
+#main-content #popular .caption-eyebrow { text-transform: none; font-size: calc(17rem / 17); font-weight: 400; letter-spacing: -0.022em; color: #1264CE; }
+#main-content #services .service-card:not(.service-more) p { font-size: calc(21rem / 17); font-weight: 600; line-height: 1.381; letter-spacing: 0.011em; color: #86868b; }
+#main-content #services .card-key { color: #1d1d1f; font-weight: 600; }
+@media (max-width: 734px) { #main-content #services .service-card:not(.service-more) p { font-size: calc(19rem / 17); line-height: 1.42; letter-spacing: 0.012em; } }
+#main-content .experience-stat-label { letter-spacing: -0.016em; }
+#main-content .business-card-role, #main-content .business-card-contacts a { letter-spacing: -0.01em; }
