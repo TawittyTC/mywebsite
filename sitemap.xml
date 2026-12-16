@@ -288,4 +288,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/inbound-vs-outbound-call-center-system/"/>
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/inbound-vs-outbound-call-center-system/"/>
   </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/appointment-reminder-system-for-clinics/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/appointment-reminder-system-for-clinics/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/appointment-reminder-system-for-clinics/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/appointment-reminder-system-for-clinics/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/appointment-reminder-system-for-clinics/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/appointment-reminder-system-for-clinics/"/>
+  </url>
 </urlset>
