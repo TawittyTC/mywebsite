@@ -3741,7 +3741,6 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #footer .site-footer-lead a { color: #424245; text-decoration: none; }
 #footer .site-footer-lead a:hover { color: #424245; text-decoration: underline; }
 #footer .site-footer-links button { margin-top: 0; }
-#footer .site-footer-links a, #footer .site-footer-links button { min-width: 44px; justify-content: center; }
 #footer .site-footer-chevron { margin: 0 9px; color: #86868b; }
 #footer .site-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 4px; }
 #footer .site-footer-copy { margin: 0; padding: 7px 0; }
@@ -3753,6 +3752,10 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #footer .site-footer-links a:hover, #footer .site-footer-links button:hover { text-decoration: underline; }
 @media (max-width: 734px) {
   #footer .site-footer-legal { flex-direction: column; align-items: flex-start; }
+  /* on phones, where the links have a row of their own, each answers a
+     44px finger; on wider screens the extra width pushed them under the
+     copyright (iPad) */
+  #footer .site-footer-links a, #footer .site-footer-links button { min-width: 44px; justify-content: center; }
 }
 
 /* ===== v2.105.0 (owner picks round 3) =====
@@ -3787,7 +3790,10 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 }
 
 /* Articles on the home page (pick D): the most-read one large, the next two stacked beside it */
-#main-content #popular .highlights-gallery-items { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; overflow: visible; }
+/* v2.109.1 (owner): the cards share the banner's width below, the two small ones are the same height,
+   and the four service cards are one height (the longer Thai copy made the second row taller) */
+@media (min-width: 735px) { #services .service-grid { grid-template-rows: repeat(2, 1fr) auto; } }
+#main-content #popular .highlights-gallery-items { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-auto-rows: 1fr; gap: 24px; margin: 0; overflow: visible; }
 #main-content #popular .gallery-item { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 24px; overflow: hidden; }
 #main-content #popular .gallery-item:first-child { grid-row: span 2; padding: 0; }
 #main-content #popular .gallery-item:nth-child(n+4) { display: none; }
@@ -3807,7 +3813,7 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 .popular-all { margin: 40px 0 0; text-align: center; font-size: calc(17rem / 17); }
 .popular-all a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 734px) {
-  #main-content #popular .highlights-gallery-items { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #main-content #popular .highlights-gallery-items { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 16px; }
   #main-content #popular .gallery-item:first-child { grid-row: auto; }
   #main-content #popular .gallery-item:first-child .gallery-item-media { flex-basis: 200px; }
   #main-content #popular .gallery-item:first-child svg { width: 110px; height: 110px; }

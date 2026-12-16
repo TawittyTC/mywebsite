@@ -80,7 +80,15 @@ async function pinTransparency(page, value) {
 
 export async function createContext() {
   const srv = await startServer(ROOT);
-  const browser = stillWhenReduced(await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {}));
+  let browser;
+  try {
+    browser = stillWhenReduced(await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {}));
+  } catch (e) {
+    // Without this the test server keeps the file's process alive and the
+    // job waits until its 30-minute limit instead of failing here.
+    srv.server.close();
+    throw e;
+  }
 
   /** Open the page, wait for style.css to apply, collect errors. */
   async function openPage(opts = {}) {
@@ -106,7 +114,7 @@ export async function createContext() {
     srv,
     browser,
     openPage,
-    close: async () => { await browser.close(); srv.server.close(); },
+    close: async () => { await browser.close().catch(() => {}); srv.server.closeAllConnections(); srv.server.close(); },
   };
 }
 

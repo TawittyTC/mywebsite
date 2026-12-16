@@ -30,6 +30,14 @@ async function open(opts, seed) {
   }, seed);
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'load' });
   await page.waitForFunction(styled, null, { timeout: 8000 });
+  // Controls first paint in the browser's own look and ease into the
+  // site's for 0.2s once the stylesheet lands; on a slow runner a test
+  // could read a colour halfway (the skill thumb at rgb(250, 250, 250)).
+  // Measure once those first transitions have finished.
+  await page.evaluate(() => Promise.race([
+    Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),
+    new Promise((done) => setTimeout(done, 2000)),
+  ]));
   return { page, errors };
 }
 
@@ -1263,7 +1271,8 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
 
 test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44px apart, so a finger on the e-mail never lands on the phone (biz-links-44-pitch-320)', async () => {
   // (375: 206.9 since the page is 87.5% of the window, v2.82.0)
-  const cardHeightAt375 = { darwin: 206.9, linux: 214.6 }[process.platform] ?? null;
+  // (375: 206.9 since the page is 87.5% of the window, v2.82.0; Linux now lays the card out the same, v2.109.2)
+  const cardHeightAt375 = { darwin: 206.9, linux: 206.9 }[process.platform] ?? null;
   for (const [w, cardH] of [[320, 207.2], [375, cardHeightAt375], [387, null]]) {
     const { page } = await open({ ...SMALL, viewport: { width: w, height: 700 }, reducedMotion: 'reduce' });
     await page.$eval('#business-card-scene', (el) => el.scrollIntoView({ block: 'center' }));
