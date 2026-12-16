@@ -54,7 +54,7 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   color: var(--color-text);
@@ -286,7 +286,7 @@ section {
 
 
 html {
-  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
   /* 17px when the browser default is 16px — and it grows when the reader
      has asked for larger text, which a fixed px root would simply ignore */
   font-size: 106.25%;
@@ -300,7 +300,7 @@ html {
 
 body:lang(th) {
   /* one type on every device (owner, v2.92.0): Inter for Latin, Noto Sans Thai for Thai */
-  font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'TC Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Inter', 'Noto Sans Thai', Helvetica, Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -3209,7 +3209,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 @media (max-width: 359px) {
   html body #hero h1.hero-headline { font-size: min(calc(40rem / 17), 12.5vw); }
 }
-#main-content .section-header h2 { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
+#main-content .section-header h2 { font-size: calc(56rem / 17); font-weight: 600; line-height: 1.07143; letter-spacing: -0.005em; margin-bottom: 16px; }
 #main-content .section-header p { font-size: calc(24rem / 17); line-height: 1.33; letter-spacing: .009em; }
 #main-content .section-header { padding-bottom: 64px; }
 #main-content .section-closing .closing-headline { font-size: calc(80rem / 17); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
@@ -3244,7 +3244,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #skill .rf-cards-scroller-item { width: 400px; margin-right: 21px; }
 
 @media (max-width: 1068px) {
-  #main-content .section-header h2,
+  #main-content .section-header h2 { font-size: calc(48rem / 17); line-height: 1.08349; letter-spacing: -0.003em; }
   #main-content .section-closing .closing-headline { font-size: calc(64rem / 17); line-height: 1.0625; letter-spacing: -0.009em; }
   #main-content .section-header p,
   #main-content .section-closing .closing-copy { font-size: calc(21rem / 17); line-height: 1.38; }
@@ -3454,10 +3454,10 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #experience .experience-role-period { color: var(--color-text); }
 
 /* ===== Rhythm (Apple scale) ===== */
-:root { --rh-section: 240px; --rh-header: 96px; --rh-sub: 48px; --rh-group: 144px; --rh-card: 54px; --rh-cx: 54px; --rh-gap: 42px; --rh-far: 330px; --rh-item: calc(28rem / 17); }
-@media (max-width: 1068px) { :root { --rh-section: 192px; --rh-header: 84px; --rh-sub: 42px; --rh-group: 120px; --rh-card: 48px; --rh-cx: 48px; --rh-gap: 39px; --rh-item: calc(24rem / 17); } }
-@media (max-width: 734px)  { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-cx: 28px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
-@media (max-height: 500px) { :root { --rh-section: 144px; --rh-header: 60px; --rh-sub: 36px; --rh-group: 96px; --rh-card: 42px; --rh-cx: 28px; --rh-gap: 30px; --rh-far: 192px; --rh-item: calc(21rem / 17); } }
+:root { --rh-section: 200px; --rh-header: 80px; --rh-sub: 40px; --rh-group: 120px; --rh-card: 45px; --rh-cx: 45px; --rh-gap: 35px; --rh-far: 275px; --rh-item: calc(28rem / 17); }
+@media (max-width: 1068px) { :root { --rh-section: 160px; --rh-header: 70px; --rh-sub: 35px; --rh-group: 100px; --rh-card: 40px; --rh-cx: 40px; --rh-gap: 33px; --rh-far: 220px; --rh-item: calc(24rem / 17); } }
+@media (max-width: 734px)  { :root { --rh-section: 120px; --rh-header: 50px; --rh-sub: 30px; --rh-group: 80px; --rh-card: 35px; --rh-cx: 28px; --rh-gap: 25px; --rh-far: 160px; --rh-item: calc(21rem / 17); } }
+@media (max-height: 500px) { :root { --rh-section: 120px; --rh-header: 50px; --rh-sub: 30px; --rh-group: 80px; --rh-card: 35px; --rh-cx: 28px; --rh-gap: 25px; --rh-far: 160px; --rh-item: calc(21rem / 17); } }
 /* (v2.105.0: every value above is 1.5x its earlier size, owner: Apple-style air) */
 
 /* one padding for every section, so every gap between sections is the same */
@@ -3515,7 +3515,6 @@ body, #main-content { font-optical-sizing: auto; }
 
 /* off-scale sizes and line heights onto Apple's tokens */
 #main-content #experience .fw-light.mb-1 { font-size: calc(17rem / 17); }
-/* .more links keep their 1.65 line height: it makes their 44px tap height (v2.93.0 kept) */
 #main-content .chip { line-height: 1.33337; }
 
 /* Interaction, measured on Apple's pages:
@@ -3553,14 +3552,9 @@ body, #main-content { font-optical-sizing: auto; }
 #main-content #experience .js-count.experience-stat-clients { letter-spacing: 0em; }
 #main-content #experience .js-count { letter-spacing: 0em; }
 #main-content #portfolio .caption-copy { letter-spacing: 0.011em; }
-#main-content #portfolio .caption-copy abbr { letter-spacing: 0.011em; }
 #main-content #services .service-card.service-more h3 { letter-spacing: 0.007em; }
 #main-content #services .faq-list summary { letter-spacing: 0.012em; }
-#main-content #services .faq-list span { letter-spacing: 0.012em; }
-#main-content #services .faq-list abbr { letter-spacing: 0.012em; }
 #main-content #contact .closing-copy { letter-spacing: 0.009em; }
-#main-content #contact .closing-copy span { letter-spacing: 0.009em; }
-#main-content #contact .closing-copy abbr { letter-spacing: 0.009em; }
 #main-content #hero .hero-subhead { letter-spacing: 0.007em; }
 @media (max-width: 1068px) {
   #main-content #hero .hero-headline-line { letter-spacing: -0.009em; }
@@ -3575,12 +3569,9 @@ body, #main-content { font-optical-sizing: auto; }
   #main-content #portfolio .caption-headline { letter-spacing: 0.004em; }
   #main-content #portfolio .caption-headline abbr { letter-spacing: 0.004em; }
   #main-content #portfolio .caption-copy { letter-spacing: 0.012em; }
-  #main-content #portfolio .caption-copy abbr { letter-spacing: 0.012em; }
   #main-content #services .service-card.service-more h3 { letter-spacing: 0.009em; }
   #main-content #services .faq h3 { letter-spacing: 0.004em; }
   #main-content #contact .closing-copy { letter-spacing: 0.011em; }
-  #main-content #contact .closing-copy span { letter-spacing: 0.011em; }
-  #main-content #contact .closing-copy abbr { letter-spacing: 0.011em; }
   #main-content #hero .hero-subhead { letter-spacing: 0.009em; }
 }
 @media (max-width: 734px) {
@@ -3597,12 +3588,9 @@ body, #main-content { font-optical-sizing: auto; }
   #main-content #portfolio .caption-headline { letter-spacing: 0.009em; }
   #main-content #portfolio .caption-headline abbr { letter-spacing: 0.009em; }
   #main-content #services .section-header-copy { letter-spacing: 0.012em; }
-  #main-content #services .section-header-copy abbr { letter-spacing: 0.012em; }
   #main-content #services .service-card.service-more h3 { letter-spacing: 0.011em; }
   #main-content #services .faq h3 { letter-spacing: 0.007em; }
   #main-content #contact .closing-copy { letter-spacing: 0.012em; }
-  #main-content #contact .closing-copy span { letter-spacing: 0.012em; }
-  #main-content #contact .closing-copy abbr { letter-spacing: 0.012em; }
   #main-content #hero .hero-subhead { letter-spacing: 0.011em; }
 }
 
@@ -3833,3 +3821,21 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #main-content .service-grid { gap: var(--rh-gap); }
 #main-content .experience-figures { gap: var(--rh-gap); margin-bottom: calc(var(--rh-card) * 2.4); }
 #main-content #services .faq { margin-top: calc(var(--rh-gap) * 4); }
+
+/* ===== v2.110.0 (owner): Apple's type scale and rhythm =====
+   Spacing: Apple's own values (sections 160 / 128 / 96px, headers 64 / 56 / 40px ...) plus 25%, set in the :root Rhythm block.
+   Headlines: one size per level, as on apple.com: the opening and closing statements 80px, section headlines 56 / 48 / 40px
+   (Apple's h2 on iPhone and MacBook Air pages), sub-headlines 40px. Words kept on one line take the sentence's tracking. */
+/* line height and tracking for each size, as Apple sets them: 17px 1.47 / -0.022em, 14px 1.43 / -0.016em, 12px 1.33 / -0.01em */
+body { line-height: 1.47059; }
+#main-content .more, #main-content .caption-eyebrow, #main-content .skill-eyebrow { line-height: 1.47059; }
+#main-content .button, #main-content .skills-banner-button { letter-spacing: -0.022em; }
+#main-content .skills-filter-button, #main-content .faq-tab, #main-content .contact-tile-eyebrow, #main-content #popular .more,
+#main-content .experience-role-period, #main-content .stat-suffix { line-height: 1.42859; letter-spacing: -0.016em; }
+#main-content .gallery-more-text { font-size: calc(14rem / 17); line-height: 1.42859; letter-spacing: -0.016em; }
+#main-content .fw-light.detail-copy, #main-content #experience .fw-light:not(.mb-1) { letter-spacing: -0.016em; }
+#main-content .experience-status-active, #main-content .chip { letter-spacing: -0.01em; }
+#main-content .experience-duration { letter-spacing: -0.016em; }
+@media (max-width: 734px) { #main-content dd, #main-content .skills-banner-copy { letter-spacing: -0.016em; } }
+#main-content #services .faq-list p, #main-content #services .faq-list dd { letter-spacing: -0.022em; }
+html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="th"] * { letter-spacing: 0 !important; }
