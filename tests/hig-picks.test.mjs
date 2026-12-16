@@ -500,7 +500,9 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
     // the FAQ answers and service cards read like the Skills copy too, 14/20 on phones (owner v2.99.0)
-    for (const x of await sizes(page, '#services .faq details > p, #services .service-card > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    for (const x of await sizes(page, '#services .faq details > p, #services .service-card.service-more > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
+    for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
     assert.deepEqual(await page.$$eval('#experience .tile[data-exp] .experience-role > p.detail-copy',
       (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['3', '3']);
