@@ -211,8 +211,9 @@ test('every client logo in the Protollcall sheet is one of the site\'s own files
 
 test('the self-hosted fonts draw weight 700, not 600 again', async () => {
   const css = readFileSync(join(ROOT, 'assets/fonts/fonts.css'), 'utf8');
-  for (const [name, text] of [['index.html', html], ['fonts.css', css]]) {
-    assert.equal((text.match(/font-weight: 400 700;/g) || []).length, 3, `${name}: all three @font-face rules must reach 700`);
+  // index.html has a fourth face since v2.110.0: 'TC Thai', Thai letters only, ahead of the system font
+  for (const [name, text, n] of [['index.html', html, 4], ['fonts.css', css, 3]]) {
+    assert.equal((text.match(/font-weight: 400 700;/g) || []).length, n, `${name}: all ${n} @font-face rules must reach 700`);
     assert.doesNotMatch(text, /font-weight: 400 600;/, `${name}: a 400-600 range draws every 700 headline at 600`);
   }
   const { page } = await ctx.openPage();
@@ -376,9 +377,9 @@ test('a focused control keeps its own shape, and one without a shape gets the 6p
 });
 
 test('Resume sub-headings sit on the stylesheet\'s own margins', async () => {
-  // 1.5x since v2.105.0 (owner: Apple-style air)
+  // v2.110.0: Apple's values plus 25% (owner)
   assert.doesNotMatch(html, /class="section-subheader mt-5"/, 'mt-5 overrides the section\'s own heading margins');
-  for (const [width, expected] of [[1440, ['0px', '144px', '144px']], [390, ['0px', '96px', '96px']]]) {
+  for (const [width, expected] of [[1440, ['0px', '120px', '120px']], [390, ['0px', '80px', '80px']]]) {
     const { page } = await ctx.openPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const r = await page.evaluate(() => {
       const gap = (sec, first) => Math.round(document.querySelector(`${sec} ${first}`).getBoundingClientRect().top -
