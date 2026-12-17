@@ -289,6 +289,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/inbound-vs-outbound-call-center-system/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/call-recording-access-control/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/call-recording-access-control/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/call-recording-access-control/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/call-recording-access-control/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/call-recording-access-control/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/call-recording-access-control/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/appointment-reminder-system-for-clinics/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
