@@ -39,8 +39,8 @@ Never touch: any other part of the home pages `index.html` / `th/index.html` bes
 - Write Thai the way Thai people write, not a literal translation · the template already has the contact section at the end of the article
 - Contact channels are only LinkedIn, email, number +66 96 243 7210 (the template already has them; never add other channels)
 - Never add new images, videos, scripts or CSS files · at most 100 KB per page
-- Never remove the language switcher at the top (the script after skip-link); it works by itself from hreflang
-- If only one language is written: delete the `<link rel="alternate" hreflang=...>` of the other language and x-default, leaving only its own language, and change the language-switch links in the top bar and footer to point to the other language's article index (`../../../blog/` or `../../th/blog/`)
+- Never remove the language switcher at the top (the script after skip-link) or the top bar's menu script right after `</header>`; both work by themselves (the switcher from hreflang)
+- If only one language is written: delete the `<link rel="alternate" hreflang=...>` of the other language and x-default, leaving only its own language, and change the language-switch links (the globe `.site-bar-lang` in the top bar, and the footer) to point to the other language's article index (`../../../blog/` or `../../th/blog/`)
 
 ## Item 3: card in the article list (newest on top)
 Place it in `<ul class="blog-grid" id="blog-list">` of that language:
