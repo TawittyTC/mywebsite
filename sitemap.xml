@@ -289,6 +289,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/inbound-vs-outbound-call-center-system/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/ivr-agent-handoff-context/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/ivr-agent-handoff-context/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/ivr-agent-handoff-context/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/ivr-agent-handoff-context/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/ivr-agent-handoff-context/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/ivr-agent-handoff-context/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/ai-model-change-business-checklist/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
