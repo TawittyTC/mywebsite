@@ -97,7 +97,10 @@ test('asset size budgets hold', () => {
   // 66KB after v2.89.6: certificates resolve from main.min.js's own folder,
   // contact links go plain inside in-app browsers, gallery pictures load on sight
   // (v2.103.0: the in-app link stripping moved to contact.js, which every page loads)
-  budget('assets/js/main.min.js', 66);
+  // 67KB after v2.112.0 (owner's nine-skill audit): the bar marks the section
+  // being read, the globe keeps it, the toast rises by the clicked link and the
+  // card holds still under a finger
+  budget('assets/js/main.min.js', 67);
   // 66KB minified (~13KB gzipped) after the v2.47 usability fixes and the
   // v2.48 surface system; 68KB after v2.71 (larger text, focus on whole
   // cards), with no unused class left to sweep. Sweep dead rules before
@@ -110,7 +113,9 @@ test('asset size budgets hold', () => {
   // Experience figures, the Skills banner and the project highlights gallery)
   // 86KB after v2.83 (class names spelled out the apple.com way: no exp-/svc-/biz-)
   // 90KB with the v2.85.0 rhythm block, the Skills banner drawing and the floating gallery controls
-  budget('assets/css/style.min.css', 104);
+  // 106KB after v2.112.0 (owner's nine-skill audit): 17px reading text on
+  // phones, a 68ch measure, Thai line height 1.65, blue card links
+  budget('assets/css/style.min.css', 106);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }

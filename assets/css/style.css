@@ -907,7 +907,7 @@ button {
   #hero .hero-viewport-content { margin: 0 auto; padding-top: calc(48px + 9vh); }
   #hero .hero-content { text-align: center; margin: 0 auto; }
   #hero .hero-content::before { left: 50%; top: calc(50% - 34px); transform: translate(-50%, -50%); width: 480px; height: 480px; }
-  #hero .hero-eyebrow { font-size: 0.6471rem; letter-spacing: 0.1em; margin-bottom: 14px; }
+  #hero .hero-eyebrow { font-size: 0.7647rem; letter-spacing: 0.1em; margin-bottom: 14px; }   /* 13px, not 11 (v2.112.0) */
   #hero h1.hero-headline { font-size: min(clamp(2.2353rem, 10.5vw, 2.8235rem), 12.5vw); line-height: 1.12; }
   .hero-net-label { letter-spacing: 0.08em; } /* 11px like every other width; tighter tracking keeps the capsule's footprint */
   .hero-scroll-indicator { display: none; }
@@ -1450,7 +1450,6 @@ select:focus-visible {
 }
 
 .button:hover { background: var(--color-link-hover); color: #fff; }
-.button:active { transform: scale(0.97); }
 
 
 
@@ -3231,12 +3230,12 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content .experience-stat-number { font-size: calc(40rem / 17); letter-spacing: -0.01em; }
 /* each section its own air, on apple.com/environment's steps (188 / 144 / 127,
    150 / 120 / 97 on iPad, 112 / 100 / 80 on iPhone): the work leads */
-#main-content #experience { padding-top: 188px; padding-bottom: 188px; }
+#main-content #experience { padding-top: 200px; padding-bottom: 200px; }
 /* Projects shares the Skills band (both white): no second gap on top */
 #main-content #portfolio { padding-top: 0; padding-bottom: 144px; }
 #main-content #resume, #main-content #skill { padding-top: 144px; padding-bottom: 144px; }
-#main-content #certificates, #main-content #services { padding-top: 127px; padding-bottom: 127px; }
-#main-content .section-closing { padding-top: 188px; padding-bottom: 188px; }
+#main-content #certificates, #main-content #services { padding-top: 128px; padding-bottom: 128px; }
+#main-content .section-closing { padding-top: 200px; padding-bottom: 200px; }
 /* cards keep a fixed width; a wider screen shows more of them */
 #main-content #portfolio .rf-cards-scroller-item,
 #main-content #skill .rf-cards-scroller-item { width: 400px; margin-right: 21px; }
@@ -3258,7 +3257,7 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
   #main-content #experience, #main-content .section-closing { padding-top: 150px; padding-bottom: 150px; }
   #main-content #portfolio { padding-top: 0; padding-bottom: 120px; }
   #main-content #resume, #main-content #skill { padding-top: 120px; padding-bottom: 120px; }
-  #main-content #certificates, #main-content #services { padding-top: 97px; padding-bottom: 97px; }
+  #main-content #certificates, #main-content #services { padding-top: 96px; padding-bottom: 96px; }
   #main-content #portfolio .rf-cards-scroller-item,
   #main-content #skill .rf-cards-scroller-item { width: 345px; margin-right: 18px; }
 }
@@ -3528,7 +3527,7 @@ body, #main-content { font-optical-sizing: auto; }
 .button:active, .paddlenav-arrow:active, .rf-cards-scroller .paddlenav-arrow:not(:disabled):active,
 .experience-sheet-close:active, .cert-lightbox-close:active, .contact-tile:active, .skills-filter-button:active,
 .cert-expand-btn:active{ transform: none !important; }
-.button:active { background-color: var(--color-link-hover); }
+.button:active { background-color: #0d4ea6; }   /* a press is one shade darker than hover (v2.112.0) */
 #portfolio .rf-cards-scroller-item, #experience .tile[data-exp], #certificates .cert-card {
   transition: transform .3s var(--ease-card), box-shadow .3s var(--ease-card);
 }
@@ -3844,8 +3843,21 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* v2.111.0 (owner picks): small labels as Apple writes its "New" labels, normal letters in the brand blue (pick 3B);
    service card text as Apple's tiles: larger, semibold grey, one key phrase in near-black (pick 2A) */
 #main-content #popular .caption-eyebrow { text-transform: none; font-size: calc(17rem / 17); font-weight: 400; letter-spacing: -0.022em; color: #1264CE; }
-#main-content #services .service-card:not(.service-more) p { font-size: calc(21rem / 17); font-weight: 600; line-height: 1.381; letter-spacing: 0.011em; color: #86868b; }
+#main-content #services .service-card:not(.service-more) p { font-size: calc(21rem / 17); font-weight: 600; line-height: 1.381; letter-spacing: 0.011em; color: #6e6e73; }
 #main-content #services .card-key { color: #1d1d1f; font-weight: 600; }
 @media (max-width: 734px) { #main-content #services .service-card:not(.service-more) p { font-size: calc(19rem / 17); line-height: 1.42; letter-spacing: 0.012em; } }
 #main-content .experience-stat-label { letter-spacing: -0.016em; }
 #main-content .business-card-role, #main-content .business-card-contacts a { letter-spacing: -0.01em; }
+
+/* v2.112.0 (owner, nine-skill audit): reading text at Apple's 17px on phones too, lines no longer than about 68 characters,
+   abbreviations without dotted underlines, card links that look like links, Thai given room for its marks */
+@media (max-width: 734px) {
+  #main-content .profile-copy, #main-content #resume p.detail-copy, #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light,
+  #main-content #experience .tile[data-exp] .experience-role > p.detail-copy, #main-content #services .faq details > p { font-size: calc(17rem / 17); line-height: 1.47059; letter-spacing: -0.022em; }
+  #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips), #experience .tile[data-exp] .experience-role > p.detail-copy { -webkit-line-clamp: 4; }
+}
+#main-content #experience .tile[data-exp] .detail-copy, #main-content #experience .experience-role > p, #main-content #services .faq details > p { max-width: 68ch; }
+abbr[title] { text-decoration: none; cursor: help; }
+#main-content .business-card-contacts a { color: var(--color-link); }
+html:lang(th) #main-content .profile-copy, html:lang(th) #main-content .detail-copy, html:lang(th) #main-content .fw-light,
+html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-content #services .service-card p { line-height: 1.65; }

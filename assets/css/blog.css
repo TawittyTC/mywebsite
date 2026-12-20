@@ -241,3 +241,9 @@
 .blog-tile-category { text-transform: none; font-size: calc(17rem / 17); font-weight: 400; letter-spacing: -0.022em; color: #1264CE; }
 .blog-tile-date { text-transform: none; }
 .blog-b .blog-tile-category { color: rgba(255, 255, 255, .86); }
+
+/* v2.112.0 (owner, nine-skill audit): no lone last word in article headings; the coloured tiles' text sits above their artwork */
+.article-body h2, .article-body h3, .article-title { text-wrap: balance; }
+.blog-b .blog-tile > :not(.blog-art) { position: relative; z-index: 1; }
+.blog-b .blog-art { right: -40px; bottom: -40px; }
+.blog-b .blog-art svg { width: 180px; height: 180px; }

@@ -3096,15 +3096,22 @@ document.addEventListener('DOMContentLoaded', function () {
   var reduce = window.__still === true;
   if (reduce) return; // the card is fully readable standing still
 
-  var run = false, raf = null;
+  var run = false, raf = null, hold = false;
   var tx = 0, ty = 0, cx = 0, cy = 0;
+  // v2.112.0: a finger or pointer on the card, or focus in it, eases it flat
+  // and still, so its email and phone links stay put to be tapped
+  function still(v) { return function () { hold = v; }; }
+  scene.addEventListener('pointerenter', still(true));
+  scene.addEventListener('pointerleave', still(false));
+  scene.addEventListener('focusin', still(true));
+  scene.addEventListener('focusout', still(false));
 
   function frame(ts) {
     if (!run) { raf = null; return; }
     var t = ts / 1000;
     // a slow left-right sway, like the Apple Card promo
-    tx = Math.sin(t * 0.85) * 17;
-    ty = Math.cos(t * 0.6) * 8;
+    tx = hold ? 0 : Math.sin(t * 0.85) * 17;
+    ty = hold ? 0 : Math.cos(t * 0.6) * 8;
     cx += (tx - cx) * 0.08;
     cy += (ty - cy) * 0.08;
     card.style.transform = 'rotateY(' + cx.toFixed(2) + 'deg) rotateX(' + cy.toFixed(2) + 'deg)';
@@ -3227,9 +3234,19 @@ document.addEventListener('DOMContentLoaded', function () {
     clearTimeout(hideTimer);
     hideTimer = setTimeout(hide, ms);
   }
-  function show(msg, fail) {
+  function show(msg, fail, at) {
     check.hidden = !!fail;   // no tick on a message that says something failed
     text.textContent = msg;
+    // v2.112.0: on a computer the toast rises just above the link that was
+    // clicked, where the eye already is (Microinteractions)
+    toast.style.top = toast.style.bottom = toast.style.left = '';
+    if (at) {
+      var r = at.getBoundingClientRect();
+      var w = toast.offsetWidth / 2 + 8;
+      toast.style.left = Math.min(innerWidth - w, Math.max(w, r.left + r.width / 2)) + 'px';
+      toast.style.top = Math.max(8, r.top - toast.offsetHeight - 12) + 'px';
+      toast.style.bottom = 'auto';
+    }
     toast.classList.add('is-shown');
     later(5000);
   }
@@ -3261,7 +3278,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var value = tel && /^\+?[\d\s-]{6,}$/.test(shown) ? shown : decodeURIComponent(m[2]);
     if (tel) e.preventDefault();
     navigator.clipboard.writeText(value).then(function () {
-      show((tel ? siteText('Phone number copied: ', 'คัดลอกเบอร์โทรแล้ว: ') : siteText('Email copied: ', 'คัดลอกอีเมลแล้ว: ')) + value);
+      if (window._count) window._count(tel ? 'tel_copy' : 'email_copy', a);
+      show((tel ? siteText('Phone number copied: ', 'คัดลอกเบอร์โทรแล้ว: ') : siteText('Email copied: ', 'คัดลอกอีเมลแล้ว: ')) + value, false, a);
     }, function () {
       // the browser refused the copy: select the text so Command-C works
       var sel = window.getSelection && window.getSelection();
@@ -3388,3 +3406,39 @@ document.querySelectorAll('#popular-items > li').forEach(function (li) {
   li.removeAttribute('aria-roledescription');
   li.removeAttribute('aria-label');
 });
+
+/**
+ * v2.112.0 (owner, nine-skill audit): the home page's bar says where you
+ * are. The link of the section being read turns black, as on apple.com, and
+ * the globe takes you to the same section on the other language's page.
+ */
+(function () {
+  var bar = document.querySelector('.site-bar-home');
+  if (!bar) return;
+  var links = bar.querySelectorAll('.site-bar-links a[href^="#"]');
+  var lang = bar.querySelector('.site-bar-lang');
+  var secs = document.querySelectorAll('main section[id]');
+  var base = lang && lang.getAttribute('href');
+  var ticking = false;
+  function here() {
+    var id = '';
+    for (var i = 0; i < secs.length; i++) {
+      var top = secs[i].getBoundingClientRect().top;
+      if (top <= innerHeight * 0.35) id = secs[i].id; else if (top > 0) break;
+    }
+    return id;
+  }
+  function paint() {
+    ticking = false;
+    var id = here();
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].setAttribute('aria-current', 'location');
+      else links[i].removeAttribute('aria-current');
+    }
+    if (lang) lang.setAttribute('href', base + (id && id !== 'hero' ? '#' + id : ''));
+  }
+  addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
+})();
