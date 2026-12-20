@@ -3487,7 +3487,8 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 /* one grey system: #6E6E73 for large text, its 7:1 twin for 14px and below (both darken under Increase Contrast) */
 #main-content .contact-tile-eyebrow, #main-content .experience-duration, #main-content .experience-stat-label { color: var(--color-text-secondary-small); }
 #main-content .closing-copy, #main-content .project-eyebrow { color: var(--color-text-secondary); }
-#main-content .stat-suffix { font-size: calc(14rem / 17); }
+/* v2.112.0: the "+" is as large as its number, so 2,000+ reads as in the figures above (not 2000₊) */
+#main-content .stat-suffix { font-size: inherit; }
 
 /* Experience cards (v2.86.0): the words use the card's full width, so the right side is not left empty */
 #main-content #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips),
@@ -3495,8 +3496,6 @@ html body #hero .hero-subhead { font-size: calc(28rem / 17); line-height: 1.43; 
 #main-content #experience .tile[data-exp] .experience-role > .detail-copy { max-width: none; }
 
 /* Most-read articles (home, under the articles banner): the highlights gallery, a category drawing in place of a client logo */
-#main-content #popular:not([hidden]) { padding-bottom: 32px; }
-#main-content #popular:not([hidden]) + #explore { padding-top: 0; }
 
 /* Apple's paragraph voice (v2.92.0): grey copy, the facts that matter in black */
 /* ===== Apple product-page type and interaction (v2.93.0), after iPhone Air, iPhone 18 Pro and AirPods Pro 3 ===== */
@@ -3621,9 +3620,6 @@ body, #main-content { font-optical-sizing: auto; }
 #main-content #popular .caption-copy { letter-spacing: 0.011em; }
 @media (max-width: 1068px) {
   #main-content #popular .caption-copy { letter-spacing: 0.012em; }
-}
-@media (max-width: 734px) {
-  #main-content #explore .skills-banner-headline { letter-spacing: 0.011em; }
 }
 
 /* Thai is never tracked (re-stated after the article rules) */
@@ -3795,6 +3791,8 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 #main-content #popular .caption-link { margin-top: 4px; padding: 0; font-size: calc(14rem / 17); }
 #main-content #popular .caption-link::after { content: ""; position: absolute; inset: 0; }
 @media (hover: hover) { #main-content #popular .gallery-item:hover .caption-headline { color: #1264CE; } }
+.popular-note { max-width: 36em; margin: 40px auto 0; text-align: center; font-size: calc(17rem / 17); line-height: 1.47059; letter-spacing: -0.022em; color: var(--color-text-secondary); }
+.popular-note + .popular-all { margin-top: 4px; }
 .popular-all { margin: 40px 0 0; text-align: center; font-size: calc(17rem / 17); }
 .popular-all a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 734px) {
@@ -3811,7 +3809,8 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 
 /* v2.105.0: Apple-style air (owner), 1.5x: cards, gaps and the sections that pair up */
 #main-content #popular { padding-top: var(--rh-far); padding-bottom: 48px; }
-#main-content #explore { padding-bottom: var(--rh-far); }
+/* v2.112.0: the articles banner (#explore) folded into a line above All articles; #popular closes the run instead */
+#main-content #popular { padding-bottom: var(--rh-far); }
 #main-content #resume .tile:not(.contact-tiles), #main-content #experience .tile, #main-content .service-card { padding: var(--rh-card) var(--rh-cx); }
 #main-content #experience .tile { padding-bottom: calc(var(--rh-card) + 78px); margin-bottom: var(--rh-gap); }
 #main-content .skills-banner { padding: calc(var(--rh-card) * 1.5) var(--rh-cx); }

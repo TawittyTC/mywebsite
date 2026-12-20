@@ -968,7 +968,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (isNaN(target) || target <= 0) return;
     // Reduce Motion: the number is simply there, at its final value
     if (window.__still === true) {
-      el.textContent = target;
+      el.textContent = target.toLocaleString('en-US');
       return;
     }
     var dur = 700, t0 = performance.now();
@@ -976,7 +976,8 @@ document.addEventListener('DOMContentLoaded', function () {
     (function step(now) {
       // (clamped at 0 too: a frame's timestamp can come before t0)
       var p = Math.max(0, Math.min((now - t0) / dur, 1));
-      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+      // v2.112.0: "2,000" with its comma, as in the figures above it
+      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString('en-US');
       if (p < 1) requestAnimationFrame(step);
     }(performance.now()));
   }
