@@ -3860,3 +3860,7 @@ abbr[title] { text-decoration: none; cursor: help; }
 #main-content .business-card-contacts a { color: var(--color-link); }
 html:lang(th) #main-content .profile-copy, html:lang(th) #main-content .detail-copy, html:lang(th) #main-content .fw-light,
 html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-content #services .service-card p { line-height: 1.65; }
+/* v2.112.1: Thai keeps 1.65 against the stronger English rules (the bio, Resume lines, Experience text, FAQ answers, service cards) */
+html:lang(th) #main-content #resume .tile-profile p.fw-light.profile-copy, html:lang(th) #main-content #resume p.detail-copy,
+html:lang(th) #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light, html:lang(th) #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
+html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-content #services .service-grid .service-card > p { line-height: 1.65; }
