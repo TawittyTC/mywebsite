@@ -176,7 +176,7 @@ test('experience stats count up to their exact data-count values', async () => {
   await page.waitForTimeout(1600); // stagger + 700ms count animation
   const wrong = await page.$$eval('#experience .tile[data-exp]:first-of-type .js-count[data-count]',
     (els) => els
-      .filter((el) => el.textContent.trim() !== el.dataset.count)
+      .filter((el) => el.textContent.trim().replace(/,/g, '') !== el.dataset.count)   // "2,000" (v2.112.0)
       .map((el) => `${el.textContent.trim()} != ${el.dataset.count}`));
   assert.deepEqual(wrong, [], `counters did not reach targets: ${wrong.join(', ')}`);
   await page.close();

@@ -3851,7 +3851,7 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
 /* v2.112.0 (owner, nine-skill audit): reading text at Apple's 17px on phones too, lines no longer than about 68 characters,
    abbreviations without dotted underlines, card links that look like links, Thai given room for its marks */
 @media (max-width: 734px) {
-  #main-content .profile-copy, #main-content #resume p.detail-copy, #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light,
+  #main-content #resume .tile-profile p.fw-light.profile-copy, #main-content .profile-copy, #main-content #resume p.detail-copy, #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light,
   #main-content #experience .tile[data-exp] .experience-role > p.detail-copy, #main-content #services .faq details > p { font-size: calc(17rem / 17); line-height: 1.47059; letter-spacing: -0.022em; }
   #experience .tile[data-exp] > .detail-copy:not(.experience-card-chips), #experience .tile[data-exp] .experience-role > p.detail-copy { -webkit-line-clamp: 4; }
 }

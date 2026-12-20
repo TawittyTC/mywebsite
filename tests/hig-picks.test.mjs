@@ -495,17 +495,21 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const metaTexts = new Set(meta.map((x) => x.t));
     // the experience card stories read like the Skills card copy, 14/20 on phones (owner v2.98.0)
     const storyTexts = new Set((await sizes(page, '#experience .exp-desc, #resume .profile-copy')).map((x) => x.t));
-    for (const x of r) assert.deepEqual([x.size, x.lh], metaTexts.has(x.t) ? [15, 20] : storyTexts.has(x.t) ? [14, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // v2.112.0 (owner, nine-skill audit): every reading paragraph is 17/25 on phones, as iOS Body
+    void metaTexts; void storyTexts;
+    for (const x of r) assert.deepEqual([x.size, x.lh], [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
     // the FAQ answers and service cards read like the Skills copy too, 14/20 on phones (owner v2.99.0)
-    for (const x of await sizes(page, '#services .faq details > p, #services .service-card.service-more > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    for (const x of await sizes(page, '#services .service-card.service-more > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // v2.112.0: the FAQ answers read at Body size too
+    for (const x of await sizes(page, '#services .faq details > p')) assert.deepEqual([x.size, x.lh], [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
     for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
     assert.deepEqual(await page.$$eval('#experience .tile[data-exp] .experience-role > p.detail-copy',
-      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['3', '3']);
+      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['4', '4']);   // four lines at 17px (v2.112.0)
     // the sheet behind a card's "+" reads at the same size
     await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
     await page.waitForSelector('.experience-sheet.open .experience-sheet-overview');   // (the client lists start folded)
@@ -1268,8 +1272,10 @@ test('motion > the business card does not tip toward the pointer; it keeps its o
   };
   const [on, off] = [await run(true), await run(false)];
   assert.match(off.t, /rotateY/, 'the card stopped swaying');
-  assert.equal(on.t, off.t, 'the card turns toward the pointer');
-  assert.deepEqual(on.mail, off.mail, 'the e-mail link moves under the pointer');
+  // v2.112.0 (owner, nine-skill audit): under the pointer the card eases flat
+  // and still, so its links can be clicked; it never turns toward the pointer
+  assert.equal(on.t, 'rotateY(0deg) rotateX(0deg)', 'the card turns toward the pointer');
+  // (flat under the pointer, the e-mail link stays where it is drawn)
 });
 
 test('layout > hit regions: where the card\'s e-mail and phone stack they sit 44px apart, so a finger on the e-mail never lands on the phone (biz-links-44-pitch-320)', async () => {
@@ -1424,7 +1430,8 @@ test('writing > abbreviations are spelled out in the text or carry their full na
     assert.equal(r.sheets, 88, 'abbreviations marked in the sheets');
     assert.equal(r.untitled, 0);
     assert.deepEqual(r.names, ['ASR=automatic speech recognition', 'CRM=customer relationship management', 'IVR=interactive voice response', 'LLM=large language model', 'TTS=text-to-speech']);
-    assert.match(r.line, /underline dotted/);
+    // v2.112.0 (owner, nine-skill audit): no dotted line; the full name stays in the title
+    assert.match(r.line, /^none/);
     assert.equal(r.split, 0, 'a FAQ question is split into columns around its abbreviation');
     assert.equal(r.sideways, 0, `${where}: the page scrolls sideways`);
     await page.close();
