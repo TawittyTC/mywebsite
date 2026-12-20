@@ -216,3 +216,41 @@
 
   window.contactSheet = { open: open, close: close };
 })();
+
+/**
+ * v2.112.0 (owner, nine-skill audit): where people reach out from.
+ *  - An email link gets a subject on its way out, so a mail says which page
+ *    it came from ("Re: <article title>"; on the home page, a plain hello).
+ *    The address itself stays as written.
+ *  - Five clicks are counted in Google Analytics: the CV, an email link, a
+ *    phone link, a project's details and (in main.js) a copied address.
+ *    gtag only sends once the visitor has accepted cookies; without it,
+ *    nothing happens.
+ */
+(function () {
+  var TH = /^th/i.test(document.documentElement.lang || '');
+  var home = !!document.getElementById('hero');
+  function count(name, a) {
+    if (typeof window.gtag !== 'function') return;
+    var s = a.closest('section[id], footer, aside[id]');
+    window.gtag('event', name, { link_location: s ? (s.id || s.tagName.toLowerCase()) : 'page' });
+  }
+  window._count = count;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href], #portfolio .card-more-button') : null;
+    if (!a) return;
+    if (a.tagName !== 'A') { count('project_sheet_open', a); return; }
+    var h = a.getAttribute('href');
+    if (/\.pdf($|\?)/i.test(h)) count('cv_download', a);
+    else if (/^tel:/i.test(h)) count('tel_click', a);
+    else if (/^mailto:/i.test(h)) {
+      count('email_click', a);
+      if (h.indexOf('?') < 0) {
+        var subject = home ? (TH ? 'ติดต่อจากเว็บไซต์' : 'Hello from your website')
+          : 'Re: ' + document.title.split(' | ')[0];
+        a.setAttribute('href', h + '?subject=' + encodeURIComponent(subject));
+      }
+    }
+  }, true);
+})();
