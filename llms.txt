@@ -17,6 +17,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [บทความ (ไทย)](https://tawittytc.github.io/mywebsite/th/blog/)
 
 ### English
+- [Why Can't You Find a New Business Website on Google Yet, and What Should You Check?](https://tawittytc.github.io/mywebsite/blog/new-website-not-showing-on-google-checklist/): why a new business website may not show on Google yet, what to check before and after launch, and what content helps customers find it
 - [What Does a Website or Business System Need After Delivery, and What Should You Ask the Developer Before Agreeing?](https://tawittytc.github.io/mywebsite/blog/website-system-after-delivery-care/): what a website or business system needs after delivery, how fixing a problem differs from asking for a new feature, and what a business should receive at handover; example: The Siam Cement Group
 - [How Is a Website or Business System Priced? What Is a Man-Day, and What Should a Quote Include?](https://tawittytc.github.io/mywebsite/blog/website-system-pricing-man-day/): how a website or business system is priced from scope and man-days (from 8,000 baht per man-day) and what a quote should include; example: The Siam Cement Group
 - [When Should an IVR Transfer a Call to an Agent, and What Should It Pass Along?](https://tawittytc.github.io/mywebsite/blog/ivr-agent-handoff-context/): when an IVR or AI voice bot should transfer a call to an agent and what to pass along (language, menu path, digits pressed), plus a fallback when the caller presses nothing; example: the inbound IVR for Thai VietJet Air
@@ -40,6 +41,7 @@ Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.co
 - [CRM and Call Center System vs No System: What Changes for a Business](https://tawittytc.github.io/mywebsite/blog/crm-call-center-vs-no-system/): examples from Kasikorn Carabao and Bangkok Hospital
 
 ### ภาษาไทย
+- [เว็บไซต์ธุรกิจเปิดใหม่แล้วทำไมยังหาไม่เจอใน Google และต้องเช็กอะไรบ้าง](https://tawittytc.github.io/mywebsite/th/blog/new-website-not-showing-on-google-checklist/): เว็บไซต์ธุรกิจเปิดใหม่แล้วยังค้นไม่เจอใน Google เพราะอะไร ต้องเช็กอะไรบ้างก่อนและหลังเปิดเว็บ และเนื้อหาแบบไหนช่วยให้ลูกค้าหาเจอ
 - [เว็บไซต์หรือระบบส่งมอบแล้ว ต้องดูแลอะไรต่อบ้าง และควรถามผู้พัฒนาอะไรก่อนตกลง](https://tawittytc.github.io/mywebsite/th/blog/website-system-after-delivery-care/): เว็บไซต์หรือระบบธุรกิจหลังส่งมอบต้องดูแลอะไรบ้าง แก้ปัญหากับขอเพิ่มฟังก์ชันต่างกันอย่างไร และธุรกิจควรได้อะไรตอนรับมอบ ตัวอย่าง: The Siam Cement Group
 - [ค่าจ้างทำเว็บไซต์หรือระบบคิดอย่างไร man-day คืออะไร และใบเสนอราคาควรมีอะไรบ้าง](https://tawittytc.github.io/mywebsite/th/blog/website-system-pricing-man-day/): ค่าจ้างทำเว็บไซต์หรือระบบคิดจากขอบเขตงานและจำนวน man-day อย่างไร (ราคาเริ่มต้น 8,000 บาทต่อ man-day) และใบเสนอราคาควรมีอะไร ตัวอย่าง: The Siam Cement Group
 - [ระบบ IVR ควรโอนสายให้พนักงานเมื่อไร และควรส่งข้อมูลอะไรไปด้วย](https://tawittytc.github.io/mywebsite/th/blog/ivr-agent-handoff-context/): IVR หรือ AI Voice Bot ควรโอนสายให้พนักงานเมื่อไร ควรส่งภาษา เมนู และตัวเลขที่ผู้โทรกดไปด้วย และควรมีทางสำรองเมื่อผู้โทรไม่กดอะไร ตัวอย่างจาก IVR สายเข้าของ Thai VietJet Air
