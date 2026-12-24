@@ -290,12 +290,10 @@ test('cert grid shows everything at once; exp teasers clamp to three lines', asy
   assert.equal(grid.hidden, 0, `${grid.hidden} cert cards hidden — disclosure should be gone`);
   assert.equal(grid.btn, false, 'the Show-all button should no longer exist');
   // experience teaser clamps to three lines; the modal carries the full story
-  const clamp = await page.$$eval('#experience .tile[data-exp] .detail-copy',
-    (els) => els
-      .map((el) => ({ clamped: getComputedStyle(el).webkitLineClamp, h: el.offsetHeight, sh: el.scrollHeight }))
-      .sort((a, b) => (b.sh - b.h) - (a.sh - a.h))[0]); // the most-overflowing card
-  assert.equal(String(clamp.clamped), '3', 'experience description is not line-clamped');
-  assert.ok(clamp.h < clamp.sh, 'clamp has no effect — teaser shows everything');
+  // v2.113.3-4 (owner): at 12px the descriptions mostly fit whole, and on the Mac
+  // Protollcall's reads beside its roles in up to 7 lines; each one still carries a clamp
+  const clamps = await page.$$eval('#experience .tile[data-exp] .exp-desc', (els) => els.map((el) => getComputedStyle(el).webkitLineClamp));
+  assert.ok(clamps.length >= 3 && clamps.every((c) => /^[3-7]$/.test(String(c))), `experience descriptions are not line-clamped: ${clamps}`);
   // the highlight-chip row shares the type class but must stay flex —
   // clamping it once shattered the pills across lines
   const chips = await page.$eval('#experience .tile[data-exp] .experience-card-chips',

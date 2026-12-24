@@ -538,7 +538,8 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
   // the Mac keeps its sizes
   const { page } = await open(MAC);
   assert.deepEqual((await sizes(page, '#resume .profile-copy')).map((x) => x.size), [17]);
-  assert.deepEqual([...new Set((await sizes(page, '#experience .tile[data-exp] .experience-role > p.detail-copy')).map((x) => x.size))], [17]);
+  // the job descriptions read at the chips' 12px on the Mac too (owner v2.113.3)
+  assert.deepEqual([...new Set((await sizes(page, '#experience .tile[data-exp] .experience-role > p.detail-copy')).map((x) => x.size))], [12]);
   await page.close();
 });
 

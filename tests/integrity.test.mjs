@@ -115,7 +115,8 @@ test('asset size budgets hold', () => {
   // 90KB with the v2.85.0 rhythm block, the Skills banner drawing and the floating gallery controls
   // 106KB after v2.112.0 (owner's nine-skill audit): 17px reading text on
   // phones, a 68ch measure, Thai line height 1.65, blue card links
-  budget('assets/css/style.min.css', 106);
+  // 108KB after v2.113 (owner): Protollcall's two titled roles, LinkedIn-style, beside the job description
+  budget('assets/css/style.min.css', 108);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }
