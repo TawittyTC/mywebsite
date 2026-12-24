@@ -1641,8 +1641,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var start = new Date(2024, 5, 1); // June 2024 (month is 0-indexed)
   var now = new Date();
   var years = now.getFullYear() - start.getFullYear();
-  var months = now.getMonth() - start.getMonth();
+  // v2.113.1: counted as LinkedIn and the SCG card count, the first and the
+  // current month both included (June 2024 to December 2026: 2 years 7 months)
+  var months = now.getMonth() - start.getMonth() + 1;
   if (months < 0) { years--; months += 12; }
+  if (months >= 12) { years++; months -= 12; }
   var parts = [];
   if (years > 0) parts.push(years + siteText(years === 1 ? ' year' : ' years', ' ปี'));
   if (months > 0) parts.push(months + siteText(months === 1 ? ' month' : ' months', ' เดือน'));
