@@ -3864,3 +3864,5 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 html:lang(th) #main-content #resume .tile-profile p.fw-light.profile-copy, html:lang(th) #main-content #resume p.detail-copy,
 html:lang(th) #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light, html:lang(th) #main-content #experience .tile[data-exp] .experience-role > p.detail-copy,
 html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-content #services .service-grid .service-card > p { line-height: 1.65; }
+/* v2.113.0: the Protollcall sheet says when the title changed (owner: Software Developer, then AI Solution Specialist from December 24, 2026) */
+.experience-sheet-company.experience-sheet-earlier { margin-top: 4px; font-size: calc(14rem / 17); line-height: 1.42859; color: var(--color-text-secondary); }
