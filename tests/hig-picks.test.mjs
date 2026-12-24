@@ -1761,7 +1761,7 @@ test('navigation > the sheet has a top bar: the close button rests where it was,
     await page.evaluate(() => { const i = document.querySelector('.experience-sheet-content'); i.scrollTop = i.querySelector('.experience-client-section[data-client="netbay"]').offsetTop - 130; });
     await page.waitForTimeout(450);
     const deep = await page.evaluate(sheetBar);
-    assert.deepEqual([deep.stuck, deep.closeTop, deep.title, deep.shown], [true, 8, 'Full Stack Developer', true], `${where}: scrolled into the stories`);
+    assert.deepEqual([deep.stuck, deep.closeTop, deep.title, deep.shown], [true, 8, 'AI Solution Specialist', true], `${where}: scrolled into the stories`);
     // back at the top the bar is bare again
     await sheetScroll(page, 0);
     const again = await page.evaluate(sheetBar);
