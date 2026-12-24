@@ -3877,3 +3877,5 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 #main-content .experience-stat-number .stat-suffix { line-height: inherit; }
 /* v2.113.3 (owner): the Experience job descriptions read at the chips' size, 12/16 (Thai keeps 1.65) */
 html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
+/* v2.113.3: the 68ch reading measure is for paragraphs; the chips row (also .detail-copy) uses the card's full width again */
+#main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
