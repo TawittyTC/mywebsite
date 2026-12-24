@@ -497,7 +497,9 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const storyTexts = new Set((await sizes(page, '#experience .exp-desc, #resume .profile-copy')).map((x) => x.t));
     // v2.112.0 (owner, nine-skill audit): every reading paragraph is 17/25 on phones, as iOS Body
     void metaTexts; void storyTexts;
-    for (const x of r) assert.deepEqual([x.size, x.lh], [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // v2.113.3 (owner): the Experience job descriptions read at the chips' 12/16
+    const jd = new Set((await sizes(page, '#experience .exp-desc')).map((x) => x.t));
+    for (const x of r) assert.deepEqual([x.size, x.lh], jd.has(x.t) ? [12, 16] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);

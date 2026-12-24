@@ -3875,3 +3875,5 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 #main-content #experience .experience-roles-titles .experience-role:last-child { padding-bottom: 0; }
 /* a full-size "+" keeps its number's line height, so 33, 60+ and 10+ (and 6, 5, 2,000+) stand on one line */
 #main-content .experience-stat-number .stat-suffix { line-height: inherit; }
+/* v2.113.3 (owner): the Experience job descriptions read at the chips' size, 12/16 (Thai keeps 1.65) */
+html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
