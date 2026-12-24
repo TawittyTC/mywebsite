@@ -3879,10 +3879,3 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
 /* v2.113.3: the 68ch reading measure is for paragraphs; the chips row (also .detail-copy) uses the card's full width again */
 #main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
-/* v2.113.4 (owner: use the space): from iPad width up, Protollcall's two titled roles stand on the left and
-   the job description reads beside them, LinkedIn-style, instead of leaving the card's right side empty */
-@media (min-width: 835px) {
-  #main-content #experience .tile[data-exp] > .experience-roles-titles { float: left; width: 36%; margin: 24px 48px 0 0; }
-  #main-content #experience .tile[data-exp] > .experience-roles-titles + .exp-desc { margin-top: 28px !important; overflow: hidden; -webkit-line-clamp: 7; }
-  #main-content #experience .tile[data-exp] > .experience-roles-titles ~ .experience-card-stats { clear: both; }
-}
