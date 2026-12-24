@@ -3866,3 +3866,16 @@ html:lang(th) #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw
 html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-content #services .service-grid .service-card > p { line-height: 1.65; }
 /* v2.113.0: the Protollcall sheet says when the title changed (owner: Software Developer, then AI Solution Specialist from December 24, 2026) */
 .experience-sheet-company.experience-sheet-earlier { margin-top: 4px; font-size: calc(14rem / 17); line-height: 1.42859; color: var(--color-text-secondary); }
+/* v2.113.2 (owner): where a role has its own title (Protollcall, LinkedIn-style) the title leads and its dates are grey, regular weight; SCG's dates still lead in black */
+#main-content #experience .experience-roles-titles .experience-role-period { color: var(--color-text-secondary); font-weight: 400; }
+#main-content #experience .experience-roles-titles .experience-role-headline { margin-bottom: 2px; }
+/* v2.113.2 (owner: "spacing"): the titled roles get room from the badges above and between each other, LinkedIn-style */
+#main-content #experience .experience-roles-titles { margin-top: 24px; }
+#main-content #experience .experience-roles-titles .experience-role { padding-bottom: 16px; }
+#main-content #experience .experience-roles-titles .experience-role:last-child { padding-bottom: 0; }
+/* a full-size "+" keeps its number's line height, so 33, 60+ and 10+ (and 6, 5, 2,000+) stand on one line */
+#main-content .experience-stat-number .stat-suffix { line-height: inherit; }
+/* v2.113.3 (owner): the Experience job descriptions read at the chips' size, 12/16 (Thai keeps 1.65) */
+html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
+/* v2.113.3: the 68ch reading measure is for paragraphs; the chips row (also .detail-copy) uses the card's full width again */
+#main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
