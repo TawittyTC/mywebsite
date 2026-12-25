@@ -3883,3 +3883,8 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { 
 #main-content #experience .experience-roles-titles .experience-role > p.exp-desc { margin-top: 6px; }
 /* v2.113.6 (owner): the current role carries a "Live" badge, the same blue pill as "Active" */
 #main-content #experience .experience-role-headline .experience-role-live { margin-left: 8px; vertical-align: 0.15em; font-weight: 600; letter-spacing: -0.01em; }
+/* v2.113.6 (owner: the figures were too big): the Experience figures sit just under the company name, 24 / 21 / 19, semibold */
+#main-content #experience .experience-stat-number { font-size: calc(24rem / 17); font-weight: 600; }
+#main-content #experience .experience-stat-number .js-count, #main-content #experience .experience-stat-number .stat-suffix { font-weight: 600; }
+@media (max-width: 1068px) { #main-content #experience .experience-stat-number { font-size: calc(21rem / 17); } }
+@media (max-width: 734px) { #main-content #experience .experience-stat-number { font-size: calc(19rem / 17); } }
