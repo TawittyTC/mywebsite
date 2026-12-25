@@ -3879,3 +3879,24 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
 /* v2.113.3: the 68ch reading measure is for paragraphs; the chips row (also .detail-copy) uses the card's full width again */
 #main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
+/* v2.113.6 (owner: SCG reads like Protollcall, company first): under a titled role, its story sits a step below the dates */
+#main-content #experience .experience-roles-titles .experience-role > p.exp-desc { margin-top: 6px; }
+/* v2.113.6 (owner): the current role carries a "Live" badge, the same blue pill as "Active" */
+#main-content #experience .experience-role-headline .experience-role-live { margin-left: 8px; vertical-align: 0.15em; font-weight: 600; letter-spacing: -0.01em; }
+/* v2.113.6 (owner: the figures were too big): the Experience figures sit just under the company name, 24 / 21 / 19, semibold */
+#main-content #experience .experience-stat-number { font-size: calc(24rem / 17); font-weight: 600; }
+#main-content #experience .experience-stat-number .js-count, #main-content #experience .experience-stat-number .stat-suffix { font-weight: 600; }
+@media (max-width: 1068px) { #main-content #experience .experience-stat-number { font-size: calc(21rem / 17); } }
+@media (max-width: 734px) { #main-content #experience .experience-stat-number { font-size: calc(19rem / 17); } }
+/* v2.113.6 (owner): "Live" is green with a soft neon glow round the pill and its dot */
+#main-content #experience .experience-role-live {
+  color: #0b7a2e;
+  background: rgba(52, 199, 89, .12);
+  box-shadow: 0 0 10px 1px rgba(52, 199, 89, .4), 0 0 22px 2px rgba(52, 199, 89, .2);   /* glow only, no outline (owner) */
+}
+#main-content #experience .experience-role-live::before {
+  background: #34c759;
+  box-shadow: 0 0 4px 1px rgba(52, 199, 89, .9), 0 0 9px 2px rgba(52, 199, 89, .55);
+}
+@media (prefers-contrast: more) { #main-content #experience .experience-role-live { color: #05591f; } }
+@media (forced-colors: active) { #main-content #experience .experience-role-live { box-shadow: none; border: 1px solid CanvasText; } }

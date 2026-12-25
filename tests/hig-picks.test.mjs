@@ -488,7 +488,8 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const { page } = await open(opts);
     const r = await sizes(page, reading);
     // the bio, 4 Education and Achievement lines, 2 experience descriptions, 2 SCG role paragraphs
-    assert.equal(r.length, 9, `${where}: ${r.length} reading paragraphs`);
+    // (v2.113.6: SCG's two role stories read as one paragraph under its roles, like Protollcall)
+    assert.equal(r.length, 8, `${where}: ${r.length} reading paragraphs`);
     // Apple's scale (v2.82.0): the bio and the experience text read at 17/25 on
     // phones too; the Education and Achievement lines keep 15/20
     const meta = await sizes(page, '#resume p.detail-copy');
@@ -510,8 +511,8 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
     for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
-    assert.deepEqual(await page.$$eval('#experience .tile[data-exp] .experience-role > p.detail-copy',
-      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['4', '4']);   // four lines at 17px (v2.112.0)
+    assert.deepEqual(await page.$$eval('#experience .tile[data-exp] > .exp-desc',
+      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['4', '4', '4']);   // four lines at 17px (v2.112.0)
     // the sheet behind a card's "+" reads at the same size
     await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
     await page.waitForSelector('.experience-sheet.open .experience-sheet-overview');   // (the client lists start folded)
@@ -539,7 +540,7 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
   const { page } = await open(MAC);
   assert.deepEqual((await sizes(page, '#resume .profile-copy')).map((x) => x.size), [17]);
   // the job descriptions read at the chips' 12px on the Mac too (owner v2.113.3)
-  assert.deepEqual([...new Set((await sizes(page, '#experience .tile[data-exp] .experience-role > p.detail-copy')).map((x) => x.size))], [12]);
+  assert.deepEqual([...new Set((await sizes(page, '#experience .tile[data-exp] > .exp-desc')).map((x) => x.size))], [12]);
   await page.close();
 });
 
