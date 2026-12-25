@@ -35,6 +35,7 @@ Never touch: any other part of the home pages `index.html` / `th/index.html` bes
   - Use the full name of what is discussed (CRM, IVR, AI Voice Bot, real customer names that are on the site) instead of "มัน/ระบบนี้" in key sentences
   - The `คำถามที่พบบ่อย` / `Questions` section at the end of article-body: 3 items `<h3>คำถาม</h3><p>คำตอบ 40–60 คำ</p>`; answers come only from the article content, and put the same question-answer set, character for character, into the FAQPage schema in the head (the template already has it; add `Question` rows to make 3). Never have an FAQ that exists only in schema but is not shown on the page
 - Never invent statistics, figures, research, customer names or prices — use only what is already on the site
+- Never write a price or a per-day / man-day rate (removed from the site by the owner on 2026-12-25)
 - Articles following news trends: news facts may use only what the headline in google_trends_today says, and put the source news link `<a href="<url>" rel="noopener">ชื่อสำนักข่าว</a>` in the paragraph that cites it
 - Write Thai the way Thai people write, not a literal translation · the template already has the contact section at the end of the article
 - Contact channels are only LinkedIn, email, number +66 96 243 7210 (the template already has them; never add other channels)

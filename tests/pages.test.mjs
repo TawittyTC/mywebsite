@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -177,16 +178,13 @@ test('every FAQPage question and answer is shown on its page word for word, so A
   }
 });
 
-test('the man-day rate is the same on the home pages, the web developer pages and llms.txt', () => {
-  const files = ['index.html', 'th/index.html', 'web-developer-bangkok/index.html', 'th/web-developer-bangkok/index.html', 'llms.txt'];
-  const rates = files.map((file) => {
+test('no page states a price or a man-day rate (owner 2026-12-25: the rate came off the site)', () => {
+  const files = execSync('git ls-files "*.html" llms.txt .github/seo/templates', { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+  const found = files.filter((file) => {
     const raw = readFileSync(join(ROOT, file), 'utf8');
-    const text = file.endsWith('.html') ? visibleText(raw) : raw;
-    return [file, [...new Set([...text.matchAll(/([\d,]+)\s*(?:บาท)?\s*(?:per|ต่อ)\s*man-day/g)].map((m) => m[1]))]];
+    return /[\d,]+\s*(?:บาท)?\s*(?:baht\s*)?(?:per|ต่อ)\s*man-day|฿\s*\d|"priceRange"/i.test(raw);
   });
-  for (const [file, found] of rates) assert.ok(found.length > 0, `${file} no longer states the man-day rate`);
-  const all = new Set(rates.flatMap(([, found]) => found));
-  assert.equal(all.size, 1, `man-day rates differ: ${JSON.stringify(Object.fromEntries(rates))}`);
+  assert.deepEqual(found, [], `a price is back on: ${found.join(', ')}`);
 });
 
 test('llms.txt lists every article in both languages', () => {
