@@ -309,8 +309,7 @@ test('the hero is laid out the same before the stylesheet arrives', async () => 
   // count, and main.js sizes the constellation from that first layout — so
   // the inline critical CSS must already give the hero its final geometry.
   const parts = ['#hero', '#hero .hero-viewport-content', '#hero .hero-eyebrow', '#hero .hero-headline-line:nth-child(1)',
-    '#hero .hero-headline-line:nth-child(2)', '#hero .hero-subhead', '#hero .hero-cta-links', '#hero .hero-cta-links .button',
-    '#hero .hero-cta-links .more', '#hero .hero-cta-links .icon-chevron', '#hero-net', '#hero-net-labels'];
+    '#hero .hero-headline-line:nth-child(2)', '#hero .hero-subhead', '#hero-net', '#hero-net-labels'];
   for (const [width, height, mobile] of [[390, 844, true], [844, 390, true], [1440, 900, false]]) {
     const boxes = [];
     for (const withStylesheet of [false, true]) {

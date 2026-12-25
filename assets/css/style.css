@@ -886,7 +886,7 @@ button {
   content: "";
   position: absolute;
   left: -12%;
-  top: calc(50% - 38px);   /* behind the name: the actions row added 76px below it */
+  top: 50%;   /* behind the name and role line (v2.113.8: the actions row came off) */
   transform: translateY(-50%);
   width: 640px;
   height: 640px;
@@ -906,7 +906,7 @@ button {
   #hero { justify-content: flex-start !important; }
   #hero .hero-viewport-content { margin: 0 auto; padding-top: calc(48px + 9vh); }
   #hero .hero-content { text-align: center; margin: 0 auto; }
-  #hero .hero-content::before { left: 50%; top: calc(50% - 34px); transform: translate(-50%, -50%); width: 480px; height: 480px; }
+  #hero .hero-content::before { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 480px; height: 480px; }
   #hero .hero-eyebrow { font-size: 0.7647rem; letter-spacing: 0.1em; margin-bottom: 14px; }   /* 13px, not 11 (v2.112.0) */
   #hero h1.hero-headline { font-size: min(clamp(2.2353rem, 10.5vw, 2.8235rem), 12.5vw); line-height: 1.12; }
   .hero-net-label { letter-spacing: 0.08em; } /* 11px like every other width; tighter tracking keeps the capsule's footprint */

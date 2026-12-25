@@ -105,7 +105,7 @@ test('the opening plays once, for about 7 s on a desktop and 5.6 s on a phone, a
   }
 });
 
-test('during the opening the name, role line and buttons are there and usable, and nothing is drawn over the copy', async () => {
+test('during the opening the name and role line are there, and nothing is drawn over the copy', async () => {
   for (const [where, opts, seeds] of [['Mac', MAC, [11, 5]], ['iPhone', PHONE, [11, 5]], ['320px', SMALL, [11]]]) {
     for (const seed of seeds) {
       const { page } = await open(opts, seed);
@@ -124,10 +124,11 @@ test('during the opening the name, role line and buttons are there and usable, a
             const seen = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (+getComputedStyle(e).opacity < 0.99 || getComputedStyle(e).visibility === 'hidden') return false; return true; };
             const hit = (el) => { const r = el.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (t === el || el.contains(t)); };
             const q = (s) => document.querySelector('#hero ' + s);
+            void hit;   // (v2.113.8: the hero's buttons came off; the name and role line are what must show)
             return { name: seen(q('.hero-headline')), role: seen(q('.hero-subhead')), typed: q('.typed').textContent.length > 0,
-              projects: seen(q('.button')) && hit(q('.button')), cv: seen(q('.more')) && hit(q('.more')), live: window.__intro.frames > 0 && performance.now() - window.__intro.last < 300 };
+              live: window.__intro.frames > 0 && performance.now() - window.__intro.last < 300 };
           });
-          assert.deepEqual(copy, { name: true, role: true, typed: true, projects: true, cv: true, live: true }, `${where} seed ${seed}: the copy 1.7 s in`);
+          assert.deepEqual(copy, { name: true, role: true, typed: true, live: true }, `${where} seed ${seed}: the copy 1.7 s in`);
         }
         if (!s.live || s.now > 12000) break;
         await page.waitForTimeout(110);
@@ -139,7 +140,7 @@ test('during the opening the name, role line and buttons are there and usable, a
   }
 });
 
-test('the gears are a clockwork of clearly different sizes, and a 320px screen goes without them', async () => {
+test('the gears are a clockwork of clearly different sizes, and a 320px screen never draws one too small to read', async () => {
   for (const [where, opts, at, least] of [['Mac', MAC, 4700, 40], ['iPhone', PHONE, 3800, 15]]) {
     for (const seed of [11, 5, 23]) {
       const { page } = await open(opts, seed);
@@ -164,8 +165,10 @@ test('the gears are a clockwork of clearly different sizes, and a 320px screen g
   }
   const end = await intro(page);
   assert.ok(end.frames > 30, '320px: no opening');
-  assert.ok(big < 15, `320px: a ${big.toFixed(0)}px circle was drawn in the opening (gears?)`);
-  assert.ok(end.last - end.first < 4700, `320px: the opening ran ${Math.round(end.last - end.first)} ms`);
+  // v2.113.8: without the hero's buttons a 320px screen has room for gears at the 15px floor
+  // (main.js draws none below it); without gears the line goes straight to the graph, sooner
+  assert.ok(big < 9 || big >= 15, `320px: gears grew to only ${big.toFixed(0)}px, below the readable 15px`);
+  if (big < 15) assert.ok(end.last - end.first < 4700, `320px: the opening ran ${Math.round(end.last - end.first)} ms`);
   await page.close();
 });
 
@@ -177,9 +180,8 @@ test('a scroll, a tap, a click or a key skips the opening to the graph', async (
     scroll: (page) => page.evaluate(() => window.scrollTo(0, 40)),
     tap: (page) => page.touchscreen.tap(195, 700),
     swipe: (page) => page.evaluate(() => window.dispatchEvent(new Event('touchstart'))),
-    button: (page) => page.click('#hero .button'),
   };
-  for (const [where, opts, kinds] of [['Mac', MAC, ['wheel', 'click', 'key', 'scroll', 'button']], ['iPhone', PHONE, ['tap', 'swipe', 'scroll']]]) {
+  for (const [where, opts, kinds] of [['Mac', MAC, ['wheel', 'click', 'key', 'scroll']], ['iPhone', PHONE, ['tap', 'swipe', 'scroll']]]) {
     for (const kind of kinds) {
       const { page } = await open(opts);
       await until(page, 1600);
@@ -189,12 +191,8 @@ test('a scroll, a tap, a click or a key skips the opening to the graph', async (
       await until(page, t + 1100);
       const s = await intro(page);
       assert.ok(s.last - t < 250, `${where} ${kind}: the opening went on ${Math.round(s.last - t)} ms after the input`);
-      if (kind === 'button') { // View Projects did its job as well: the page is on its way down
-        await page.waitForFunction(() => window.scrollY > 300, null, { timeout: 5000 });
-      } else {
-        assert.deepEqual(await labelsShown(page), SIX, `${where} ${kind}: labels after the skip`);
-        assert.ok(await page.evaluate(inkCount()) > 500, `${where} ${kind}: no graph after the skip`);
-      }
+      assert.deepEqual(await labelsShown(page), SIX, `${where} ${kind}: labels after the skip`);
+      assert.ok(await page.evaluate(inkCount()) > 500, `${where} ${kind}: no graph after the skip`);
       await page.close();
     }
   }
