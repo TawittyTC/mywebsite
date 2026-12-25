@@ -3879,3 +3879,5 @@ html:lang(th) #main-content #services .faq details > p, html:lang(th) #main-cont
 html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { font-size: calc(12rem / 17); line-height: 1.33334; letter-spacing: -0.01em; }
 /* v2.113.3: the 68ch reading measure is for paragraphs; the chips row (also .detail-copy) uses the card's full width again */
 #main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
+/* v2.113.6 (owner: SCG reads like Protollcall, company first): under a titled role, its story sits a step below the dates */
+#main-content #experience .experience-roles-titles .experience-role > p.exp-desc { margin-top: 6px; }
