@@ -3881,3 +3881,5 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { 
 #main-content #experience .tile[data-exp] .experience-card-chips.detail-copy { max-width: none; }
 /* v2.113.6 (owner: SCG reads like Protollcall, company first): under a titled role, its story sits a step below the dates */
 #main-content #experience .experience-roles-titles .experience-role > p.exp-desc { margin-top: 6px; }
+/* v2.113.6 (owner): the current role carries a "Live" badge, the same blue pill as "Active" */
+#main-content #experience .experience-role-headline .experience-role-live { margin-left: 8px; vertical-align: 0.15em; font-weight: 600; letter-spacing: -0.01em; }
