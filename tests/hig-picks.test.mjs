@@ -225,13 +225,11 @@ test('launching > loading: no white loader; the hero shows at once and nothing f
         styled: getComputedStyle(document.querySelector('footer')).animationName === 'none',
         name: +getComputedStyle(document.querySelector('.hero-headline-line')).opacity,
         nameTop: document.elementFromPoint(...(() => { const r = document.querySelector('.hero-headline-line').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())?.closest('#hero') !== null,
-        pill: getComputedStyle(document.querySelector('#hero .button')).backgroundColor,
         below: getComputedStyle(document.querySelector('#resume')).visibility,
       }));
       assert.equal(early.loader, false, `${tag}: the page still has a loader`);
       assert.equal(early.styled, false, `${tag}: the stylesheet was not held back`);
       assert.ok(early.name > 0.9 && early.nameTop, `${tag}: the name is not on screen 1s in, before the stylesheet (opacity ${early.name})`);
-      assert.equal(early.pill, 'rgb(18, 100, 206)', `${tag}: "View projects" is not blue before the stylesheet`);
       assert.equal(early.below, 'hidden', `${tag}: the sections below the hero show unstyled`);
       await page.waitForFunction(() => performance.now() > 3300);
       const r = await page.evaluate(() => ({ out: window.__out, at: window.__styledAt }));
@@ -265,7 +263,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
   const sels = {
     role: '#hero .hero-subhead > [aria-hidden]',   // 20px grey
     typed: '#hero .typed',                      // the typed role word, still blue (blue-for-interactive-only, closest)
-    more: '#hero a.more',
+    more: '#contact .closing-cta-links .more',   // (v2.113.8: the hero's CV link came off)
     cv: '#resume a.profile-experience-link[download]',  // an inline colour in the page
     duration: '.experience-duration',                  // small grey (small-text-7-to-1) follows to the same dark grey
     statLabel: '.experience-stat-label',
@@ -284,9 +282,9 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     for (const k of ['role', 'duration', 'statLabel', 'ctaSub']) assert.equal(c[k], GREY_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
     for (const k of ['typed', 'more', 'cv']) assert.equal(c[k], BLUE_MORE, `${where}, Increase Contrast: ${k} is ${c[k]}`);
     // the pill follows the same tokens, resting and under the pointer
-    assert.equal(await page.$eval('#hero .button', (b) => getComputedStyle(b).backgroundColor), BLUE_MORE);
+    assert.equal(await page.$eval('#contact .closing-button', (b) => getComputedStyle(b).backgroundColor), BLUE_MORE);
     if (where === 'Mac') {
-      const pill = page.locator('#hero .button');
+      const pill = page.locator('#contact .closing-button');
       await pill.hover();
       await settle(pill);
       assert.equal(await pill.evaluate((b) => getComputedStyle(b).backgroundColor), 'rgb(8, 63, 134)', 'the hovered pill under Increase Contrast');
@@ -298,8 +296,8 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
   const page = await ctx.browser.newPage({ ...PHONE, serviceWorkers: 'block', contrast: 'more' });
   await page.route((u) => !u.href.startsWith(ctx.srv.url) || /style\.min\.css/.test(u.href), (r) => r.abort());
   await page.goto(ctx.srv.url + '/index.html', { waitUntil: 'load' });
-  const first = await colours(page, { role: '#hero .hero-subhead > [aria-hidden]', eyebrow: '#hero .hero-eyebrow', more: '#hero a.more' });
-  assert.deepEqual(first, { role: GREY_MORE, eyebrow: GREY_MORE, more: BLUE_MORE }, 'the hero before style.css lands, under Increase Contrast');
+  const first = await colours(page, { role: '#hero .hero-subhead > [aria-hidden]', eyebrow: '#hero .hero-eyebrow' });
+  assert.deepEqual(first, { role: GREY_MORE, eyebrow: GREY_MORE }, 'the hero before style.css lands, under Increase Contrast');
   await page.close();
 });
 
@@ -387,7 +385,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
 
 test('color > hover: a pointed-at link or button goes darker, not lighter (link-hover-darker)', async () => {
   const { page } = await open(MAC);
-  const pill = page.locator('#hero .button');
+  const pill = page.locator('#contact .closing-button');
   await pill.hover();
   await settle(pill);
   assert.equal(await pill.evaluate((b) => getComputedStyle(b).backgroundColor), BLUE_HOVER);
@@ -422,7 +420,7 @@ test('accessibility > focus: every keyboard ring is the system ring, in each con
   const { page } = await open({ ...MAC, reducedMotion: 'reduce' });
   await page.keyboard.press('Tab');   // keyboard modality
   for (const [sel, of, offset, radius] of [
-    ['#hero .button', null, '3px', '980px'], ['#hero a.more', null, '3px', '6px'],
+    ['#contact .closing-button', null, '3px', '980px'], ['#contact .closing-cta-links .more', null, '3px', '6px'],
     ['#scroller .card-more-button[tabindex="0"]', '.rf-cards-scroller-item', '3px', null],
     ['#certificate-grid button.cert-img[tabindex="0"]', '.cert-card', '3px', null],
     ['#services .faq summary', null, '0px', '14px'],
@@ -1336,12 +1334,11 @@ test('buttons > title-style capitalisation on every button and link label, and o
       return { text: text(a), more: a.classList.contains('more'), chev: !!a.querySelector('.icon-chevron'), weight: cs.fontWeight, top: Math.round(a.getBoundingClientRect().top), inline: a.getAttribute('style') };
     });
     return {
-      hero: text(q('#hero .button')), all: text(q('[data-proj-all]')), contact: text(q('#contact .closing-button')), sheetLinks, resume,
+      all: text(q('[data-proj-all]')), contact: text(q('#contact .closing-button')), sheetLinks, resume,
       cv: [...document.querySelectorAll('a[download][href$="CV.pdf"]')].map(text),
       expCta: [...document.querySelectorAll('#experience .experience-card-cta')].map((b) => b.getAttribute('aria-label')),
     };
   }, text.toString());
-  assert.equal(r.hero, 'View Projects');
   assert.match(r.all, /^See All \d+ Projects$/);
   assert.equal(r.contact, 'Get in Touch');
   assert.equal(r.sheetLinks.length, 18, 'one contact link at the foot of each of the 18 sheets');
@@ -1625,7 +1622,7 @@ test('pointing devices > the arrow on buttons and on cards that open a sheet, th
     '.cert-lightbox-close', '.experience-sheet-close', '[data-cookie-settings]']) {
     assert.equal(await cur(sel), 'default', `${sel} shows the hand`);
   }
-  for (const sel of ['#hero a.button', 'a.footer-copy-link', 'a.footer-contact-link', '#contact a.button']) {
+  for (const sel of ['a.footer-copy-link', 'a.footer-contact-link', '#contact a.button']) {
     assert.equal(await cur(sel), 'pointer', `${sel}: a link keeps the hand`);
   }
   for (const sel of ['#certificates .cert-card', '#certificates button.cert-img', '#certificates .cert-expand-btn',

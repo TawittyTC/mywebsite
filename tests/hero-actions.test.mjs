@@ -1,12 +1,9 @@
-// The two actions under the hero's role line ("View Projects" and "Download
-// CV"), and what they ask of the constellation around them: the labelled
-// nodes move to a band below the buttons, and the graph's composition follows
-// the stylesheet's breakpoint.
+// The hero's copy (its two actions came off in v2.113.8) and what it asks of
+// the constellation around it: the labelled nodes keep clear of the copy, and
+// the graph's composition follows the stylesheet's breakpoint.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { createContext, ROOT, styled } from './helpers.mjs';
+import { createContext, styled } from './helpers.mjs';
 
 let ctx;
 before(async () => { ctx = await createContext(); });
@@ -19,103 +16,30 @@ const seeded = (page, seed) => page.addInitScript((s0) => {
   Math.random = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
 }, seed);
 
-test('the hero offers "View Projects" and "Download CV" under the role line', async () => {
-  const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.waitForTimeout(900);   // the entrance holds each line back by up to 0.55s, also with reduced motion
-  const a = await page.evaluate(() => {
-    const row = document.querySelector('#hero .hero-content > .hero-cta-links');
-    const [pill, more] = row.children;
-    const closing = document.querySelector('.closing-cta-links .more');
-    const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, b: r.bottom }; };
-    return {
-      count: row.children.length, after: row.previousElementSibling.className,
-      pill: { text: pill.textContent.trim(), href: pill.getAttribute('href'), cls: pill.className, ...box(pill), bg: getComputedStyle(pill).backgroundColor, radius: getComputedStyle(pill).borderRadius },
-      more: { text: more.textContent.trim(), href: more.getAttribute('href'), download: more.hasAttribute('download'), ...box(more), color: getComputedStyle(more).color },
-      closingHref: closing.getAttribute('href'), role: box(document.querySelector('.hero-subhead')), name: box(document.querySelector('.hero-headline')),
-      opacity: getComputedStyle(row).opacity,
-    };
-  });
-  assert.equal(a.count, 2);
-  assert.equal(a.after, 'hero-subhead', 'the actions come straight after the role line');
-  assert.equal(a.pill.text, 'View Projects');
-  assert.equal(a.pill.href, '#portfolio');
-  assert.match(a.pill.cls, /\bscrollto\b/);
-  assert.equal(a.pill.bg, 'rgb(18, 100, 206)', 'the pill is the site blue');
-  assert.equal(a.pill.radius, '980px');
-  assert.equal(a.more.text, 'Download CV');
-  assert.ok(a.more.download, 'the CV link downloads the file');
-  assert.equal(a.more.href, a.closingHref, 'the hero offers the same CV as the closing section');
-  assert.ok(existsSync(join(ROOT, a.more.href)), `the CV file is missing: ${a.more.href}`);
-  assert.equal(a.more.color, 'rgb(18, 100, 206)');
-  assert.equal(a.opacity, '1', 'with reduced motion the actions are simply there');
-  // at 1440: on the name's left edge, 32px under the role line, one row, a finger-sized pill
-  assert.ok(Math.abs(a.pill.x - a.name.x) < 1, `the pill starts at ${a.pill.x}, the name at ${a.name.x}`);
-  assert.ok(Math.abs(a.pill.y - a.role.b - 32) < 1, `the row sits ${(a.pill.y - a.role.b).toFixed(1)}px under the role line, expected 32`);
-  assert.ok(a.pill.h >= 44 && a.more.h >= 40, `tap heights ${a.pill.h} and ${a.more.h}`);
-  assert.ok(Math.abs((a.pill.y + a.pill.h / 2) - (a.more.y + a.more.h / 2)) < 1.5, 'the pill and the link share one centre line');
-
-  // "View Projects" takes the visitor to the Projects section
-  await page.$eval('#hero .hero-cta-links .button', (el) => el.click());
-  const at = await page.evaluate(() => ({ y: scrollY, top: document.getElementById('portfolio').getBoundingClientRect().top + scrollY }));
-  assert.ok(Math.abs(at.y - (at.top - 60)) <= 2, `expected to land at ${at.top - 60}, at ${at.y}`);
-  await page.close();
-});
-
-test('the hero pair is the closing section\'s pair, at the same size', async () => {
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 2560, height: 1440 }]) {
-    const { page } = await ctx.openPage({ viewport, reducedMotion: 'reduce' });
-    const s = await page.evaluate(() => {
-      const pick = (sel) => {
-        const el = document.querySelector(sel), cs = getComputedStyle(el), r = el.getBoundingClientRect();
-        return {
-          h: Math.round(r.height * 10) / 10, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing,
-          padding: cs.padding, color: cs.color, background: cs.backgroundColor, radius: cs.borderRadius, family: cs.fontFamily,
-        };
-      };
-      const chev = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.width, r.height].map((v) => Math.round(v * 10) / 10).join('x'); };
-      return {
-        heroPill: pick('#hero .hero-cta-links .button'), ctaPill: pick('.closing-cta-links .closing-button'),
-        heroMore: pick('#hero .hero-cta-links .more'), ctaMore: pick('.closing-cta-links .more'),
-        heroChev: chev('#hero .hero-cta-links .icon-chevron'), ctaChev: chev('.closing-cta-links .icon-chevron'),
-      };
-    });
-    assert.deepEqual(s.heroPill, s.ctaPill, `${viewport.width}px: the two pills differ`);
-    assert.deepEqual(s.heroMore, s.ctaMore, `${viewport.width}px: the two CV links differ`);
-    assert.equal(s.heroChev, s.ctaChev, `${viewport.width}px: the chevrons differ`);
-    await page.close();
-  }
-});
-
-test('on every screen the actions fit on one row, centred on a phone, and nothing overflows', async () => {
-  for (const [w, h] of [[320, 568], [344, 882], [360, 640], [390, 844], [430, 932], [768, 1024], [992, 800], [993, 700], [1024, 768], [1440, 900], [1920, 1080], [2560, 1440], [844, 390]]) {
+// v2.113.8 (owner): the hero's two actions came off; the bar, Resume and Contact still lead to the projects and the CV
+test('the hero carries no action buttons: the role line ends the copy, and nothing overflows or overlaps', async () => {
+  for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [1024, 768], [1440, 900], [2560, 1440], [844, 390]]) {
     const { page } = await ctx.openPage({ ...(w < 900 ? phone(w, h) : { viewport: { width: w, height: h } }), reducedMotion: 'reduce' });
     await page.waitForTimeout(900);
     const m = await page.evaluate(() => {
-      const r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, h: b.height }; };
+      const r = (el) => { const b = el.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
       const hint = document.querySelector('.hero-scroll-indicator');
       return {
-        sw: document.documentElement.scrollWidth, vw: innerWidth, hero: r('#hero'), copy: r('.hero-content'), role: r('.hero-subhead'),
-        pill: r('.hero-cta-links .button'), more: r('.hero-cta-links .more'),
-        hint: getComputedStyle(hint).display === 'none' ? null : r('.hero-scroll-indicator'),
+        sw: document.documentElement.scrollWidth, vw: innerWidth,
+        links: document.querySelectorAll('#hero .hero-content a, #hero .hero-content button').length,
+        last: document.querySelector('#hero .hero-content').lastElementChild.className,
+        copy: r(document.querySelector('.hero-content')), hero: r(document.querySelector('#hero')),
+        hint: getComputedStyle(hint).display === 'none' ? null : r(hint),
+        cv: document.querySelectorAll('#resume a[href$=".pdf"], #contact a[href$=".pdf"]').length,
       };
     });
     const at = `${w}x${h}`;
+    assert.equal(m.links, 0, `${at}: the hero copy still has a link or button`);
+    assert.equal(m.last, 'hero-subhead', `${at}: the role line should end the copy`);
     assert.equal(m.sw, m.vw, `${at}: the page is wider than the screen`);
-    assert.ok(Math.abs(m.pill.t - m.more.t) < 4 && m.more.l > m.pill.r, `${at}: the two actions are not on one row`);
-    assert.ok(m.pill.l >= 8 && m.more.r <= m.vw - 8, `${at}: the row touches the screen edge (${m.pill.l.toFixed(0)} to ${m.more.r.toFixed(0)})`);
-    assert.ok(m.pill.b <= m.hero.b - 8, `${at}: the actions reach the bottom of the hero`);
-    assert.ok(m.pill.h >= 44, `${at}: the pill is ${m.pill.h}px tall`);
-    if (w <= 992) {
-      const mid = (m.pill.l + m.more.r) / 2;
-      assert.ok(Math.abs(mid - m.vw / 2) < 1.5, `${at}: the row is centred at ${mid.toFixed(1)}, the screen at ${m.vw / 2}`);
-      assert.ok(Math.abs(m.pill.t - m.role.b - 24) < 1.5, `${at}: the row sits ${(m.pill.t - m.role.b).toFixed(1)}px under the role line, expected 24`);
-    } else {
-      assert.ok(Math.abs(m.pill.l - m.copy.l) < 1, `${at}: the row should start on the copy's left edge`);
-    }
-    if (m.hint) {
-      const apart = m.hint.l >= m.more.r || m.hint.r <= m.pill.l || m.hint.t >= m.pill.b || m.hint.b <= m.pill.t;
-      assert.ok(apart, `${at}: the scroll chevron and the actions overlap`);
-    }
+    assert.ok(m.copy.b <= m.hero.b, `${at}: the copy reaches past the hero`);
+    if (m.hint) assert.ok(m.hint.t >= m.copy.b || m.hint.b <= m.copy.t || m.hint.l >= m.copy.r || m.hint.r <= m.copy.l, `${at}: the scroll chevron overlaps the copy`);
+    assert.ok(m.cv >= 2, `${at}: the CV is no longer offered in Resume and Contact`);
     await page.close();
   }
 });

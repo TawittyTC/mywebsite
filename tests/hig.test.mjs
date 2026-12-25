@@ -28,7 +28,7 @@ const largeTextReport = () => {
   const right = (el) => el.getBoundingClientRect().right;
   return {
     sideways: document.documentElement.scrollWidth - W,
-    hero: ['.hero-headline-line', '.hero-eyebrow', '.hero-subhead', '#hero .button']
+    hero: ['.hero-headline-line', '.hero-eyebrow', '.hero-subhead']
       .flatMap((s) => [...document.querySelectorAll(s)])
       .filter((el) => right(el) > W + 0.5).map((el) => el.className),
     stats: [...document.querySelectorAll('.experience-stat')]
@@ -138,9 +138,9 @@ test('modality: the page behind an open sheet or the full-screen viewer is inert
   await page.close();
 });
 
-test('keyboards: "View projects" moves keyboard focus along with the page', async () => {
+test('keyboards: the bar\'s "Projects" moves keyboard focus along with the page', async () => {
   const { page } = await ctx.openPage({ reducedMotion: 'reduce' });
-  await page.focus('#hero .button.scrollto');
+  await page.focus('.site-bar-links a.scrollto[href="#portfolio"]');   // (v2.113.8: the hero's View Projects came off)
   await page.keyboard.press('Enter');
   await page.waitForTimeout(300);
   await page.keyboard.press('Tab');
@@ -286,6 +286,6 @@ test('materials: contrast themes keep the pill edge', async () => {
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
   await page.close();
   const forced = await ctx.openPage({ forcedColors: 'active' });
-  assert.equal(await forced.page.$eval('#hero .button', (b) => getComputedStyle(b).borderTopWidth), '1px');
+  assert.equal(await forced.page.$eval('#contact .closing-button', (b) => getComputedStyle(b).borderTopWidth), '1px');
   await forced.page.close();
 });
