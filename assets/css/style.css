@@ -3912,3 +3912,9 @@ html #main-content #experience .tile[data-exp] .experience-card-cta { right: 24p
   html #main-content #experience .tile[data-exp] > .d-flex { margin-bottom: 0; gap: 16px !important; }
 }
 /* v2.114.1 (owner): the "Live" badge came off the current role, word and frame */
+/* v2.114.1 (owner): the green dot from the badge comes back on its own, with its neon glow, no word and no frame */
+#main-content #experience .experience-role-headline .experience-role-live-dot {
+  display: inline-block; width: 8px; height: 8px; margin-left: 8px; vertical-align: .1em; border-radius: 50%;
+  background: #34c759; box-shadow: 0 0 4px 1px rgba(52, 199, 89, .9), 0 0 10px 3px rgba(52, 199, 89, .5);
+}
+@media (forced-colors: active) { #main-content #experience .experience-role-live-dot { background: CanvasText; box-shadow: none; } }
