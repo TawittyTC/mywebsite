@@ -1650,7 +1650,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (years > 0) parts.push(years + siteText(years === 1 ? ' year' : ' years', ' ปี'));
   if (months > 0) parts.push(months + siteText(months === 1 ? ' month' : ' months', ' เดือน'));
   el.textContent = parts.join(' ') || siteText('1 month', '1 เดือน');
-  // v2.114.2: the current role's length, from December 2026, both months counted
+  // v2.114.3: the current role's length, from December 2026, both months counted
   var role = document.getElementById('protollcall-role-duration');
   if (role) {
     var rm = (now.getFullYear() - 2026) * 12 + now.getMonth() - 11 + 1;

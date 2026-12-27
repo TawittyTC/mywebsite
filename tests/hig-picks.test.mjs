@@ -354,8 +354,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       return [...out].sort();
     }, BLUE);
     // a headline's last phrase is blue, as PRODUCT(RED) sets one phrase in its colour (owner, v2.105.0);
-    // v2.114.2: "more" under a card story is part of the card, which opens its sheet when tapped
-    assert.deepEqual(blue, ['caption-eyebrow', 'exp-more', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    assert.deepEqual(blue, ['caption-eyebrow', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
@@ -486,8 +485,8 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const r = await sizes(page, reading);
     // the bio, 4 Education and Achievement lines, 2 experience descriptions, 2 SCG role paragraphs
     // (v2.113.6: SCG's two role stories read as one paragraph under its roles, like Protollcall)
-    // v2.114.2: Protollcall's story split under its two roles (one paragraph each)
-    assert.equal(r.length, 9, `${where}: ${r.length} reading paragraphs`);
+    // v2.114.2-3: Protollcall's and SCG's stories split under their roles (one paragraph each)
+    assert.equal(r.length, 10, `${where}: ${r.length} reading paragraphs`);
     // Apple's scale (v2.82.0): the bio and the experience text read at 17/25 on
     // phones too; the Education and Achievement lines keep 15/20
     const meta = await sizes(page, '#resume p.detail-copy');
@@ -509,7 +508,7 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
     for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
-    // v2.114.2 (owner): every story shows two lines, then "more"
+    // v2.114.2 (owner): every story shows two lines; the arrow button opens the rest
     assert.deepEqual([...new Set(await page.$$eval('#experience .tile[data-exp] .exp-desc',
       (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)))], ['2']);
     // the sheet behind a card's "+" reads at the same size

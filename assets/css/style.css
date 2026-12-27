@@ -3931,7 +3931,7 @@ html #main-content #experience .tile[data-exp] .experience-card-cta { right: 24p
 /* v2.114.2 (owner, from the LinkedIn study, items 2-4 only):
    2 under the company: the job type and time, then the place; the Active and duration pills came off
    3 the current role's dates carry its length too
-   4 each role reads its own story, two lines, then "more", which opens the card's sheet */
+   4 each role reads its own story in two lines; the card's arrow button opens the rest (v2.114.3: no "more" link, owner) */
 html #main-content #experience .tile[data-exp] .exp-meta { color: var(--color-text); }
 html #main-content #experience .tile[data-exp] .exp-meta + .exp-place,
 html #main-content #experience .tile[data-exp] .exp-meta + .detail-copy { margin-top: 0 !important; }
@@ -3939,13 +3939,9 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
 html #main-content #experience .tile[data-exp] .experience-role > p.exp-desc { margin-top: 8px; }
-html #main-content #experience .tile[data-exp] .exp-more {
-  display: block; margin-top: 4px; color: var(--color-link); font-size: calc(12rem / 17); line-height: 1.33334; cursor: pointer;
-}
 @media (max-width: 734px) {
   html #main-content #experience .tile[data-exp] .exp-desc.detail-copy { -webkit-line-clamp: 2; }
 }
-@media (hover: hover) { html #main-content #experience .tile[data-exp]:hover .exp-more { text-decoration: underline; } }
 /* v2.114.2 (owner): on phones the logo sits above the company name */
 @media (max-width: 576px) {
   html #main-content #experience .tile[data-exp] > .d-flex > .company-logo { order: -1; }
