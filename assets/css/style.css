@@ -3901,3 +3901,107 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { 
 /* v2.113.9 (owner): "All articles" stands out as the site's blue pill, the same as "Get in Touch"; the line about the articles above it came off */
 #main-content #popular .popular-all { margin-top: 48px; }
 #main-content #popular .popular-all .popular-all-button { margin: 0; padding: 12px 22px; font-size: 1rem; font-weight: 400; letter-spacing: -0.022em; line-height: 1.17648; }
+/* v2.114.0 (owner): the experience cards follow five rules from a flight-app study.
+   1 Hierarchy: one number first, the time spent, large, its units small.
+   2 An 8-point grid: every gap and padding is 8, 16, 24, 32 or 48.
+   3 A type scale of four sizes: 56 (48 on phones) hero, 24 title and stat value, 17 body, 12 caption.
+   4 The route: a thin track under the hero, one segment per role, true to length.
+   5 Ambient light: a faint blue wash at the card's top edge, light theme only. */
+html #main-content #experience .tile[data-exp] {
+  --exp-ink: #1d1d1f;
+  background: radial-gradient(90% 55% at 0% 0%, rgba(18, 100, 206, .075), rgba(18, 100, 206, 0) 70%),
+    radial-gradient(60% 40% at 100% 0%, rgba(90, 170, 255, .06), rgba(90, 170, 255, 0) 70%), #fff;
+  padding: 48px 48px 96px;
+}
+html #main-content #experience .tile[data-exp] > .d-flex { margin-bottom: 0; }
+html #main-content #experience .tile[data-exp] h3.h2 {
+  margin: 0; font-size: calc(24rem / 17); line-height: 1.16667; font-weight: 600; letter-spacing: .009em; color: var(--exp-ink);
+}
+html #main-content #experience .tile[data-exp] h3.h2 + .fw-light.mb-1 { margin: 8px 0 0 !important; font-size: 1rem; line-height: 1.47059; }
+/* 1 the hero */
+html #main-content #experience .tile[data-exp] .exp-hero { margin: 16px 0 0; }
+html #main-content #experience .tile[data-exp] .exp-hero .experience-duration {
+  display: block; margin: 0; padding: 0; background: none; border-radius: 0;
+  font-size: 1rem; line-height: 1; font-weight: 500; letter-spacing: 0; color: var(--color-text-secondary);
+}
+html #main-content #experience .tile[data-exp] .exp-hero .exp-n {
+  font-size: calc(56rem / 17); line-height: 1; font-weight: 600; letter-spacing: -0.035em; color: var(--exp-ink);
+  font-variant-numeric: tabular-nums; margin-right: 2px;
+}
+html #main-content #experience .tile[data-exp] .exp-status {
+  margin: 8px 0 0; font-size: 1rem; line-height: 1.47059; color: var(--color-text-secondary);
+}
+html #main-content #experience .tile[data-exp] .exp-status .experience-status-active {
+  margin: 0 8px 0 0; padding: 4px 8px; font-size: calc(12rem / 17); line-height: 1.33334; vertical-align: .1em;
+}
+/* 4 the route: grey rail, dark for time done, blue for now */
+html #main-content #experience .exp-track {
+  display: grid; height: 4px; margin: 24px 0 0; border-radius: 2px; background: #e8e8ed; position: relative;
+}
+html #main-content #experience .exp-seg { display: block; height: 4px; border-radius: 2px; background: var(--exp-ink); }
+html #main-content #experience [data-exp="protollcall"] .exp-track { grid-template-columns: var(--exp-past, 31fr) var(--exp-now, 1fr); }
+html #main-content #experience [data-exp="protollcall"] .exp-seg-past { border-radius: 2px 0 0 2px; }
+html #main-content #experience .exp-seg-now {
+  position: relative; border-radius: 0 2px 2px 0; background: #1264CE; box-shadow: 0 0 8px rgba(18, 100, 206, .45);
+}
+html #main-content #experience .exp-seg-now::after {
+  content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #1264CE; box-shadow: 0 0 0 3px #fff, 0 0 12px 2px rgba(18, 100, 206, .5);
+}
+/* SCG: April to July 2023, a four-month gap, December 2023 to March 2024 */
+html #main-content #experience [data-exp="scg"] .exp-track { grid-template-columns: 4fr 4fr 4fr; }
+html #main-content #experience [data-exp="scg"] .exp-seg + .exp-seg { grid-column: 3; }
+html #main-content #experience [data-exp="advice"] .exp-track { grid-template-columns: 1fr; }
+/* the roles sit 32 under the route; captions at 12 */
+html #main-content #experience .tile[data-exp] .experience-roles-titles { margin-top: 32px; }
+html #main-content #experience .tile[data-exp] .experience-role { padding-bottom: 16px; }
+html #main-content #experience .tile[data-exp] .experience-role:last-child { padding-bottom: 0; }
+html #main-content #experience .tile[data-exp] .experience-role-headline { font-size: 1rem; line-height: 1.23529; font-weight: 600; margin-bottom: 4px; }
+html #main-content #experience .tile[data-exp] .experience-roles-titles .experience-role-period { font-size: calc(12rem / 17); line-height: 1.33334; }
+html #main-content #experience .tile[data-exp] .experience-role-live { padding: 2px 8px; font-size: calc(12rem / 17); }
+html #main-content #experience .tile[data-exp] > .exp-desc { margin-top: 24px !important; }
+/* the three figures read as one panel, label over value, like an instrument strip */
+html #main-content #experience .tile[data-exp] .experience-card-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 32px 0 0; padding: 16px 0;
+  background: rgba(245, 245, 247, .8); border-radius: 16px; border: 0;
+}
+html #main-content #experience .tile[data-exp] .experience-stat {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0;
+  padding: 0 16px; text-align: left; border-left: 1px solid rgba(0, 0, 0, .08);
+}
+html #main-content #experience .tile[data-exp] .experience-stat:first-child { border-left: 0; }
+html #main-content #experience .tile[data-exp] .experience-stat-number {
+  font-size: calc(24rem / 17); line-height: 1.16667; font-weight: 600; letter-spacing: -0.01em; color: var(--exp-ink); margin: 0;
+  display: flex; justify-content: flex-start; align-items: baseline; font-variant-numeric: tabular-nums;
+}
+html #main-content #experience .tile[data-exp] .experience-stat-label {
+  font-size: calc(12rem / 17); line-height: 1.33334; margin: 0; text-align: left; order: -1;
+}
+html #main-content #experience .tile[data-exp] .experience-card-chips { margin-top: 24px !important; }
+html #main-content #experience .tile[data-exp] .experience-card-chips .chip { font-size: calc(12rem / 17); line-height: 1.33334; padding: 8px 16px; }
+@media (max-width: 1068px) {
+  html #main-content #experience .tile[data-exp] { padding: 40px 40px 88px; }
+}
+@media (max-width: 734px) {
+  html #main-content #experience .tile[data-exp] { padding: 32px 24px 80px; }
+  html #main-content #experience .tile[data-exp] > .d-flex { gap: 16px !important; margin-bottom: 0; }
+  html #main-content #experience .tile[data-exp] .exp-hero .exp-n { font-size: calc(48rem / 17); }
+  /* phones: the figures become rows, label left, value right (the flight app's Speed / Altitude list) */
+  html #main-content #experience .tile[data-exp] .experience-card-stats { grid-template-columns: 1fr; padding: 0 16px; }
+  html #main-content #experience .tile[data-exp] .experience-stat {
+    flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0;
+    border-left: 0; border-top: 1px solid rgba(0, 0, 0, .08);
+  }
+  html #main-content #experience .tile[data-exp] .experience-stat:first-child { border-top: 0; }
+  html #main-content #experience .tile[data-exp] .experience-stat-label { font-size: 1rem; line-height: 1.23529; color: var(--color-text-secondary); }
+  html #main-content #experience .tile[data-exp] .experience-stat-number { font-size: 1rem; line-height: 1.23529; }
+  html #main-content #experience .tile[data-exp] .experience-card-chips .chip { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html #main-content #experience .exp-seg-now::after { animation: exp-now 2.4s ease-in-out infinite; }
+}
+@keyframes exp-now { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 12px 2px rgba(18, 100, 206, .5); } 50% { box-shadow: 0 0 0 3px #fff, 0 0 4px 0 rgba(18, 100, 206, .2); } }
+@media (forced-colors: active) {
+  html #main-content #experience .exp-track { background: GrayText; }
+  html #main-content #experience .exp-seg, html #main-content #experience .exp-seg-now::after { background: CanvasText; }
+}
