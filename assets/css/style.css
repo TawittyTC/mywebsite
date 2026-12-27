@@ -3931,7 +3931,7 @@ html #main-content #experience .tile[data-exp] .experience-card-cta { right: 24p
 /* v2.114.2 (owner, from the LinkedIn study, items 2-4 only):
    2 under the company: the job type and time, then the place; the Active and duration pills came off
    3 the current role's dates carry its length too
-   4 each role reads its own story, two lines, then "more", which opens the card's sheet */
+   4 each role reads its own story in two lines; the card's arrow button opens the rest (v2.114.3: no "more" link, owner) */
 html #main-content #experience .tile[data-exp] .exp-meta { color: var(--color-text); }
 html #main-content #experience .tile[data-exp] .exp-meta + .exp-place,
 html #main-content #experience .tile[data-exp] .exp-meta + .detail-copy { margin-top: 0 !important; }
@@ -3939,13 +3939,9 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
 html #main-content #experience .tile[data-exp] .experience-role > p.exp-desc { margin-top: 8px; }
-html #main-content #experience .tile[data-exp] .exp-more {
-  display: block; margin-top: 4px; color: var(--color-link); font-size: calc(12rem / 17); line-height: 1.33334; cursor: pointer;
-}
 @media (max-width: 734px) {
   html #main-content #experience .tile[data-exp] .exp-desc.detail-copy { -webkit-line-clamp: 2; }
 }
-@media (hover: hover) { html #main-content #experience .tile[data-exp]:hover .exp-more { text-decoration: underline; } }
 /* v2.114.2 (owner): on phones the logo sits above the company name */
 @media (max-width: 576px) {
   html #main-content #experience .tile[data-exp] > .d-flex > .company-logo { order: -1; }
@@ -3953,3 +3949,19 @@ html #main-content #experience .tile[data-exp] .exp-more {
 }
 /* v2.114.2 (owner): Education keeps its order; the grade moves to a line of its own under the dates, darker and a step larger */
 html #main-content #resume .experience-role .edu-grade.detail-copy { margin-top: 4px; color: var(--color-text); font-size: calc(15rem / 17); line-height: 1.33334; font-weight: 500; }
+/* v2.114.3 (owner): on iPhone and iPad (up to 1068px) every long description reads at the job descriptions' size, 12/16;
+   computers keep the sizes they had:
+   the bio, the Achievement lines, the project captions and card copy, the service cards and the Services intro,
+   the FAQ answers and the article teaser */
+@media (max-width: 1068px) {
+  html body #main-content #resume p.profile-copy,
+  html body #main-content #resume p.long-copy,
+  html body #main-content #portfolio p.caption-copy,
+  html body #main-content #portfolio p.fw-light,
+  html body #main-content #services .faq details > p,
+  html body #main-content #services .service-card > p,
+  html body #main-content #services p.section-header-copy,
+  html body #main-content #popular p.caption-copy {
+    font-size: calc(12rem / 17) !important; line-height: 1.33334 !important; letter-spacing: -0.01em !important;
+  }
+}
