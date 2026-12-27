@@ -497,16 +497,19 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     void metaTexts; void storyTexts;
     // v2.113.3 (owner): the Experience job descriptions read at the chips' 12/16
     const jd = new Set((await sizes(page, '#experience .exp-desc')).map((x) => x.t));
-    for (const x of r) assert.deepEqual([x.size, x.lh], jd.has(x.t) ? [12, 16] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    // v2.114.4 (owner): on phones and iPads every long description reads at 14/20; the Education lines keep 17/25
+    const long = new Set((await sizes(page, '#resume .profile-copy, #resume .long-copy, #experience .exp-desc')).map((x) => x.t));
+    void jd;
+    for (const x of r) assert.deepEqual([x.size, x.lh], long.has(x.t) ? [14, 20] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
     assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
     for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
     // the FAQ answers and service cards read like the Skills copy too, 14/20 on phones (owner v2.99.0)
     for (const x of await sizes(page, '#services .service-card.service-more > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // v2.112.0: the FAQ answers read at Body size too
-    for (const x of await sizes(page, '#services .faq details > p')) assert.deepEqual([x.size, x.lh], [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    for (const x of await sizes(page, '#services .faq details > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
-    for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
+    for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
     // v2.114.2 (owner): every story shows two lines; the arrow button opens the rest
     assert.deepEqual([...new Set(await page.$$eval('#experience .tile[data-exp] .exp-desc',

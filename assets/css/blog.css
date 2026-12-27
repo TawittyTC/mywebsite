@@ -247,3 +247,12 @@
 .blog-b .blog-tile > :not(.blog-art) { position: relative; z-index: 1; }
 .blog-b .blog-art { right: -40px; bottom: -40px; }
 .blog-b .blog-art svg { width: 180px; height: 180px; }
+/* v2.114.5 (owner): 20% more air on top across the site, the articles and the blog index too (bottoms unchanged) */
+main .blog-hero { padding-top: 115px; }
+main .blog-list { padding-top: 67px; }
+main .blog-group { padding-top: 115px; }
+main .article { padding-top: 96px; }
+@media (max-width: 734px) {
+  main .blog-hero, main .blog-group { padding-top: 77px; }
+  main .article { padding-top: 67px; }
+}

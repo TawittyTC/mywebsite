@@ -3967,3 +3967,10 @@ html #main-content #resume .experience-role .edu-grade.detail-copy { margin-top:
     font-size: calc(14rem / 17) !important; line-height: 1.42857 !important; letter-spacing: -0.016em !important;
   }
 }
+/* v2.114.5 (owner): 20% more air on top across the page: every section's top padding,
+   the gap above each sub-headline group and above the FAQ (bottoms unchanged) */
+html #main-content #resume, html #main-content #experience, html #main-content #skill,
+html #main-content #portfolio, html #main-content #certificates, html #main-content #services, html #main-content #contact { padding-top: calc(var(--rh-section) * 1.2) !important; }
+html #main-content #popular { padding-top: calc(var(--rh-far) * 1.2); }
+html #main-content * + .section-subheader, html #main-content .section-resume .col-12 + .col-12 .section-subheader { margin-top: calc(var(--rh-group) * 1.2) !important; }
+html #main-content #services .faq { margin-top: calc(var(--rh-gap) * 4 * 1.2); }
