@@ -3918,3 +3918,13 @@ html #main-content #experience .tile[data-exp] .experience-card-cta { right: 24p
   background: #34c759; box-shadow: 0 0 4px 1px rgba(52, 199, 89, .9), 0 0 10px 3px rgba(52, 199, 89, .5);
 }
 @media (forced-colors: active) { #main-content #experience .experience-role-live-dot { background: CanvasText; box-shadow: none; } }
+/* v2.114.1 (owner: "with animation"): a ring grows out of the green dot and fades, every 2s.
+   Transform and opacity only, so it never repaints; still under Reduce Motion. */
+#main-content #experience .experience-role-headline .experience-role-live-dot { position: relative; }
+#main-content #experience .experience-role-headline .experience-role-live-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34c759; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main-content #experience .experience-role-headline .experience-role-live-dot::after { animation: live-dot-ring 2s cubic-bezier(0, 0, .2, 1) infinite; }
+}
+@keyframes live-dot-ring { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(3); opacity: 0; } }
