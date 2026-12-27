@@ -27,9 +27,10 @@ test('one bar, as apple.com: the global nav links reach every section and do not
     assert.equal(await page.$('.local-nav'), null, `${path}: a second bar is back`);
     assert.equal(await page.$$eval('header, nav.site-bar-inner', (n) => n.length), 2, `${path}: one header with one nav`);
     const links = await page.$$eval('.site-bar-links a', (as) => as.map((a) => a.getAttribute('href')));
-    assert.deepEqual(links, ['#resume', '#experience', '#portfolio', '#services', '#popular', '#contact'], path);
+    // v2.115.3 (owner): Services opens the services page; the other links still scroll to their sections
+    assert.deepEqual(links, ['#resume', '#experience', '#portfolio', 'services/', '#popular', '#contact'], path);
     assert.equal(await page.$eval('.site-bar', (n) => n.getBoundingClientRect().height), 44, path);
-    for (const href of links) {
+    for (const href of links.filter((h) => h.startsWith('#'))) {
       await page.click(`.site-bar-links a[href="${href}"]`);
       await page.waitForTimeout(900);
       const r = await page.evaluate((h) => {
@@ -40,6 +41,9 @@ test('one bar, as apple.com: the global nav links reach every section and do not
       assert.equal(r.navTop, 0, `${path} ${href}: the bar stays at the top`);
       assert.ok(r.secTop >= r.navBottom - 1 && r.secTop < 200, `${path} ${href}: section at ${r.secTop}`);
     }
+    await page.click('.site-bar-links a[href="services/"]');
+    await page.waitForLoadState('load');
+    assert.ok(new URL(page.url()).pathname.endsWith(path.replace('index.html', '') + 'services/'), `${path}: Services opens ${page.url()}`);
     assert.deepEqual(errors, []);
     await page.close();
   }
@@ -60,13 +64,13 @@ test('global nav on phones: logo, language and a menu button that opens the full
   await page.click('.site-bar-menu');
   assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'true');
   await page.waitForTimeout(700);
-  assert.ok(await page.isVisible('.site-bar-links a[href="#services"]'));
+  assert.ok(await page.isVisible('.site-bar-links a[href="services/"]'));
   assert.equal(await page.evaluate(() => Math.round(document.querySelector('.site-bar-links').getBoundingClientRect().height)), 844, 'the menu fills the screen');
   await page.keyboard.press('Escape');
   assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'false');
   await page.click('.site-bar-menu');
   await page.waitForTimeout(700);
-  await page.click('.site-bar-links a[href="#services"]');
+  await page.click('.site-bar-links a[href="#portfolio"]');
   assert.equal(await page.getAttribute('.site-bar-menu', 'aria-expanded'), 'false');
   await page.close();
 });
