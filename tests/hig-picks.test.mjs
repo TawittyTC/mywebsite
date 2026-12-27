@@ -265,7 +265,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
     typed: '#hero .typed',                      // the typed role word, still blue (blue-for-interactive-only, closest)
     more: '#contact .closing-cta-links .more',   // (v2.113.8: the hero's CV link came off)
     cv: '#resume a.profile-experience-link[download]',  // an inline colour in the page
-    duration: '.experience-duration',                  // small grey (small-text-7-to-1) follows to the same dark grey
+    duration: '#experience .exp-place',                // small grey (small-text-7-to-1) follows to the same dark grey (v2.114.2: the place line replaced the duration pill)
     statLabel: '.experience-stat-label',
     ctaSub: '.closing-copy',
   };
@@ -303,7 +303,7 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 
 test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
-    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
+    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '#experience .experience-role-period',
     stat: '.experience-stat-label',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
@@ -354,7 +354,8 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
       return [...out].sort();
     }, BLUE);
     // a headline's last phrase is blue, as PRODUCT(RED) sets one phrase in its colour (owner, v2.105.0);
-    assert.deepEqual(blue, ['caption-eyebrow', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
+    // v2.114.2: "more" under a card story is part of the card, which opens its sheet when tapped
+    assert.deepEqual(blue, ['caption-eyebrow', 'exp-more', 'section-header-headline-highlight', 'typed'], `${where}: blue text that cannot be tapped: ${blue.join(', ')}`);
     const r = await page.evaluate(() => {
       const chip = [...document.querySelectorAll('#resume .experience-card-chips .chip')].find((h) => /Full-Stack/.test(h.textContent));
       const near = chip.nextElementSibling;
@@ -363,8 +364,6 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
         chip: [cs(chip).color, cs(chip).backgroundColor], near: [cs(near).color, cs(near).backgroundColor],
         location: cs(document.querySelector('#resume .contact-tiles div.contact-tile .contact-tile-icon')).color,
         phone: cs(document.querySelector('#resume .contact-tiles a.contact-tile .contact-tile-icon')).color,
-        active: cs(document.querySelector('.experience-status-active')).color,
-        activeTint: cs(document.querySelector('.experience-status-active')).backgroundColor,
         sup: cs(document.querySelector('.stat-suffix')).color,
         tag: cs(document.querySelector('#skill .skill-eyebrow')).color,
         typed: cs(document.querySelector('#hero .typed')).color,
@@ -374,8 +373,7 @@ test('color > blue is for what can be tapped: no blue text that is not a link or
     assert.deepEqual(r.chip, [INK, 'rgb(255, 255, 255)']);
     assert.equal(r.location, r.phone, `${where}: the Location pin matches the Phone glyph (owner's call)`);
     assert.equal(r.phone, BLUE, `${where}: the Phone tile is a link and keeps its blue glyph`);
-    assert.equal(r.active, INK);
-    assert.equal(r.activeTint, 'rgba(18, 100, 206, 0.08)', `${where}: the Active tint was meant to stay`);
+    // (v2.114.2: the Active pill came off the cards, owner)
     assert.equal(r.sup, INK);
     assert.equal(r.tag, where === 'iPhone' ? GREY_SMALL : GREY, `${where}: the skill tag`);
     assert.equal(r.typed, BLUE, `${where}: the typed role word stays blue (closest)`);
@@ -480,14 +478,16 @@ const sizes = (page, sel) => page.$$eval(sel, (els) => els.map((el) => {
 test('typography > legibility: on phones the reading paragraphs step up from 13px to the 15/20 Subhead size; dates stay 13px, the FAQ 15px (phone-body-17, closest)', async () => {
   const reading = '#resume .profile-copy, #resume p.detail-copy, ' +
     '#experience .tile[data-exp] > .detail-copy:not(.experience-card-chips), #experience .tile[data-exp] .experience-role > p.detail-copy';
-  const dates = '#resume div.detail-copy:not(.experience-card-chips), #experience .experience-role-period, ' +
+  // (v2.114.2: the grade has a line of its own, darker and 15px, owner)
+  const dates = '#resume div.detail-copy:not(.experience-card-chips):not(.edu-grade), #experience .experience-role-period, ' +
     '#experience .tile[data-exp] .d-flex .detail-copy';
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE]]) {
     const { page } = await open(opts);
     const r = await sizes(page, reading);
     // the bio, 4 Education and Achievement lines, 2 experience descriptions, 2 SCG role paragraphs
     // (v2.113.6: SCG's two role stories read as one paragraph under its roles, like Protollcall)
-    assert.equal(r.length, 8, `${where}: ${r.length} reading paragraphs`);
+    // v2.114.2: Protollcall's story split under its two roles (one paragraph each)
+    assert.equal(r.length, 9, `${where}: ${r.length} reading paragraphs`);
     // Apple's scale (v2.82.0): the bio and the experience text read at 17/25 on
     // phones too; the Education and Achievement lines keep 15/20
     const meta = await sizes(page, '#resume p.detail-copy');
@@ -509,8 +509,9 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     // the four service cards read as Apple's tiles, 19/27 semibold on phones (owner pick 2A, v2.111.0)
     for (const x of await sizes(page, '#services .service-card:not(.service-more) > p')) assert.deepEqual([x.size, x.lh], [19, 27], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // the experience descriptions keep their three-line teaser
-    assert.deepEqual(await page.$$eval('#experience .tile[data-exp] > .exp-desc',
-      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)), ['4', '4', '4']);   // four lines at 17px (v2.112.0)
+    // v2.114.2 (owner): every story shows two lines, then "more"
+    assert.deepEqual([...new Set(await page.$$eval('#experience .tile[data-exp] .exp-desc',
+      (els) => els.map((el) => getComputedStyle(el).webkitLineClamp)))], ['2']);
     // the sheet behind a card's "+" reads at the same size
     await page.$eval('#experience [data-exp="protollcall"] .experience-card-cta', (el) => el.click());
     await page.waitForSelector('.experience-sheet.open .experience-sheet-overview');   // (the client lists start folded)
@@ -1447,14 +1448,15 @@ test('writing > durations use whole words everywhere: years and months (duration
   const r = await page.evaluate((textSrc) => {
     const text = eval('(' + textSrc + ')');
     return {
-      chips: [...document.querySelectorAll('#experience .experience-duration')].map(text),
+      // v2.114.2: the time sits in the line under each company, after the job type
+      chips: [document.getElementById('protollcall-duration'), ...document.querySelectorAll('#experience [data-exp="scg"] .exp-meta, #experience [data-exp="advice"] .exp-meta + .detail-copy')].map(text),
       periods: [...document.querySelectorAll('#experience [data-exp="scg"] *')].filter((e) => !e.children.length || e.matches('strong, .exp-period')).map(text).filter((t) => /20\d\d - .* · /.test(t)),
       all: text(document.querySelector('#experience')),
     };
   }, text.toString());
   assert.match(r.chips[0], /^(\d+ years? ?)?(\d+ months?)?$/, `the live duration reads "${r.chips[0]}"`);
   assert.ok(r.chips[0].length > 0);
-  assert.deepEqual(r.chips.slice(1), ['2 internships · 8 months', '4 months']);
+  assert.deepEqual(r.chips.slice(1), ['Internship · 8 months', 'September 2019 - December 2019 · 4 months']);
   assert.match(r.all, /December 2023 - March 2024 · 4 months/);
   assert.match(r.all, /April 2023 - July 2023 · 4 months/);
   assert.doesNotMatch(r.all, /\b(yrs?|mos)\b/);
@@ -1510,22 +1512,22 @@ test('typography > at very large text a hyphenated name wraps rather than runs o
   assert.equal(r.chipsOut, 0, 'a chip runs past its card');
 });
 
-test('layout > phones: an experience card gives its title the full width, and the logo follows the role details (exp-header-stack-phone)', async () => {
+test('layout > phones: an experience card gives its title the full width, and the logo sits above the company name (exp-header-stack-phone, owner v2.114.2)', async () => {
   const probe = () => [...document.querySelectorAll('#experience .tile[data-exp]')].map((c) => {
     const head = c.querySelector(':scope > .d-flex');
     const logo = c.querySelector('.company-logo').getBoundingClientRect();
     const title = head.querySelector('h3').getBoundingClientRect();
-    const chip = c.querySelector('.experience-duration').getBoundingClientRect();
+    const text = head.querySelector(':scope > div').getBoundingClientRect();   // the name and the lines under it
     const cs = getComputedStyle(c);
     const next = head.nextElementSibling.getBoundingClientRect();
     return {
       dir: getComputedStyle(head).flexDirection,
       headFull: Math.round(head.getBoundingClientRect().width - (c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))),
       titleLines: Math.round(title.height / parseFloat(getComputedStyle(head.querySelector('h3')).lineHeight)),
-      titleFirst: title.top < logo.top,
-      logoUnderChip: Math.round(logo.top - chip.bottom),
+      logoFirst: logo.bottom <= title.top,
+      logoAbove: Math.round(title.top - logo.bottom),
       logoLeft: Math.round(logo.left - title.left),
-      toStory: Math.round(next.top - logo.bottom),
+      toStory: Math.round(next.top - Math.max(logo.bottom, text.bottom)),
       logo: [Math.round(logo.width), Math.round(logo.height)],
     };
   });
@@ -1536,10 +1538,10 @@ test('layout > phones: an experience card gives its title the full width, and th
     for (const [i, c] of cards.entries()) {
       assert.equal(c.dir, 'column', `${where} card ${i}: the header is not stacked`);
       assert.equal(c.headFull, 0, `${where} card ${i}: the role details do not get the card's full width`);
-      assert.ok(c.titleFirst, `${where} card ${i}: the logo is above the title`);
-      assert.ok(c.logoUnderChip >= 12 && c.logoUnderChip <= 24, `${where} card ${i}: the logo is ${c.logoUnderChip}px under the duration`);
+      assert.ok(c.logoFirst, `${where} card ${i}: the logo is not above the company name`);
+      assert.ok(c.logoAbove >= 12 && c.logoAbove <= 24, `${where} card ${i}: the logo is ${c.logoAbove}px above the name`);
       assert.equal(c.logoLeft, 0, `${where} card ${i}: the logo is not on the text's left edge`);
-      assert.ok(c.toStory >= 24, `${where} card ${i}: only ${c.toStory}px between the logo and the story`);
+      assert.ok(c.toStory >= 24, `${where} card ${i}: only ${c.toStory}px between the header and the story`);
     }
     // beside the logo these titles took 2, 3 and 3 lines on an iPhone
     // at Apple's 21px card-headline size every title fits one line on an iPhone (v2.93.0)
