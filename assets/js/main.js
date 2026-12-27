@@ -1650,6 +1650,17 @@ document.addEventListener('DOMContentLoaded', function () {
   if (years > 0) parts.push(years + siteText(years === 1 ? ' year' : ' years', ' ปี'));
   if (months > 0) parts.push(months + siteText(months === 1 ? ' month' : ' months', ' เดือน'));
   el.textContent = parts.join(' ') || siteText('1 month', '1 เดือน');
+  // v2.114.2: the current role's length, from December 2026, both months counted
+  var role = document.getElementById('protollcall-role-duration');
+  if (role) {
+    var rm = (now.getFullYear() - 2026) * 12 + now.getMonth() - 11 + 1;
+    if (rm < 1) rm = 1;
+    var ry = Math.floor(rm / 12); rm = rm % 12;
+    var rp = [];
+    if (ry > 0) rp.push(ry + siteText(ry === 1 ? '\u00a0year' : '\u00a0years', '\u00a0ปี'));
+    if (rm > 0) rp.push(rm + siteText(rm === 1 ? '\u00a0month' : '\u00a0months', '\u00a0เดือน'));
+    role.textContent = rp.join(' ');
+  }
 })();
 
 
