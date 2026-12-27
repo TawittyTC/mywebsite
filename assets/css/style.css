@@ -3986,6 +3986,8 @@ html #main-content #experience .tile[data-exp] .experience-card-chips .chip { fo
   html #main-content #experience .tile[data-exp] { padding: 32px 24px 80px; }
   html #main-content #experience .tile[data-exp] > .d-flex { gap: 16px !important; margin-bottom: 0; }
   html #main-content #experience .tile[data-exp] .exp-hero .exp-n { font-size: calc(48rem / 17); }
+  /* the scale's phone steps: 48 hero, 21 title (every company name keeps one line on an iPhone) */
+  html #main-content #experience .tile[data-exp] h3.h2 { font-size: calc(21rem / 17); line-height: 1.19048; }
   /* phones: the figures become rows, label left, value right (the flight app's Speed / Altitude list) */
   html #main-content #experience .tile[data-exp] .experience-card-stats { grid-template-columns: 1fr; padding: 0 16px; }
   html #main-content #experience .tile[data-exp] .experience-stat {
@@ -3997,10 +3999,15 @@ html #main-content #experience .tile[data-exp] .experience-card-chips .chip { fo
   html #main-content #experience .tile[data-exp] .experience-stat-number { font-size: 1rem; line-height: 1.23529; }
   html #main-content #experience .tile[data-exp] .experience-card-chips .chip { padding: 8px 12px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html #main-content #experience .exp-seg-now::after { animation: exp-now 2.4s ease-in-out infinite; }
+/* the "now" dot breathes with a ring that grows and fades: transform and opacity only, so it never repaints */
+html #main-content #experience .exp-seg-now::before {
+  content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: rgba(18, 100, 206, .35); opacity: 0;
 }
-@keyframes exp-now { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 12px 2px rgba(18, 100, 206, .5); } 50% { box-shadow: 0 0 0 3px #fff, 0 0 4px 0 rgba(18, 100, 206, .2); } }
+@media (prefers-reduced-motion: no-preference) {
+  html #main-content #experience .exp-seg-now::before { animation: exp-now 2.4s cubic-bezier(0, 0, .2, 1) infinite; will-change: transform, opacity; }
+}
+@keyframes exp-now { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
 @media (forced-colors: active) {
   html #main-content #experience .exp-track { background: GrayText; }
   html #main-content #experience .exp-seg, html #main-content #experience .exp-seg-now::after { background: CanvasText; }

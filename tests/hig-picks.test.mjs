@@ -303,8 +303,9 @@ test('color > Increase Contrast: grey text and link blue get darker variants; th
 
 test('color > contrast: grey text at every size is #6E6E73 as on apple.com and reaches 4.5:1 (small-text-one-grey, v2.93.0)', async () => {
   const small = {
-    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '.experience-duration',
-    stat: '.experience-stat-label',
+    // v2.114.0: the duration became the card's hero number; the role dates are its small grey text now
+    // (the stat labels left this list: on phones they are rows at body size, v2.114.0)
+    eyebrow: '#hero .hero-eyebrow', info: '#resume .contact-tile-eyebrow', duration: '#experience .experience-role-period',
   };
   for (const [where, opts] of [['iPhone', PHONE], ['Mac', MAC]]) {
     const { page } = await open(opts);
@@ -480,8 +481,9 @@ const sizes = (page, sel) => page.$$eval(sel, (els) => els.map((el) => {
 test('typography > legibility: on phones the reading paragraphs step up from 13px to the 15/20 Subhead size; dates stay 13px, the FAQ 15px (phone-body-17, closest)', async () => {
   const reading = '#resume .profile-copy, #resume p.detail-copy, ' +
     '#experience .tile[data-exp] > .detail-copy:not(.experience-card-chips), #experience .tile[data-exp] .experience-role > p.detail-copy';
+  // v2.114.0: the status line under the hero number reads at body size, as the flight app's "On time"
   const dates = '#resume div.detail-copy:not(.experience-card-chips), #experience .experience-role-period, ' +
-    '#experience .tile[data-exp] .d-flex .detail-copy';
+    '#experience .tile[data-exp] .d-flex .detail-copy:not(.exp-status)';
   for (const [where, opts] of [['small phone', SMALL], ['iPhone', PHONE]]) {
     const { page } = await open(opts);
     const r = await sizes(page, reading);
@@ -500,8 +502,10 @@ test('typography > legibility: on phones the reading paragraphs step up from 13p
     const jd = new Set((await sizes(page, '#experience .exp-desc')).map((x) => x.t));
     for (const x of r) assert.deepEqual([x.size, x.lh], jd.has(x.t) ? [12, 16] : [17, 25], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     const d = await sizes(page, dates);
-    assert.ok(d.length >= 7, `${where}: only ${d.length} date lines found`);
-    for (const x of d) assert.equal(x.size, 13, `${where}: the date line "${x.t}" is ${x.size}px`);
+    assert.ok(d.length >= 6, `${where}: only ${d.length} date lines found`);   // v2.114.0: three card date lines became status lines
+    // v2.114.0: the Experience role dates take the cards' 12px caption step (a four-size scale); Resume keeps 13
+    const roleDates = new Set((await sizes(page, '#experience .experience-role-period')).map((x) => x.t));
+    for (const x of d) assert.equal(x.size, roleDates.has(x.t) ? 12 : 13, `${where}: the date line "${x.t}" is ${x.size}px`);
     // the FAQ answers and service cards read like the Skills copy too, 14/20 on phones (owner v2.99.0)
     for (const x of await sizes(page, '#services .service-card.service-more > p')) assert.deepEqual([x.size, x.lh], [14, 20], `${where}: "${x.t}" is ${x.size}/${x.lh}`);
     // v2.112.0: the FAQ answers read at Body size too
@@ -555,23 +559,25 @@ test('typography > hierarchy: on phones the Resume subsection titles are 28/34 u
   }
 });
 
-test('typography > minimum size: below 360px the Experience stat labels keep 11px and stay inside their cells (stat-labels-11px-small-phones)', async () => {
-  const { page } = await open(SMALL);
-  const r = await page.$$eval('.experience-stat-label', (els) => els.map((el) => {
-    const cell = el.closest('.experience-stat').getBoundingClientRect(), range = document.createRange();
-    range.selectNodeContents(el);
-    const ink = range.getBoundingClientRect();
-    return { t: el.textContent.trim(), size: parseFloat(getComputedStyle(el).fontSize), inside: ink.left >= cell.left - 0.5 && ink.right <= cell.right + 0.5 };
-  }));
-  assert.equal(r.length, 9);
-  for (const x of r) {
-    assert.ok(Math.abs(x.size - 11) < 0.05, `"${x.t}" is ${x.size}px`);
-    assert.ok(x.inside, `"${x.t}" runs out of its cell`);
+test('layout > phones: the Experience figures read as rows, label left and value right, each inside its panel (exp-stats-rows-phone, v2.114.0)', async () => {
+  for (const [where, opts] of [['320', SMALL], ['iPhone', PHONE]]) {
+    const { page } = await open(opts);
+    const r = await page.$$eval('.experience-stat', (els) => els.map((el) => {
+      const cell = el.getBoundingClientRect(), panel = el.closest('.experience-card-stats').getBoundingClientRect();
+      const label = el.querySelector('.experience-stat-label'), value = el.querySelector('.experience-stat-number');
+      const lr = label.getBoundingClientRect(), vr = value.getBoundingClientRect();
+      return { t: label.textContent.trim(), size: parseFloat(getComputedStyle(label).fontSize),
+        inside: cell.left >= panel.left - 0.5 && cell.right <= panel.right + 0.5,
+        labelLeft: lr.left < vr.left, valueRight: Math.abs(vr.right - cell.right) < 1, oneLine: Math.abs(lr.top - vr.top) < 8 };
+    }));
+    assert.equal(r.length, 9, `${where}: ${r.length} figures`);
+    for (const x of r) {
+      assert.ok(x.size >= 11, `${where}: "${x.t}" is ${x.size}px`);
+      assert.ok(x.inside, `${where}: "${x.t}" runs out of its panel`);
+      assert.ok(x.labelLeft && x.valueRight && x.oneLine, `${where}: "${x.t}" is not a label-left, value-right row`);
+    }
+    await page.close();
   }
-  // every card's stats stay on one row
-  const rows = await page.$$eval('.experience-card-stats', (bars) => bars.map((b) => new Set([...b.querySelectorAll('.experience-stat')].map((i) => Math.round(i.getBoundingClientRect().top))).size));
-  assert.deepEqual(rows, [1, 1, 1]);
-  await page.close();
 });
 
 test('writing > capitalization: the four university project cards use sentence case like the other 54 (project-title-case)', async () => {
@@ -1454,7 +1460,9 @@ test('writing > durations use whole words everywhere: years and months (duration
   }, text.toString());
   assert.match(r.chips[0], /^(\d+ years? ?)?(\d+ months?)?$/, `the live duration reads "${r.chips[0]}"`);
   assert.ok(r.chips[0].length > 0);
-  assert.deepEqual(r.chips.slice(1), ['2 internships · 8 months', '4 months']);
+  // v2.114.0: the hero shows the time alone; "2 internships" moved to the status line under it
+  assert.deepEqual(r.chips.slice(1), ['8 months', '4 months']);
+  assert.match(r.all, /2 internships · April 2023 - March 2024/);
   assert.match(r.all, /December 2023 - March 2024 · 4 months/);
   assert.match(r.all, /April 2023 - July 2023 · 4 months/);
   assert.doesNotMatch(r.all, /\b(yrs?|mos)\b/);
@@ -1515,7 +1523,7 @@ test('layout > phones: an experience card gives its title the full width, and th
     const head = c.querySelector(':scope > .d-flex');
     const logo = c.querySelector('.company-logo').getBoundingClientRect();
     const title = head.querySelector('h3').getBoundingClientRect();
-    const chip = c.querySelector('.experience-duration').getBoundingClientRect();
+    const chip = c.querySelector('.exp-status').getBoundingClientRect();   // v2.114.0: the status line closes the header
     const cs = getComputedStyle(c);
     const next = head.nextElementSibling.getBoundingClientRect();
     return {

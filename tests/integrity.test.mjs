@@ -116,7 +116,8 @@ test('asset size budgets hold', () => {
   // 106KB after v2.112.0 (owner's nine-skill audit): 17px reading text on
   // phones, a 68ch measure, Thai line height 1.65, blue card links
   // 108KB after v2.113 (owner): Protollcall's two titled roles, LinkedIn-style, beside the job description
-  budget('assets/css/style.min.css', 108);
+  // 114KB after v2.114 (owner): the experience cards' hero number, route track, figure panel and ambient light
+  budget('assets/css/style.min.css', 114);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }
