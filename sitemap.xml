@@ -305,6 +305,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/inbound-vs-outbound-call-center-system/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/abandoned-call-callback-queue/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/abandoned-call-callback-queue/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/abandoned-call-callback-queue/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/abandoned-call-callback-queue/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/abandoned-call-callback-queue/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/abandoned-call-callback-queue/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/click-to-call-crm-call-center/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
