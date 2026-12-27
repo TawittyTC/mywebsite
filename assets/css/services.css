@@ -173,3 +173,9 @@
   .js .sv-reveal { opacity: 1; transform: none; transition: none; }
 }
 .sv-note { margin-top: 20px !important; font-size: 14px; line-height: 1.45; color: var(--sv-grey); }
+/* v2.115.4: the line always spans the hero and centres in it (on phones it sat left of centre),
+   and the corner labels keep their own alignment whatever the page around them sets */
+.sv-hero { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+.sv-hero > .sv-line { width: 100%; max-width: none; justify-self: stretch; align-self: center; margin: 0; box-sizing: border-box; }
+.sv-tl, .sv-ml, .sv-bl { text-align: left; }
+.sv-tc, .sv-bc { text-align: center; }
