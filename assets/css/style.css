@@ -3912,6 +3912,7 @@ html #main-content #experience .tile[data-exp] > .d-flex .experience-status-acti
 html #main-content #experience .tile[data-exp] .experience-roles-titles { margin-top: 24px; }
 html #main-content #experience .tile[data-exp] .experience-roles-titles .experience-role-headline { margin-bottom: 4px; }
 html #main-content #experience .tile[data-exp] > .exp-desc { margin-top: 16px !important; }
+html #main-content #experience .tile[data-exp] > .d-flex + .exp-desc { margin-top: 24px !important; }   /* the header is 24 from what follows it, roles or story */
 html #main-content #experience .tile[data-exp] .experience-card-stats { margin-top: 24px; }
 html #main-content #experience .tile[data-exp] .experience-stat-number + .experience-stat-label { margin-top: 8px; }
 html #main-content #experience .tile[data-exp] .experience-card-chips { margin-top: 24px !important; }
