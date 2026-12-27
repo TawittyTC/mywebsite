@@ -3901,3 +3901,26 @@ html #main-content #experience .tile[data-exp] .exp-desc.detail-copy.fw-light { 
 /* v2.113.9 (owner): "All articles" stands out as the site's blue pill, the same as "Get in Touch"; the line about the articles above it came off */
 #main-content #popular .popular-all { margin-top: 48px; }
 #main-content #popular .popular-all .popular-all-button { margin: 0; padding: 12px 22px; font-size: 1rem; font-weight: 400; letter-spacing: -0.022em; line-height: 1.17648; }
+/* v2.114.0 (owner): the experience cards on an 8-point grid. Every padding and gap is a
+   multiple of 8 (4 between a title and the line that belongs to it); nothing else changes. */
+html #main-content #experience .tile[data-exp] { padding: 48px 48px 120px; margin-bottom: 32px; }
+html #main-content #experience .tile[data-exp] > .d-flex { margin-bottom: 0; }
+html #main-content #experience .tile[data-exp] > .d-flex h3 { margin: 16px 0 0 !important; }
+html #main-content #experience .tile[data-exp] > .d-flex > div > * + * { margin-top: 8px !important; margin-bottom: 0 !important; }
+html #main-content #experience .tile[data-exp] > .d-flex .experience-duration,
+html #main-content #experience .tile[data-exp] > .d-flex .experience-status-active { margin-top: 0; }
+html #main-content #experience .tile[data-exp] .experience-roles-titles { margin-top: 24px; }
+html #main-content #experience .tile[data-exp] .experience-roles-titles .experience-role-headline { margin-bottom: 4px; }
+html #main-content #experience .tile[data-exp] > .exp-desc { margin-top: 16px !important; }
+html #main-content #experience .tile[data-exp] .experience-card-stats { margin-top: 24px; }
+html #main-content #experience .tile[data-exp] .experience-stat-number + .experience-stat-label { margin-top: 8px; }
+html #main-content #experience .tile[data-exp] .experience-card-chips { margin-top: 24px !important; }
+html #main-content #experience .tile[data-exp] .experience-card-chips .chip { padding: 4px 12px; }
+html #main-content #experience .tile[data-exp] .experience-card-cta { right: 24px; bottom: 24px; }
+@media (max-width: 1068px) {
+  html #main-content #experience .tile[data-exp] { padding: 40px 40px 112px; }
+}
+@media (max-width: 734px) {
+  html #main-content #experience .tile[data-exp] { padding: 32px 24px 112px; margin-bottom: 24px; }
+  html #main-content #experience .tile[data-exp] > .d-flex { margin-bottom: 0; gap: 16px !important; }
+}
