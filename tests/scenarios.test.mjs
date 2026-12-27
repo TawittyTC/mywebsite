@@ -293,7 +293,7 @@ test('cert grid shows everything at once; exp teasers clamp to three lines', asy
   // v2.113.3-4 (owner): at 12px the descriptions mostly fit whole, and on the Mac
   // Protollcall's reads beside its roles in up to 7 lines; each one still carries a clamp
   const clamps = await page.$$eval('#experience .tile[data-exp] .exp-desc', (els) => els.map((el) => getComputedStyle(el).webkitLineClamp));
-  assert.ok(clamps.length >= 3 && clamps.every((c) => /^[3-7]$/.test(String(c))), `experience descriptions are not line-clamped: ${clamps}`);
+  assert.ok(clamps.length >= 3 && clamps.every((c) => /^[2-7]$/.test(String(c)))   /* v2.114.2: two lines and "more", as LinkedIn (owner) */, `experience descriptions are not line-clamped: ${clamps}`);
   // the highlight-chip row shares the type class but must stay flex —
   // clamping it once shattered the pills across lines
   const chips = await page.$eval('#experience .tile[data-exp] .experience-card-chips',
