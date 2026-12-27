@@ -3951,3 +3951,5 @@ html #main-content #experience .tile[data-exp] .exp-more {
   html #main-content #experience .tile[data-exp] > .d-flex > .company-logo { order: -1; }
   html #main-content #experience .tile[data-exp] > .d-flex h3 { margin-top: 0 !important; }
 }
+/* v2.114.2 (owner: LinkedIn's layout only): Education reads school, then degree, then dates, then the grade on its own line */
+#main-content #resume .edu-grade { margin-top: 8px; color: var(--color-text); }
