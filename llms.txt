@@ -7,6 +7,8 @@ Current role: AI Solution Specialist at Protollcall Advance Service Co., Ltd. (s
 Contact: tanapol.ch@rmutsvmail.com · +66 96 243 7210 · https://www.linkedin.com/in/tanapol-chamnanhan/
 
 ## Services
+- [Services](https://tawittytc.github.io/mywebsite/services/): websites, CRM, POS and AI agents (voice AI: ASR, LLM, TTS), selected client work, how a project works, FAQ; first consultation free
+- [บริการ](https://tawittytc.github.io/mywebsite/th/services/): the same page in Thai
 - [Web developer in Bangkok](https://tawittytc.github.io/mywebsite/web-developer-bangkok/): websites, CRM, POS and AI systems, how a project works, FAQ
 - [รับทำเว็บไซต์ กรุงเทพ](https://tawittytc.github.io/mywebsite/th/web-developer-bangkok/): the same page in Thai
 
