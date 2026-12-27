@@ -1647,27 +1647,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (months < 0) { years--; months += 12; }
   if (months >= 12) { years++; months -= 12; }
   var parts = [];
-  if (years > 0) parts.push([years, siteText(years === 1 ? ' year' : ' years', ' ปี')]);
-  if (months > 0) parts.push([months, siteText(months === 1 ? ' month' : ' months', ' เดือน')]);
-  if (!parts.length) parts.push([1, siteText(' month', ' เดือน')]);
-  // v2.114.0: the number is the hero, its unit small beside it
-  el.textContent = '';
-  parts.forEach(function (p, i) {
-    if (i) el.appendChild(document.createTextNode(' '));
-    var n = document.createElement('span');
-    n.className = 'exp-n';
-    n.textContent = p[0];
-    el.appendChild(n);
-    el.appendChild(document.createTextNode(p[1]));
-  });
-  // the route: Software Developer from June 2024, AI Solution Specialist from December 2026 (both months counted)
-  var track = el.closest('.tile') && el.closest('.tile').querySelector('.exp-track');
-  if (track) {
-    var total = years * 12 + months;
-    var nowMonths = Math.max(1, (now.getFullYear() - 2026) * 12 + now.getMonth() - 11 + 1);
-    track.style.setProperty('--exp-past', Math.max(1, total - nowMonths) + 'fr');
-    track.style.setProperty('--exp-now', nowMonths + 'fr');
-  }
+  if (years > 0) parts.push(years + siteText(years === 1 ? ' year' : ' years', ' ปี'));
+  if (months > 0) parts.push(months + siteText(months === 1 ? ' month' : ' months', ' เดือน'));
+  el.textContent = parts.join(' ') || siteText('1 month', '1 เดือน');
 })();
 
 
