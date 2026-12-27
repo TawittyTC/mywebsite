@@ -3949,3 +3949,16 @@ html #main-content #experience .tile[data-exp] .experience-role > p.exp-desc { m
 }
 /* v2.114.2 (owner): Education keeps its order; the grade moves to a line of its own under the dates, darker and a step larger */
 html #main-content #resume .experience-role .edu-grade.detail-copy { margin-top: 4px; color: var(--color-text); font-size: calc(15rem / 17); line-height: 1.33334; font-weight: 500; }
+/* v2.114.3 (owner): every long description on the page reads at the job descriptions' size, 12/16:
+   the bio, the Achievement lines, the project captions and card copy, the service cards and the Services intro,
+   the FAQ answers and the article teaser */
+html body #main-content #resume p.profile-copy,
+html body #main-content #resume p.long-copy,
+html body #main-content #portfolio p.caption-copy,
+html body #main-content #portfolio p.fw-light,
+html body #main-content #services .faq details > p,
+html body #main-content #services .service-card > p,
+html body #main-content #services p.section-header-copy,
+html body #main-content #popular p.caption-copy {
+  font-size: calc(12rem / 17) !important; line-height: 1.33334 !important; letter-spacing: -0.01em !important;
+}
