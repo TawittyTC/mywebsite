@@ -256,3 +256,5 @@ main .article { padding-top: 96px; }
   main .blog-hero, main .blog-group { padding-top: 77px; }
   main .article { padding-top: 67px; }
 }
+main #explore { padding-top: 264px; }
+@media (max-width: 734px) { main #explore { padding-top: 154px; } }
