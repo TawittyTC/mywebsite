@@ -1155,11 +1155,11 @@ test('layout > the footer is Apple\'s short form: name › tagline over a hairli
 test('layout > compact height: a phone held sideways gets the phone spacing; other screens keep theirs (landscape-compact-height-spacing)', async () => {
   // One padding for every section (v2.85.0 rhythm): Resume, Experience, Skills, Certificates, Services, Contact
   // v2.105.0: every value 1.5x its earlier size (owner: Apple-style air)
-  const PHONE_PADS = ['120px'];   // v2.110.0: Apple's values plus 25%
+  const PHONE_PADS = ['144px'];   // v2.110.0: Apple's values plus 25%; v2.114.5: tops 20% more (owner)
   for (const [where, opts, pad, title] of [
     ['iPhone sideways', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }, PHONE_PADS, '50px'],
     ['a 480px-tall window', { viewport: { width: 1440, height: 480 } }, PHONE_PADS, '50px'],
-    ['iPhone', PHONE, PHONE_PADS, '50px'], ['iPad', IPAD, ['160px'], '70px'], ['Mac', MAC, ['200px'], '80px'],
+    ['iPhone', PHONE, PHONE_PADS, '50px'], ['iPad', IPAD, ['192px'], '70px'], ['Mac', MAC, ['240px'], '80px'],
   ]) {
     const { page } = await open(opts);
     const r = await page.evaluate(() => ({
