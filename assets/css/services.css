@@ -172,3 +172,4 @@
   .sv-hero.is-on .sv-glow { animation: none; }
   .js .sv-reveal { opacity: 1; transform: none; transition: none; }
 }
+.sv-note { margin-top: 20px !important; font-size: 14px; line-height: 1.45; color: var(--sv-grey); }
