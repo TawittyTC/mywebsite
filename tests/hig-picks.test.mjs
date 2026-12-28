@@ -1541,7 +1541,7 @@ test('layout > phones: an experience card gives its title the full width, and th
       assert.equal(c.dir, 'column', `${where} card ${i}: the header is not stacked`);
       assert.equal(c.headFull, 0, `${where} card ${i}: the role details do not get the card's full width`);
       assert.ok(c.logoFirst, `${where} card ${i}: the logo is not above the company name`);
-      assert.ok(c.logoAbove >= 12 && c.logoAbove <= 24, `${where} card ${i}: the logo is ${c.logoAbove}px above the name`);
+      assert.ok(c.logoAbove >= 24 && c.logoAbove <= 32, `${where} card ${i}: the logo is ${c.logoAbove}px above the name`);
       assert.equal(c.logoLeft, 0, `${where} card ${i}: the logo is not on the text's left edge`);
       assert.ok(c.toStory >= 24, `${where} card ${i}: only ${c.toStory}px between the header and the story`);
     }
