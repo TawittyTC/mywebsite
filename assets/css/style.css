@@ -249,27 +249,28 @@ section {
 }
 
 .company-logo {
-  height: 44px;
+  /* v2.115.5 (owner): logos half as large again */
+  height: 64px;
   width: auto;
-  max-width: 130px;
+  max-width: 200px;
   object-fit: contain;
   flex-shrink: 0;
   margin-top: 12px;
 }
 
 .company-logo-large {
-  height: 72px;
-  max-width: 160px;
+  height: 108px;
+  max-width: 240px;
 }
 
 @media (max-width: 576px) {
   .company-logo {
-    height: 32px;
-    max-width: 100px;
+    height: 48px;
+    max-width: 160px;
   }
   .company-logo-large {
-    height: 56px;
-    max-width: 130px;
+    height: 84px;
+    max-width: 200px;
   }
 }
 /* phones: the role title stays at the top of the card with the card's
