@@ -3946,6 +3946,8 @@ html #main-content #experience .tile[data-exp] .experience-role > p.exp-desc { m
 /* v2.114.2 (owner): on phones the logo sits above the company name */
 @media (max-width: 576px) {
   html #main-content #experience .tile[data-exp] > .d-flex > .company-logo { order: -1; }
+  /* v2.115.6 (owner): a little more room under the logo, 16 -> 28px to the company name */
+  html #main-content #experience .tile[data-exp] > .d-flex > .company-logo { margin-bottom: 12px; }
   html #main-content #experience .tile[data-exp] > .d-flex h3 { margin-top: 0 !important; }
 }
 /* v2.114.2 (owner): Education keeps its order; the grade moves to a line of its own under the dates, darker and a step larger */
