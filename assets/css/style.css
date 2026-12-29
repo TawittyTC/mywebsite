@@ -3770,6 +3770,8 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #footer.is-foldable .site-footer-col.is-open ul { display: block; }
   #footer:not(.is-foldable) .site-footer-col { padding: 12px 0; }
   #footer:not(.is-foldable) .site-footer-col h3 { font-weight: 600; color: #1d1d1f; }
+  /* the links inside a footnote or the 'more ways' line answer a 44px finger without opening the lines up */
+  #footer .site-footer-notes a, #footer .site-footer-more a { position: relative; z-index: 1; display: inline-block; padding: 14px 0; margin: -14px 0; white-space: nowrap; }
 }
 @media (max-width: 734px) and (prefers-reduced-motion: reduce) { #footer.is-foldable .site-footer-col h3 button::after { transition: none; } }
 
