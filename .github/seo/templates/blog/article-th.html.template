@@ -301,6 +301,7 @@
   <script>(function(){var f=document.getElementById('footer');if(!f)return;f.classList.add('is-foldable');var bs=f.querySelectorAll('.site-footer-col h3 button'),mq=matchMedia('(max-width: 734px)'),t=function(){bs.forEach(function(b){b.tabIndex=mq.matches?0:-1;});};t();mq.addEventListener&&mq.addEventListener('change',t);f.querySelectorAll('.site-footer-col h3 button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.site-footer-col'),o=!c.classList.contains('is-open');c.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});});})();</script>
 
 
+
 <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
 </body>
 

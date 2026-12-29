@@ -168,10 +168,7 @@
   .sv-tc, .sv-ml { display: none; }
   .sv-card p, .sv-w p, .sv-faq details p { font-size: 15px; line-height: 1.45; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sv-hero.is-on .sv-glow { animation: none; }
-  .js .sv-reveal { opacity: 1; transform: none; transition: none; }
-}
+/* v2.116.2 (owner, as on the home page since v2.80.0): Reduce Motion is not followed; the switch and its glow play for everyone */
 .sv-note { margin-top: 20px !important; font-size: 14px; line-height: 1.45; color: var(--sv-grey); }
 /* v2.115.4: the line always spans the hero and centres in it (on phones it sat left of centre),
    and the corner labels keep their own alignment whatever the page around them sets */
