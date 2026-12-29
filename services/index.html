@@ -43,9 +43,9 @@
     }
     @font-face { font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/notosansthai-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
   </style>
-  <link href="../assets/css/style.min.css?v=2.115.6" rel="stylesheet">
-  <link href="../assets/css/blog.min.css?v=2.115.6" rel="stylesheet">
-  <link href="../assets/css/services.min.css?v=2.115.6" rel="stylesheet">
+  <link href="../assets/css/style.min.css?v=2.116.0" rel="stylesheet">
+  <link href="../assets/css/blog.min.css?v=2.116.0" rel="stylesheet">
+  <link href="../assets/css/services.min.css?v=2.116.0" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -475,7 +475,20 @@
 
   <footer id="footer" class="site-footer">
     <div class="container">
-      <p class="site-footer-lead"><a href="https://tawittytc.github.io/mywebsite/" class="footer-copy-link">Tanapol Chamnanhan</a><span class="site-footer-chevron" aria-hidden="true">›</span><span>Full-stack developer and software engineer in Bangkok, Thailand.</span></p>
+      <div class="site-footer-notes">
+        <p>33 organizations: CRM and contact center work delivered as a developer at Protollcall Advance Service Co., Ltd.</p>
+        <p>The first consultation is free. The price depends on the scope of the work and is agreed before any work starts. <a href="../services/#process">How a project works</a></p>
+        <p>The voice AI is live and in real use.</p>
+      </div>
+      <p class="site-footer-lead"><a href="../" class="footer-copy-link">Tanapol Chamnanhan</a><span class="site-footer-chevron" aria-hidden="true">›</span><span>Services</span></p>
+      <nav class="site-footer-directory" aria-label="Site directory">
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-0">Services</button></h3><ul id="footer-col-0"><li><a href="../services/#services">Websites</a></li><li><a href="../services/#services">CRM systems</a></li><li><a href="../services/#services">POS systems</a></li><li><a href="../services/#services">AI agents</a></li><li><a href="../services/#voice">Voice AI</a></li><li><a href="../web-developer-bangkok/">Web developer in Bangkok</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-1">Work</button></h3><ul id="footer-col-1"><li><a href="../#portfolio">Projects</a></li><li><a href="../#experience">Experience</a></li><li><a href="../#skill">Skills</a></li><li><a href="../#certificates">Certificates</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-2">Articles</button></h3><ul id="footer-col-2"><li><a href="../blog/">All articles</a></li><li><a href="../#popular">Popular articles</a></li><li><a href="../th/blog/">บทความภาษาไทย</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-3">About</button></h3><ul id="footer-col-3"><li><a href="../#resume">Resume</a></li><li><a href="../assets/cv/Tanapol-Chamnanhan-CV.pdf">Download CV</a></li><li><a href="https://github.com/TawittyTC">GitHub</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-4">Contact</button></h3><ul id="footer-col-4"><li><a href="../services/#contact">Free consultation</a></li><li><a href="mailto:tanapol.ch@rmutsvmail.com">Email</a></li><li><a href="tel:+66962437210">+66 96 243 7210</a></li><li><a href="../assets/cv/Tanapol-Chamnanhan.vcf">Add to Contacts</a></li></ul></div>
+      </nav>
+      <p class="site-footer-more">More ways to get in touch: <a href="mailto:tanapol.ch@rmutsvmail.com">send an email</a> or call <a href="tel:+66962437210" class="nowrap">+66 96 243 7210</a></p>
       <div class="site-footer-legal">
         <p class="site-footer-copy">Copyright © <span id="current-year">2026</span> Tanapol Chamnanhan. Built and maintained by hand.</p>
         <ul class="site-footer-links" aria-label="Footer links">
@@ -488,8 +501,10 @@
       </div>
     </div>
   </footer>
+  <script>(function(){var f=document.getElementById('footer');if(!f)return;f.classList.add('is-foldable');var bs=f.querySelectorAll('.site-footer-col h3 button'),mq=matchMedia('(max-width: 734px)'),t=function(){bs.forEach(function(b){b.tabIndex=mq.matches?0:-1;});};t();mq.addEventListener&&mq.addEventListener('change',t);f.querySelectorAll('.site-footer-col h3 button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.site-footer-col'),o=!c.classList.contains('is-open');c.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});});})();</script>
 
-  <script>
+
+<script>
     (function () {
       var hero = document.getElementById('hero');
       var d = new Date(), months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -516,7 +531,7 @@
     })();
   </script>
   <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-  <script defer src="../assets/js/contact.min.js?v=2.115.6"></script>
+  <script defer src="../assets/js/contact.min.js?v=2.116.0"></script>
 </body>
 
 </html>

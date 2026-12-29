@@ -117,7 +117,8 @@ test('asset size budgets hold', () => {
   // phones, a 68ch measure, Thai line height 1.65, blue card links
   // 108KB after v2.113 (owner): Protollcall's two titled roles, LinkedIn-style, beside the job description
   // 112KB after v2.114.5 (owner): the experience cards' 8-point grid
-  budget('assets/css/style.min.css', 112);
+  // 115KB after v2.116.0 (owner): the apple.com footer (footnotes, directory, folding rows on phones)
+  budget('assets/css/style.min.css', 115);
   for (const f of readdirSync(join(ROOT, 'assets/img/certificate'))) {
     budget(`assets/img/certificate/${f}`, 80);
   }

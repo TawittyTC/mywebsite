@@ -3740,6 +3740,39 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   #footer .site-footer-links a, #footer .site-footer-links button { min-width: 44px; justify-content: center; }
 }
 
+/* v2.116.0 (owner): the footer after apple.com: footnotes, the name › page line, a site directory
+   in five columns (folding into rows on phones), a 'more ways' line, then the copyright and links */
+#footer .site-footer-notes { padding-bottom: 11px; border-bottom: 1px solid #d2d2d7; }
+#footer .site-footer-notes p { margin: 0 0 8px; }
+#footer .site-footer-notes p:last-child { margin-bottom: 0; }
+#footer .site-footer-notes a, #footer .site-footer-more a { color: #424245; text-decoration: underline; }
+#footer .site-footer-lead { padding-top: 14px; }
+#footer .site-footer-directory { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 30px; padding: 20px 0 28px; border-bottom: 1px solid #d2d2d7; }
+#footer .site-footer-col h3 { margin: 0 0 .8em; font-size: inherit; line-height: inherit; font-weight: 600; letter-spacing: inherit; color: #1d1d1f; }
+#footer .site-footer-col h3 button { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-align: left; cursor: default; }
+#footer .site-footer-col ul { margin: 0; padding: 0; list-style: none; }
+#footer .site-footer-col li { margin-bottom: .8em; }
+#footer .site-footer-col a { color: #424245; text-decoration: none; }
+#footer .site-footer-col a:hover { text-decoration: underline; }
+#footer .site-footer-more { margin: 0; padding: 14px 0 15px; border-bottom: 1px solid #d2d2d7; }
+@media (max-width: 1068px) { #footer .site-footer-directory { gap: 0 20px; } }
+@media (max-width: 734px) {
+  #footer .site-footer-directory { grid-template-columns: 1fr; padding: 0; }
+  #footer .site-footer-col { border-bottom: 1px solid #d2d2d7; }
+  #footer .site-footer-col:last-child { border-bottom: 0; }
+  #footer .site-footer-col h3 { margin: 0; font-weight: 400; color: #424245; }
+  #footer .site-footer-col li { margin: 0; }
+  #footer .site-footer-col li a { display: block; padding: 8px 0; }
+  #footer.is-foldable .site-footer-col h3 button { position: relative; min-height: 44px; padding-right: 32px; cursor: pointer; }
+  #footer.is-foldable .site-footer-col h3 button::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 300; transition: transform .3s ease; }
+  #footer.is-foldable .site-footer-col.is-open h3 button::after { transform: translateY(-50%) rotate(45deg); }
+  #footer.is-foldable .site-footer-col ul { display: none; padding: 0 0 12px 14px; }
+  #footer.is-foldable .site-footer-col.is-open ul { display: block; }
+  #footer:not(.is-foldable) .site-footer-col { padding: 12px 0; }
+  #footer:not(.is-foldable) .site-footer-col h3 { font-weight: 600; color: #1d1d1f; }
+}
+@media (max-width: 734px) and (prefers-reduced-motion: reduce) { #footer.is-foldable .site-footer-col h3 button::after { transition: none; } }
+
 /* ===== v2.105.0 (owner picks round 3) =====
    The local nav (pick A) is first-screen CSS, so it lives in each home page's inline <style>. */
 
