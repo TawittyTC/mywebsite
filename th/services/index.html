@@ -43,9 +43,9 @@
     }
     @font-face { font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/notosansthai-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
   </style>
-  <link href="../../assets/css/style.min.css?v=2.116.2" rel="stylesheet">
-  <link href="../../assets/css/blog.min.css?v=2.116.2" rel="stylesheet">
-  <link href="../../assets/css/services.min.css?v=2.116.2" rel="stylesheet">
+  <link href="../../assets/css/style.min.css?v=2.116.3" rel="stylesheet">
+  <link href="../../assets/css/blog.min.css?v=2.116.3" rel="stylesheet">
+  <link href="../../assets/css/services.min.css?v=2.116.3" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -349,7 +349,7 @@
   </script>
 
   <main id="main-content" class="sv">
-    <section class="sv-hero" id="hero" aria-labelledby="sv-title">
+    <section class="sv-hero" id="sv-hero" aria-labelledby="sv-title">
       <div class="sv-lbl sv-tl">บริการ<br>โดย <b>ธนพล ชำนาญหาญ</b></div>
       <div class="sv-lbl sv-tc" id="sv-date" aria-hidden="true"></div>
       <div class="sv-lbl sv-tr">กรุงเทพฯ/<br>\ประเทศไทย</div>
@@ -505,9 +505,10 @@
 
 
 
+
 <script>
     (function () {
-      var hero = document.getElementById('hero');
+      var hero = document.getElementById('sv-hero');
       var d = new Date(), months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
       document.getElementById('sv-date').textContent = months[d.getMonth()] + '\\' + d.getFullYear();
       // the switch turns on once the page has drawn and the reader can see it, then stays on.
@@ -533,7 +534,7 @@
     })();
   </script>
   <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-  <script defer src="../../assets/js/contact.min.js?v=2.116.2"></script>
+  <script defer src="../../assets/js/contact.min.js?v=2.116.3"></script>
 </body>
 
 </html>

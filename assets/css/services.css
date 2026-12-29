@@ -36,7 +36,7 @@
 .sv-link:hover { text-decoration: underline !important; }
 
 /* hero: one line in the middle with a switch that turns on once, small labels in the corners */
-.sv-hero { position: relative; height: calc(100svh - 44px); min-height: 560px; max-height: 1400px; display: grid; place-items: center; overflow: hidden; background: #fff; }
+.sv-hero { position: relative; height: calc(100svh - 44px); min-height: 560px; display: grid; place-items: center; overflow: hidden; background: #fff; }
 .sv-lbl { position: absolute; z-index: 2; font-size: clamp(10px, .62vw, 22px); line-height: 1.25; letter-spacing: .01em; color: var(--sv-ink); }
 .sv-lbl b { font-weight: 600; }
 .sv-tl, .sv-ml, .sv-bl { left: clamp(20px, 2.2vw, 80px); }
@@ -176,3 +176,12 @@
 .sv-hero > .sv-line { width: 100%; max-width: none; justify-self: stretch; align-self: center; margin: 0; box-sizing: border-box; }
 .sv-tl, .sv-ml, .sv-bl { text-align: left; }
 .sv-tc, .sv-bc { text-align: center; }
+/* v2.116.3 (owner): the line read below centre, with the buttons hanging far under it. The line and its
+   buttons now sit together as one group, centred in the screen and lifted a little above the middle,
+   where the eye takes the centre to be (the bar above is counted in) */
+.sv-hero { align-content: center; justify-items: center; row-gap: clamp(32px, 3.4vw, 72px); padding: 0 0 6vh; box-sizing: border-box; }
+.sv-hero > .sv-line { align-self: auto; }
+.sv-hero-cta { position: static; left: auto; right: auto; bottom: auto; }
+@media (max-width: 734px) { .sv-hero { padding: 0 0 5vh; row-gap: 40px; } }
+/* phones: the bottom-left tag gives way to the organizations line, which now shows on the first screen */
+@media (max-width: 734px) { .sv-bl { display: none; } }
