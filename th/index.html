@@ -1907,6 +1907,16 @@
       #main-content #hero .hero-headline-line { letter-spacing: -0.003em; }
       #main-content #hero .visuallyhidden, #main-content #hero .hero-subhead { letter-spacing: 0.011em; }
     }
+    /* v2.116.4 (owner): the name felt cramped; a little more air between its lines, in its letters,
+       and around it. Mirrored in each home page's inline first-screen style, so nothing moves when this lands */
+    html body #hero h1.hero-headline { letter-spacing: -0.005em; line-height: 1.12; }
+    html body #hero .hero-eyebrow { margin-bottom: 28px; }
+    html body #hero .hero-subhead { margin-top: 28px; }
+    @media (max-width: 734px) {
+      html body #hero h1.hero-headline { line-height: 1.14; }
+      html body #hero .hero-eyebrow { margin-bottom: 18px; }
+      html body #hero .hero-subhead { margin-top: 22px; }
+    }
     html:lang(th) #main-content #hero * { letter-spacing: 0 !important; }
 
     /* v2.107.0 (owner): one bar only. The global nav sticks and overlaps the empty top of the hero, as the local nav did */
@@ -1915,10 +1925,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.116.3" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.116.4" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.116.3" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.116.4" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2211,7 +2221,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.116.3" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.116.4" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -4062,8 +4072,8 @@
 
 
 <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.116.3"></script>
-  <script defer src="../assets/js/gallery.min.js?v=2.116.3"></script>
+  <script defer src="../assets/js/main.min.js?v=2.116.4"></script>
+  <script defer src="../assets/js/gallery.min.js?v=2.116.4"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5274,7 +5284,7 @@
   </template>
 
 
-  <script defer src="../assets/js/contact.min.js?v=2.116.3"></script>
+  <script defer src="../assets/js/contact.min.js?v=2.116.4"></script>
 </body>
 
 </html>
