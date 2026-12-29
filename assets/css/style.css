@@ -4012,3 +4012,14 @@ html #main-content #portfolio, html #main-content #certificates, html #main-cont
 html #main-content #popular { padding-top: calc(var(--rh-far) * 1.2); }
 html #main-content * + .section-subheader, html #main-content .section-resume .col-12 + .col-12 .section-subheader { margin-top: calc(var(--rh-group) * 1.2) !important; }
 html #main-content #services .faq { margin-top: calc(var(--rh-gap) * 4 * 1.2); }
+
+/* v2.116.4 (owner): the name felt cramped; a little more air between its lines, in its letters,
+   and around it. Mirrored in each home page's inline first-screen style, so nothing moves when this lands */
+html body #hero h1.hero-headline { letter-spacing: -0.005em; line-height: 1.12; }
+html body #hero .hero-eyebrow { margin-bottom: 28px; }
+html body #hero .hero-subhead { margin-top: 28px; }
+@media (max-width: 734px) {
+  html body #hero h1.hero-headline { line-height: 1.14; }
+  html body #hero .hero-eyebrow { margin-bottom: 18px; }
+  html body #hero .hero-subhead { margin-top: 22px; }
+}

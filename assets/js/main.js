@@ -2344,7 +2344,18 @@ document.addEventListener('DOMContentLoaded', function () {
     // pooling underneath them.
     return isMobile()
       ? { x0: bw * 0.06, x1: bw * 0.94, y0: bh * 0.06, y1: bh * 0.94 }
-      : { x0: bw * 0.44, x1: bw * 0.97, y0: bh * 0.08, y1: bh * 0.92 };
+      : desktopBounds(bw, bh);
+  }
+  // v2.116.4 (owner): on a wide screen the graph kept to the window's right edge while the copy keeps to the
+  // container, so the pair sat right of centre. The graph now ends as far from the right edge as the copy
+  // starts from the left, and starts clear of the copy.
+  function desktopBounds(bw, bh) {
+    var x0 = bw * 0.44, x1 = bw * 0.97;
+    if (copyRect) {
+      x1 = Math.min(x1, bw - copyRect.x0 * 0.8);
+      x0 = Math.max(x0, Math.min(copyRect.x1 + bw * 0.04, x1 - bw * 0.3));
+    }
+    return { x0: x0, x1: x1, y0: bh * 0.08, y1: bh * 0.92 };
   }
   // Where the breathing hairline starts — always OUTSIDE the copy
   // block (below it on phones, to its right on desktop) so the line
