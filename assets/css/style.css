@@ -4029,3 +4029,10 @@ html body #hero .hero-subhead { margin-top: 28px; }
   html body #hero .hero-eyebrow { margin-bottom: 18px; }
   html body #hero .hero-subhead { margin-top: 22px; }
 }
+
+/* v2.117.3 (owner): every client logo in the highlights reads as big as the square Kasikorn Carabao one.
+   Each logo fills the same box, as tall as the square logo and as wide as the card allows, so a wide
+   logo grows to the card's width instead of shrinking to a strip, and every story starts at the same height */
+#main-content #highlights-gallery-items .gallery-item-media img { width: 100%; max-width: 480px; height: 320px; object-fit: contain; }
+@media (max-width: 1068px) { #main-content #highlights-gallery-items .gallery-item-media img { max-width: 440px; height: 200px; } }
+@media (max-width: 734px) { #main-content #highlights-gallery-items .gallery-item-media img { max-width: none; height: 150px; } }
