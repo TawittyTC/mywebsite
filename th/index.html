@@ -1841,6 +1841,7 @@
     .locale-bar-option[aria-selected="true"], .locale-bar-option:hover, .locale-bar-option:focus { background: #fafafc; outline: 0; }
     .locale-bar-button { display: inline-flex; align-items: center; margin-left: 13px; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px; background: #1d1d1f; color: #fff; font-size: 14px; line-height: 18px; letter-spacing: -.016em; white-space: nowrap; text-decoration: none; }
     .locale-bar-button:hover { background: #333336; color: #fff; }
+    .locale-bar-button, .locale-bar-select { min-height: 44px; } /* v2.117.0: a 44px finger */
     .locale-bar-close { position: relative; flex: none; width: 18px; height: 18px; margin: 12px -2px 12px 14px; padding: 0; border: 0; background: none; color: rgba(0, 0, 0, .8); cursor: pointer; transition: color .32s cubic-bezier(.4, 0, .6, 1); }
     .locale-bar-close::after { content: ""; position: absolute; inset: -13px; }
     .locale-bar-close:hover { color: #000; }
@@ -1925,10 +1926,10 @@
   </style>
 
   <!-- Full CSS loaded async: no render blocking (bootstrap merged in) -->
-  <link rel="preload" href="../assets/css/style.min.css?v=2.116.4" as="style"
+  <link rel="preload" href="../assets/css/style.min.css?v=2.117.0" as="style"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link href="../assets/css/style.min.css?v=2.116.4" rel="stylesheet">
+    <link href="../assets/css/style.min.css?v=2.117.0" rel="stylesheet">
     <style>.project-all-button{visibility:hidden}</style>
   </noscript>
 
@@ -2221,7 +2222,7 @@
   </script>
 
   <!-- Preload deferred JS to start downloading before parser reaches script tags -->
-  <link rel="preload" href="../assets/js/main.min.js?v=2.116.4" as="script">
+  <link rel="preload" href="../assets/js/main.min.js?v=2.117.0" as="script">
 
   <!-- Google tag (gtag.js). The page view is queued here, stamped with the
        time the page opened; gtag.js sends it when it arrives. -->
@@ -4063,9 +4064,10 @@
 
 
 
+
 <!-- Main JS -->
-  <script defer src="../assets/js/main.min.js?v=2.116.4"></script>
-  <script defer src="../assets/js/gallery.min.js?v=2.116.4"></script>
+  <script defer src="../assets/js/main.min.js?v=2.117.0"></script>
+  <script defer src="../assets/js/gallery.min.js?v=2.117.0"></script>
   <!-- Service Worker: cache assets for repeat visits -->
   <script>if ('serviceWorker' in navigator) { var _sw = function () { navigator.serviceWorker.register('../sw.js') }; 'requestIdleCallback' in window ? requestIdleCallback(_sw) : window.addEventListener('load', _sw) }</script>
 
@@ -5276,7 +5278,7 @@
   </template>
 
 
-  <script defer src="../assets/js/contact.min.js?v=2.116.4"></script>
+  <script defer src="../assets/js/contact.min.js?v=2.117.0"></script>
 </body>
 
 </html>

@@ -3773,6 +3773,12 @@ html:lang(th) #main-content *, #main-content [lang="th"], #main-content [lang="t
   /* the links inside a footnote or the 'more ways' line answer a 44px finger without opening the lines up */
   #footer .site-footer-notes a, #footer .site-footer-more a { position: relative; z-index: 1; display: inline-block; padding: 14px 0; margin: -14px 0; white-space: nowrap; }
 }
+/* v2.117.0 (UX review, Fitts): the breadcrumb and the legal links at the very bottom reach 44px too */
+@media (max-width: 734px) {
+  #footer .site-footer-lead a { position: relative; z-index: 1; display: inline-block; padding: 14px 4px; margin: -14px -4px; }
+  #footer .site-footer-more a { padding-left: 4px; padding-right: 4px; margin-left: -4px; margin-right: -4px; }
+  #footer .site-footer-legal a { position: relative; z-index: 1; display: inline-block; padding-left: 4px; padding-right: 4px; margin-left: -4px; margin-right: -4px; }
+}
 @media (max-width: 734px) and (prefers-reduced-motion: reduce) { #footer.is-foldable .site-footer-col h3 button::after { transition: none; } }
 
 /* ===== v2.105.0 (owner picks round 3) =====

@@ -28,12 +28,9 @@
 
 /* buttons */
 .sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--sv-blue); color: #fff !important; font-size: 17px; font-weight: 500; white-space: nowrap; transition: background .2s ease; }
-.sv-btn:hover { background: #0f56b3; }
 .sv-btn-light { background: #fff; color: var(--sv-blue) !important; box-shadow: inset 0 0 0 1px var(--sv-line); }
-.sv-btn-light:hover { background: #fafafa; }
 .sv-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--sv-blue) !important; font-size: 17px; }
 .sv-link::after { content: "›"; font-size: 1.25em; margin-left: 4px; line-height: 1; }
-.sv-link:hover { text-decoration: underline !important; }
 
 /* hero: one line in the middle with a switch that turns on once, small labels in the corners */
 .sv-hero { position: relative; height: calc(100svh - 44px); min-height: 560px; display: grid; place-items: center; overflow: hidden; background: #fff; }
@@ -109,7 +106,6 @@
 .sv-logos { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sv-line); border-left: 1px solid var(--sv-line); }
 .sv-logos li { height: 96px; display: grid; place-items: center; padding: 22px; border-right: 1px solid var(--sv-line); border-bottom: 1px solid var(--sv-line); }
 .sv-logos img { max-width: 100%; max-height: 36px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s; }
-.sv-logos li:hover img { filter: none; opacity: 1; }
 
 /* selected work */
 .sv-work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -185,3 +181,24 @@
 @media (max-width: 734px) { .sv-hero { padding: 0 0 5vh; row-gap: 40px; } }
 /* phones: the bottom-left tag gives way to the organizations line, which now shows on the first screen */
 @media (max-width: 734px) { .sv-bl { display: none; } }
+/* v2.117.0 (owner, UX review): Doherty — the buttons are there from the first frame, not 2.5s later;
+   Jakob — the switch that looks like an iOS switch now flips like one; press feedback and
+   mouse-only hover as on the home page; corner labels no smaller than 12px; quicker, shorter reveals */
+.sv-hero-cta { opacity: 1; transform: none; transition: none; }
+button.sv-swwrap { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button.sv-swwrap::before { content: ""; position: absolute; inset: -12px -8px; }
+button.sv-swwrap:focus-visible { outline-offset: 6px; border-radius: 999px; }
+.sv-sw { transition: background .3s ease, box-shadow .3s ease, transform .16s ease-out; }
+.sv-sw::after { transition: transform .4s cubic-bezier(.2,.8,.2,1), width .16s ease-out; }
+button.sv-swwrap:active .sv-sw { transform: scale(.97); }
+.sv-ai { transition: color .3s ease .2s; }
+.sv-btn, .sv-link { transition: background .2s ease, transform .16s ease-out; }
+.sv-btn:active, .sv-link:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .sv-btn:hover { background: #0f56b3; }
+  .sv-btn-light:hover { background: #fafafa; }
+  .sv-link:hover { text-decoration: underline !important; }
+  .sv-logos li:hover img { filter: none; opacity: 1; }
+}
+.sv-lbl { font-size: clamp(12px, .62vw, 22px); }
+.js .sv-reveal { transform: translateY(14px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }

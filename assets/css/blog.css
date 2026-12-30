@@ -57,7 +57,7 @@
   text-decoration: none;
   transition: transform 300ms var(--ease-swift), box-shadow 300ms var(--ease-swift);
 }
-.blog-tile:hover { color: var(--color-text); box-shadow: 0 2px 4px rgba(29, 29, 31, 0.05), 0 18px 40px rgba(29, 29, 31, 0.10); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .blog-tile:hover { color: var(--color-text); box-shadow: 0 2px 4px rgba(29, 29, 31, 0.05), 0 18px 40px rgba(29, 29, 31, 0.10); transform: translateY(-2px); } }
 .blog-tile:active { transform: scale(0.98); transition-duration: 100ms; }
 .blog-tile-category { color: var(--color-text-secondary-small); font-size: calc(12rem / 17); font-weight: 600; letter-spacing: 0.02em; margin-bottom: 12px; }
 .blog-tile-title { font-size: calc(24rem / 17); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 12px; }
@@ -142,7 +142,7 @@
 .blog-group .container { max-width: 1024px; }
 .blog-group-title { margin: 0 0 32px; font-size: calc(40rem / 17); font-weight: 600; line-height: 1.1; letter-spacing: 0; }
 .blog-group:last-of-type { padding-bottom: 120px; }
-.blog-tile:hover .blog-tile-title { color: #1264CE; }
+@media (hover: hover) and (pointer: fine) { .blog-tile:hover .blog-tile-title { color: #1264CE; } }
 
 /* D: the newest large, the next two stacked beside it */
 .blog-feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-auto-rows: 1fr; gap: 24px; }
@@ -195,7 +195,7 @@
 .blog-a .blog-tile-summary { display: none; }
 .blog-a .blog-tile-date { margin-top: 0; }
 .blog-more-button { display: block; min-height: 44px; margin: 36px auto 0; padding: 11px 22px; border: 0; border-radius: 980px; background: #E8E8ED; color: #1D1D1F; font: inherit; font-size: calc(17rem / 17); }
-.blog-more-button:hover { background: #DCDCE1; }
+@media (hover: hover) and (pointer: fine) { .blog-more-button:hover { background: #DCDCE1; } }
 
 /* E: a plain archive, the date first */
 .blog-e > li { border-top: 1px solid #D2D2D7; }
@@ -258,3 +258,22 @@ main .article { padding-top: 96px; }
 }
 main #explore { padding-top: 264px; }
 @media (max-width: 734px) { main #explore { padding-top: 154px; } }
+
+/* v2.117.0 (owner, UX review)
+   Fitts: every link in "Read next" and the breadcrumb above an article answers a 44px finger,
+   without moving the text (the extra reach is padding taken back by a negative margin) */
+.article-next li { padding: 0; }
+.article-next li > a.more { display: inline-flex; align-items: center; min-height: 44px; }
+.article-meta a { position: relative; display: inline-block; padding: 14px 6px; margin: -14px -6px; }
+.locale-bar-button, .locale-bar-select { min-height: 44px; }
+/* press feedback, as on the home page */
+.blog-tile, .blog-more-button, .locale-bar-button { -webkit-tap-highlight-color: transparent; }
+.blog-more-button, .locale-bar-button { transition: background-color .2s ease, transform .16s ease-out; }
+.blog-more-button:active, .locale-bar-button:active { transform: scale(.97); }
+.blog-tile:active { transform: scale(.985); transition-duration: .16s; }
+/* the index draws its plain list for a frame before the script lays it out, which shifted the
+   page (CLS .06). The list waits, unseen, until it is laid out; without the script it shows after 1s */
+.blog-list:not(.is-composed) #blog-list { animation: blog-wait 0s linear 1s both; }
+@keyframes blog-wait { from { visibility: hidden; } to { visibility: visible; } }
+/* the "See all projects / See all services" pair under a page's intro: same 44px reach */
+.article p > a.more { position: relative; display: inline-block; padding: 11px 0; margin: -11px 0; }
