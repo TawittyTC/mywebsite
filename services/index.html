@@ -43,9 +43,9 @@
     }
     @font-face { font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/notosansthai-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
   </style>
-  <link href="../assets/css/style.min.css?v=2.116.4" rel="stylesheet">
-  <link href="../assets/css/blog.min.css?v=2.116.4" rel="stylesheet">
-  <link href="../assets/css/services.min.css?v=2.116.4" rel="stylesheet">
+  <link href="../assets/css/style.min.css?v=2.117.0" rel="stylesheet">
+  <link href="../assets/css/blog.min.css?v=2.117.0" rel="stylesheet">
+  <link href="../assets/css/services.min.css?v=2.117.0" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -357,7 +357,7 @@
       <div class="sv-lbl sv-bl" aria-hidden="true">TC-01\<br>Full-Stack/AI</div>
       <div class="sv-lbl sv-bc">33 organizations · 58 projects · 32 certificates</div>
       <div class="sv-lbl sv-br" aria-hidden="true">Scroll<br>\Down</div>
-      <h1 class="sv-big sv-line" id="sv-title" aria-label="Your business, on AI."><span aria-hidden="true">Your business</span><span class="sv-swwrap" aria-hidden="true"><i class="sv-glow"></i><span class="sv-sw"></span></span><span aria-hidden="true">on <span class="sv-ai">AI</span>.</span></h1>
+      <h1 class="sv-big sv-line" id="sv-title" aria-label="Your business, on AI."><span aria-hidden="true">Your business</span><button type="button" class="sv-swwrap" id="sv-switch" role="switch" aria-checked="false" aria-label="AI"><i class="sv-glow" aria-hidden="true"></i><span class="sv-sw" aria-hidden="true"></span></button><span aria-hidden="true">on <span class="sv-ai">AI</span>.</span></h1>
       <div class="sv-hero-cta"><a class="sv-btn" href="#contact">Book a free consultation</a><a class="sv-link" href="#work">See the work</a></div>
     </section>
 
@@ -506,15 +506,19 @@
 
 
 
+
 <script>
     (function () {
       var hero = document.getElementById('sv-hero');
       var d = new Date(), months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       document.getElementById('sv-date').textContent = months[d.getMonth()] + '\\' + d.getFullYear();
-      // the switch turns on once the page has drawn and the reader can see it, then stays on.
+      // the switch turns on once the page has drawn and the reader can see it; from then on
+      // (or from the first tap) it is the reader's to flip, like any switch.
       // Reduce Motion is not followed (owner, as on the home page)
-      var still = false, done = false;
-      var on = function () { if (done) return; done = true; setTimeout(function () { hero.classList.add('is-on'); }, 900); };
+      var still = false, done = false, sw = document.getElementById('sv-switch');
+      var set = function (v) { hero.classList.toggle('is-on', v); sw.setAttribute('aria-checked', v ? 'true' : 'false'); };
+      sw.addEventListener('click', function () { done = true; set(!hero.classList.contains('is-on')); });
+      var on = function () { if (done) return; setTimeout(function () { if (done) return; done = true; set(true); }, 900); };
       if (document.readyState === 'complete') on(); else { addEventListener('load', on); setTimeout(on, 2500); }
       var els = document.querySelectorAll('.sv-reveal');
       if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
@@ -534,7 +538,7 @@
     })();
   </script>
   <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-  <script defer src="../assets/js/contact.min.js?v=2.116.4"></script>
+  <script defer src="../assets/js/contact.min.js?v=2.117.0"></script>
 </body>
 
 </html>
