@@ -3353,16 +3353,7 @@ document.addEventListener('click', function (e) {
   });
 });
 
-(function () {
-  if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok|LinkedInApp|Twitter/i.test(navigator.userAgent)) return;
-  function plain(root) {
-    // Add to Contacts answers "Page not found" there; email and phone links
-    // stay, and contact.js opens its contact sheet for them (v2.103.0)
-    root.querySelectorAll('a[href$=".vcf"]').forEach(function (a) { a.hidden = true; });
-  }
-  plain(document);
-  document.querySelectorAll('template').forEach(function (t) { plain(t.content); });
-})();
+// v2.117.5: Add to Contacts inside in-app browsers is handled in contact.js, on every page
 
 (function () {
   if (!('IntersectionObserver' in window)) return;
