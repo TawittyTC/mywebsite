@@ -27,7 +27,18 @@
     };
   }
   var ua = navigator.userAgent || '';
-  var IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|MicroMessenger|TikTok|musical_ly|LinkedInApp|Twitter/i.test(ua);
+  // named apps first; then any Android WebView ('; wv)') and any bare iOS web view (no 'Safari/' token),
+  // which are apps showing the page in their own frame and answer mailto/tel/.vcf the same way (v2.117.5)
+  var IN_APP = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Line\/|Messenger|MicroMessenger|TikTok|musical_ly|BytedanceWebview|LinkedInApp|Twitter|Snapchat|Pinterest/i.test(ua) ||
+    /; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+  window.IN_APP_BROWSER = IN_APP;
+  // Add to Contacts answers "Page not found" there: hide it on every page (it was hidden on the home
+  // pages only, so the services page, the articles and the footer still showed a dead button)
+  function hideCards(root) { var c = root.querySelectorAll('a[href$=".vcf"]'); for (var i = 0; i < c.length; i++) c[i].hidden = true; }
+  if (IN_APP) {
+    var hideAll = function () { hideCards(document); var t = document.querySelectorAll('template'); for (var i = 0; i < t.length; i++) if (t[i].content) hideCards(t[i].content); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideAll); else hideAll();
+  }
   var TOUCH = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : ('ontouchstart' in window);
   var TH = /^th/i.test(document.documentElement.lang || '');
   var T = TH ? {
@@ -200,8 +211,10 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     while (t && t.nodeType !== 1) t = t.parentNode;
-    var a = t && t.closest ? t.closest('a[href^="mailto:"], a[href^="tel:"]') : null;
+    var a = t && t.closest ? t.closest('a[href^="mailto:"], a[href^="tel:"], a[href$=".vcf"]') : null;
     if (!a || a.hasAttribute('data-contact-direct')) return;
+    // a contact card is a download everywhere but inside an app, where the sheet stands in for it
+    if (/\.vcf$/i.test(a.getAttribute('href')) && !IN_APP) return;
     if (IN_APP) {
       e.preventDefault();
       open(a);
