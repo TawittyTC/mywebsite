@@ -8,3 +8,7 @@ Any change that touches what search engines or AI answer engines see (page copy,
 - `marketing:seo-audit` — keyword, on-page, content-gap and technical SEO audit. Run it alongside the above for new pages and before releases that change content.
 
 If either skill is missing in a session, say so instead of skipping the check silently.
+
+## English copy: run unslop
+
+`unslop` (project skill in `.claude/skills/unslop`, v1.8.5 from github.com/jlwin/unslop_ai, MIT) checks English prose for AI-sounding words, rhythm and structure. Run it as the last pass on any English page copy, article or meta description you write or change. It does not cover Thai, so Thai copy is not run through it. Its guardrails apply: never invent facts, figures or names to make a line sound specific; flag the gap instead.
