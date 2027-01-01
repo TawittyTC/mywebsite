@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <title>ทีมโทรออกควรแบ่งรายชื่อลูกค้า (lead) ให้พนักงานอย่างไร ให้เท่ากันและไม่โทรซ้ำ | ธนพล ชำนาญหาญ</title>
+  <meta name="description" content="แบ่งรายชื่อ lead ให้ทีมโทรออกอย่างไรให้เท่ากัน ไม่โทรซ้ำ และแบ่งใหม่ได้เมื่ออัปโหลดเพิ่ม พร้อมตัวอย่างระบบแบ่ง lead ให้เท่ากันของ AME">
+  <meta name="author" content="Tanapol Chamnanhan">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/">
+  <link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/">
+  <link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/outbound-lead-distribution-equal-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://tawittytc.github.io/mywebsite/blog/outbound-lead-distribution-equal-agents/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/">
+  <meta property="og:title" content="ทีมโทรออกควรแบ่งรายชื่อลูกค้า (lead) ให้พนักงานอย่างไร ให้เท่ากันและไม่โทรซ้ำ | ธนพล ชำนาญหาญ">
+  <meta property="og:description" content="แบ่งรายชื่อ lead ให้ทีมโทรออกอย่างไรให้เท่ากัน ไม่โทรซ้ำ และแบ่งใหม่ได้เมื่ออัปโหลดเพิ่ม พร้อมตัวอย่างระบบแบ่ง lead ให้เท่ากันของ AME">
+  <meta property="og:image" content="https://tawittytc.github.io/mywebsite/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="th_TH">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="../../../assets/img/icon-mark.svg" rel="icon" type="image/svg+xml">
+  <link href="../../../assets/img/favicon-mark.ico" rel="icon" sizes="32x32">
+  <link href="../../../assets/img/icon-mark-180.png" rel="apple-touch-icon" sizes="180x180">
+  <link rel="preload" href="../../../assets/fonts/notosansthai-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../../assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+    @font-face { font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../../assets/fonts/notosansthai-thai.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC }
+
+    /* v2.110.0: Thai letters in Noto Sans Thai (the nearest free face to Apple's SF Pro TH); every other letter in the
+       system font, which is SF Pro on Apple devices, as on apple.com, and Inter elsewhere */
+    @font-face {
+      font-family: 'TC Thai';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('../../../assets/fonts/notosansthai-thai.woff2') format('woff2');
+      unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC
+    }
+    @font-face { font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../../assets/fonts/notosansthai-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+  </style>
+  <link href="../../../assets/css/style.min.css?v=2.117.9" rel="stylesheet">
+  <link href="../../../assets/css/blog.min.css?v=2.117.9" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "ทีมโทรออกควรแบ่งรายชื่อลูกค้า (lead) ให้พนักงานอย่างไร ให้เท่ากันและไม่โทรซ้ำ",
+    "description": "แบ่งรายชื่อ lead ให้ทีมโทรออกอย่างไรให้เท่ากัน ไม่โทรซ้ำ และแบ่งใหม่ได้เมื่ออัปโหลดเพิ่ม พร้อมตัวอย่างระบบแบ่ง lead ให้เท่ากันของ AME",
+    "inLanguage": "th",
+    "datePublished": "2027-01-02",
+    "dateModified": "2027-01-02",
+    "mainEntityOfPage": "https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/",
+    "image": "https://tawittytc.github.io/mywebsite/assets/img/og-card.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "ธนพล ชำนาญหาญ",
+      "url": "https://tawittytc.github.io/mywebsite/th/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "ธนพล ชำนาญหาญ"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "th",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "แบ่ง lead ให้พนักงานเท่ากันหมด ยุติธรรมเสมอไหม",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ไม่เสมอไป เพราะ lead แต่ละชุดมีคุณภาพไม่เท่ากัน ถ้าต้องการความยุติธรรมจริง ควรตกลงก่อนว่านับคำว่าเท่ากันจากอะไร เช่น จำนวนเบอร์ หรือยอดรวมที่แต่ละคนได้รับตลอดช่วง แล้วให้ระบบนับตามกติกานั้น ไม่ต้องมาเถียงกันทีหลัง"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "เบอร์ที่โทรแล้วไม่มีคนรับ ควรแบ่งให้พนักงานคนอื่นโทรต่อไหม",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ขึ้นกับนโยบายของธุรกิจ ควรกำหนดไว้ว่าโทรกี่ครั้งและห่างกันเท่าไรจึงจะคืนเบอร์เข้ากองกลาง ระบบต้องเก็บประวัติการโทรไว้ด้วย พนักงานคนใหม่จะได้รู้ว่าเบอร์นี้เคยถูกโทรไปแล้วกี่ครั้ง"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ธุรกิจที่มีพนักงานโทรออกไม่กี่คนจำเป็นต้องมีระบบแบ่ง lead ไหม",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ถ้าทีมเล็กและรายชื่อมีไม่มาก การแบ่งด้วย Excel ชั่วคราวก็พอได้ แต่เมื่อมี lead เข้ามาทุกวันหรือทีมโตขึ้น ความผิดพลาดจะเพิ่มตาม จึงควรให้ระบบแบ่งและบันทึกแทน เพื่อไม่ให้ต้องไล่ตรวจด้วยมือ"
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-5LXKEPFT85');
+
+    // The consent banner (Cookiebot) and gtag.js load once the page has
+    // loaded and the browser is idle, so neither competes with the first
+    // paint. Cookiebot comes first and gtag.js only after it has run, so its
+    // consent defaults are always in place before analytics reads the queue
+    // above (gtag.js still loads if uc.js is blocked, as it always has).
+    (function () {
+      var started = false;
+      function add(src, attrs, done) {
+        var s = document.createElement('script');
+        for (var k in attrs) s.setAttribute(k, attrs[k]);
+        if (done) s.onload = s.onerror = done;
+        s.async = true;
+        s.src = src;
+        document.head.appendChild(s);
+      }
+      function start() {
+        if (started) return;
+        started = true;
+        add('https://consent.cookiebot.com/uc.js', { id: 'Cookiebot', 'data-cbid': '233b92be-5a2d-492b-b093-9c3ed14c9063', type: 'text/javascript' }, function () {
+          add('https://www.googletagmanager.com/gtag/js?id=G-5LXKEPFT85', {});
+        });
+      }
+      function idle() {
+        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2000 });
+        else setTimeout(start, 200);
+      }
+      if (document.readyState === 'complete') idle();
+      else window.addEventListener('load', idle);
+      // a page whose images take long to load still gets them in good time
+      setTimeout(start, 6000);
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปที่เนื้อหา</a>
+  <script>
+    (function () {
+      var page = document.documentElement.lang;
+      var reader = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      var target = document.querySelector('link[rel="alternate"][hreflang="' + reader + '"]');
+      var closedUntil = Infinity;
+      try { closedUntil = +localStorage.getItem('locale-bar-closed-until') || 0; } catch (e) {}
+      if (reader === page || !target || Date.now() < closedUntil) return;
+      // Apple's locale switcher (v2.107.0): a custom list with a check, Continue in black, a thin close cross
+      var words = {
+        th: { copy: 'เลือกภาษาอื่นเพื่อดูเว็บไซต์นี้ในภาษาของคุณ', label: 'เลือกภาษา', go: 'ต่อไป', close: 'ปิดตัวเลือกภาษา' },
+        en: { copy: 'Choose another language to see this site in your language.', label: 'Choose a language', go: 'Continue', close: 'Close language selector' }
+      }[reader];
+      var names = { th: 'ไทย', en: 'English' };
+      var check = '<span class="locale-bar-check" aria-hidden="true">✓</span>';
+      function option(l, on) { return '<li class="locale-bar-option" role="option" tabindex="-1" data-lang="' + l + '" lang="' + l + '" aria-selected="' + on + '">' + check + '<span class="locale-bar-name">' + names[l] + '</span></li>'; }
+      document.currentScript.insertAdjacentHTML('afterend',
+        '<aside class="locale-bar" lang="' + reader + '" aria-label="' + words.label + '"><div class="locale-bar-content">' +
+        '<p class="locale-bar-copy">' + words.copy + '</p>' +
+        '<div class="locale-bar-actions"><div class="locale-bar-dropdown">' +
+        '<button type="button" class="locale-bar-select" aria-haspopup="listbox" aria-expanded="false" aria-label="' + words.label + '">' + check + '<span class="locale-bar-name"></span>' +
+        '<svg class="locale-bar-chevron" viewBox="0 0 15 9" aria-hidden="true" focusable="false"><path d="M1 1.5l6.5 6 6.5-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<ul class="locale-bar-options" role="listbox" aria-label="' + words.label + '" hidden>' + option(reader, true) + option(page, false) + '</ul></div>' +
+        '<a class="locale-bar-button">' + words.go + '</a></div>' +
+        '<button type="button" class="locale-bar-close" aria-label="' + words.close + '"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div></aside>');
+      var bar = document.querySelector('.locale-bar');
+      var box = bar.querySelector('.locale-bar-dropdown');
+      var sel = bar.querySelector('.locale-bar-select');
+      var list = bar.querySelector('.locale-bar-options');
+      var go = bar.querySelector('.locale-bar-button');
+      var chosen = reader;
+      function pick(l) {
+        chosen = l;
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+        go.href = new URL(link.href).pathname;
+        go.hreflang = l;
+        sel.querySelector('.locale-bar-name').textContent = names[l];
+        sel.lang = l;
+        list.querySelectorAll('[role="option"]').forEach(function (o) { o.setAttribute('aria-selected', String(o.getAttribute('data-lang') === l)); });
+      }
+      function open(on) {
+        list.hidden = !on;
+        box.classList.toggle('is-open', on);
+        sel.setAttribute('aria-expanded', String(on));
+        if (on) list.querySelector('[aria-selected="true"]').focus();
+      }
+      pick(reader);
+      sel.addEventListener('click', function () { open(list.hidden); });
+      list.addEventListener('click', function (e) {
+        var o = e.target.closest('[role="option"]');
+        if (!o) return;
+        pick(o.getAttribute('data-lang'));
+        open(false);
+        sel.focus();
+      });
+      list.addEventListener('keydown', function (e) {
+        var os = [].slice.call(list.querySelectorAll('[role="option"]')), i = os.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : os.length - 1)) % os.length].focus(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+        if (e.key === 'Escape') { open(false); sel.focus(); }
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
+      bar.querySelector('.locale-bar-close').addEventListener('click', function () {
+        try { localStorage.setItem('locale-bar-closed-until', Date.now() + 30 * 864e5); } catch (e) {}
+        bar.remove();
+      });
+    })();
+  </script>
+
+  <header class="site-bar">
+    <nav class="site-bar-inner" aria-label="เมนูหลัก">
+      <a class="site-bar-brand" href="../../" aria-label="ธนพล ชำนาญหาญ"><svg viewBox="0 0 18 44" aria-hidden="true" focusable="false"><path d="M3 27.2L8.6 17.6L15 23.4L3 27.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="27.2" r="2.7" fill="currentColor"/><circle cx="8.6" cy="17.6" r="3.1" fill="currentColor"/><circle cx="15" cy="23.4" r="2.7" fill="currentColor"/></svg></a>
+      <ul class="site-bar-links" id="site-bar-links"><li><a href="../../services/">บริการ</a></li><li><a href="../../#portfolio">ผลงาน</a></li><li><a href="../">บทความ</a></li><li><a href="../../#contact">ติดต่อ</a></li></ul>
+      <a class="site-bar-lang" href="../../../blog/outbound-lead-distribution-equal-agents/" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 15 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="7.5" cy="22" r="6.7"/><path d="M7.5 15.3c-1.9 1.8-2.9 4.1-2.9 6.7s1 4.9 2.9 6.7c1.9-1.8 2.9-4.1 2.9-6.7s-1-4.9-2.9-6.7zM.8 22h13.4M1.7 18.6h11.6M1.7 25.4h11.6"/></g></svg></a>
+      <button type="button" class="site-bar-menu" aria-expanded="false" aria-controls="site-bar-links" aria-label="เมนู" data-close="ปิดเมนู"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"/></polyline><polyline fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5"><animate data-open attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"/><animate data-close attributeName="points" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" values="3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"/></polyline></svg></button>
+    </nav>
+  </header>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling, btn = bar.querySelector('.site-bar-menu'), menu = btn.getAttribute('aria-label');
+      function set(open) {
+        if (open === bar.classList.contains('is-open')) return;
+        bar.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('site-menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? btn.getAttribute('data-close') : menu);
+        btn.querySelectorAll(open ? 'animate[data-open]' : 'animate[data-close]').forEach(function (a) { try { a.beginElement(); } catch (e) {} });
+      }
+      btn.addEventListener('click', function () { set(!bar.classList.contains('is-open')); });
+      bar.addEventListener('click', function (e) { if (e.target.closest('.site-bar-links a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { set(false); btn.focus(); } });
+      addEventListener('resize', function () { if (innerWidth > 833) set(false); });
+    })();
+  </script>
+
+  <main id="main-content">
+    <article class="article">
+      <div class="article-meta">
+        <a href="../">บทความ</a>
+        <span>ระบบ</span>
+        <time datetime="2027-01-02">2 มกราคม 2570</time>
+      </div>
+      <h1 class="article-title">ทีมโทรออกควรแบ่งรายชื่อลูกค้า (lead) ให้พนักงานอย่างไร ให้เท่ากันและไม่โทรซ้ำ</h1>
+      <p class="article-lead">ทีมโทรออกที่แบ่งรายชื่อด้วยมือมักเจอสองปัญหา คือบางคนได้เบอร์มากกว่าคนอื่น และบางเบอร์ถูกโทรซ้ำหรือไม่มีใครโทรเลย ระบบแบ่ง lead อัตโนมัติช่วยให้ทุกคนได้งานเท่ากันและไม่ทับกัน</p>
+
+      <div class="article-body">
+        <h2>ทีมโทรออกควรแบ่งรายชื่อ lead ให้พนักงานอย่างไร</h2>
+        <p>ควรแบ่งตามกติกาที่ตกลงกันไว้ล่วงหน้า และให้ระบบเป็นผู้แบ่ง ไม่ใช่ให้หัวหน้าเลือกทีละรายการ วิธีพื้นฐานที่สุดคือแบ่งจำนวนเบอร์ให้พนักงานทุกคนเท่ากัน โดยนับเฉพาะเบอร์ที่ยังไม่ได้โทร และบันทึกว่าเบอร์ไหนอยู่กับใคร เพื่อไม่ให้สองคนโทรหาลูกค้าคนเดียวกัน</p>
+        <p>Lead คือรายชื่อและเบอร์โทรของลูกค้าที่มีโอกาสซื้อ ทีมโทรออก (Outbound) ต้องโทรหาลูกค้าเหล่านี้ก่อน จึงต้องมีคนหรือระบบแบ่งงานให้ชัดว่าใครโทรเบอร์ไหน</p>
+
+        <h2>ถ้าแบ่งรายชื่อด้วยมือใน Excel จะมีปัญหาอะไร</h2>
+        <p>ปัญหาที่พบบ่อยคือแบ่งไม่เท่ากัน เบอร์ซ้ำกันระหว่างไฟล์ของแต่ละคน และไม่มีใครรู้ว่าเบอร์ไหนโทรไปแล้ว ยิ่งมีไฟล์ใหม่เข้ามาหลายรอบ ยิ่งตามยาก เพราะต้องคัดเบอร์ที่ยังไม่ได้โทรออกมาแบ่งใหม่เองทุกครั้ง</p>
+
+        <div class="article-compare">
+          <div>
+            <h3>แบ่งรายชื่อด้วยมือ</h3>
+            <ul>
+              <li>หัวหน้าตัดไฟล์แบ่งให้พนักงานทีละคน ใช้เวลาทุกครั้งที่มีไฟล์ใหม่</li>
+              <li>บางคนได้เบอร์มากกว่า และเบอร์อาจซ้ำกันข้ามไฟล์</li>
+              <li>ถ้าพนักงานลาหรือโทรช้า เบอร์ของเขาค้างอยู่เฉยๆ</li>
+            </ul>
+          </div>
+          <div>
+            <h3>ให้ระบบแบ่ง lead</h3>
+            <ul>
+              <li>อัปโหลดไฟล์แล้วระบบแบ่งให้ตามกติกาที่ตั้งไว้</li>
+              <li>เบอร์แต่ละเบอร์มีเจ้าของคนเดียว และมีประวัติการโทร</li>
+              <li>หัวหน้าดูได้ทันทีว่าใครได้กี่เบอร์ โทรไปแล้วเท่าไร</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>เมื่ออัปโหลด lead ชุดใหม่เข้ามา ควรแบ่งใหม่อย่างไร</h2>
+        <p>ควรนับเบอร์ที่ยังไม่ได้โทรทั้งหมด ทั้งของเก่าและชุดใหม่ แล้วแบ่งใหม่ให้ทุกคนมียอดรวมเท่ากัน ถ้าแบ่งเฉพาะชุดใหม่ พนักงานที่ยังเหลือเบอร์เก่าจำนวนมากจะมีงานมากกว่าคนที่โทรหมดแล้ว และคนที่ว่างก่อนก็ไม่ได้ช่วยแบ่งเบาเลย</p>
+
+        <div class="article-callout">
+          <p class="article-callout-label">ตัวอย่างจากงานจริง</p>
+          <p>ในงานที่ผมทำให้ AME ระบบแบ่ง lead ให้เท่ากัน เมื่ออัปโหลด lead เพิ่ม เบอร์ที่ยังไม่ได้โทรจะถูกแบ่งใหม่ ให้ agent ทุกคนได้ยอดรวมเท่ากัน</p>
+        </div>
+
+        <h2>ก่อนใช้ระบบแบ่ง lead ธุรกิจควรตกลงอะไรไว้บ้าง</h2>
+        <p>ควรตกลงกติกาให้ชัดก่อนเริ่ม เพราะระบบทำได้เฉพาะตามที่ตั้งไว้ หากยังไม่ได้ตกลง ทีมจะเถียงกันทีหลังว่าใครควรได้เบอร์ไหน และผู้พัฒนาต้องกลับมาแก้ระบบกลางทาง ลองตอบห้าข้อนี้ก่อน</p>
+        <ul>
+          <li>นับคำว่าเท่ากันจากอะไร เช่น จำนวนเบอร์ที่ยังไม่ได้โทร หรือยอดรวมที่ได้รับ</li>
+          <li>ถ้าพนักงานลาหรือออกกลางวัน เบอร์ของเขาจะคืนเข้ากองกลางเมื่อไร</li>
+          <li>เบอร์ที่โทรแล้วไม่รับ หรือลูกค้านัดให้โทรกลับ ใครเป็นผู้ถือต่อ</li>
+          <li>เบอร์ซ้ำในไฟล์ที่อัปโหลด จะรวมเป็นเบอร์เดียวหรือไม่</li>
+          <li>ใครมีสิทธิ์สั่งแบ่งใหม่ และระบบบันทึกการแบ่งทุกครั้งหรือไม่</li>
+        </ul>
+
+        <h2>คำถามที่พบบ่อย</h2>
+        <h3>แบ่ง lead ให้พนักงานเท่ากันหมด ยุติธรรมเสมอไหม</h3>
+        <p>ไม่เสมอไป เพราะ lead แต่ละชุดมีคุณภาพไม่เท่ากัน ถ้าต้องการความยุติธรรมจริง ควรตกลงก่อนว่านับคำว่าเท่ากันจากอะไร เช่น จำนวนเบอร์ หรือยอดรวมที่แต่ละคนได้รับตลอดช่วง แล้วให้ระบบนับตามกติกานั้น ไม่ต้องมาเถียงกันทีหลัง</p>
+        <h3>เบอร์ที่โทรแล้วไม่มีคนรับ ควรแบ่งให้พนักงานคนอื่นโทรต่อไหม</h3>
+        <p>ขึ้นกับนโยบายของธุรกิจ ควรกำหนดไว้ว่าโทรกี่ครั้งและห่างกันเท่าไรจึงจะคืนเบอร์เข้ากองกลาง ระบบต้องเก็บประวัติการโทรไว้ด้วย พนักงานคนใหม่จะได้รู้ว่าเบอร์นี้เคยถูกโทรไปแล้วกี่ครั้ง</p>
+        <h3>ธุรกิจที่มีพนักงานโทรออกไม่กี่คนจำเป็นต้องมีระบบแบ่ง lead ไหม</h3>
+        <p>ถ้าทีมเล็กและรายชื่อมีไม่มาก การแบ่งด้วย Excel ชั่วคราวก็พอได้ แต่เมื่อมี lead เข้ามาทุกวันหรือทีมโตขึ้น ความผิดพลาดจะเพิ่มตาม จึงควรให้ระบบแบ่งและบันทึกแทน เพื่อไม่ให้ต้องไล่ตรวจด้วยมือ</p>
+
+        <h2>สรุป: ตกลงกติกาการแบ่งให้ชัด แล้วให้ระบบทำแทนคน</h2>
+        <p>ผม ธนพล ชำนาญหาญ เป็น Full-stack developer ในกรุงเทพที่รับพัฒนาระบบ CRM, Call Center และระบบ AI รวมถึงระบบแบ่ง lead ให้ทีมโทรออก ปรึกษาครั้งแรกฟรี เล่าให้ฟังว่าทีมของคุณแบ่งรายชื่ออย่างไรอยู่ตอนนี้ แล้วผมจะสรุปตัวเลือกให้ ค่าใช้จ่ายขึ้นอยู่กับขอบเขตของงาน</p>
+      </div>
+
+      <nav class="article-next" aria-label="อ่านต่อ">
+        <strong>อ่านต่อ</strong>
+        <ul>
+          <li><a class="more" href="../../services/">ดูบริการทั้งหมด<span class="icon-chevron" aria-hidden="true"></span></a></li>
+          <li><a class="more" href="../">บทความทั้งหมด<span class="icon-chevron" aria-hidden="true"></span></a></li>
+        </ul>
+      </nav>
+    </article>
+
+    <section id="contact" class="section section-contact section-closing">
+      <div class="container">
+        <div class="closing-content">
+          <h2 class="closing-headline">ปรึกษาฟรี</h2>
+          <p class="closing-copy">บอกสิ่งที่ต้องการ แล้วผมสรุปขอบเขตงาน ระยะเวลา และราคาให้ก่อนเริ่มทุกครั้ง</p>
+          <div class="closing-cta-links">
+            <a class="button closing-button" href="mailto:tanapol.ch@rmutsvmail.com">ส่งอีเมล</a>
+            <a class="more" href="tel:+66962437210">โทร 096 243 7210<span class="icon-chevron" aria-hidden="true"></span></a>
+            <a class="more" href="../../../assets/cv/Tanapol-Chamnanhan.vcf">บันทึกลงรายชื่อติดต่อ<span class="icon-chevron" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="site-footer-notes">
+        <p>องค์กร 33 แห่ง: งาน CRM และ contact center ที่ทำในฐานะนักพัฒนาที่ Protollcall Advance Service Co., Ltd.</p>
+        <p>ปรึกษาครั้งแรกฟรี ราคาขึ้นอยู่กับขอบเขตงาน และตกลงกันก่อนเริ่มงานทุกครั้ง <a href="../../../th/services/#process">ขั้นตอนการทำงาน</a></p>
+        <p>Voice AI ใช้งานจริงแล้ว</p>
+      </div>
+      <p class="site-footer-lead"><a href="../../../th/" class="footer-copy-link">ธนพล ชำนาญหาญ</a><span class="site-footer-chevron" aria-hidden="true">›</span><a href="../../../th/blog/">บทความ</a></p>
+      <nav class="site-footer-directory" aria-label="สารบัญเว็บไซต์">
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-0">บริการ</button></h3><ul id="footer-col-0"><li><a href="../../../th/services/#services">รับทำเว็บไซต์</a></li><li><a href="../../../th/services/#services">ระบบ CRM</a></li><li><a href="../../../th/services/#services">ระบบ POS</a></li><li><a href="../../../th/services/#services">AI Agent</a></li><li><a href="../../../th/services/#voice">Voice AI</a></li><li><a href="../../../th/web-developer-bangkok/">รับทำเว็บไซต์ กรุงเทพ</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-1">ผลงาน</button></h3><ul id="footer-col-1"><li><a href="../../../th/#portfolio">โปรเจกต์</a></li><li><a href="../../../th/#experience">ประสบการณ์</a></li><li><a href="../../../th/#skill">ทักษะ</a></li><li><a href="../../../th/#certificates">ใบรับรอง</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-2">บทความ</button></h3><ul id="footer-col-2"><li><a href="../../../th/blog/">บทความทั้งหมด</a></li><li><a href="../../../th/#popular">บทความยอดนิยม</a></li><li><a href="../../../blog/">Articles in English</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-3">เกี่ยวกับ</button></h3><ul id="footer-col-3"><li><a href="../../../th/#resume">ประวัติ</a></li><li><a href="../../../assets/cv/Tanapol-Chamnanhan-CV.pdf">ดาวน์โหลด CV</a></li><li><a href="https://github.com/TawittyTC">GitHub</a></li></ul></div>
+        <div class="site-footer-col"><h3><button type="button" tabindex="-1" aria-expanded="false" aria-controls="footer-col-4">ติดต่อ</button></h3><ul id="footer-col-4"><li><a href="../../../th/services/#contact">ปรึกษาฟรี</a></li><li><a href="mailto:tanapol.ch@rmutsvmail.com">อีเมล</a></li><li><a href="tel:+66962437210">+66 96 243 7210</a></li><li><a href="../../../assets/cv/Tanapol-Chamnanhan.vcf">บันทึกรายชื่อติดต่อ</a></li></ul></div>
+      </nav>
+      <p class="site-footer-more">ช่องทางติดต่ออื่น: <a href="mailto:tanapol.ch@rmutsvmail.com">ส่งอีเมล</a> หรือโทร <a href="tel:+66962437210" class="nowrap">+66 96 243 7210</a></p>
+      <div class="site-footer-legal">
+        <p class="site-footer-copy">Copyright © <span id="current-year">2026</span> ธนพล ชำนาญหาญ สร้างและดูแลด้วยตัวเอง</p>
+        <ul class="site-footer-links" aria-label="Footer links">
+          <li><a href="mailto:tanapol.ch@rmutsvmail.com" class="footer-contact-link">Email</a></li>
+          <li><a href="tel:+66962437210" class="footer-contact-link">+66 96 243 7210</a></li>
+          <li><a href="https://www.linkedin.com/in/tanapol-chamnanhan/" class="footer-contact-link">LinkedIn</a></li>
+          <li><a class="footer-language-link" href="../../../blog/outbound-lead-distribution-equal-agents/" hreflang="en" lang="en">English</a></li>
+          <li><button type="button" class="footer-copy-link" data-cookie-settings hidden>Cookie settings</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var f=document.getElementById('footer');if(!f)return;f.classList.add('is-foldable');var bs=f.querySelectorAll('.site-footer-col h3 button'),mq=matchMedia('(max-width: 734px)'),t=function(){bs.forEach(function(b){b.tabIndex=mq.matches?0:-1;});};t();mq.addEventListener&&mq.addEventListener('change',t);f.querySelectorAll('.site-footer-col h3 button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.site-footer-col'),o=!c.classList.contains('is-open');c.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});});})();</script>
+
+
+
+
+<script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>

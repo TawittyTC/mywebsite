@@ -305,6 +305,22 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/inbound-vs-outbound-call-center-system/"/>
   </url>
   <url>
+    <loc>https://tawittytc.github.io/mywebsite/blog/outbound-lead-distribution-equal-agents/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/outbound-lead-distribution-equal-agents/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/"/>
+  </url>
+  <url>
+    <loc>https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tawittytc.github.io/mywebsite/blog/outbound-lead-distribution-equal-agents/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://tawittytc.github.io/mywebsite/th/blog/outbound-lead-distribution-equal-agents/"/>
+  </url>
+  <url>
     <loc>https://tawittytc.github.io/mywebsite/blog/api-integration-crm-business-systems/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
